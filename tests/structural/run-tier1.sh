@@ -250,7 +250,7 @@ scope_rows=(
   "software-engineering-rules|**/*"
   "compatibility-surface-gate|**/*"
   "python-rules|**/*.py"
-  "plan-handoff-standard|.foundry/plans/**/*.md"
+  "plan-handoff-standard|**/*"
   "keep-agent-mds-up-to-date|**/*"
 )
 scope_failures=0

@@ -92,7 +92,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:0a78fe57399936ed65dc268d8532d9ff6903312d0479d8014b54ef8b93ea1fa1
+  content_hash: sha256:2d8197bc46b254e5ea316cc9955e65353516b5da37602dc022deeeb767dd6f4b
 - kind: project-relative
   target: claude
   value: .claude/skills/deep-interview
@@ -344,7 +344,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:bba4492008beebd29f4c0467ccf619ca25f350e3eb743aaf67d713f2a610b8a6
+  content_hash: sha256:df23f0a6accf2b674c162b560159e5ba7d441d6220c0b3c35b9386b71e163df8
 - kind: project-relative
   target: cursor
   value: .cursor/agents/thermo-nuclear-code-quality-review-subagent.md
@@ -371,7 +371,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:6a79ea7d0d55edac56b8a5b5c97067627f062a86c4c155dd7b1c892c2f5b6aee
+  content_hash: sha256:024d18921a46e947cb965a4b5e38e54fb61836b2fcda6429dee97c088feec0b4
 - kind: project-relative
   target: legacy
   value: .agents/skills/masterplan
@@ -412,8 +412,8 @@ local_deployed_files:
 local_deployed_file_hashes:
   .agents/skills/masterplan/SKILL.md: sha256:49bb98451d8ade6dd6cbeb968ed6d8d2ca054f32ead09f66dd0642baf8f12524
   .agents/skills/masterplan/references/masterplan-template.md: sha256:3dc6566cb0aa69930b815231fb7ab72d932a2f97d5c8d0c1fdb800aa634952cf
-  .claude/rules/plan-handoff-standard.md: sha256:0a78fe57399936ed65dc268d8532d9ff6903312d0479d8014b54ef8b93ea1fa1
+  .claude/rules/plan-handoff-standard.md: sha256:2d8197bc46b254e5ea316cc9955e65353516b5da37602dc022deeeb767dd6f4b
   .claude/skills/masterplan/SKILL.md: sha256:49bb98451d8ade6dd6cbeb968ed6d8d2ca054f32ead09f66dd0642baf8f12524
   .claude/skills/masterplan/references/masterplan-template.md: sha256:3dc6566cb0aa69930b815231fb7ab72d932a2f97d5c8d0c1fdb800aa634952cf
-  .cursor/rules/plan-handoff-standard.mdc: sha256:6a79ea7d0d55edac56b8a5b5c97067627f062a86c4c155dd7b1c892c2f5b6aee
-  .github/instructions/plan-handoff-standard.instructions.md: sha256:bba4492008beebd29f4c0467ccf619ca25f350e3eb743aaf67d713f2a610b8a6
+  .cursor/rules/plan-handoff-standard.mdc: sha256:024d18921a46e947cb965a4b5e38e54fb61836b2fcda6429dee97c088feec0b4
+  .github/instructions/plan-handoff-standard.instructions.md: sha256:df23f0a6accf2b674c162b560159e5ba7d441d6220c0b3c35b9386b71e163df8

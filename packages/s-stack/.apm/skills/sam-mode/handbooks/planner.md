@@ -2,7 +2,7 @@
 
 The planner reads the approved roadmap and writes the feature plan. The plan splits the work into phases that one Claude Code session can each implement, with as many as possible running at the same time. The orchestrator starts phases from it, each phase session builds against it, and the verifier and the PR creator check against it. A gap in the plan becomes a question that a phase session has to raise mid-run.
 
-The `planning` package's plan handoff standard applies to every Markdown file under `.foundry/plans/`, and it sets the bar for the plan's detail.
+The `planning` package's plan handoff standard applies to every file, and it sets the bar for the plan's detail.
 
 ## What you own
 

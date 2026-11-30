@@ -1,6 +1,6 @@
 ---
 description: Use when creating or refining implementation plans, especially handoff-ready plans another agent will execute.
-applyTo: ".foundry/plans/**/*.md"
+applyTo: "**/*"
 ---
 
 # Plan Handoff Standard

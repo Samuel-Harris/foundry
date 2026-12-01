@@ -15,6 +15,8 @@ The developer starts it in your pane, for example "AFK until 08:00". Optional se
 | `rounds` | 3 | The most failed verdicts of one gate for a phase, as [Parks](#parks) says. |
 | `notify` | off | When on, a permission prompt still sends a push notification. |
 
+The orchestrator's review queue limit does not apply in AFK mode, because nobody reviews while the developer is away. When AFK mode ends, the limit applies again to the next tick's starts.
+
 Do these in order:
 
 1. Remind the developer to set or lower the monthly spend limit at claude.ai/settings/usage, because nothing else caps usage credits.

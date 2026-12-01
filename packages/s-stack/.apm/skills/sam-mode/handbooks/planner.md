@@ -11,7 +11,7 @@ You write `.foundry/plans/<id>/README.md`, the feature plan, and nothing else. Y
 ## Writing the feature plan
 
 1. **Read the roadmap** and `run-decisions.md` together. Run decisions amend the roadmap until a roadmap update folds them in. Then read the files the roadmap's `README.md` routes to.
-2. **Explore the code** of every repository the roadmap names, with subagents, reading each through the developer's checkout of it. Keep each conclusion with the file and line it came from, because the plan cites them.
+2. **Explore the code** of every repository the roadmap names, with subagents whose model comes from the `exploration` line of the `sstack-models` rule, or poteto-mode's default when the rule has no such line, reading each through the developer's checkout of it. Keep each conclusion with the file and line it came from, because the plan cites them.
 3. **List the open questions.** Include the roadmap's questions for the planner, and every fact the plan would otherwise guess. Examples are whether a manifest passes the repository's checks, whether a tool behaves as documented on this host, or how large a generated file grows.
 4. **Settle each question by experiment**, using p-stack's Prototype playbook. Run it in a throwaway worktree, a scratch repository or a private server. Never run it against state the developer is using, such as their terminal multiplexer session or a shared local stack. Record each experiment in the plan with the question, the answer and how it was measured, and put the measured result in the plan itself, because the throwaway locations will not last.
 5. **Shape the phases** as the next section says.

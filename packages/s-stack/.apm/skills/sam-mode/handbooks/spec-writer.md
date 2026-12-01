@@ -27,7 +27,7 @@ The directory is `.foundry/feature-roadmaps/<id>/`, where `<id>` is `<date-time>
 
 ## Writing a new roadmap
 
-1. **Gather context.** Use read-only subagents to map the code, the docs and any earlier transcripts the developer points you to. Keep each conclusion with the source it came from.
+1. **Gather context.** Use read-only subagents, with their model set from the `exploration` line of the `sstack-models` rule, or poteto-mode's default when the rule has no such line, to map the code, the docs and any earlier transcripts the developer points you to. Keep each conclusion with the source it came from.
 2. **Interview** the developer with `deep-interview`. The roadmap takes the place of that skill's crystallised spec: write the roadmap's files in the layout above instead of its spec template and its `.foundry/interviews/` file. The interview ends at the roadmap review. Nothing proceeds to execution from your session.
 3. **Ask about every one-way door and every ambiguity**, even when the skill's ambiguity score is already below its threshold, and even when the ambiguity is only a two-way door. Never settle an ambiguity in the specification yourself. Decide a two-way door yourself only when the specification is clear. Record every answer and every decision in `decisions.md` as you go, with its door type.
 4. **Check the home repository's visibility** before your first commit, for example with `gh repo view --json visibility`. In a public repository, keep the names of private repositories, their features and their pages out of every file. Write placeholders instead.

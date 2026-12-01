@@ -61,13 +61,27 @@ If a run shows that a check is wrong, fix it, commit again, and run every check 
 
 Do not return until every subagent you started has reported. A nested subagent runs in the background and can still be running when you are ready to write your report.
 
+## Prove the checks can fail
+
+A green run shows only that the checks pass. It does not show that they could fail. Once the checks pass and the check set is final and committed, break the code on purpose, to see whether a check notices. A broken copy is a **mutant**. Use judgement on how many mutants to make, which ones, and when to skip. Two constraints are fixed: a mutant lives only in a scratch worktree, and it is never committed.
+
+- **Make at least one mutant for each Done-when item.** You may skip an item with a stated reason. Two good reasons are that the item's check already runs the real behaviour end to end, and that any break would fail trivially.
+- **Choose the mutant that a weak check is most likely to miss.** For code, that is usually an inverted condition, a removed guard or a wrong return value. For prose, delete or reverse the sentence that a cold read depends on.
+- **Keep every mutant in a scratch worktree, never on the phase branch.** Create it with `git worktree add --detach <scratch> <code head>`. Run the covering checks on the unmutated scratch first, so that a failure after the mutation comes from the mutant and not from a missing dependency or setup file. Then mutate, and run only the checks that cover the mutated behaviour, pointed at the scratch copy. Give a cold read the scratch copy's file paths. Never commit a mutant.
+- **A mutant is killed when a check that passed on the unmutated scratch fails on it.** A mutant that no behaviour could observe, because it is equivalent to the original, may be dropped with a stated reason.
+- **A mutant survives when every check still passes.** A survivor is a missing or weak check. Add or strengthen the check in `checks/<phase>.md`, commit it, and run again as [The check file](#the-check-file) says, at the new code head and across the whole blast radius. Then try the mutant again in a fresh scratch worktree at the new head. Several survivors may share one rerun.
+- **When you cannot write a check that fails on the mutant, the verdict is NOT VERIFIED.** Your report names the mutant.
+- **Clean up.** Revert the mutant with `git -C <scratch> checkout -- . && git -C <scratch> clean -fd`, then run `scripts/clean-worktree.sh <scratch> <phase branch>`, relative to the `sam-mode` directory, from the phase worktree's root, as [reviewer.md](reviewer.md) does. The script refuses a worktree with uncommitted changes or ignored directories. When it refuses, leave that worktree and add its path and the refusal to your report.
+
+Make no mutants when a check failed or could not run, when the scope is waived, or when the phase needs no checks of its own. Record the reason.
+
 ## The verdict
 
 | Verdict | When |
 | --- | --- |
-| VERIFIED | Every check ran, and none failed. |
+| VERIFIED | Every check ran, none failed, and no mutant survived. |
 | WAIVED | The scope passes the reference file's waiver rule. No check ran. |
-| NOT VERIFIED | At least one check ran and failed. |
+| NOT VERIFIED | At least one check ran and failed, or a mutant survived that you could not kill with a new check. |
 | INCONCLUSIVE | No check failed, but at least one could not run, for example because a tool, a service, a permission or a change to a skill you do not own was missing. |
 
 INCONCLUSIVE is not a pass. A check you skipped is a check that could not run. A result that the verification skill itself defines as never failing the verdict, such as a check that waits on another phase's files, is not one: it counts as ran. Name each such result in your report.
@@ -81,7 +95,8 @@ Return these to the phase session.
 - For WAIVED, the reason.
 - The commits you made, with their SHAs.
 - For each check, its name, the command or prompt, the output, and pass, fail or could not run. For a failure, the output that the roadmap or the plans require.
+- For each mutant, the Done-when item, what you broke, whether it was killed or survived, and the check that failed or that you added. For a skipped item or a dropped mutant, the reason.
 - For INCONCLUSIVE, what is missing and what would let the check run.
 - For a phase that needs no verification, the reason.
 
-Write nothing under `.foundry/`. The phase session records your verdict in its status file, and your results, outputs and dates in its evidence file.
+Write nothing under `.foundry/`. The phase session records your verdict in its status file, and your results, outputs and dates, mutant results included, in its evidence file.

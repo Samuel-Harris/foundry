@@ -294,12 +294,13 @@ The verifier runs the phase's real code the way its user would and checks it aga
 - It adds the phase's own checks to `checks/<phase>.md` in the feature's verification skill. A `## Rerun` section holds cheap, repeatable checks that later merges run again. An `## Evidence` section holds costly checks that only the phase's own verifier runs.
 - It adds formal verification where the phase adds concurrency, retries, a state machine or a parser.
 - It checks prose that an agent follows, such as a skill or a handbook, with a cold read by a fresh subagent against an answer written down before the run.
+- Once the checks pass, it breaks the code on purpose, in a scratch worktree, to prove the checks can fail. A mutant that every check lets through is a missing check, and the verifier writes one. When it cannot, the verdict is NOT VERIFIED.
 
 | Verdict | Means | Next state |
 | --- | --- | --- |
-| VERIFIED | Every check ran and none failed | Review |
+| VERIFIED | Every check ran, none failed and no mutant survived | Review |
 | WAIVED | The change passes the waiver rule, and nothing ran | Review |
-| NOT VERIFIED | At least one check failed | Implement |
+| NOT VERIFIED | At least one check failed, or a mutant survived | Implement |
 | INCONCLUSIVE | No check failed, but at least one could not run | Implement |
 
 The owner is [`verifier.md`](.apm/skills/sam-mode/handbooks/verifier.md).

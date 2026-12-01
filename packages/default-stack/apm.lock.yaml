@@ -80,7 +80,7 @@ dependencies:
   declared_license: MIT
 - repo_url: _local/s-stack
   name: s-stack
-  version: 0.1.32
+  version: 0.1.33
   package_type: apm_package
   deployed_files:
   - .agents/skills/sam-mode
@@ -142,7 +142,7 @@ dependencies:
     .agents/skills/sam-mode/handbooks/pr-creator.md: sha256:5733ed629e12fb09f570236163489a4c83c0d52ae69641eaf25893abb4bc03d5
     .agents/skills/sam-mode/handbooks/reviewer.md: sha256:9d7c1bc9b5b10c9ae5245e2051915abe28ecd40032db9182cf804c093820d59d
     .agents/skills/sam-mode/handbooks/spec-writer.md: sha256:6b957aed7d3c8fa2359256d02877c49b010401f682de0a64e3ad8933de1b2bed
-    .agents/skills/sam-mode/handbooks/verifier.md: sha256:a8f65c8c79b1272b4e6cb6fe98f29da30c1207de7396f9a603464735eb4a8903
+    .agents/skills/sam-mode/handbooks/verifier.md: sha256:177d0027a2fb334ffad6144bbcf50a6779e604724a38902452ba2b293dc1e83f
     .agents/skills/sam-mode/references/afk-mode.md: sha256:b2a285d7410731c9b2307bd62892120bf4cfdc3c3484b925bd4294b87914e7e9
     .agents/skills/sam-mode/references/pr-commands.md: sha256:868f2402d2fb17b10a650d062d7c1df04256b850946ff45cc08de0a83eb43b6e
     .agents/skills/sam-mode/references/status-and-messages.md: sha256:8538313a3f9854241edc52430f8b8960c46c8d4ede22adda5733ba059e62fb9d
@@ -163,7 +163,7 @@ dependencies:
     .claude/skills/sam-mode/handbooks/pr-creator.md: sha256:5733ed629e12fb09f570236163489a4c83c0d52ae69641eaf25893abb4bc03d5
     .claude/skills/sam-mode/handbooks/reviewer.md: sha256:9d7c1bc9b5b10c9ae5245e2051915abe28ecd40032db9182cf804c093820d59d
     .claude/skills/sam-mode/handbooks/spec-writer.md: sha256:6b957aed7d3c8fa2359256d02877c49b010401f682de0a64e3ad8933de1b2bed
-    .claude/skills/sam-mode/handbooks/verifier.md: sha256:a8f65c8c79b1272b4e6cb6fe98f29da30c1207de7396f9a603464735eb4a8903
+    .claude/skills/sam-mode/handbooks/verifier.md: sha256:177d0027a2fb334ffad6144bbcf50a6779e604724a38902452ba2b293dc1e83f
     .claude/skills/sam-mode/references/afk-mode.md: sha256:b2a285d7410731c9b2307bd62892120bf4cfdc3c3484b925bd4294b87914e7e9
     .claude/skills/sam-mode/references/pr-commands.md: sha256:868f2402d2fb17b10a650d062d7c1df04256b850946ff45cc08de0a83eb43b6e
     .claude/skills/sam-mode/references/status-and-messages.md: sha256:8538313a3f9854241edc52430f8b8960c46c8d4ede22adda5733ba059e62fb9d
@@ -3118,7 +3118,7 @@ deployments:
   owners:
   - ../s-stack
   active_owner: ../s-stack
-  content_hash: sha256:a8f65c8c79b1272b4e6cb6fe98f29da30c1207de7396f9a603464735eb4a8903
+  content_hash: sha256:177d0027a2fb334ffad6144bbcf50a6779e604724a38902452ba2b293dc1e83f
 - kind: project-relative
   target: claude
   value: .claude/skills/sam-mode/references/afk-mode.md
@@ -5764,7 +5764,7 @@ deployments:
   owners:
   - ../s-stack
   active_owner: ../s-stack
-  content_hash: sha256:a8f65c8c79b1272b4e6cb6fe98f29da30c1207de7396f9a603464735eb4a8903
+  content_hash: sha256:177d0027a2fb334ffad6144bbcf50a6779e604724a38902452ba2b293dc1e83f
 - kind: project-relative
   target: copilot
   value: .agents/skills/sam-mode/references/afk-mode.md

@@ -53,10 +53,11 @@ poteto's agent workflow: a playbook router, review and design skills, and one-ru
 | Skill | `principle-type-system-discipline` | Make illegal states unrepresentable and parse external data at boundaries. |
 | Skill | `recall` | Rebuild recent working context from chat history and the shared record into a current-state brief. |
 | Skill | `reflect` | Review the active transcript in parallel and route each learning to a concrete skill edit. |
+| Skill | `reframe` | Teach the expert words for what is being built, borrowing from neighbouring fields, then rewrite the description with them. |
 | Skill | `setup-pstack` | Choose a model per role and a reasoning budget, and write the user-level model rule. |
 | Skill | `sharpen` | Rewrite a prompt to make the task deeper, not bigger, without doing the task. |
 | Skill | `show-me-your-work` | Keep a reviewable decision trail for long-running or unattended work. |
-| Skill | `statechart` | Check a TLA+ model of a stateful system and draw it as a Mermaid statechart. |
+| Skill | `statechart` | Check a TLA+ model of a stateful system, or a Lean 4 proof, and draw it as Mermaid charts. |
 | Skill | `swarm` | Fan out parallel workers over slices or races and return one report. |
 | Skill | `tdd` | Write the failing test first when a cheap local test path exists. |
 | Skill | `teach` | Explain a body of work plainly by running `how` and `why` and weaving the results together. |
@@ -97,7 +98,7 @@ The script test suites live under `tests/`, outside `.apm/`, so they are not dep
   npm test
   ```
 
-  The TLC tests skip unless `TLA2TOOLS` names a `tla2tools.jar` (CI uses TLC 1.7.4 and Temurin 25, the versions `scripts/run.ts` pins). On macOS, a `TMPDIR` that is reached through a symlink fails the relative-symlink launcher test; point `TMPDIR` at a resolved path.
+  The TLC tests skip unless `TLA2TOOLS` names a `tla2tools.jar` (CI uses TLC 1.7.4 and Temurin 25, the versions `scripts/run.ts` pins). The live Lean tests skip unless `LEAN_SYSROOT` names a Lean `v4.34.1` toolchain; CI does not set it, as upstream does not. On macOS, a `TMPDIR` that is reached through a symlink fails the relative-symlink launcher test; point `TMPDIR` at a resolved path.
 
 - `tests/poteto-mode/` tests the `poteto-mode` skill's `watch-pr` CLI under `scripts/`. The test package is `package.json` at the package root, beside `.apm/`, because Bun resolves the runtime's `commander` import by walking up from `.apm/skills/poteto-mode/scripts/`; installing it here keeps `node_modules/` out of the deployed skill directory. Run them with Bun 1.3.5 or later:
 

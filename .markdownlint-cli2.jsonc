@@ -19,5 +19,6 @@
     "**/node_modules/**",
     // Generated statechart output that the tests compare byte for byte.
     "packages/p-stack/tests/statechart/corpus/**",
+    "packages/p-stack/tests/statechart/lean-corpus/**",
   ],
 }

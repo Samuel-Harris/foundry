@@ -52,7 +52,7 @@ dependencies:
   declared_license: MIT
 - repo_url: _local/p-stack
   name: p-stack
-  version: 0.1.5
+  version: 0.1.6
   package_type: apm_package
   source: local
   local_path: ../p-stack
@@ -80,7 +80,7 @@ dependencies:
   declared_license: MIT
 - repo_url: _local/s-stack
   name: s-stack
-  version: 0.1.30
+  version: 0.1.31
   package_type: apm_package
   deployed_files:
   - .agents/skills/sam-mode
@@ -238,7 +238,7 @@ dependencies:
   declared_license: MIT
 - repo_url: _local/p-stack
   name: p-stack
-  version: 0.1.5
+  version: 0.1.6
   depth: 2
   resolved_by: _local/s-stack
   package_type: apm_package
@@ -393,6 +393,8 @@ dependencies:
   - .agents/skills/recall/SKILL.md
   - .agents/skills/reflect
   - .agents/skills/reflect/SKILL.md
+  - .agents/skills/reframe
+  - .agents/skills/reframe/SKILL.md
   - .agents/skills/setup-pstack
   - .agents/skills/setup-pstack/SKILL.md
   - .agents/skills/sharpen
@@ -420,6 +422,28 @@ dependencies:
   - .agents/skills/statechart/scripts/ir.ts
   - .agents/skills/statechart/scripts/janitor.ts
   - .agents/skills/statechart/scripts/kill.ts
+  - .agents/skills/statechart/scripts/lean/Extract.lean
+  - .agents/skills/statechart/scripts/lean/backends/lemma-chart.ts
+  - .agents/skills/statechart/scripts/lean/backends/mermaid.ts
+  - .agents/skills/statechart/scripts/lean/backends/proof-chart.ts
+  - .agents/skills/statechart/scripts/lean/backends/report.ts
+  - .agents/skills/statechart/scripts/lean/frontends/facts.ts
+  - .agents/skills/statechart/scripts/lean/frontends/view.ts
+  - .agents/skills/statechart/scripts/lean/ir.ts
+  - .agents/skills/statechart/scripts/lean/passes/attribute.ts
+  - .agents/skills/statechart/scripts/lean/passes/blocks.ts
+  - .agents/skills/statechart/scripts/lean/passes/budget.ts
+  - .agents/skills/statechart/scripts/lean/passes/check.ts
+  - .agents/skills/statechart/scripts/lean/passes/contract.ts
+  - .agents/skills/statechart/scripts/lean/passes/fold.ts
+  - .agents/skills/statechart/scripts/lean/passes/inline.ts
+  - .agents/skills/statechart/scripts/lean/passes/mark.ts
+  - .agents/skills/statechart/scripts/lean/passes/reduce.ts
+  - .agents/skills/statechart/scripts/lean/passes/trust.ts
+  - .agents/skills/statechart/scripts/lean/passes/view-lemmas.ts
+  - .agents/skills/statechart/scripts/lean/pipeline.ts
+  - .agents/skills/statechart/scripts/lean/run.ts
+  - .agents/skills/statechart/scripts/lean/toolchain.ts
   - .agents/skills/statechart/scripts/package.json
   - .agents/skills/statechart/scripts/passes/annotate.ts
   - .agents/skills/statechart/scripts/passes/label.ts
@@ -602,6 +626,8 @@ dependencies:
   - .claude/skills/recall/SKILL.md
   - .claude/skills/reflect
   - .claude/skills/reflect/SKILL.md
+  - .claude/skills/reframe
+  - .claude/skills/reframe/SKILL.md
   - .claude/skills/setup-pstack
   - .claude/skills/setup-pstack/SKILL.md
   - .claude/skills/sharpen
@@ -629,6 +655,28 @@ dependencies:
   - .claude/skills/statechart/scripts/ir.ts
   - .claude/skills/statechart/scripts/janitor.ts
   - .claude/skills/statechart/scripts/kill.ts
+  - .claude/skills/statechart/scripts/lean/Extract.lean
+  - .claude/skills/statechart/scripts/lean/backends/lemma-chart.ts
+  - .claude/skills/statechart/scripts/lean/backends/mermaid.ts
+  - .claude/skills/statechart/scripts/lean/backends/proof-chart.ts
+  - .claude/skills/statechart/scripts/lean/backends/report.ts
+  - .claude/skills/statechart/scripts/lean/frontends/facts.ts
+  - .claude/skills/statechart/scripts/lean/frontends/view.ts
+  - .claude/skills/statechart/scripts/lean/ir.ts
+  - .claude/skills/statechart/scripts/lean/passes/attribute.ts
+  - .claude/skills/statechart/scripts/lean/passes/blocks.ts
+  - .claude/skills/statechart/scripts/lean/passes/budget.ts
+  - .claude/skills/statechart/scripts/lean/passes/check.ts
+  - .claude/skills/statechart/scripts/lean/passes/contract.ts
+  - .claude/skills/statechart/scripts/lean/passes/fold.ts
+  - .claude/skills/statechart/scripts/lean/passes/inline.ts
+  - .claude/skills/statechart/scripts/lean/passes/mark.ts
+  - .claude/skills/statechart/scripts/lean/passes/reduce.ts
+  - .claude/skills/statechart/scripts/lean/passes/trust.ts
+  - .claude/skills/statechart/scripts/lean/passes/view-lemmas.ts
+  - .claude/skills/statechart/scripts/lean/pipeline.ts
+  - .claude/skills/statechart/scripts/lean/run.ts
+  - .claude/skills/statechart/scripts/lean/toolchain.ts
   - .claude/skills/statechart/scripts/package.json
   - .claude/skills/statechart/scripts/passes/annotate.ts
   - .claude/skills/statechart/scripts/passes/label.ts
@@ -686,13 +734,13 @@ dependencies:
     .agents/skills/maintain-verification-skill/SKILL.md: sha256:162ee05a19dd2ef51d83996f6c7c7bc075d8f2fc8be8c40783fd4a79cff4794d
     .agents/skills/make-bot-ui/SKILL.md: sha256:c90a39889bbd56524c020f614059df9c024bf51f3d7344df7574a6683ed55ba2
     .agents/skills/no-comments/SKILL.md: sha256:88ad14d19e4ae04ee2409a2b5afd7ec4ea01bbb0d52cb08dbb32b8bb2d666877
-    .agents/skills/poteto-help/SKILL.md: sha256:5be9cc5063f234799037dd07910c2f617188e0a9c137f508f5919981a286a3bb
+    .agents/skills/poteto-help/SKILL.md: sha256:f4229c4fe642949c99fa05641c61f1404412b24603890e889656d8d1008f1a3b
     .agents/skills/poteto-help/references/guide/01-setup.md: sha256:0500873ddd412206c1fd2dcf1fc251285bec74fbea87349380a2f04052ddea18
-    .agents/skills/poteto-help/references/guide/02-poteto-mode.md: sha256:a3b1b3970c70d38696d5df6e07e994a2e5a26cb5226fbf701abc1e37f43bcb52
+    .agents/skills/poteto-help/references/guide/02-poteto-mode.md: sha256:3fcb3bf8bc8160e66170ece8245ab641bf13c13ef5e9014c0dd314927e075ee2
     .agents/skills/poteto-help/references/guide/03-understand.md: sha256:0d6b211e82ce725c344d0d8528158c9df453e83958ca86b9dbe6081a63688846
     .agents/skills/poteto-help/references/guide/04-design.md: sha256:4f164491e70ce6f80286b4231b2e62c433142b4f2552c0ec22934b393322c6ff
     .agents/skills/poteto-help/references/guide/05-build-and-clean.md: sha256:85806c3d0c41a23e49523ac0e6a1ca356af0dde263dfaf905a714ab2d0385f6d
-    .agents/skills/poteto-help/references/guide/06-verify-and-ship.md: sha256:54839b6bfb9b1efe3bc3b0252c5c9ffe78d547605c74e0a3cb0399b29d3aee9f
+    .agents/skills/poteto-help/references/guide/06-verify-and-ship.md: sha256:f954f11b07115a44da93fa402cef70dac2633460bdf4e4699eabc83578726a84
     .agents/skills/poteto-help/references/guide/07-overnight.md: sha256:2e2a32fd7521be08f23fc26573afc33c3672f4eafca1dc60400f35a3f2de33a0
     .agents/skills/poteto-help/references/guide/08-principles.md: sha256:58c03392be33d7dc6b2fd6188f5e80fab053a61a2099aee125bd593bdc59df9c
     .agents/skills/poteto-help/references/guide/09-make-it-yours.md: sha256:a626d46d9b181bed2b0a539865f5d51ea8df9ad7bb6aa0c83aa47ea8f56d3a38
@@ -767,13 +815,14 @@ dependencies:
     .agents/skills/principle-type-system-discipline/SKILL.md: sha256:04f7d2209469db8f95f1e4ca13c36b9e82f3bee38870bd5b81312f0ea63d9949
     .agents/skills/recall/SKILL.md: sha256:37711854d59f7aaae542e17beb0868f885c4916db42d6f5e98dfdf1661bfe440
     .agents/skills/reflect/SKILL.md: sha256:479f6f26067a56aec60daa3ee8f782328f634af5b5d27e1979c6cedcdb8a90ef
+    .agents/skills/reframe/SKILL.md: sha256:b4e4f827fc6e6b9e7b8ce5e078bfe3bddc148de7d9a7cedee4b342a2582ac38d
     .agents/skills/setup-pstack/SKILL.md: sha256:9b406b16a298d1b4e1a6cd21e65c31be817792f02bb78f4db950c689f8312a72
     .agents/skills/sharpen/SKILL.md: sha256:aac4f8e6a1ffd70e3763314db37d3c2eb0cfea08bc63e98907aca6dae0343031
     .agents/skills/show-me-your-work/SKILL.md: sha256:09949a4a3351aef9861e265763c3ab7d0c27ec8e325a4b74dfa0897a939a6558
     .agents/skills/show-me-your-work/references/decision-log-template.tsv: sha256:6779378006a2f5225e8c06deb84f1d913fb532041ebbb6e50d94600bfe3f4b76
     .agents/skills/show-me-your-work/scripts/log.sh: sha256:a65a4bc5fb7cdeadbdb7b7ff1ca4682f4d9c42420942b2977cd17b46c4ac338e
-    .agents/skills/statechart/SKILL.md: sha256:aa75a9ec3a2acd30803e9ece0d5e824969f87c3b0b9dda1440c12bad9d6b9134
-    .agents/skills/statechart/references/render.md: sha256:bc51ce5f7d3a37ee5170814ff77e4054c37bc5b52bdd53c86a861f6d67f4ec20
+    .agents/skills/statechart/SKILL.md: sha256:519700ed79eb7e5aedabb3cb814ddfe19d1acb2c913db7d68869153b3c675aaf
+    .agents/skills/statechart/references/render.md: sha256:9339f9c1ad50cc7212751818d07df7490c4243eefb314d7a7dd44e4191ffc894
     .agents/skills/statechart/scripts/backends/cfg.ts: sha256:aea4d8766d214e7fa08f4881f1037319655e75eb56652e1b6d5d4f13a162e3e1
     .agents/skills/statechart/scripts/backends/mermaid.ts: sha256:ce293d34ce3928d93329bd6d1a889d5722620008dae4339add79ef226c3f9b88
     .agents/skills/statechart/scripts/backends/plain-text.ts: sha256:e2bedb855eb3806ec3fe7a7bfa49baa309fb4cf0da425b5fe1e0686268ce255a
@@ -790,6 +839,28 @@ dependencies:
     .agents/skills/statechart/scripts/ir.ts: sha256:5602beca4e4ac08421cfa07e4da989f0e75439f1d136cc923226909e771dc7ff
     .agents/skills/statechart/scripts/janitor.ts: sha256:defac41e4cbfca3044c5078c544a0667f857a610c500c5ec96cb3bfaeec7120b
     .agents/skills/statechart/scripts/kill.ts: sha256:058df69d1184029e55d7e81b4fd37a6dc8557c9208979fb7032482d5ab0db448
+    .agents/skills/statechart/scripts/lean/Extract.lean: sha256:61facbc8670af16694ce8ebdf46d1952f2cc17ccb21fcbdda7bb913f638a973e
+    .agents/skills/statechart/scripts/lean/backends/lemma-chart.ts: sha256:c90c125007747336a47c49c5c07fdbb414fd77773d7f58f1d526fd92a05472e4
+    .agents/skills/statechart/scripts/lean/backends/mermaid.ts: sha256:d199fc34b2d7fe880ccccdfb19c2a27808d9cbbaf9300b5ae84034f369d70e7d
+    .agents/skills/statechart/scripts/lean/backends/proof-chart.ts: sha256:e6655614a47d6319579588899daa59ebb45806721e0d04504b26e12d276de9f3
+    .agents/skills/statechart/scripts/lean/backends/report.ts: sha256:794fc1df2b7321d6d8f3c3e3879f84b50c29fffbdc7018c91a611d7508fa05c2
+    .agents/skills/statechart/scripts/lean/frontends/facts.ts: sha256:cbeff21342242e5ed0f714e5c3c930ca3dcf40513bdf89bd1b0fa9f5eb505759
+    .agents/skills/statechart/scripts/lean/frontends/view.ts: sha256:deaaf238594b757b95ecf1632411b4b61bf6a34e78421535e839a9fe718e8260
+    .agents/skills/statechart/scripts/lean/ir.ts: sha256:98cd1b1ee803e6ff91610e630dd371330571664ae2053c64cf932b6dd84a0503
+    .agents/skills/statechart/scripts/lean/passes/attribute.ts: sha256:dbe3315db2d3dcb32998dbed0cfeec6bc5360b55dbc3e4fee4c5f12e079176ab
+    .agents/skills/statechart/scripts/lean/passes/blocks.ts: sha256:109a3e45ee6f27f986e55ac327a47939615c67b55f8ee4ff9ab7850b58ebfe99
+    .agents/skills/statechart/scripts/lean/passes/budget.ts: sha256:49869391e08720abb1e75e5dc8ebf1fe83ed83f80d8810d8b6628d10f27cfae9
+    .agents/skills/statechart/scripts/lean/passes/check.ts: sha256:89cae883e2e5592abfff145ad1286c12953d7a5476eb68da747c7fc4d7fc0ace
+    .agents/skills/statechart/scripts/lean/passes/contract.ts: sha256:f5ff285e501409e3e7f9b2e36d6ff275e2e2bc2b9f856a9367adf684e0c27911
+    .agents/skills/statechart/scripts/lean/passes/fold.ts: sha256:02ad1e9839a7b8cd531311ff4354a63b47537682d9ab142aa010bcc4579ca907
+    .agents/skills/statechart/scripts/lean/passes/inline.ts: sha256:bbf380d3d6808c8cb728c4f42cfbd8418514903f656916d8ad7a2f01d53d6ba0
+    .agents/skills/statechart/scripts/lean/passes/mark.ts: sha256:4516f74b77b0881d1c835daa1d963d8524d270e38c00da0741479d9b0e991a45
+    .agents/skills/statechart/scripts/lean/passes/reduce.ts: sha256:ad0c7405e9362ddc32d609fcefbc290270046bcf693f022ab9e419221de16151
+    .agents/skills/statechart/scripts/lean/passes/trust.ts: sha256:ca1796c6b94d6ab25025d0b27ea4944973ec24ad4a594fb80a20e507097d848c
+    .agents/skills/statechart/scripts/lean/passes/view-lemmas.ts: sha256:c119f8fcc76dfcf8e0fae348abd44772dd37fdbab710d86725b6eec9a49310f8
+    .agents/skills/statechart/scripts/lean/pipeline.ts: sha256:d52436adf46a06c01d14e587a5ef1b2067647927415f82726fb4e6ad44791a2e
+    .agents/skills/statechart/scripts/lean/run.ts: sha256:ae42db5267daf109f64c73908bcec379908582862091a34273324303cf148257
+    .agents/skills/statechart/scripts/lean/toolchain.ts: sha256:765eb8738cd597b8b07618d121677e96729ccfdb7b9b8e182f0caacfc9add65d
     .agents/skills/statechart/scripts/package.json: sha256:8210f71fb95dc992c588b70982ccc0550a5591b42ea3cae584a97c5ac10d13c1
     .agents/skills/statechart/scripts/passes/annotate.ts: sha256:dc8eeee09c3a9a0c060f32fb1d554e01bd80e5265751cdeb041ef3e19561b92a
     .agents/skills/statechart/scripts/passes/label.ts: sha256:b5ef402369c5e7846be1fd39165e95cbfe715fc36eb9331a0401b26523c539c9
@@ -802,9 +873,9 @@ dependencies:
     .agents/skills/statechart/scripts/pipeline.ts: sha256:8aa8d9295ab6762f7f2ffae91a0aee98b1a1314747c875edba4598fdab8ed543
     .agents/skills/statechart/scripts/run.ts: sha256:fb6ec4a1835a15e6e72df28bb932b8df5a4c04c5de6f9c270fd63ff5cd148dc7
     .agents/skills/statechart/scripts/statechart: sha256:aeffb7077850fd4c225e3d18049ca6ed7b988cf48e88cd8463526a7feaa74d13
-    .agents/skills/statechart/scripts/statechart.ts: sha256:5d5feff7d78204c828a8e30d531d23419234a81a7149dc3e48efb08dd770d6c1
+    .agents/skills/statechart/scripts/statechart.ts: sha256:52c00116bfb1a956882f00923c14c88c560a0fb6989953da746447cae25649a6
     .agents/skills/statechart/scripts/tsconfig.json: sha256:6bb2af53f7b251328e6117cd4fb761468dc4d4b96085d31a19304ccb73c32cc1
-    .agents/skills/statechart/scripts/worker.ts: sha256:1f18ed5ef806982e05e8a40fc217e88257700b28b63cb4acbd647872f85f782b
+    .agents/skills/statechart/scripts/worker.ts: sha256:9a2ef071a41d68a93d67b4723558307d09bfbf9ff7c17591d5d797710a589f58
     .agents/skills/swarm/SKILL.md: sha256:21e20644d795ea0639dd02ece2f143b6f2c977f42ab4d568fed8dc06179dcfad
     .agents/skills/tdd/SKILL.md: sha256:e65ccd6b1535850dff577e354cec4b59af978d2cfd147d59ed2c9a629fcce83e
     .agents/skills/teach/SKILL.md: sha256:0f36c050eb698e286a7576a7888e7843f5f5afd83a7544fcc98992053582e60b
@@ -837,13 +908,13 @@ dependencies:
     .claude/skills/maintain-verification-skill/SKILL.md: sha256:162ee05a19dd2ef51d83996f6c7c7bc075d8f2fc8be8c40783fd4a79cff4794d
     .claude/skills/make-bot-ui/SKILL.md: sha256:c90a39889bbd56524c020f614059df9c024bf51f3d7344df7574a6683ed55ba2
     .claude/skills/no-comments/SKILL.md: sha256:88ad14d19e4ae04ee2409a2b5afd7ec4ea01bbb0d52cb08dbb32b8bb2d666877
-    .claude/skills/poteto-help/SKILL.md: sha256:5be9cc5063f234799037dd07910c2f617188e0a9c137f508f5919981a286a3bb
+    .claude/skills/poteto-help/SKILL.md: sha256:f4229c4fe642949c99fa05641c61f1404412b24603890e889656d8d1008f1a3b
     .claude/skills/poteto-help/references/guide/01-setup.md: sha256:0500873ddd412206c1fd2dcf1fc251285bec74fbea87349380a2f04052ddea18
-    .claude/skills/poteto-help/references/guide/02-poteto-mode.md: sha256:a3b1b3970c70d38696d5df6e07e994a2e5a26cb5226fbf701abc1e37f43bcb52
+    .claude/skills/poteto-help/references/guide/02-poteto-mode.md: sha256:3fcb3bf8bc8160e66170ece8245ab641bf13c13ef5e9014c0dd314927e075ee2
     .claude/skills/poteto-help/references/guide/03-understand.md: sha256:0d6b211e82ce725c344d0d8528158c9df453e83958ca86b9dbe6081a63688846
     .claude/skills/poteto-help/references/guide/04-design.md: sha256:4f164491e70ce6f80286b4231b2e62c433142b4f2552c0ec22934b393322c6ff
     .claude/skills/poteto-help/references/guide/05-build-and-clean.md: sha256:85806c3d0c41a23e49523ac0e6a1ca356af0dde263dfaf905a714ab2d0385f6d
-    .claude/skills/poteto-help/references/guide/06-verify-and-ship.md: sha256:54839b6bfb9b1efe3bc3b0252c5c9ffe78d547605c74e0a3cb0399b29d3aee9f
+    .claude/skills/poteto-help/references/guide/06-verify-and-ship.md: sha256:f954f11b07115a44da93fa402cef70dac2633460bdf4e4699eabc83578726a84
     .claude/skills/poteto-help/references/guide/07-overnight.md: sha256:2e2a32fd7521be08f23fc26573afc33c3672f4eafca1dc60400f35a3f2de33a0
     .claude/skills/poteto-help/references/guide/08-principles.md: sha256:58c03392be33d7dc6b2fd6188f5e80fab053a61a2099aee125bd593bdc59df9c
     .claude/skills/poteto-help/references/guide/09-make-it-yours.md: sha256:a626d46d9b181bed2b0a539865f5d51ea8df9ad7bb6aa0c83aa47ea8f56d3a38
@@ -918,13 +989,14 @@ dependencies:
     .claude/skills/principle-type-system-discipline/SKILL.md: sha256:04f7d2209469db8f95f1e4ca13c36b9e82f3bee38870bd5b81312f0ea63d9949
     .claude/skills/recall/SKILL.md: sha256:37711854d59f7aaae542e17beb0868f885c4916db42d6f5e98dfdf1661bfe440
     .claude/skills/reflect/SKILL.md: sha256:479f6f26067a56aec60daa3ee8f782328f634af5b5d27e1979c6cedcdb8a90ef
+    .claude/skills/reframe/SKILL.md: sha256:b4e4f827fc6e6b9e7b8ce5e078bfe3bddc148de7d9a7cedee4b342a2582ac38d
     .claude/skills/setup-pstack/SKILL.md: sha256:9b406b16a298d1b4e1a6cd21e65c31be817792f02bb78f4db950c689f8312a72
     .claude/skills/sharpen/SKILL.md: sha256:aac4f8e6a1ffd70e3763314db37d3c2eb0cfea08bc63e98907aca6dae0343031
     .claude/skills/show-me-your-work/SKILL.md: sha256:09949a4a3351aef9861e265763c3ab7d0c27ec8e325a4b74dfa0897a939a6558
     .claude/skills/show-me-your-work/references/decision-log-template.tsv: sha256:6779378006a2f5225e8c06deb84f1d913fb532041ebbb6e50d94600bfe3f4b76
     .claude/skills/show-me-your-work/scripts/log.sh: sha256:a65a4bc5fb7cdeadbdb7b7ff1ca4682f4d9c42420942b2977cd17b46c4ac338e
-    .claude/skills/statechart/SKILL.md: sha256:aa75a9ec3a2acd30803e9ece0d5e824969f87c3b0b9dda1440c12bad9d6b9134
-    .claude/skills/statechart/references/render.md: sha256:bc51ce5f7d3a37ee5170814ff77e4054c37bc5b52bdd53c86a861f6d67f4ec20
+    .claude/skills/statechart/SKILL.md: sha256:519700ed79eb7e5aedabb3cb814ddfe19d1acb2c913db7d68869153b3c675aaf
+    .claude/skills/statechart/references/render.md: sha256:9339f9c1ad50cc7212751818d07df7490c4243eefb314d7a7dd44e4191ffc894
     .claude/skills/statechart/scripts/backends/cfg.ts: sha256:aea4d8766d214e7fa08f4881f1037319655e75eb56652e1b6d5d4f13a162e3e1
     .claude/skills/statechart/scripts/backends/mermaid.ts: sha256:ce293d34ce3928d93329bd6d1a889d5722620008dae4339add79ef226c3f9b88
     .claude/skills/statechart/scripts/backends/plain-text.ts: sha256:e2bedb855eb3806ec3fe7a7bfa49baa309fb4cf0da425b5fe1e0686268ce255a
@@ -941,6 +1013,28 @@ dependencies:
     .claude/skills/statechart/scripts/ir.ts: sha256:5602beca4e4ac08421cfa07e4da989f0e75439f1d136cc923226909e771dc7ff
     .claude/skills/statechart/scripts/janitor.ts: sha256:defac41e4cbfca3044c5078c544a0667f857a610c500c5ec96cb3bfaeec7120b
     .claude/skills/statechart/scripts/kill.ts: sha256:058df69d1184029e55d7e81b4fd37a6dc8557c9208979fb7032482d5ab0db448
+    .claude/skills/statechart/scripts/lean/Extract.lean: sha256:61facbc8670af16694ce8ebdf46d1952f2cc17ccb21fcbdda7bb913f638a973e
+    .claude/skills/statechart/scripts/lean/backends/lemma-chart.ts: sha256:c90c125007747336a47c49c5c07fdbb414fd77773d7f58f1d526fd92a05472e4
+    .claude/skills/statechart/scripts/lean/backends/mermaid.ts: sha256:d199fc34b2d7fe880ccccdfb19c2a27808d9cbbaf9300b5ae84034f369d70e7d
+    .claude/skills/statechart/scripts/lean/backends/proof-chart.ts: sha256:e6655614a47d6319579588899daa59ebb45806721e0d04504b26e12d276de9f3
+    .claude/skills/statechart/scripts/lean/backends/report.ts: sha256:794fc1df2b7321d6d8f3c3e3879f84b50c29fffbdc7018c91a611d7508fa05c2
+    .claude/skills/statechart/scripts/lean/frontends/facts.ts: sha256:cbeff21342242e5ed0f714e5c3c930ca3dcf40513bdf89bd1b0fa9f5eb505759
+    .claude/skills/statechart/scripts/lean/frontends/view.ts: sha256:deaaf238594b757b95ecf1632411b4b61bf6a34e78421535e839a9fe718e8260
+    .claude/skills/statechart/scripts/lean/ir.ts: sha256:98cd1b1ee803e6ff91610e630dd371330571664ae2053c64cf932b6dd84a0503
+    .claude/skills/statechart/scripts/lean/passes/attribute.ts: sha256:dbe3315db2d3dcb32998dbed0cfeec6bc5360b55dbc3e4fee4c5f12e079176ab
+    .claude/skills/statechart/scripts/lean/passes/blocks.ts: sha256:109a3e45ee6f27f986e55ac327a47939615c67b55f8ee4ff9ab7850b58ebfe99
+    .claude/skills/statechart/scripts/lean/passes/budget.ts: sha256:49869391e08720abb1e75e5dc8ebf1fe83ed83f80d8810d8b6628d10f27cfae9
+    .claude/skills/statechart/scripts/lean/passes/check.ts: sha256:89cae883e2e5592abfff145ad1286c12953d7a5476eb68da747c7fc4d7fc0ace
+    .claude/skills/statechart/scripts/lean/passes/contract.ts: sha256:f5ff285e501409e3e7f9b2e36d6ff275e2e2bc2b9f856a9367adf684e0c27911
+    .claude/skills/statechart/scripts/lean/passes/fold.ts: sha256:02ad1e9839a7b8cd531311ff4354a63b47537682d9ab142aa010bcc4579ca907
+    .claude/skills/statechart/scripts/lean/passes/inline.ts: sha256:bbf380d3d6808c8cb728c4f42cfbd8418514903f656916d8ad7a2f01d53d6ba0
+    .claude/skills/statechart/scripts/lean/passes/mark.ts: sha256:4516f74b77b0881d1c835daa1d963d8524d270e38c00da0741479d9b0e991a45
+    .claude/skills/statechart/scripts/lean/passes/reduce.ts: sha256:ad0c7405e9362ddc32d609fcefbc290270046bcf693f022ab9e419221de16151
+    .claude/skills/statechart/scripts/lean/passes/trust.ts: sha256:ca1796c6b94d6ab25025d0b27ea4944973ec24ad4a594fb80a20e507097d848c
+    .claude/skills/statechart/scripts/lean/passes/view-lemmas.ts: sha256:c119f8fcc76dfcf8e0fae348abd44772dd37fdbab710d86725b6eec9a49310f8
+    .claude/skills/statechart/scripts/lean/pipeline.ts: sha256:d52436adf46a06c01d14e587a5ef1b2067647927415f82726fb4e6ad44791a2e
+    .claude/skills/statechart/scripts/lean/run.ts: sha256:ae42db5267daf109f64c73908bcec379908582862091a34273324303cf148257
+    .claude/skills/statechart/scripts/lean/toolchain.ts: sha256:765eb8738cd597b8b07618d121677e96729ccfdb7b9b8e182f0caacfc9add65d
     .claude/skills/statechart/scripts/package.json: sha256:8210f71fb95dc992c588b70982ccc0550a5591b42ea3cae584a97c5ac10d13c1
     .claude/skills/statechart/scripts/passes/annotate.ts: sha256:dc8eeee09c3a9a0c060f32fb1d554e01bd80e5265751cdeb041ef3e19561b92a
     .claude/skills/statechart/scripts/passes/label.ts: sha256:b5ef402369c5e7846be1fd39165e95cbfe715fc36eb9331a0401b26523c539c9
@@ -953,9 +1047,9 @@ dependencies:
     .claude/skills/statechart/scripts/pipeline.ts: sha256:8aa8d9295ab6762f7f2ffae91a0aee98b1a1314747c875edba4598fdab8ed543
     .claude/skills/statechart/scripts/run.ts: sha256:fb6ec4a1835a15e6e72df28bb932b8df5a4c04c5de6f9c270fd63ff5cd148dc7
     .claude/skills/statechart/scripts/statechart: sha256:aeffb7077850fd4c225e3d18049ca6ed7b988cf48e88cd8463526a7feaa74d13
-    .claude/skills/statechart/scripts/statechart.ts: sha256:5d5feff7d78204c828a8e30d531d23419234a81a7149dc3e48efb08dd770d6c1
+    .claude/skills/statechart/scripts/statechart.ts: sha256:52c00116bfb1a956882f00923c14c88c560a0fb6989953da746447cae25649a6
     .claude/skills/statechart/scripts/tsconfig.json: sha256:6bb2af53f7b251328e6117cd4fb761468dc4d4b96085d31a19304ccb73c32cc1
-    .claude/skills/statechart/scripts/worker.ts: sha256:1f18ed5ef806982e05e8a40fc217e88257700b28b63cb4acbd647872f85f782b
+    .claude/skills/statechart/scripts/worker.ts: sha256:9a2ef071a41d68a93d67b4723558307d09bfbf9ff7c17591d5d797710a589f58
     .claude/skills/swarm/SKILL.md: sha256:21e20644d795ea0639dd02ece2f143b6f2c977f42ab4d568fed8dc06179dcfad
     .claude/skills/tdd/SKILL.md: sha256:e65ccd6b1535850dff577e354cec4b59af978d2cfd147d59ed2c9a629fcce83e
     .claude/skills/teach/SKILL.md: sha256:0f36c050eb698e286a7576a7888e7843f5f5afd83a7544fcc98992053582e60b
@@ -1868,7 +1962,7 @@ deployments:
   owners:
   - local:../p-stack
   active_owner: local:../p-stack
-  content_hash: sha256:5be9cc5063f234799037dd07910c2f617188e0a9c137f508f5919981a286a3bb
+  content_hash: sha256:f4229c4fe642949c99fa05641c61f1404412b24603890e889656d8d1008f1a3b
 - kind: project-relative
   target: claude
   value: .claude/skills/poteto-help/references/guide/01-setup.md
@@ -1886,7 +1980,7 @@ deployments:
   owners:
   - local:../p-stack
   active_owner: local:../p-stack
-  content_hash: sha256:a3b1b3970c70d38696d5df6e07e994a2e5a26cb5226fbf701abc1e37f43bcb52
+  content_hash: sha256:3fcb3bf8bc8160e66170ece8245ab641bf13c13ef5e9014c0dd314927e075ee2
 - kind: project-relative
   target: claude
   value: .claude/skills/poteto-help/references/guide/03-understand.md
@@ -1922,7 +2016,7 @@ deployments:
   owners:
   - local:../p-stack
   active_owner: local:../p-stack
-  content_hash: sha256:54839b6bfb9b1efe3bc3b0252c5c9ffe78d547605c74e0a3cb0399b29d3aee9f
+  content_hash: sha256:f954f11b07115a44da93fa402cef70dac2633460bdf4e4699eabc83578726a84
 - kind: project-relative
   target: claude
   value: .claude/skills/poteto-help/references/guide/07-overnight.md
@@ -2879,6 +2973,24 @@ deployments:
   content_hash: sha256:479f6f26067a56aec60daa3ee8f782328f634af5b5d27e1979c6cedcdb8a90ef
 - kind: project-relative
   target: claude
+  value: .claude/skills/reframe
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/reframe/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:b4e4f827fc6e6b9e7b8ce5e078bfe3bddc148de7d9a7cedee4b342a2582ac38d
+- kind: project-relative
+  target: claude
   value: .claude/skills/sam-mode
   runtime: null
   scope: project
@@ -3164,7 +3276,7 @@ deployments:
   owners:
   - local:../p-stack
   active_owner: local:../p-stack
-  content_hash: sha256:aa75a9ec3a2acd30803e9ece0d5e824969f87c3b0b9dda1440c12bad9d6b9134
+  content_hash: sha256:519700ed79eb7e5aedabb3cb814ddfe19d1acb2c913db7d68869153b3c675aaf
 - kind: project-relative
   target: claude
   value: .claude/skills/statechart/references/render.md
@@ -3173,7 +3285,7 @@ deployments:
   owners:
   - local:../p-stack
   active_owner: local:../p-stack
-  content_hash: sha256:bc51ce5f7d3a37ee5170814ff77e4054c37bc5b52bdd53c86a861f6d67f4ec20
+  content_hash: sha256:9339f9c1ad50cc7212751818d07df7490c4243eefb314d7a7dd44e4191ffc894
 - kind: project-relative
   target: claude
   value: .claude/skills/statechart/scripts/backends/cfg.ts
@@ -3320,6 +3432,204 @@ deployments:
   content_hash: sha256:058df69d1184029e55d7e81b4fd37a6dc8557c9208979fb7032482d5ab0db448
 - kind: project-relative
   target: claude
+  value: .claude/skills/statechart/scripts/lean/Extract.lean
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:61facbc8670af16694ce8ebdf46d1952f2cc17ccb21fcbdda7bb913f638a973e
+- kind: project-relative
+  target: claude
+  value: .claude/skills/statechart/scripts/lean/backends/lemma-chart.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:c90c125007747336a47c49c5c07fdbb414fd77773d7f58f1d526fd92a05472e4
+- kind: project-relative
+  target: claude
+  value: .claude/skills/statechart/scripts/lean/backends/mermaid.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:d199fc34b2d7fe880ccccdfb19c2a27808d9cbbaf9300b5ae84034f369d70e7d
+- kind: project-relative
+  target: claude
+  value: .claude/skills/statechart/scripts/lean/backends/proof-chart.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:e6655614a47d6319579588899daa59ebb45806721e0d04504b26e12d276de9f3
+- kind: project-relative
+  target: claude
+  value: .claude/skills/statechart/scripts/lean/backends/report.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:794fc1df2b7321d6d8f3c3e3879f84b50c29fffbdc7018c91a611d7508fa05c2
+- kind: project-relative
+  target: claude
+  value: .claude/skills/statechart/scripts/lean/frontends/facts.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:cbeff21342242e5ed0f714e5c3c930ca3dcf40513bdf89bd1b0fa9f5eb505759
+- kind: project-relative
+  target: claude
+  value: .claude/skills/statechart/scripts/lean/frontends/view.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:deaaf238594b757b95ecf1632411b4b61bf6a34e78421535e839a9fe718e8260
+- kind: project-relative
+  target: claude
+  value: .claude/skills/statechart/scripts/lean/ir.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:98cd1b1ee803e6ff91610e630dd371330571664ae2053c64cf932b6dd84a0503
+- kind: project-relative
+  target: claude
+  value: .claude/skills/statechart/scripts/lean/passes/attribute.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:dbe3315db2d3dcb32998dbed0cfeec6bc5360b55dbc3e4fee4c5f12e079176ab
+- kind: project-relative
+  target: claude
+  value: .claude/skills/statechart/scripts/lean/passes/blocks.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:109a3e45ee6f27f986e55ac327a47939615c67b55f8ee4ff9ab7850b58ebfe99
+- kind: project-relative
+  target: claude
+  value: .claude/skills/statechart/scripts/lean/passes/budget.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:49869391e08720abb1e75e5dc8ebf1fe83ed83f80d8810d8b6628d10f27cfae9
+- kind: project-relative
+  target: claude
+  value: .claude/skills/statechart/scripts/lean/passes/check.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:89cae883e2e5592abfff145ad1286c12953d7a5476eb68da747c7fc4d7fc0ace
+- kind: project-relative
+  target: claude
+  value: .claude/skills/statechart/scripts/lean/passes/contract.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:f5ff285e501409e3e7f9b2e36d6ff275e2e2bc2b9f856a9367adf684e0c27911
+- kind: project-relative
+  target: claude
+  value: .claude/skills/statechart/scripts/lean/passes/fold.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:02ad1e9839a7b8cd531311ff4354a63b47537682d9ab142aa010bcc4579ca907
+- kind: project-relative
+  target: claude
+  value: .claude/skills/statechart/scripts/lean/passes/inline.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:bbf380d3d6808c8cb728c4f42cfbd8418514903f656916d8ad7a2f01d53d6ba0
+- kind: project-relative
+  target: claude
+  value: .claude/skills/statechart/scripts/lean/passes/mark.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:4516f74b77b0881d1c835daa1d963d8524d270e38c00da0741479d9b0e991a45
+- kind: project-relative
+  target: claude
+  value: .claude/skills/statechart/scripts/lean/passes/reduce.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:ad0c7405e9362ddc32d609fcefbc290270046bcf693f022ab9e419221de16151
+- kind: project-relative
+  target: claude
+  value: .claude/skills/statechart/scripts/lean/passes/trust.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:ca1796c6b94d6ab25025d0b27ea4944973ec24ad4a594fb80a20e507097d848c
+- kind: project-relative
+  target: claude
+  value: .claude/skills/statechart/scripts/lean/passes/view-lemmas.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:c119f8fcc76dfcf8e0fae348abd44772dd37fdbab710d86725b6eec9a49310f8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/statechart/scripts/lean/pipeline.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:d52436adf46a06c01d14e587a5ef1b2067647927415f82726fb4e6ad44791a2e
+- kind: project-relative
+  target: claude
+  value: .claude/skills/statechart/scripts/lean/run.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:ae42db5267daf109f64c73908bcec379908582862091a34273324303cf148257
+- kind: project-relative
+  target: claude
+  value: .claude/skills/statechart/scripts/lean/toolchain.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:765eb8738cd597b8b07618d121677e96729ccfdb7b9b8e182f0caacfc9add65d
+- kind: project-relative
+  target: claude
   value: .claude/skills/statechart/scripts/package.json
   runtime: null
   scope: project
@@ -3434,7 +3744,7 @@ deployments:
   owners:
   - local:../p-stack
   active_owner: local:../p-stack
-  content_hash: sha256:5d5feff7d78204c828a8e30d531d23419234a81a7149dc3e48efb08dd770d6c1
+  content_hash: sha256:52c00116bfb1a956882f00923c14c88c560a0fb6989953da746447cae25649a6
 - kind: project-relative
   target: claude
   value: .claude/skills/statechart/scripts/tsconfig.json
@@ -3452,7 +3762,7 @@ deployments:
   owners:
   - local:../p-stack
   active_owner: local:../p-stack
-  content_hash: sha256:1f18ed5ef806982e05e8a40fc217e88257700b28b63cb4acbd647872f85f782b
+  content_hash: sha256:9a2ef071a41d68a93d67b4723558307d09bfbf9ff7c17591d5d797710a589f58
 - kind: project-relative
   target: claude
   value: .claude/skills/summarise-pr
@@ -4289,7 +4599,7 @@ deployments:
   owners:
   - local:../p-stack
   active_owner: local:../p-stack
-  content_hash: sha256:5be9cc5063f234799037dd07910c2f617188e0a9c137f508f5919981a286a3bb
+  content_hash: sha256:f4229c4fe642949c99fa05641c61f1404412b24603890e889656d8d1008f1a3b
 - kind: project-relative
   target: copilot
   value: .agents/skills/poteto-help/references/guide/01-setup.md
@@ -4307,7 +4617,7 @@ deployments:
   owners:
   - local:../p-stack
   active_owner: local:../p-stack
-  content_hash: sha256:a3b1b3970c70d38696d5df6e07e994a2e5a26cb5226fbf701abc1e37f43bcb52
+  content_hash: sha256:3fcb3bf8bc8160e66170ece8245ab641bf13c13ef5e9014c0dd314927e075ee2
 - kind: project-relative
   target: copilot
   value: .agents/skills/poteto-help/references/guide/03-understand.md
@@ -4343,7 +4653,7 @@ deployments:
   owners:
   - local:../p-stack
   active_owner: local:../p-stack
-  content_hash: sha256:54839b6bfb9b1efe3bc3b0252c5c9ffe78d547605c74e0a3cb0399b29d3aee9f
+  content_hash: sha256:f954f11b07115a44da93fa402cef70dac2633460bdf4e4699eabc83578726a84
 - kind: project-relative
   target: copilot
   value: .agents/skills/poteto-help/references/guide/07-overnight.md
@@ -5300,6 +5610,24 @@ deployments:
   content_hash: sha256:479f6f26067a56aec60daa3ee8f782328f634af5b5d27e1979c6cedcdb8a90ef
 - kind: project-relative
   target: copilot
+  value: .agents/skills/reframe
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/reframe/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:b4e4f827fc6e6b9e7b8ce5e078bfe3bddc148de7d9a7cedee4b342a2582ac38d
+- kind: project-relative
+  target: copilot
   value: .agents/skills/sam-mode
   runtime: null
   scope: project
@@ -5585,7 +5913,7 @@ deployments:
   owners:
   - local:../p-stack
   active_owner: local:../p-stack
-  content_hash: sha256:aa75a9ec3a2acd30803e9ece0d5e824969f87c3b0b9dda1440c12bad9d6b9134
+  content_hash: sha256:519700ed79eb7e5aedabb3cb814ddfe19d1acb2c913db7d68869153b3c675aaf
 - kind: project-relative
   target: copilot
   value: .agents/skills/statechart/references/render.md
@@ -5594,7 +5922,7 @@ deployments:
   owners:
   - local:../p-stack
   active_owner: local:../p-stack
-  content_hash: sha256:bc51ce5f7d3a37ee5170814ff77e4054c37bc5b52bdd53c86a861f6d67f4ec20
+  content_hash: sha256:9339f9c1ad50cc7212751818d07df7490c4243eefb314d7a7dd44e4191ffc894
 - kind: project-relative
   target: copilot
   value: .agents/skills/statechart/scripts/backends/cfg.ts
@@ -5741,6 +6069,204 @@ deployments:
   content_hash: sha256:058df69d1184029e55d7e81b4fd37a6dc8557c9208979fb7032482d5ab0db448
 - kind: project-relative
   target: copilot
+  value: .agents/skills/statechart/scripts/lean/Extract.lean
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:61facbc8670af16694ce8ebdf46d1952f2cc17ccb21fcbdda7bb913f638a973e
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/statechart/scripts/lean/backends/lemma-chart.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:c90c125007747336a47c49c5c07fdbb414fd77773d7f58f1d526fd92a05472e4
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/statechart/scripts/lean/backends/mermaid.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:d199fc34b2d7fe880ccccdfb19c2a27808d9cbbaf9300b5ae84034f369d70e7d
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/statechart/scripts/lean/backends/proof-chart.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:e6655614a47d6319579588899daa59ebb45806721e0d04504b26e12d276de9f3
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/statechart/scripts/lean/backends/report.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:794fc1df2b7321d6d8f3c3e3879f84b50c29fffbdc7018c91a611d7508fa05c2
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/statechart/scripts/lean/frontends/facts.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:cbeff21342242e5ed0f714e5c3c930ca3dcf40513bdf89bd1b0fa9f5eb505759
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/statechart/scripts/lean/frontends/view.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:deaaf238594b757b95ecf1632411b4b61bf6a34e78421535e839a9fe718e8260
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/statechart/scripts/lean/ir.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:98cd1b1ee803e6ff91610e630dd371330571664ae2053c64cf932b6dd84a0503
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/statechart/scripts/lean/passes/attribute.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:dbe3315db2d3dcb32998dbed0cfeec6bc5360b55dbc3e4fee4c5f12e079176ab
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/statechart/scripts/lean/passes/blocks.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:109a3e45ee6f27f986e55ac327a47939615c67b55f8ee4ff9ab7850b58ebfe99
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/statechart/scripts/lean/passes/budget.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:49869391e08720abb1e75e5dc8ebf1fe83ed83f80d8810d8b6628d10f27cfae9
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/statechart/scripts/lean/passes/check.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:89cae883e2e5592abfff145ad1286c12953d7a5476eb68da747c7fc4d7fc0ace
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/statechart/scripts/lean/passes/contract.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:f5ff285e501409e3e7f9b2e36d6ff275e2e2bc2b9f856a9367adf684e0c27911
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/statechart/scripts/lean/passes/fold.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:02ad1e9839a7b8cd531311ff4354a63b47537682d9ab142aa010bcc4579ca907
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/statechart/scripts/lean/passes/inline.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:bbf380d3d6808c8cb728c4f42cfbd8418514903f656916d8ad7a2f01d53d6ba0
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/statechart/scripts/lean/passes/mark.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:4516f74b77b0881d1c835daa1d963d8524d270e38c00da0741479d9b0e991a45
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/statechart/scripts/lean/passes/reduce.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:ad0c7405e9362ddc32d609fcefbc290270046bcf693f022ab9e419221de16151
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/statechart/scripts/lean/passes/trust.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:ca1796c6b94d6ab25025d0b27ea4944973ec24ad4a594fb80a20e507097d848c
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/statechart/scripts/lean/passes/view-lemmas.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:c119f8fcc76dfcf8e0fae348abd44772dd37fdbab710d86725b6eec9a49310f8
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/statechart/scripts/lean/pipeline.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:d52436adf46a06c01d14e587a5ef1b2067647927415f82726fb4e6ad44791a2e
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/statechart/scripts/lean/run.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:ae42db5267daf109f64c73908bcec379908582862091a34273324303cf148257
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/statechart/scripts/lean/toolchain.ts
+  runtime: null
+  scope: project
+  owners:
+  - local:../p-stack
+  active_owner: local:../p-stack
+  content_hash: sha256:765eb8738cd597b8b07618d121677e96729ccfdb7b9b8e182f0caacfc9add65d
+- kind: project-relative
+  target: copilot
   value: .agents/skills/statechart/scripts/package.json
   runtime: null
   scope: project
@@ -5855,7 +6381,7 @@ deployments:
   owners:
   - local:../p-stack
   active_owner: local:../p-stack
-  content_hash: sha256:5d5feff7d78204c828a8e30d531d23419234a81a7149dc3e48efb08dd770d6c1
+  content_hash: sha256:52c00116bfb1a956882f00923c14c88c560a0fb6989953da746447cae25649a6
 - kind: project-relative
   target: copilot
   value: .agents/skills/statechart/scripts/tsconfig.json
@@ -5873,7 +6399,7 @@ deployments:
   owners:
   - local:../p-stack
   active_owner: local:../p-stack
-  content_hash: sha256:1f18ed5ef806982e05e8a40fc217e88257700b28b63cb4acbd647872f85f782b
+  content_hash: sha256:9a2ef071a41d68a93d67b4723558307d09bfbf9ff7c17591d5d797710a589f58
 - kind: project-relative
   target: copilot
   value: .agents/skills/summarise-pr

@@ -84,7 +84,7 @@ One rule covers every usage pause.
 
 - **Start.** A usage pause starts only while AFK mode is on, at its Starting step 3, or in the developer's message that ends it. It starts at a signal in [Usage](#usage), at a limit the developer tells you was reached, or when you choose to wait for a reset. In the message that ends AFK mode, start it before you unpark anything. Record a "Usage pause" row in the tracker with its cause and what ends it: for a signal or a reported limit, what the Usage row for its window says; for a reset you chose to wait for, that reset.
 - **Parks.** Send `park` with the reason "usage pause", and what ends the pause, to every phase session, working or idle, that has no park. A phase whose prompt is answered while the pause holds gets its `park` then. A phase parked for another reason keeps that park and gets no second one.
-- **Holds.** While the pause holds, whatever mode is on, start no phase session, send no `unpark`, and relaunch none that is idle at a gate boundary.
+- **Holds.** While the pause holds, whatever mode is on, start no phase session, send no `unpark`, and relaunch none that is idle at a gate boundary or over the context limit.
 - **End.** A pause that ends at a time ends at the first tick after it. Any pause ends at the developer's word, a message in your pane that tells you to go on. A message that starts AFK mode ends it at that start's step 3 when step 3 finds no signal; otherwise the pause holds, and its row takes what the new signal's window says. The developer's return alone, and the end of AFK mode, do not end a pause. When it ends, delete the "Usage pause" row and unpark as [Parks](#parks) says.
 
 ## Interrupted sessions and permission prompts

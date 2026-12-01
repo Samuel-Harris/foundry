@@ -12,6 +12,7 @@ This guide explains how the parts fit together, then how to run a feature. The r
 | [`handbooks/`](.apm/skills/sam-mode/handbooks/) | One handbook for each role |
 | [`scripts/launch.sh`](.apm/skills/sam-mode/scripts/launch.sh) | Starting, closing and removing sessions, and placing their panes |
 | [`assets/status-board.html`](.apm/skills/sam-mode/assets/status-board.html) | The status board page and its data schema |
+| [`scripts/context-size.py`](.apm/skills/sam-mode/scripts/context-size.py) | Reading a session's context size from its transcript, so the orchestrator knows when to start a session afresh |
 | [`scripts/afk-watchdog.sh`](.apm/skills/sam-mode/scripts/afk-watchdog.sh) | Keeping the Mac awake and the watchdog that restarts the orchestrator, in AFK mode |
 | [`assets/usage-mod/`](.apm/skills/sam-mode/assets/usage-mod/) | The tool that gives the orchestrator the plan's usage figures |
 
@@ -352,7 +353,7 @@ The owners are [`pr-creator.md`](.apm/skills/sam-mode/handbooks/pr-creator.md) a
 Once you approve the roadmap and then the planned architecture, the orchestrator runs on its own and asks you only for real decisions. These rules keep it going whether or not you watch. [AFK mode](#afk-mode) adds rules for when you are away.
 
 - **The tick.** The orchestrator arms a recurring Claude Code scheduled task every 20 minutes, off the hour and half hour. Each tick reconciles every status file, session and pull request, merges each repository's default branch, starts phases whose dependencies are met, merges at most one phase per repository, puts new decisions to you, sends fix rounds and updates the board. A scheduled task fires only while the orchestrator runs and is idle, and expires after seven days, so the orchestrator creates it again at every start.
-- **Short contexts.** At the end of every sixth tick, the orchestrator relaunches itself with a fresh conversation. Phase sessions start fresh at each gate boundary.
+- **Short contexts.** At the end of every tick, the orchestrator reads its own context size from its transcript with [`scripts/context-size.py`](.apm/skills/sam-mode/scripts/context-size.py), and relaunches itself with a fresh conversation once it passes 300,000 tokens. It runs the same check on each quiet phase session and replaces one that has passed it, as it does at a gate boundary, when nothing it sent the session is unanswered. Phase sessions also start fresh at each gate boundary.
 - **Stalled sessions.** The orchestrator judges a session by its commits and pull request activity. A session that still has work, waits for nothing, and has made no commit or pull request change for two ticks gets `stop`, then a fresh relaunch, then every message it left unanswered.
 - **Restarts.** The launcher resumes a session's last conversation. Every session reads its committed files again before it continues, and the orchestrator resends unanswered messages.
 - **Permission prompts.** The orchestrator sends you a push notification naming the pane and the action, and lists the prompt under **Permission prompts** on the board. Only you approve it, in that pane.

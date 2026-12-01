@@ -80,7 +80,7 @@ dependencies:
   declared_license: MIT
 - repo_url: _local/s-stack
   name: s-stack
-  version: 0.1.29
+  version: 0.1.30
   package_type: apm_package
   deployed_files:
   - .agents/skills/sam-mode
@@ -103,6 +103,8 @@ dependencies:
   - .agents/skills/sam-mode/scripts/afk-watchdog.sh
   - .agents/skills/sam-mode/scripts/clean-worktree.sh
   - .agents/skills/sam-mode/scripts/launch.sh
+  - .agents/skills/setup-sstack
+  - .agents/skills/setup-sstack/SKILL.md
   - .claude/skills/sam-mode
   - .claude/skills/sam-mode/SKILL.md
   - .claude/skills/sam-mode/assets/status-board.html
@@ -123,6 +125,8 @@ dependencies:
   - .claude/skills/sam-mode/scripts/afk-watchdog.sh
   - .claude/skills/sam-mode/scripts/clean-worktree.sh
   - .claude/skills/sam-mode/scripts/launch.sh
+  - .claude/skills/setup-sstack
+  - .claude/skills/setup-sstack/SKILL.md
   deployed_file_hashes:
     .agents/skills/sam-mode/SKILL.md: sha256:07f09fdc0c932696ea545d69cdeb0bd256fa94c5e1995a88b64096a7c2c6d2f6
     .agents/skills/sam-mode/assets/status-board.html: sha256:618ccf35b4db2444d484cc5f6e93ce21bbe357d65908966a35d7f563ab17f504
@@ -131,11 +135,11 @@ dependencies:
     .agents/skills/sam-mode/assets/usage-mod/hooks/register.test.ts: sha256:3084fe75775734f749af24afbcfb8188222fdbb556aaa8891deed6f179d623d1
     .agents/skills/sam-mode/assets/usage-mod/hooks/register.ts: sha256:d64739ce8235aada08c05f467940cad114ba047c41fed8bb792af2449329ea01
     .agents/skills/sam-mode/handbooks/orchestrator.md: sha256:935e02e323c24c45d8a65a7daa1af3ac29982cce00354ab8581139ccece545fd
-    .agents/skills/sam-mode/handbooks/phase-session.md: sha256:acc1b07218573fbc1ffad6ec7d8a023e842b40bcb26f13f8ce84dbcba7e5f2fd
-    .agents/skills/sam-mode/handbooks/planner.md: sha256:eac861392334b3706d5522fb89156449fec34cc9e8f4d11fa8e2b85127f68d86
+    .agents/skills/sam-mode/handbooks/phase-session.md: sha256:16d2281e02a166501f3d5b387988b0552c8a3607f948afd8ede9974f8f4025e8
+    .agents/skills/sam-mode/handbooks/planner.md: sha256:eb0edf4dfce6b8470469a01f1da07c8ab1b1bee0bef319446e0b0fb97aeaac91
     .agents/skills/sam-mode/handbooks/pr-creator.md: sha256:5733ed629e12fb09f570236163489a4c83c0d52ae69641eaf25893abb4bc03d5
     .agents/skills/sam-mode/handbooks/reviewer.md: sha256:9d7c1bc9b5b10c9ae5245e2051915abe28ecd40032db9182cf804c093820d59d
-    .agents/skills/sam-mode/handbooks/spec-writer.md: sha256:4d19185eb44b645b85ec5afa3cea23f9e9bf2178a63b908d6d7cd177c1176a51
+    .agents/skills/sam-mode/handbooks/spec-writer.md: sha256:6b957aed7d3c8fa2359256d02877c49b010401f682de0a64e3ad8933de1b2bed
     .agents/skills/sam-mode/handbooks/verifier.md: sha256:a8f65c8c79b1272b4e6cb6fe98f29da30c1207de7396f9a603464735eb4a8903
     .agents/skills/sam-mode/references/afk-mode.md: sha256:2a859112dffafe00e4d7058823d01a9d020392261764a23c55adf5af9b934634
     .agents/skills/sam-mode/references/pr-commands.md: sha256:868f2402d2fb17b10a650d062d7c1df04256b850946ff45cc08de0a83eb43b6e
@@ -143,6 +147,7 @@ dependencies:
     .agents/skills/sam-mode/scripts/afk-watchdog.sh: sha256:6cdcfb50c4ca2b30e73068f2adc8df0c4b088bc6e0815a0f9d08511f6dcae464
     .agents/skills/sam-mode/scripts/clean-worktree.sh: sha256:cf3213cb07dde74702690360830cc6b4334a652e3e40fb30a2a7cea5ae832a4a
     .agents/skills/sam-mode/scripts/launch.sh: sha256:39bed4f93817d606e436cae348a1ccfb30b2044bf5889bca7146465914ef31c3
+    .agents/skills/setup-sstack/SKILL.md: sha256:454cb8c5c78ad1290c562c237778c69ead3852f392ef45b38a6ab517a2b4a7f8
     .claude/skills/sam-mode/SKILL.md: sha256:07f09fdc0c932696ea545d69cdeb0bd256fa94c5e1995a88b64096a7c2c6d2f6
     .claude/skills/sam-mode/assets/status-board.html: sha256:618ccf35b4db2444d484cc5f6e93ce21bbe357d65908966a35d7f563ab17f504
     .claude/skills/sam-mode/assets/usage-mod/.claude-plugin/plugin.json: sha256:72c497ec5d96d1cdfde0608b67b0bb7760d3bd2ccb0186b675cd8f4c516bb2cc
@@ -150,11 +155,11 @@ dependencies:
     .claude/skills/sam-mode/assets/usage-mod/hooks/register.test.ts: sha256:3084fe75775734f749af24afbcfb8188222fdbb556aaa8891deed6f179d623d1
     .claude/skills/sam-mode/assets/usage-mod/hooks/register.ts: sha256:d64739ce8235aada08c05f467940cad114ba047c41fed8bb792af2449329ea01
     .claude/skills/sam-mode/handbooks/orchestrator.md: sha256:935e02e323c24c45d8a65a7daa1af3ac29982cce00354ab8581139ccece545fd
-    .claude/skills/sam-mode/handbooks/phase-session.md: sha256:acc1b07218573fbc1ffad6ec7d8a023e842b40bcb26f13f8ce84dbcba7e5f2fd
-    .claude/skills/sam-mode/handbooks/planner.md: sha256:eac861392334b3706d5522fb89156449fec34cc9e8f4d11fa8e2b85127f68d86
+    .claude/skills/sam-mode/handbooks/phase-session.md: sha256:16d2281e02a166501f3d5b387988b0552c8a3607f948afd8ede9974f8f4025e8
+    .claude/skills/sam-mode/handbooks/planner.md: sha256:eb0edf4dfce6b8470469a01f1da07c8ab1b1bee0bef319446e0b0fb97aeaac91
     .claude/skills/sam-mode/handbooks/pr-creator.md: sha256:5733ed629e12fb09f570236163489a4c83c0d52ae69641eaf25893abb4bc03d5
     .claude/skills/sam-mode/handbooks/reviewer.md: sha256:9d7c1bc9b5b10c9ae5245e2051915abe28ecd40032db9182cf804c093820d59d
-    .claude/skills/sam-mode/handbooks/spec-writer.md: sha256:4d19185eb44b645b85ec5afa3cea23f9e9bf2178a63b908d6d7cd177c1176a51
+    .claude/skills/sam-mode/handbooks/spec-writer.md: sha256:6b957aed7d3c8fa2359256d02877c49b010401f682de0a64e3ad8933de1b2bed
     .claude/skills/sam-mode/handbooks/verifier.md: sha256:a8f65c8c79b1272b4e6cb6fe98f29da30c1207de7396f9a603464735eb4a8903
     .claude/skills/sam-mode/references/afk-mode.md: sha256:2a859112dffafe00e4d7058823d01a9d020392261764a23c55adf5af9b934634
     .claude/skills/sam-mode/references/pr-commands.md: sha256:868f2402d2fb17b10a650d062d7c1df04256b850946ff45cc08de0a83eb43b6e
@@ -162,6 +167,7 @@ dependencies:
     .claude/skills/sam-mode/scripts/afk-watchdog.sh: sha256:6cdcfb50c4ca2b30e73068f2adc8df0c4b088bc6e0815a0f9d08511f6dcae464
     .claude/skills/sam-mode/scripts/clean-worktree.sh: sha256:cf3213cb07dde74702690360830cc6b4334a652e3e40fb30a2a7cea5ae832a4a
     .claude/skills/sam-mode/scripts/launch.sh: sha256:39bed4f93817d606e436cae348a1ccfb30b2044bf5889bca7146465914ef31c3
+    .claude/skills/setup-sstack/SKILL.md: sha256:454cb8c5c78ad1290c562c237778c69ead3852f392ef45b38a6ab517a2b4a7f8
   source: local
   local_path: ../s-stack
   declared_license: MIT
@@ -2951,7 +2957,7 @@ deployments:
   owners:
   - ../s-stack
   active_owner: ../s-stack
-  content_hash: sha256:acc1b07218573fbc1ffad6ec7d8a023e842b40bcb26f13f8ce84dbcba7e5f2fd
+  content_hash: sha256:16d2281e02a166501f3d5b387988b0552c8a3607f948afd8ede9974f8f4025e8
 - kind: project-relative
   target: claude
   value: .claude/skills/sam-mode/handbooks/planner.md
@@ -2960,7 +2966,7 @@ deployments:
   owners:
   - ../s-stack
   active_owner: ../s-stack
-  content_hash: sha256:eac861392334b3706d5522fb89156449fec34cc9e8f4d11fa8e2b85127f68d86
+  content_hash: sha256:eb0edf4dfce6b8470469a01f1da07c8ab1b1bee0bef319446e0b0fb97aeaac91
 - kind: project-relative
   target: claude
   value: .claude/skills/sam-mode/handbooks/pr-creator.md
@@ -2987,7 +2993,7 @@ deployments:
   owners:
   - ../s-stack
   active_owner: ../s-stack
-  content_hash: sha256:4d19185eb44b645b85ec5afa3cea23f9e9bf2178a63b908d6d7cd177c1176a51
+  content_hash: sha256:6b957aed7d3c8fa2359256d02877c49b010401f682de0a64e3ad8933de1b2bed
 - kind: project-relative
   target: claude
   value: .claude/skills/sam-mode/handbooks/verifier.md
@@ -3069,6 +3075,24 @@ deployments:
   - local:../p-stack
   active_owner: local:../p-stack
   content_hash: sha256:9b406b16a298d1b4e1a6cd21e65c31be817792f02bb78f4db950c689f8312a72
+- kind: project-relative
+  target: claude
+  value: .claude/skills/setup-sstack
+  runtime: null
+  scope: project
+  owners:
+  - ../s-stack
+  active_owner: ../s-stack
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/setup-sstack/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ../s-stack
+  active_owner: ../s-stack
+  content_hash: sha256:454cb8c5c78ad1290c562c237778c69ead3852f392ef45b38a6ab517a2b4a7f8
 - kind: project-relative
   target: claude
   value: .claude/skills/sharpen
@@ -5354,7 +5378,7 @@ deployments:
   owners:
   - ../s-stack
   active_owner: ../s-stack
-  content_hash: sha256:acc1b07218573fbc1ffad6ec7d8a023e842b40bcb26f13f8ce84dbcba7e5f2fd
+  content_hash: sha256:16d2281e02a166501f3d5b387988b0552c8a3607f948afd8ede9974f8f4025e8
 - kind: project-relative
   target: copilot
   value: .agents/skills/sam-mode/handbooks/planner.md
@@ -5363,7 +5387,7 @@ deployments:
   owners:
   - ../s-stack
   active_owner: ../s-stack
-  content_hash: sha256:eac861392334b3706d5522fb89156449fec34cc9e8f4d11fa8e2b85127f68d86
+  content_hash: sha256:eb0edf4dfce6b8470469a01f1da07c8ab1b1bee0bef319446e0b0fb97aeaac91
 - kind: project-relative
   target: copilot
   value: .agents/skills/sam-mode/handbooks/pr-creator.md
@@ -5390,7 +5414,7 @@ deployments:
   owners:
   - ../s-stack
   active_owner: ../s-stack
-  content_hash: sha256:4d19185eb44b645b85ec5afa3cea23f9e9bf2178a63b908d6d7cd177c1176a51
+  content_hash: sha256:6b957aed7d3c8fa2359256d02877c49b010401f682de0a64e3ad8933de1b2bed
 - kind: project-relative
   target: copilot
   value: .agents/skills/sam-mode/handbooks/verifier.md
@@ -5472,6 +5496,24 @@ deployments:
   - local:../p-stack
   active_owner: local:../p-stack
   content_hash: sha256:9b406b16a298d1b4e1a6cd21e65c31be817792f02bb78f4db950c689f8312a72
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/setup-sstack
+  runtime: null
+  scope: project
+  owners:
+  - ../s-stack
+  active_owner: ../s-stack
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/setup-sstack/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ../s-stack
+  active_owner: ../s-stack
+  content_hash: sha256:454cb8c5c78ad1290c562c237778c69ead3852f392ef45b38a6ab517a2b4a7f8
 - kind: project-relative
   target: copilot
   value: .agents/skills/sharpen

@@ -485,6 +485,8 @@ apm install Samuel-Harris/foundry/packages/s-stack#^0.1.0 --target cursor,claude
 
 The install brings in s-stack's dependencies: `p-stack`, `deep-interview`, `review`, `pr`, `planning` and `coding-style`. Only Claude Code can run the workflow, because it needs cross-session messaging.
 
+Then run `/setup-sstack` once in Claude Code. It sets a one-hour prompt cache for the main sessions and puts the PR creator and exploration subagents on a cheaper model, asking you before each change.
+
 ### Start a feature
 
 1. Start Claude Code inside tmux, at the root of the repository that will be home. Other repositories need only a checkout.

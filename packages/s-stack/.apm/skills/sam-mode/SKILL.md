@@ -76,11 +76,12 @@ Main sessions take the role from their first prompt. Subagent roles have no laun
 | Feature plan | `.foundry/plans/<id>/README.md` | Planner |
 | Phase plan | `.foundry/plans/<id>/phases/<phase>.md` | That phase's session |
 | Status file | `.foundry/plans/<id>/status/<phase>.md` | That phase's session |
+| Check file | `.foundry/plans/<id>/checks/<phase>.md`, and its probe scripts in `checks/<phase>/` | That phase's verifier |
 | Tracker | `.foundry/plans/<id>/status/orchestrator.md` | Orchestrator |
 | Status board and architecture page | Published pages, addresses in the tracker | Orchestrator |
 
 - Every file under `.foundry/` has one writer.
-- The roadmap, the feature plan, the tracker and `run-decisions.md` live only on the home repository's orchestrator branch. A phase's phase plan, status file and evidence file live at the same paths on its phase branch, in its own repository, and merge into that repository's orchestrator branch.
+- The roadmap, the feature plan, the tracker and `run-decisions.md` live only on the home repository's orchestrator branch. A phase's phase plan, status file, evidence file and check file live at the same paths on its phase branch, in its own repository, and merge into that repository's orchestrator branch.
 - A commit never mixes files under `.foundry/` with other files. The exception is a merge of another branch, which brings both.
 - `run-decisions.md` records the decisions taken during the run. Each row amends the roadmap until a roadmap update folds it in.
 - Git tracks `.foundry/` on every repository's orchestrator branch and every branch cut from it. A pull request branch never contains it. No repository of the feature may ignore it.

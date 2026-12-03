@@ -193,6 +193,7 @@ Every file under `.foundry/` has one writer. Git tracks `.foundry/` on every rep
 | Phase plan | `.foundry/plans/<id>/phases/<phase>.md` | That phase's session |
 | Status file | `.foundry/plans/<id>/status/<phase>.md` | That phase's session |
 | Evidence file | `.foundry/plans/<id>/status/<phase>-evidence.md` | That phase's session |
+| Check file | `.foundry/plans/<id>/checks/<phase>.md` | That phase's verifier |
 | Tracker | `.foundry/plans/<id>/status/orchestrator.md` | Orchestrator |
 
 `<id>` is the roadmap's directory name, `<date-time>-<feature>`. `run-decisions.md` records the decisions you make during the run. Each row amends the roadmap until a roadmap update folds it in.
@@ -291,7 +292,8 @@ The merge rule decides when a phase may move to PR. The newest `verify` verdict 
 The verifier runs the phase's real code the way its user would and checks it against the roadmap and the plans. It may edit verification code only, never product code.
 
 - It works out the blast radius, which is every check whose files the phase's changes since the last VERIFIED code head touch, and runs those checks from every phase's check file.
-- It adds the phase's own checks to `checks/<phase>.md` in the feature's verification skill. A `## Rerun` section holds cheap, repeatable checks that later merges run again. An `## Evidence` section holds costly checks that only the phase's own verifier runs.
+- It adds the phase's own checks to its check file, `.foundry/plans/<id>/checks/<phase>.md`, which never reaches a pull request. A `## Rerun` section holds cheap, repeatable checks that later merges run again. An `## Evidence` section holds costly checks that only the phase's own verifier runs.
+- It changes the verification skill only with a lasting asset that drives the real system end to end, which ships in the pull requests. A behaviour a unit or integration test can pin belongs in the product's test suite. When that test is missing, the verdict is NOT VERIFIED and the phase adds it in Implement.
 - It adds formal verification where the phase adds concurrency, retries, a state machine or a parser.
 - It checks prose that an agent follows, such as a skill or a handbook, with a cold read by a fresh subagent against an answer written down before the run.
 - Once the checks pass, it breaks the code on purpose, in a scratch worktree, to prove the checks can fail. A mutant that every check lets through is a missing check, and the verifier writes one. When it cannot, the verdict is NOT VERIFIED.
@@ -330,7 +332,7 @@ A waiver counts only when the gate's last verdict that was not a waiver passed. 
 
 ### Checks after a phase merges
 
-When the orchestrator merges a phase into the orchestrator branch, a fresh subagent runs the checks in that merge's blast radius. If a check fails, that repository's orchestrator branch freezes: no new phase starts there and no other phase merges into it until the failing check passes on a new merge of the same phase. Other repositories carry on. The phase moves back to Implement to fix it. When the last phase of a repository merges, a subagent runs that repository's whole verification skill. When every phase is Done, it runs again in each repository unless a full run has passed there since its last phase merge.
+When the orchestrator merges a phase into the orchestrator branch, a fresh subagent runs the checks in that merge's blast radius. If a check fails, that repository's orchestrator branch freezes: no new phase starts there and no other phase merges into it until the failing check passes on a new merge of the same phase. Other repositories carry on. The phase moves back to Implement to fix it. When the last phase of a repository merges, a subagent runs that repository's whole verification skill and every check file's `## Rerun` section. When every phase is Done, this full check runs again in each repository unless a full check has passed there since its last phase merge.
 
 The orchestrator merges at most one phase per repository each tick, so a failing check always points at one change. [`orchestrator.md`](.apm/skills/sam-mode/handbooks/orchestrator.md#merging-a-phase) owns the procedure.
 
@@ -523,4 +525,4 @@ From there the orchestrator starts the planner. Once the plan is ready, the orch
 | Marking pull requests ready and merging them | GitHub |
 | Pushing the orchestrator branch to a public remote | Tell the orchestrator |
 
-Merge mechanics, retries and fix rounds never reach you. When every phase is Done and the whole verification skill passes, the orchestrator updates the architecture page, closes every pane it started, removes the remaining worktrees and tells you the feature is complete.
+Merge mechanics, retries and fix rounds never reach you. When every phase is Done and the full check passes, the orchestrator updates the architecture page, closes every pane it started, removes the remaining worktrees and tells you the feature is complete.

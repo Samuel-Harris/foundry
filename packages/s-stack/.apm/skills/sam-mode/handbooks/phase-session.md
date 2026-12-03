@@ -20,8 +20,8 @@ If the feature plan and the roadmap disagree, the roadmap wins, and you send the
 ## What you may write
 
 - Product code inside your phase's owned paths, and your repository's generated files.
-- Your verifier also commits its check file, and any verification skill path the feature plan gives your phase.
-- Under `.foundry/`, only your phase plan, your status file and your evidence file.
+- Your verifier also commits any verification skill path the feature plan gives your phase.
+- Under `.foundry/`, only your phase plan, your status file and your evidence file. Your verifier writes the phase's check file there.
 
 A merge of another branch is the one commit that may bring files under `.foundry/` together with code. The PR creator skips merge commits.
 
@@ -74,7 +74,7 @@ Before you move to Verify, merge the current orchestrator branch into the phase 
 | --- | --- |
 | VERIFIED, for the current code head | Review |
 | WAIVED, for the current code head | Review |
-| NOT VERIFIED | Implement, to fix what failed |
+| NOT VERIFIED | Implement, to fix what failed or add the product tests the report names |
 | INCONCLUSIVE | Implement, to make the check runnable. If only the developer can supply what is missing, send a decision request and wait in Implement. |
 
 ## Review

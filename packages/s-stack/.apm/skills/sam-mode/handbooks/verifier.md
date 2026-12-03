@@ -31,31 +31,41 @@ Prose is behaviour too, when an agent acts on it. Check a handbook, a prompt or 
 
 ## The verification skill
 
-The skill's own files, its `SKILL.md` and its feature map, are shared by every phase. Change them only when the feature plan gives that path to your phase. A feature plan makes the verification skill the first phase in a repository when no skill there covers the feature, so other phases find it in place.
+The verification skill drives the real system end to end, as p-stack's `../create-verification-skill/SKILL.md` defines it: real commands against a real or local stack, with transcripts and state as proof. Its files, its `SKILL.md` and its feature map included, are shared by every phase and ship in pull requests. Change them only when the feature plan gives that path to your phase. A feature plan makes the verification skill the first phase in a repository when no skill there covers the feature, so other phases find it in place.
 
 - **Your phase owns the skill's files.** Create the skill by following p-stack's `../create-verification-skill/SKILL.md`, or update it within the edit scope and proof rules of `../maintain-verification-skill/SKILL.md`. Your changes stay on the phase branch, and the phase's pull requests carry them. Do not open a pull request yourself.
 - **Your phase does not own them, and the skill cannot reach what the phase built.** Do not edit them. Your verdict is INCONCLUSIVE, and your report names the change the skill needs.
 
+## What goes where
+
+Sort everything you would add before you write it.
+
+| What | Where |
+| --- | --- |
+| A lasting asset that drives the real system end to end and that later changes will reuse, such as a recipe, a fixture or steps file the skill's verbs run, or a live dry run | The verification skill, under the rules above. It ships in the phase's pull requests. |
+| A behaviour that a unit or integration test can pin | The product's test suite, beside the code. That is a code change, so the phase session adds it in Implement and both gates cover it. Never write it as a script in the skill, and never write it yourself. When the test does not exist, the verdict is NOT VERIFIED, and your report names the behaviour and the test that would pin it. |
+| Everything else, such as a one-off probe | Your check file, with any probe script it runs in `.foundry/plans/<id>/checks/<phase>/`. A record of one gate run goes in your report. |
+
 ## The check file
 
-You write one file, `checks/<phase>.md`, in the verification skill's directory beside its `SKILL.md`, unless the phase needs no checks of its own. Only this phase writes it. The verification skill must run the `## Rerun` section of every check file beside it, in name order. When you own the skill's files and it lacks that step, add it. When you do not own them and it lacks that step, your verdict is INCONCLUSIVE, and your report names the missing step.
+You write one file, `.foundry/plans/<id>/checks/<phase>.md`, unless the phase needs no checks of its own. Only this phase's verifier writes it. Like the status file, it lives on the phase branch, merges into the orchestrator branch and never reaches a pull request. Later verifiers and the orchestrator's post-merge checks run the check files there. The verification skill never depends on them.
 
 The check file has two sections.
 
 | Section | Holds |
 | --- | --- |
-| `## Rerun` | Checks that are cheap and repeatable and touch nothing outside the machine, such as cold reads, scratch repositories and unit tests. Each states its command or prompt and its expected result. Later verifiers and the orchestrator's post-merge check run those in their blast radius, and the full run at the end of the feature runs all of them. |
+| `## Rerun` | Checks that are cheap and repeatable and touch nothing outside the machine, such as cold reads, scratch repositories and unit tests. Each states its command or prompt and its expected result. Later verifiers and the orchestrator's post-merge check run those in their blast radius, and the orchestrator's full check runs all of them. |
 | `## Evidence` | Checks too costly or too far outside the machine to run after every merge, such as a published test page or a real session: what each checks and how, never their results. The phase's own verifier runs them when they are in its blast radius. The orchestrator's merged-branch check does not. |
 
 Each check is one behaviour from the phase's **Done when** list or the phase plan's verification section. A check earns its place only if wrong behaviour can fail it. A check that only finds a file, a heading or a fixed string is not a check.
 
-The check file changes only when the checks change. Commit it, and any change to the skill, before you run anything. Such a commit holds no file under `.foundry/`, so it moves the code head, and your verdict must come from a run at that head. Results, outputs and dates go in your report, never in the check file.
+The check file changes only when the checks change. Commit it, and any change to the skill, before you run anything, in separate commits. The check file's commit moves no code head. A change to the skill moves it, and your verdict must come from a run at that head. Results, outputs and dates go in your report, never in the check file.
 
-If a run shows that a check is wrong, fix it, commit again, and run every check in the blast radius again at the new head. Never weaken a check so that it passes. A check is wrong only when it misstates what the roadmap or the plans require.
+If a run shows that a check is wrong, fix it, commit again, and run every check in the blast radius again at the current code head. Never weaken a check so that it passes. A check is wrong only when it misstates what the roadmap or the plans require.
 
 ## Run the checks
 
-1. Work out the blast radius: every behaviour your scope can affect. A check is in it when any file it names or reads changed, and a change to a shared helper takes in every check whose behaviour runs through the helper. Run every check in the radius, from any phase's check file, every new or changed check, and the `## Evidence` checks of your own check file that are in the radius. Run no check outside it.
+1. Work out the blast radius: every behaviour your scope can affect. A check is in it when any file it names or reads changed, and a change to a shared helper takes in every check whose behaviour runs through the helper. Run every check in the radius, from any phase's check file under `.foundry/plans/<id>/checks/`, every new or changed check, and the `## Evidence` checks of your own check file that are in the radius. Run no check outside it.
 2. Work through the phase's **Done when** list. Each item needs a check that ran, or a recorded reason why it could not run. For a phase that needs no checks of its own, the reason it needs none stands in for each item.
 3. Keep the command, its output and the expected output for every check.
 
@@ -67,9 +77,9 @@ A green run shows only that the checks pass. It does not show that they could fa
 
 - **Make at least one mutant for each Done-when item.** You may skip an item with a stated reason. Two good reasons are that the item's check already runs the real behaviour end to end, and that any break would fail trivially.
 - **Choose the mutant that a weak check is most likely to miss.** For code, that is usually an inverted condition, a removed guard or a wrong return value. For prose, delete or reverse the sentence that a cold read depends on.
-- **Keep every mutant in a scratch worktree, never on the phase branch.** Create it with `git worktree add --detach <scratch> <code head>`. Run the covering checks on the unmutated scratch first, so that a failure after the mutation comes from the mutant and not from a missing dependency or setup file. Then mutate, and run only the checks that cover the mutated behaviour, pointed at the scratch copy. Give a cold read the scratch copy's file paths. Never commit a mutant.
+- **Keep every mutant in a scratch worktree, never on the phase branch.** Create it with `git worktree add --detach <scratch> <code head>`. Run the covering checks on the unmutated scratch first, so that a failure after the mutation comes from the mutant and not from a missing dependency or setup file. Then mutate, and run only the checks that cover the mutated behaviour, pointed at the scratch copy. Read the checks from the phase worktree, because the code head can predate the newest check file. Give a cold read the scratch copy's file paths. Never commit a mutant.
 - **A mutant is killed when a check that passed on the unmutated scratch fails on it.** A mutant that no behaviour could observe, because it is equivalent to the original, may be dropped with a stated reason.
-- **A mutant survives when every check still passes.** A survivor is a missing or weak check. Add or strengthen the check in `checks/<phase>.md`, commit it, and run again as [The check file](#the-check-file) says, at the new code head and across the whole blast radius. Then try the mutant again in a fresh scratch worktree at the new head. Several survivors may share one rerun.
+- **A mutant survives when every check still passes.** A survivor is a missing or weak check. Sort the check it needs as [What goes where](#what-goes-where) says. When a product test would pin it, the verdict is NOT VERIFIED, and your report names the mutant and the test. Otherwise add or strengthen the check in your check file, commit it, and run again as [The check file](#the-check-file) says, across the whole blast radius. Then try the mutant again in a fresh scratch worktree at the current code head. Several survivors may share one rerun.
 - **When you cannot write a check that fails on the mutant, the verdict is NOT VERIFIED.** Your report names the mutant.
 - **Clean up.** Revert the mutant with `git -C <scratch> checkout -- . && git -C <scratch> clean -fd`, then run `scripts/clean-worktree.sh <scratch> <phase branch>`, relative to the `sam-mode` directory, from the phase worktree's root, as [reviewer.md](reviewer.md) does. The script refuses a worktree with uncommitted changes or ignored directories. When it refuses, leave that worktree and add its path and the refusal to your report.
 
@@ -81,7 +91,7 @@ Make no mutants when a check failed or could not run, when the scope is waived, 
 | --- | --- |
 | VERIFIED | Every check ran, none failed, and no mutant survived. |
 | WAIVED | The scope passes the reference file's waiver rule. No check ran. |
-| NOT VERIFIED | At least one check ran and failed, or a mutant survived that you could not kill with a new check. |
+| NOT VERIFIED | At least one check ran and failed, a behaviour needs a product test that does not exist, or a mutant survived that you could not kill with a new check. |
 | INCONCLUSIVE | No check failed, but at least one could not run, for example because a tool, a service, a permission or a change to a skill you do not own was missing. |
 
 INCONCLUSIVE is not a pass. A check you skipped is a check that could not run. A result that the verification skill itself defines as never failing the verdict, such as a check that waits on another phase's files, is not one: it counts as ran. Name each such result in your report.
@@ -96,7 +106,8 @@ Return these to the phase session.
 - The commits you made, with their SHAs.
 - For each check, its name, the command or prompt, the output, and pass, fail or could not run. For a failure, the output that the roadmap or the plans require.
 - For each mutant, the Done-when item, what you broke, whether it was killed or survived, and the check that failed or that you added. For a skipped item or a dropped mutant, the reason.
+- For each product test the phase must add, the behaviour it pins and the mutant it kills, if any.
 - For INCONCLUSIVE, what is missing and what would let the check run.
 - For a phase that needs no verification, the reason.
 
-Write nothing under `.foundry/`. The phase session records your verdict in its status file, and your results, outputs and dates, mutant results included, in its evidence file.
+Under `.foundry/`, write only your check file and its probe scripts. The phase session records your verdict in its status file, and your results, outputs and dates, mutant results included, in its evidence file.

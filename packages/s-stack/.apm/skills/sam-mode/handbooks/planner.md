@@ -37,7 +37,7 @@ Before any phase builds the plan, the developer reviews it with you in your pane
 - **Parallel by default.** Make as many phases as possible independent of each other. Draw a dependency only where a phase needs another phase's code.
 - **Owned paths.** Give each phase the set of paths it may change. No two phases that can run at the same time own the same file. When many phases must change one file, such as a lockfile or a version line, treat it as generated: no phase owns it, and the plan names the command that regenerates it.
 - **Exclusive resources.** Name each resource that only one phase can use at a time, such as a port, a local stack or a GPU, and the phases that need it. The orchestrator never runs two phases that need the same exclusive resource at the same time, so those phases run one after the other. Name each shared resource that is not exclusive and say why.
-- **Verification first.** When no existing verification skill in a repository covers the feature, make writing one the first phase in that repository. Give every phase its own check file in that skill, listed among that phase's owned paths, so no two phases edit one verification file.
+- **Verification first.** When no existing verification skill in a repository covers the feature, make writing one the first phase in that repository. Each phase's per-phase checks live in its check file under `.foundry/`, not in the skill.
 - **Dependencies and pull requests.** Read the PR creator's handbook, `handbooks/pr-creator.md`, before you draw the dependencies. A pull request stacks cleanly on one parent only, so prefer a split in which no phase depends on two phases whose pull requests can be open at the same time. When no split avoids it, keep the dependency and say so in the phase entry. That phase's pull request then targets the default branch and carries both parents' changes, as the PR creator's handbook describes.
 - **Contracts.** Write down every interface between phases, such as a file layout, a data schema or a command line, so a phase can build against a neighbour that does not exist yet. A phase that needs to change a contract sends the orchestrator a decision request.
 - **Links.** Record each interface between two repositories as a link in [the Links table](#the-links-table), with every phase that implements it.
@@ -49,7 +49,7 @@ Before any phase builds the plan, the developer reviews it with you in your pane
 | Repository | The repository the phase works in, by `owner/name` |
 | Scope | What the phase builds, in enough detail that its session plans without guessing |
 | Depends on | The phases that must be merged into their own repository's orchestrator branch, and have passed its post-merge check, before it starts, or that must be Done, with every pull request merged into the default branch, or none. Say which for each. A phase in another repository is a dependency like any other. |
-| Owns | Every path the phase may change, its check file included |
+| Owns | Every path the phase may change |
 | Must not touch | Paths a reader might expect it to change but which another phase owns |
 | Exclusive resources | Each resource it needs alone, or none |
 | Done when | A checklist of the evidence that proves the phase done, each item something a fresh verifier can run or observe |
@@ -82,7 +82,7 @@ The other handbooks read repository-specific facts from your plan's "Repositorie
 | Check command | The repository's check command, for merges and for the merged-branch check | Orchestrator |
 | Generated paths and lines | The paths and lines whose changes move no code head | Every phase session |
 | Regenerate command | The command that regenerates the generated paths, and the subject of the regenerate commit | Orchestrator and PR creator |
-| Verification skill | Its path, and each phase's check file in it | Verifier |
+| Verification skill | Its path | Verifier |
 
 ## The Links table
 

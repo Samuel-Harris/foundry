@@ -50,6 +50,21 @@ dependencies:
   source: local
   local_path: ../git-diff
   declared_license: MIT
+- repo_url: _local/handoff
+  name: handoff
+  version: 0.1.1
+  package_type: apm_package
+  deployed_files:
+  - .agents/skills/handoff
+  - .agents/skills/handoff/SKILL.md
+  - .claude/skills/handoff
+  - .claude/skills/handoff/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/handoff/SKILL.md: sha256:ac9215dfd8465fdab899fb11d47f282f07a93e953dca14686a4d21819ff1891f
+    .claude/skills/handoff/SKILL.md: sha256:ac9215dfd8465fdab899fb11d47f282f07a93e953dca14686a4d21819ff1891f
+  source: local
+  local_path: ../handoff
+  declared_license: MIT
 - repo_url: _local/p-stack
   name: p-stack
   version: 0.1.6
@@ -1688,6 +1703,24 @@ deployments:
   - ../git-diff
   active_owner: ../git-diff
   content_hash: sha256:0b954a6fc27709748d252d8b2f7032509e937ac763005dad444b195c199374f6
+- kind: project-relative
+  target: claude
+  value: .claude/skills/handoff
+  runtime: null
+  scope: project
+  owners:
+  - ../handoff
+  active_owner: ../handoff
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/handoff/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ../handoff
+  active_owner: ../handoff
+  content_hash: sha256:ac9215dfd8465fdab899fb11d47f282f07a93e953dca14686a4d21819ff1891f
 - kind: project-relative
   target: claude
   value: .claude/skills/how
@@ -4334,6 +4367,24 @@ deployments:
   - ../git-diff
   active_owner: ../git-diff
   content_hash: sha256:0b954a6fc27709748d252d8b2f7032509e937ac763005dad444b195c199374f6
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/handoff
+  runtime: null
+  scope: project
+  owners:
+  - ../handoff
+  active_owner: ../handoff
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/handoff/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ../handoff
+  active_owner: ../handoff
+  content_hash: sha256:ac9215dfd8465fdab899fb11d47f282f07a93e953dca14686a4d21819ff1891f
 - kind: project-relative
   target: copilot
   value: .agents/skills/how

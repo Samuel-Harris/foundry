@@ -57,7 +57,7 @@ Every package installs, and `apm audit --ci` passes, for `cursor`, `claude` and 
 | `cursor-usage`     | 1 skill                                                    | verified   | untested            | untested           |
 | `data-visualisation` | 1 skill | verified | untested | untested |
 | `deep-interview`   | 1 skill                                                    | verified   | untested            | untested           |
-| `default-stack`    | no primitives; resolves 9 direct and 2 transitive packages | verified   | untested            | untested           |
+| `default-stack`    | no primitives; resolves 10 direct and 2 transitive packages | verified   | untested            | untested           |
 | `execution`        | 1 skill                                                    | verified   | untested            | untested           |
 | `foundry-maintenance` | 1 skill | verified | untested | untested |
 | `git-diff`         | 3 skills                                                   | verified   | untested            | untested           |
@@ -74,7 +74,7 @@ Every package installs, and `apm audit --ci` passes, for `cursor`, `claude` and 
 | `s-stack`          | 1 skill                                                    | verified   | untested            | untested           |
 | `ui`               | 1 skill                                                    | verified   | untested            | untested           |
 
-Structural verification covers all three targets: every package installs, deploys the inventory above, and passes `apm audit --ci` in place once `apm install --frozen` has run, which `default-stack`'s committed lockfile needs. A clean consumer install of `default-stack` resolves the same eleven packages and passes `apm audit --ci` on all three targets. `docs/DEPENDENCY-CONTRACTS.md` records why `default-stack` needs that install, and the APM 0.32.0 lockfile defect that would break `default-stack`'s own audit if `coding-style`, `p-stack`, `pr`, `repo-maintenance` or `review` gained a sibling dependency, and `s-stack`'s if `deep-interview` or `review` did.
+Structural verification covers all three targets: every package installs, deploys the inventory above, and passes `apm audit --ci` in place once `apm install --frozen` has run, which `default-stack`'s committed lockfile needs. A clean consumer install of `default-stack` resolves the same twelve packages and passes `apm audit --ci` on all three targets. `docs/DEPENDENCY-CONTRACTS.md` records why `default-stack` needs that install, and the APM 0.32.0 lockfile defect that would break `default-stack`'s own audit if `coding-style`, `p-stack`, `pr`, `repo-maintenance` or `review` gained a sibling dependency, and `s-stack`'s if `deep-interview` or `review` did.
 
 `apm install --frozen` succeeds for all twenty-one packages in place.
 

@@ -9,6 +9,7 @@ This package ships no primitives of its own; it exists so a consumer can install
 - `coding-style`
 - `execution`
 - `git-diff`
+- `handoff`
 - `p-stack`
 - `pr`
 - `repo-maintenance`

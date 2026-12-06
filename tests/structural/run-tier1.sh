@@ -37,9 +37,9 @@ PACK_BLOCKED=" default-stack execution planning repo-init s-stack skill-creation
 
 # Direct dependencies of the meta-package, plus the two packages they pull in
 # transitively (`planning` and `deep-interview`). A default-stack install
-# therefore deploys eleven of the twenty-one packages,
+# therefore deploys twelve of the twenty-one packages,
 # which is what the scratch-consumer inventory check covers.
-DEFAULT_STACK_DEPLOYED="coding-style deep-interview execution git-diff p-stack planning pr repo-maintenance review s-stack skill-creation"
+DEFAULT_STACK_DEPLOYED="coding-style deep-interview execution git-diff handoff p-stack planning pr repo-maintenance review s-stack skill-creation"
 
 # Primitives that no longer ship. `design-skill` is deliberately absent: it moved
 # to `skill-creation` and is still deployed.

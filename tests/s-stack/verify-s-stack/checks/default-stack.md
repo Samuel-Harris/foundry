@@ -49,7 +49,7 @@ diff <(echo "$lock") <(echo "$list") && echo "inventory list matches the lockfil
 EOF
 ```
 
-Expected: `lockfile resolves 11 packages`, then `inventory list matches the lockfile`, and exit `0`. Any `diff` output fails the check.
+Expected: `lockfile resolves 12 packages`, then `inventory list matches the lockfile`, and exit `0`. Any `diff` output fails the check.
 
 ### A consumer of `default-stack` gains `sam-mode` and passes its audit
 

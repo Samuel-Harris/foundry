@@ -1073,7 +1073,7 @@ The mutants include at least one for each row of the promise table above, every 
 
 ### Published test page
 
-This shows that the template works as a published page fed only through its database. Copy the template unchanged to a scratch file and publish it once with the Artifact tool, private, with the capabilities and icon its schema comment names and `title: "placeholder-feature status board"`. The page stays private. A later verifier may reuse a test page published from a byte-identical template, after reading the served page to confirm it.
+This shows that the template works as a published page fed only through its database. Copy the template unchanged to a scratch file and publish it once, private, with the two calls and the capabilities and icon its schema comment names and `title: "placeholder-feature status board"`. The page stays private. A later verifier may reuse a test page published from a byte-identical template, after reading the served page to confirm it.
 
 Batch 1 is one `ArtifactData` batch of `set` writes in this run's shape:
 
@@ -1089,7 +1089,7 @@ Batch 2 is one `update` of `board/meta` that sets `tick_at` 41 minutes back. The
 
 Read the page after each batch in every way available, and report which ran:
 
-1. The Artifact tool's `read` with `page: true`, to show that the served page is the template byte for byte under the publish skeleton, with the stored `db` declaration.
+1. The Artifact tool's `read` with `page: true`, to show that the served page holds the template byte for byte, with the stored `db` declaration.
 2. `ArtifactData` reads of every collection at `as_level: "view"`, to show a viewer reads every row, and one write at `as_level: "interact"`, which the access rules must refuse.
 3. The rows from step 2, served unchanged and live to the template inside the served skeleton, rendered in headless Chrome at 400 px in light and dark and read back with the Rerun check's collector. This shows how the template renders exactly those rows, not the claude.ai viewer or its database transport.
 4. When a browser tool can open claude.ai, one look at the live page itself, which is the only read that exercises the viewer.
@@ -1101,4 +1101,5 @@ This shows the comment is enough to write the board's data. Give a fresh subagen
 ### Static checks
 
 - `grep -n innerHTML` on the template must print nothing.
+- `head -n 1` on the template must print `<!DOCTYPE html>`, and `head -c 8000` on it piped to `grep -c '^<head>$'` must print `1`. The claude.ai viewer injects its runtime only within about the first 8 KB, so a template whose head sits after the schema comment renders blank.
 - `apm audit --ci` in `packages/s-stack`, run outside the sandbox with apm-cli 0.32.0, must pass, and the committed lockfile must hold no absolute path.

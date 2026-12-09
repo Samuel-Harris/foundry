@@ -1,16 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!--
 Status board template for one s-stack feature. This comment is the one home
-of the board's data schema and of the publish call that goes with it; other
+of the board's data schema and of the publish calls that go with it; other
 documents point here instead of copying it.
 
 PUBLISHING
 
-Publish this file once per feature with the Artifact tool, and never publish
-it again. Every later change goes into the page's database. Pass:
+Publish this file once per feature, and never publish it again. Every later
+change goes into the page's database. Publishing takes two calls:
 
-  capabilities: {db: {rules: [{path: "", read: "view", write: "admin"}]}}
-  icon: "status"
-  title: "<feature> status board"
+  1. publish_files with the file served as index.html, unchanged, and
+       icon: "status"
+       title: "<feature> status board"
+  2. declare_capabilities on the new artifact, with the version the first
+     call returned as base_version, and
+       capabilities: {db: {rules: [{path: "", read: "view", write: "admin"}]}}
+
+Keep <!DOCTYPE html>, <html> and <head> above this comment. The claude.ai
+viewer looks for the place to inject its runtime only in about the first 8 KB
+of the page. This comment is longer than that, so with the head below it the
+runtime never loads, the viewer blocks every inline script and the board is
+blank.
 
 The file has no <title> element on purpose, so the gallery takes the publish
 title. The page sets the browser tab's title from board/meta.feature. The page
@@ -324,7 +338,8 @@ leave needs_update null.
   .heartbeat { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
   .heartbeat > * { min-width: 0; overflow-wrap: anywhere; }
 </style>
-
+</head>
+<body>
 <div class="page">
   <header>
     <h1 id="feature">Status board</h1>
@@ -959,3 +974,5 @@ leave needs_update null.
   start();
 })();
 </script>
+</body>
+</html>

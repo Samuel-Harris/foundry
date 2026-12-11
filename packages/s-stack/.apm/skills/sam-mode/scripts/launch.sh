@@ -5,7 +5,7 @@ set -euo pipefail
 usage() {
   cat >&2 <<'EOF'
 Usage:
-  launch.sh --feature <f> --role <r> [--phase <p>] [--update <n>] [--repo <path>] [--window <window id>] [--fresh]
+  launch.sh --feature <f> --role <r> [--phase <p>] [--update <n>] [--repo <path>] [--window <window id>] [--model <model>] [--fresh]
   launch.sh --feature <f> --role <r> [--phase <p>] [--update <n>] --close
   launch.sh --feature <f> --role <r> [--phase <p>] [--update <n>] [--repo <path>] --remove
   launch.sh --print-window
@@ -14,6 +14,15 @@ Roles: spec, orchestrator, planner, phase. --phase is required with --role phase
 and refused otherwise. --update is allowed only with --role spec. --window is
 required for every session except the first spec writer of a feature, or a
 restart of it in its own pane.
+
+--model <model>[-<effort>] names the model a new conversation starts on, and
+the effort it runs at when the value ends in -low, -medium, -high, -xhigh or
+-max. Without it the launcher reads the role's line of the sstack-models rule,
+"- <role> session: <model>[-<effort>]", from ~/.claude/rules (under
+$CLAUDE_CONFIG_DIR when set); with neither, claude gets no --model or --effort.
+A resumed conversation keeps the model of its last reply in its transcript, and
+takes the effort, and the model only when the transcript names none, as a new
+one would.
 
 --repo is allowed only with --role phase, and not with --close. It names a
 checkout of the repository the phase works in, when that is not the working
@@ -81,14 +90,14 @@ at_most_one() {
 }
 
 kebab='^[a-z0-9]+(-[a-z0-9]+)*$'
-feature='' role='' phase='' update='' window='' repo='' fresh='' mode=start
+feature='' role='' phase='' update='' window='' repo='' model='' fresh='' mode=start
 set_mode() {
   [ "$mode" = start ] || usage
   mode=$1
 }
 while [ $# -gt 0 ]; do
   case "$1" in
-    --feature|--role|--phase|--update|--window|--repo)
+    --feature|--role|--phase|--update|--window|--repo|--model)
       [ $# -ge 2 ] || usage
       case "$1" in
         --feature) feature=$2 ;;
@@ -97,6 +106,7 @@ while [ $# -gt 0 ]; do
         --update) update=$2 ;;
         --window) window=$2 ;;
         --repo) repo=$2 ;;
+        --model) model=$2 ;;
       esac
       shift 2
       ;;
@@ -109,7 +119,7 @@ while [ $# -gt 0 ]; do
 done
 
 if [ "$mode" = print-window ]; then
-  [ -z "$feature$role$phase$update$window$repo$fresh" ] || usage
+  [ -z "$feature$role$phase$update$window$repo$model$fresh" ] || usage
 else
   [[ $feature =~ $kebab ]] || usage
   case "$feature" in *-phase-*|*-phase|*-planner|*-orchestrator|*-spec) usage ;; esac
@@ -125,7 +135,7 @@ else
     [[ $update =~ ^[1-9][0-9]*$ ]] || usage
   fi
   if [ "$mode" != start ]; then
-    [ -z "$fresh$window" ] || usage
+    [ -z "$fresh$window$model" ] || usage
   fi
   if [ -n "$repo" ]; then
     [ "$role" = phase ] && [ "$mode" != close ] || usage
@@ -561,6 +571,45 @@ default_branch() {
   fi
 }
 
+claude_config_dir() {
+  printf '%s\n' "${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
+}
+
+# Prints the <model>[-<effort>] the sstack-models rule gives the role's session, or nothing.
+configured_model() {
+  local rule
+  rule=$(claude_config_dir)/rules/sstack-models.md
+  [ -r "$rule" ] || return 0
+  awk -v line="- $role session:" 'index($0, line) == 1 { print $4; exit }' "$rule"
+}
+
+# Prints the model of the conversation's last reply, or nothing. A /model switch
+# leaves no entry of its own, so the last reply is the latest record of it.
+transcript_model() {
+  local transcript
+  command -v python3 >/dev/null 2>&1 || return 0
+  for transcript in "$(claude_config_dir)"/projects/*/"$1".jsonl; do
+    [ -f "$transcript" ] || continue
+    python3 - "$transcript" <<'PY' || true
+import json, sys
+model = ""
+with open(sys.argv[1], errors="replace") as lines:
+    for line in lines:
+        try:
+            entry = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        message = entry.get("message")
+        if entry.get("type") != "assistant" or entry.get("isSidechain") or not isinstance(message, dict):
+            continue
+        if isinstance(message.get("model"), str) and message["model"] != "<synthetic>":
+            model = message["model"]
+print(model)
+PY
+    return 0
+  done
+}
+
 new_conversation_id() {
   if command -v uuidgen >/dev/null 2>&1; then
     uuidgen | tr 'A-Z' 'a-z'
@@ -737,9 +786,22 @@ EOF
     [ -z "$usage_mod" ] || plugin_flag="--plugin-dir $(printf %q "$usage_mod") "
   fi
 
+  [ -n "$model" ] || model=$(configured_model)
+  effort=''
+  if [[ $model =~ ^(.+)-(low|medium|high|xhigh|max)$ ]]; then
+    model=${BASH_REMATCH[1]} effort=${BASH_REMATCH[2]}
+  fi
+  if [ "$conversation_flag" = --resume ]; then
+    resumed_model=$(transcript_model "$conversation_id")
+    [ -z "$resumed_model" ] || model=$resumed_model
+  fi
+  model_flag=''
+  [ -z "$model" ] || model_flag="--model $(printf %q "$model") "
+  [ -z "$effort" ] || model_flag="$model_flag--effort $effort "
+
   prompt="/sam-mode $role feature=$feature phase=${phase:--} update=${update:--} roadmap=$roadmap plan=$plan orchestrator=$feature-orchestrator"
   # The trailing shell keeps the pane open after claude exits, so its last output stays visible.
-  pane_command="claude --name $(printf %q "$name") $conversation_flag $(printf %q "$conversation_id") $plugin_flag$(printf %q "$prompt"); exec \"\${SHELL:-/bin/sh}\" -l"
+  pane_command="claude --name $(printf %q "$name") ${model_flag}$conversation_flag $(printf %q "$conversation_id") $plugin_flag$(printf %q "$prompt"); exec \"\${SHELL:-/bin/sh}\" -l"
 
   if [ -n "$split" ]; then
     target_pane=$(tmux split-window -d -P -F '#{pane_id}' -t "$target_pane" -c "$worktree" "$direction" ${full_span:+-f} ${split_size:+-l "$split_size"} /bin/sh -c "$pane_command") || cannot_split

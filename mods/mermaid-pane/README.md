@@ -36,7 +36,9 @@ the mod loaded from source.
   puppeteer looks for its own browser, which is not downloaded.
 - In the terminal, a terminal that draws images: kitty, Ghostty, or iTerm2 3.5
   or later with Claude Code's fullscreen rendering. Elsewhere the pane shows
-  the diagram's title as text. The desktop app, VS Code and mobile draw the SVG.
+  the diagram's title as text.
+- Inside tmux 3.3 or later, `allow-passthrough` and `focus-events` both on.
+  With either off the pane shows the title and the two commands that fix it. The desktop app, VS Code and mobile draw the SVG.
 
 Rendered files are cached in `~/.cache/mermaid-pane/`, named by a hash of the
 diagram source.

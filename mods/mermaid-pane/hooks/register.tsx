@@ -16,6 +16,10 @@ const MERMAID_CONFIG = JSON.stringify({
   flowchart: { htmlLabels: false },
   state: { htmlLabels: false },
 })
+const TMUX_HOLDS_PICTURES =
+  'tmux is holding the picture back. To let it through, run:\n' +
+  '  tmux set -g allow-passthrough on\n' +
+  '  tmux set -g focus-events on'
 const EMPTY =
   "No Mermaid diagrams yet. Claude's next mermaid code block will show here."
 
@@ -114,6 +118,18 @@ const renderDiagram = async ($: EngineInterface, id: string, source: string) => 
   } catch (error) {
     await settle($, { id, source, status: 'failed', error: String(error) })
   }
+}
+
+const tmuxHoldsPictures = async ($: EngineInterface) => {
+  if (!(await $.env.get('TMUX'))) return false
+  const options = await $.process.run([
+    'tmux',
+    'display-message',
+    '-p',
+    '#{allow-passthrough} #{focus-events}',
+  ])
+
+  return options.exitCode === 0 && !/^(on|all) 1$/.test(options.stdout.trim())
 }
 
 const fit = (width: number, height: number, cols: number, bodyRows: number) => {
@@ -223,7 +239,16 @@ export const register: Register = on => {
             ? { png: base64 }
             : { file: diagram.pngPath, format: 'png' as const }
 
-        return <Image source={source} alt={alt} {...size} />
+        const image = <Image source={source} alt={alt} {...size} />
+        if (!(await tmuxHoldsPictures($))) return image
+
+        return (
+          <Box flexDirection="column" gap={1}>
+            <Text color="warning">{TMUX_HOLDS_PICTURES}</Text>
+            <Text dimColor>{diagram.pngPath}</Text>
+            {image}
+          </Box>
+        )
       }
       const { Svg } = $.ui.resolve(e)
       const svg = await $.fs.read(diagram.svgPath)

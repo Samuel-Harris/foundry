@@ -40,9 +40,13 @@ const settled = async (ui: { find: (q: { type: string; text: RegExp }) => Promis
 
 const chart = (body: string) => `Here is the chart.\n\n\`\`\`mermaid\n${body}\n\`\`\`\n`
 
-const engine = (on: On, mmdc: { exitCode: number; stderr: string }) => {
+const engine = (
+  on: On,
+  mmdc: { exitCode: number; stderr: string },
+  tmuxOptions?: string,
+) => {
   const argvs: string[][] = []
-  mock.env(on, { HOME: '/Users/t' })
+  mock.env(on, { HOME: '/Users/t', ...(tmuxOptions === undefined ? {} : { TMUX: '/tmp/tmux' }) })
   on('ui.open', () => ({ value: { isPlaced: true } }))
   on('fs.exists', () => ({ value: false }))
   on('fs.write', () => ({ value: undefined }))
@@ -50,11 +54,13 @@ const engine = (on: On, mmdc: { exitCode: number; stderr: string }) => {
     value: e.as === 'bytes' ? { base64: pngHead(800, 400) } : SVG,
   }))
   on('process.run', (_, e) => {
-    argvs.push([...e.argv])
+    const isTmux = e.argv[0] === 'tmux'
+    if (!isTmux) argvs.push([...e.argv])
+    const result = isTmux
+      ? { exitCode: 0, stderr: '', stdout: `${tmuxOptions}\n` }
+      : { ...mmdc, stdout: '' }
 
-    return {
-      value: { ...mmdc, stdout: '', isStdoutTruncated: false, isStderrTruncated: false },
-    }
+    return { value: { ...result, isStdoutTruncated: false, isStderrTruncated: false } }
   })
 
   return argvs
@@ -105,6 +111,34 @@ test('a mermaid block in a response shows as a picture, on every surface', async
     }
     await ui.unmount()
   }
+})
+
+test('inside tmux the terminal pane says how to let the picture through', async ($, on) => {
+  engine(on, { exitCode: 0, stderr: '' }, 'off 0')
+  await $.session.append(respond(chart('graph TD\n  A --> B')))
+
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await settled(ui)
+
+  expect((await ui.find({ type: 'Text', text: /holding the picture back/ }))?.text).toBe(
+    'tmux is holding the picture back. To let it through, run:\n' +
+      '  tmux set -g allow-passthrough on\n' +
+      '  tmux set -g focus-events on',
+  )
+  expect(await ui.find({ type: 'Image' })).toBeDefined()
+  await ui.unmount()
+})
+
+test('inside tmux with pictures let through, the pane shows only the picture', async ($, on) => {
+  engine(on, { exitCode: 0, stderr: '' }, 'on 1')
+  await $.session.append(respond(chart('graph TD\n  A --> B')))
+
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await settled(ui)
+
+  expect(await ui.find({ type: 'Text', text: /holding the picture back/ })).toBeUndefined()
+  expect(await ui.find({ type: 'Image' })).toBeDefined()
+  await ui.unmount()
 })
 
 test('a failed render shows the error and the source', async ($, on) => {

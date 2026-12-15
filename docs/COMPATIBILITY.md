@@ -52,64 +52,64 @@ Every package installs, and `apm audit --ci` passes, for `cursor`, `claude` and 
 
 | Package            | Primitives deployed                                        | structural | runtime recognition | workflow behaviour |
 | ------------------ | ---------------------------------------------------------- | ---------- | ------------------- | ------------------ |
+| `claude-code-usage` | 1 skill | verified | untested | untested |
 | `coding-style`     | 2 instructions                                             | verified   | untested            | untested           |
 | `cursor-usage`     | 1 skill                                                    | verified   | untested            | untested           |
 | `data-visualisation` | 1 skill | verified | untested | untested |
 | `deep-interview`   | 1 skill                                                    | verified   | untested            | untested           |
-| `default-stack`    | no primitives; resolves 8 direct and 2 transitive packages | verified   | untested            | untested           |
+| `default-stack`    | no primitives; resolves 10 direct and 2 transitive packages | verified   | untested            | untested           |
 | `execution`        | 1 skill                                                    | verified   | untested            | untested           |
-| `explore`          | 1 agent                                                    | verified   | untested            | untested           |
+| `foundry-maintenance` | 1 skill | verified | untested | untested |
 | `git-diff`         | 3 skills                                                   | verified   | untested            | untested           |
 | `handoff`          | 1 skill                                                    | verified   | untested            | untested           |
 | `infrastructure`   | 1 skill                                                    | verified   | untested            | untested           |
 | `planning`         | 1 skill, 1 instruction                                     | verified   | untested            | untested           |
+| `p-stack`          | 58 skills, 2 agents                                        | verified   | untested            | untested           |
 | `pr`               | 3 skills                                                   | verified   | untested            | untested           |
-| `pstack`           | 58 skills, 2 agents                                        | verified   | untested            | untested           |
 | `repo-init`        | 2 skills                                                   | verified   | untested            | untested           |
 | `repo-maintenance` | 3 skills, 1 instruction                                    | verified   | untested            | untested           |
-| `review`           | 3 skills, 2 agents                                         | verified   | untested            | untested           |
+| `review`           | 4 skills, 2 agents                                         | verified   | untested            | untested           |
 | `search`           | 1 skill                                                    | verified   | untested            | untested           |
 | `skill-creation`   | 1 skill                                                    | verified   | untested            | untested           |
+| `s-stack`          | 1 skill                                                    | verified   | untested            | untested           |
 | `ui`               | 1 skill                                                    | verified   | untested            | untested           |
 
-Structural verification covers all three targets: every package installs, deploys the inventory above, and passes `apm audit --ci` in place — with one documented exception. `default-stack`'s own lockfile cannot be replayed by `apm audit --ci`, because the meta-package reaches `pr` by two paths and an APM 0.32.0 writer defect then records an ambiguous parent chain for `explore`. Consumers are unaffected: a clean install of `default-stack` resolves the same twelve packages and passes `apm audit --ci` on all three targets. See `docs/DEPENDENCY-CONTRACTS.md` for the minimal repro and the reasoning behind keeping the eight-declared-requirement manifest.
+Structural verification covers all three targets: every package installs, deploys the inventory above, and passes `apm audit --ci` in place once `apm install --frozen` has run, which `default-stack`'s committed lockfile needs. A clean consumer install of `default-stack` resolves the same twelve packages and passes `apm audit --ci` on all three targets. `docs/DEPENDENCY-CONTRACTS.md` records why `default-stack` needs that install, and the APM 0.32.0 lockfile defect that would break `default-stack`'s own audit if `coding-style`, `p-stack`, `pr`, `repo-maintenance` or `review` gained a sibling dependency, and `s-stack`'s if `deep-interview` or `review` did.
 
-`apm install --frozen` succeeds for all nineteen packages in place.
+`apm install --frozen` succeeds for all twenty-one packages in place.
 
 ## Archive coverage
 
-`apm pack --archive` succeeds for the eleven packages with an empty `dependencies:` mapping:
+`apm pack --archive` succeeds for the fifteen packages with an empty `dependencies:` mapping:
 
+- `claude-code-usage`
 - `coding-style`
 - `cursor-usage`
 - `data-visualisation`
-- `explore`
+- `deep-interview`
+- `foundry-maintenance`
 - `git-diff`
 - `handoff`
 - `infrastructure`
-- `pstack`
+- `p-stack`
+- `pr`
+- `repo-maintenance`
 - `review`
 - `search`
 - `ui`
 
-It fails for the eight packages whose manifests declare a sibling `path:` dependency, in every bundle format:
+It fails for the six packages whose manifests declare a sibling `path:` dependency, in every bundle format:
 
 - `default-stack`
-- `deep-interview`
 - `execution`
 - `planning`
-- `pr`
 - `repo-init`
-- `repo-maintenance`
+- `s-stack`
 - `skill-creation`
 
 Their bundle build is a release-time step that requires the `v0.1.0` tag. Archive install, inventory, skill-only inventory and tamper rejection are verified against the packable bundles, and every bundle is asserted to be free of retired primitives.
 
 ## Accepted limitations
-
-### Read-only agents are enforced natively only on Cursor
-
-`readonly: true` is not an APM field. APM passes it through unchanged on all three targets, but only Cursor enforces it natively. On Claude Code and GitHub Copilot the read-only guarantee rests entirely on the prohibition written into the agent body. This is a deliberate, accepted consequence of keeping `readonly` rather than dropping it.
 
 ### Instruction scoping uses three different mechanisms
 
@@ -124,8 +124,8 @@ Skills that must only run on explicit request set `disable-model-invocation: tru
 These were established by running the pinned CLI, and matter when reading CI results.
 
 - **`apm compile --validate` fails on a skill-only package until an install has run.** It requires at least one agent or instruction in `.apm/`; on a package that ships only skills it exits `1` with `No instruction files found in .apm/ directory`. After an install has materialised the deploy targets it exits `0` and reports `Validated 0 primitives` — still inspecting no skill. Declaring `type: skill` changes neither outcome. The local Tier 1 suite therefore runs `apm install` before `apm compile --validate`, and `tests/structural/validate_primitives.py` remains the real frontmatter and sibling-file gate.
-- **`apm audit --ci` fails on a lockfile that records a local package twice.** When a local package is reachable both directly and transitively *and* is the `resolved_by` parent of another local package, `apm install` writes two entries sharing a `repo_url` and the drift replay reports `ambiguous resolved_by parent ...: 2 local dependencies share that repo_url`. Re-running `apm install` does not help. Only the package's own lockfile is affected; consumer installs of the same manifest audit cleanly. `default-stack` is the one package here that hits it. See `docs/DEPENDENCY-CONTRACTS.md`.
-- **`apm pack` refuses any manifest that declares a local path dependency.** It exits `1` with `Cannot pack — apm.yml contains local path dependency: <path>`, in every bundle format. The nine dependency-bearing packages use the sibling `path:` form that `apm install` requires, so their bundles cannot be produced before `v0.1.0` is tagged and pushed. The local Tier 1 suite asserts this guardrail for those packages instead of skipping them silently. See `docs/DEPENDENCY-CONTRACTS.md` for the full comparison of the `path:` and `{git, path, ref}` forms.
+- **`apm audit --ci` fails on a lockfile that records a local package twice.** When a local package is reachable both directly and transitively *and* is the `resolved_by` parent of another local package, `apm install` writes two entries sharing a `repo_url` and the drift replay reports `ambiguous resolved_by parent ...: 2 local dependencies share that repo_url`. Re-running `apm install` does not help. Only the package's own lockfile is affected; consumer installs of the same manifest audit cleanly. `default-stack` and `s-stack` are the packages here that would hit it, `default-stack` if `coding-style`, `p-stack`, `pr`, `repo-maintenance` or `review` gained a sibling dependency and `s-stack` if `deep-interview` or `review` did. See `docs/DEPENDENCY-CONTRACTS.md`.
+- **`apm pack` refuses any manifest that declares a local path dependency.** It exits `1` with `Cannot pack — apm.yml contains local path dependency: <path>`, in every bundle format. The six dependency-bearing packages use the sibling `path:` form that `apm install` requires, so their bundles cannot be produced before `v0.1.0` is tagged and pushed. The local Tier 1 suite asserts this guardrail for those packages instead of skipping them silently. See `docs/DEPENDENCY-CONTRACTS.md` for the full comparison of the `path:` and `{git, path, ref}` forms.
 - **A plugin-format archive does not translate instruction frontmatter per target.** `apm pack --archive` emits a Claude plugin bundle. Installing that archive deploys the expected file inventory, but `.cursor/rules/*.mdc` keeps the source `applyTo` key instead of `globs`, and `.claude/rules/*.md` keeps `applyTo` instead of `paths`. Per-target translation is only applied by a source install. The local Tier 1 suite's archive check therefore asserts inventory and tamper rejection, not scoping; scoping translation is asserted from the source installs.
 - **`apm pack --format apm` produces an empty bundle for these packages.** It reports `No deployed files found -- empty bundle created` and writes only the embedded lockfile, so the default plugin-format archive is the only one that carries content in 0.32.0.
 - **Skill frontmatter is never validated.** A `SKILL.md` with no `description` installs and packs without complaint, and `apm pack` will happily bundle it. `tests/structural/validate_primitives.py` is the gate for that contract.

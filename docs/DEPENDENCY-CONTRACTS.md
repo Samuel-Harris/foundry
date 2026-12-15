@@ -71,7 +71,7 @@ $ apm install --target cursor            # with {git: Samuel-Harris/foundry, pat
 
 The CLI prefixes the failing dependency's identifier with the repository name, so the error names `foundry-planning` while the manifest path is `packages/planning`.
 
-So no single manifest form satisfies both `apm install` (which needs `path:`) and `apm pack` (which needs a resolvable remote ref) before `v0.1.0` exists. This repository keeps `path:` permanently, not only until the tag exists, because a remote install already resolves it correctly (see below) and the remote form would pin every sibling to a tag, so a change spanning two packages could not be tested on a feature branch. Bundle production for the nine dependency-bearing packages — `default-stack`, `deep-interview`, `execution`, `planning`, `pr`, `repo-init`, `repo-maintenance` and `skill-creation` — is deferred until bundles are needed; a release job would then rewrite a throwaway copy of each manifest to `{git: Samuel-Harris/foundry, path: packages/<name>, ref: <tag>}` and pack that. The local Tier 1 suite asserts the guardrail for those packages rather than skipping them.
+So no single manifest form satisfies both `apm install` (which needs `path:`) and `apm pack` (which needs a resolvable remote ref) before `v0.1.0` exists. This repository keeps `path:` permanently, not only until the tag exists, because a remote install already resolves it correctly (see below) and the remote form would pin every sibling to a tag, so a change spanning two packages could not be tested on a feature branch. Bundle production for the six packages with sibling `path:` dependencies — `default-stack`, `execution`, `planning`, `repo-init`, `s-stack` and `skill-creation` — is deferred until bundles are needed; a release job would then rewrite a throwaway copy of each manifest to `{git: Samuel-Harris/foundry, path: packages/<name>, ref: <tag>}` and pack that. The local Tier 1 suite asserts the guardrail for those packages rather than skipping them.
 
 **A remote install rewrites sibling paths to the same repository and commit.** When APM fetches a package from a git remote, it expands each `path: ../<name>` dependency into a dependency on `packages/<name>` in the same repository at the same resolved commit (`_expand_remote_parent_local_path` in `apm_cli/deps/apm_resolver.py`); a path that escapes the repository root is rejected. Verified with 0.32.0: `apm install Samuel-Harris/foundry/packages/swarm#main` in an empty directory resolved `swarm`, `architect` and, transitively, `explore` all at `main @c00c862a`, and the consumer's lockfile records only `virtual_path: packages/<name>` with `resolved_ref: main`, with no local or absolute path. A consumer therefore gets mutually consistent packages from one tag or branch.
 
@@ -103,25 +103,28 @@ APM resolves the range against the `planning--v<version>` tags that CI creates o
 
 ## The meta-package
 
-`packages/default-stack/apm.yml` lists eight sibling packages as `- path: ../<name>` entries and therefore omits `dependencies: {}`, which is non-empty. Installing `packages/default-stack` is the one-command route to the default stack.
+`packages/default-stack/apm.yml` lists ten sibling packages as `- path: ../<name>` entries and therefore omits `dependencies: {}`, which is non-empty. Installing `packages/default-stack` is the one-command route to the default stack.
 
-Those eight direct dependencies pull in two more transitively, so a single meta-package install resolves ten packages:
+Those ten direct dependencies pull in two more transitively, so a single meta-package install resolves twelve packages:
 
 ```text
 default-stack
 ├── coding-style
 ├── execution        -> pr, review
 ├── git-diff
-├── planning         -> deep-interview, review
-├── pr               -> explore
-├── repo-maintenance -> explore
+├── handoff
+├── p-stack
+├── pr
+├── repo-maintenance
 ├── review
+├── s-stack          -> coding-style, deep-interview, p-stack, planning, pr, review
 └── skill-creation   -> deep-interview, repo-maintenance
 
-transitively added: deep-interview, explore
+transitively added: planning, deep-interview
+planning             -> deep-interview, review
 ```
 
-`cursor-usage`, `data-visualisation`, `handoff`, `infrastructure`, `pstack`, `repo-init`, `search` and `ui` are intentionally not part of the default stack; install them individually.
+`claude-code-usage`, `cursor-usage`, `data-visualisation`, `foundry-maintenance`, `infrastructure`, `repo-init`, `search` and `ui` are intentionally not part of the default stack; install them individually.
 
 There is deliberately **no `apm.yml` at the repository root**. Root-level compile and pack discovery walks the whole tree, so a root manifest would absorb the nested packages' `.apm/` trees into one package and destroy the per-package boundaries.
 
@@ -131,10 +134,10 @@ There is deliberately **no `apm.yml` at the repository root**. Root-level compil
 - Never hand-author or hand-edit hashes or pins. Regenerate with `apm lock` or `apm install`.
 - `apm install --frozen` does **not** reject a stale lockfile when the dependencies are local. It fails only when the lockfile is missing; otherwise it re-resolves `apm.yml`, rewrites the lockfile and exits `0` with `Lockfile presence verified`. Verified with 0.32.0: adding `- path: ../review` to `packages/swarm/apm.yml` passed `--frozen` and `apm audit --ci`, and the rewritten lockfile gained a `_local/review` entry. A rewrite after install is therefore the staleness signal. `.githooks/pre-commit`, which CI runs as its only job, runs `git diff` on `apm.lock.yaml` after installing, ignoring the absolute-path lines described below; that catches both a manifest change and a primitive content change committed without regenerating the lockfile. Locally, `run-tier1.sh` catches the same rewrite with its tracked-file stability check.
 - `apm audit --ci` is the release gate.
-- **APM writes a transitive sibling dependency's path as an absolute path; the committed lockfile records it relative to the package.** Direct local dependencies are pinned as `local_path: ../<name>`, which is portable, but a local dependency reached transitively (for example `explore` via `pr`) additionally records `anchored_local_path`, and its deployment entries record `owners` and `active_owner` as `local:<path>`. APM writes both as `/absolute/path/to/packages/<name>`.
+- **APM writes a transitive sibling dependency's path as an absolute path; the committed lockfile records it relative to the package.** Direct local dependencies are pinned as `local_path: ../<name>`, which is portable, but a local dependency reached transitively (for example `deep-interview` via `s-stack` in `default-stack`) additionally records `anchored_local_path`, and its deployment entries record `owners` and `active_owner` as `local:<path>`. APM writes both as `/absolute/path/to/packages/<name>`.
   - Cause: APM's `_portable_anchor_identity` relativises the path against the project root with `Path.relative_to`, which only succeeds for paths inside it. Each lockfile's project root is `packages/<name>`, every sibling is outside it, so APM falls back to the absolute path. APM 0.35.0 behaves the same way.
-  - Normalisation: `scripts/relativise_lockfiles.py` rewrites those absolute paths to `../<name>`, relative to the lockfile's directory, the same form APM itself writes for packages inside the project root. `.githooks/pre-commit` runs it after `apm install --frozen` and before diffing the lockfile, and `run-tier1.sh` runs it before its stability diff, so the committed lockfile is the normalised one. Run it after any `apm install` in a package with transitive siblings: `python3 scripts/relativise_lockfiles.py packages/<name>/apm.lock.yaml`.
-  - Both fields must change together. Verified with 0.32.0: with relative owners but an absolute `anchored_local_path`, `apm audit --ci` fails with `invalid owner(s) local:../explore`; with both relative, `apm audit --ci` passes in every package except `default-stack`'s documented failure below. Any later install rewrites both back to absolute paths, which the normaliser undoes.
+  - Normalisation: `scripts/relativise_lockfiles.py` rewrites those absolute paths to `../<name>`, relative to the lockfile's directory, the same form APM itself writes for packages inside the project root. `.githooks/pre-commit` runs it after `apm install --frozen` and before diffing the lockfile, and `run-tier1.sh` runs it before its stability diff, so the committed lockfile is the normalised one. It also makes the content hashes of files that link into a transitive sibling's materialised directory independent of the checkout path, as [the drift section below](#apm-audit---ci-reports-drift-on-default-stacks-relativised-lockfile) explains. For that it reads the deployed files, and it exits `1` without changing the lockfile when one is missing or no longer matches its recorded hash. Run it after any `apm install` in a package with transitive siblings: `python3 scripts/relativise_lockfiles.py packages/<name>/apm.lock.yaml`.
+  - Both fields must change together. Verified with 0.32.0: with relative owners but an absolute `anchored_local_path`, `apm audit --ci` fails with `invalid owner(s) local:../explore` (the `explore` package has since been removed); with both relative, `apm audit --ci` passes in every package except `default-stack`, whose relativised lockfile reports drift for another reason (see [`apm audit --ci` reports drift on `default-stack`'s relativised lockfile](#apm-audit---ci-reports-drift-on-default-stacks-relativised-lockfile)). Any later install rewrites both back to absolute paths, which the normaliser undoes.
 
 ## Generated-file policy
 
@@ -155,36 +158,46 @@ Every primitive that names a primitive shipped by another package is covered by 
 
 | Reference               | Declared in                                                      | Ships in           | Covering edge                     |
 | ----------------------- | ---------------------------------------------------------------- | ------------------ | --------------------------------- |
-| `explore`               | `deep-interview` — the `deep-interview` skill                    | `explore`          | deep-interview → explore          |
-| `explore`               | `pr` — the `code-tour` skill                                     | `explore`          | pr → explore                      |
-| `explore`               | `repo-maintenance` — the `agents-md` skill                       | `explore`          | repo-maintenance → explore        |
-| `thermos`               | `execution` — the `implement-linear-ticket` skill                | `review`           | execution → review                |
-| `thermos`               | `planning` — the `plan-handoff-standard` instruction             | `review`           | planning → review                 |
+| `quick-review`          | `execution` — the `implement-linear-ticket` skill                | `review`           | execution → review                |
+| `quick-review`          | `planning` — the `plan-handoff-standard` instruction             | `review`           | planning → review                 |
 | `babysit`               | `execution` — the `implement-linear-ticket` skill                | `pr`               | execution → pr                    |
 | `deep-interview`        | `planning` — `masterplan` and `plan-handoff-standard`            | `deep-interview`   | planning → deep-interview         |
 | `deep-interview`        | `skill-creation` — the `design-skill` skill                      | `deep-interview`   | skill-creation → deep-interview   |
 | `deep-interview`        | `repo-init` — the `terraform-monorepo-init` skill                | `deep-interview`   | repo-init → deep-interview        |
 | `optimise-agent-config` | `skill-creation` — the `design-skill` skill                      | `repo-maintenance` | skill-creation → repo-maintenance |
+| `poteto-mode`           | `s-stack` — the `sam-mode` skill and its handbooks               | `p-stack`          | s-stack → p-stack                 |
+| `interrogate`           | `s-stack` — the `sam-mode` skill and its handbooks               | `p-stack`          | s-stack → p-stack                 |
+| `deep-interview`        | `s-stack` — the `sam-mode` skill and its handbooks               | `deep-interview`   | s-stack → deep-interview          |
+| `quick-review`          | `s-stack` — the `sam-mode` skill and its handbooks               | `review`           | s-stack → review                  |
+| `summarise-pr`          | `s-stack` — the `sam-mode` skill and its handbooks               | `pr`               | s-stack → pr                      |
+| `plan-handoff-standard` | `s-stack` — the `sam-mode` skill and its handbooks               | `planning`         | s-stack → planning                |
+| `software-engineering-rules` | `s-stack` — the `sam-mode` skill and its handbooks          | `coding-style`     | s-stack → coding-style            |
 
-`plan-handoff-standard` treats its `thermos` step as required; the `planning → review` edge above satisfies it, so a single-package install of `planning` carries the capability its own text names.
+`plan-handoff-standard` treats its `quick-review` step as required; the `planning → review` edge above satisfies it, so a single-package install of `planning` carries the capability its own text names.
 
-### Why `explore` and `deep-interview` exist
+### Why `deep-interview` exists
 
-`deep-interview`, `pr` and `repo-maintenance` all dispatch the `explore` agent. Keeping that agent inside any one of them would force the others to depend on it, and therefore to receive skills they never name. `planning`, `skill-creation` and `repo-init` all name the `deep-interview` skill. Keeping that skill inside `planning` forced `skill-creation` to depend on `planning` for nothing else, and stopped `repo-init` from declaring the dependency at all, because `planning` would have dragged in `review`. `deep-interview` depends on `explore` because the skill dispatches that agent.
+`planning`, `skill-creation` and `repo-init` all name the `deep-interview` skill. Keeping that skill inside `planning` forced `skill-creation` to depend on `planning` for nothing else, and stopped `repo-init` from declaring the dependency at all, because `planning` would have dragged in `review`. `deep-interview`, `pr` and `repo-maintenance` ask for a read-only exploration subagent in host-neutral terms rather than naming one, so they need no dependency for it.
 
 That orientation is what keeps the graph acyclic:
 
 ```text
-repo-init --> deep-interview --> explore
+repo-init --> deep-interview
 skill-creation --> deep-interview
-skill-creation --> repo-maintenance --> explore
+skill-creation --> repo-maintenance
 planning --> deep-interview
 planning --> review
-execution --> pr --> explore
+execution --> pr
 execution --> review
+s-stack --> p-stack
+s-stack --> deep-interview
+s-stack --> review
+s-stack --> pr
+s-stack --> planning
+s-stack --> coding-style
 ```
 
-APM cannot express a dependency cycle, so any future reference that points backwards along `planning → deep-interview → explore` or `execution → pr → explore` must be reworded or extracted, not declared.
+APM cannot express a dependency cycle, so any future reference that points backwards along `planning → deep-interview` or `execution → pr` must be reworded or extracted, not declared.
 
 No test asserts that these references resolve inside a single-package install: `tests/structural/validate_primitives.py` checks that relative links resolve on disk **within this repository**, not across package boundaries. The edges above were derived by scanning every primitive for references to primitives owned by another package.
 
@@ -220,24 +233,21 @@ Error: Cannot pack — apm.yml contains local path dependency: ../planning
 Local dependencies are for development only. Replace them with remote references (e.g., 'owner/repo') before packing.
 ```
 
-This is the reason every package with a sibling `path:` dependency cannot be packed from its committed manifest: `default-stack`, `deep-interview`, `execution`, `planning`, `pr`, `repo-init`, `repo-maintenance` and `skill-creation`. The sibling section above records the full comparison, the tested remote fallback and the release-job rewrite that would produce their bundles.
+This is the reason every package with a sibling `path:` dependency cannot be packed from its committed manifest: `default-stack`, `execution`, `planning`, `repo-init`, `s-stack` and `skill-creation`. The sibling section above records the full comparison, the tested remote fallback and the release-job rewrite that would produce their bundles.
 
 ### `apm audit --ci` cannot replay a lockfile with a duplicated local `resolved_by` parent
 
-This is an APM lockfile-writer defect, re-checked on the pinned 0.32.0 CLI. A clean `apm install` of `packages/default-stack` still writes the duplicate, and `apm audit --ci` still fails with the same signature. It makes that package the one whose own lockfile fails its own audit.
+This is an APM lockfile-writer defect in the pinned 0.32.0 CLI. No Foundry package triggers it today, but `default-stack` and `s-stack` each sit one edge away from it.
 
-**Trigger.** A local package is reachable by **two** paths from the same manifest (once directly, once transitively) **and** is itself the `resolved_by` parent of another local package. `apm install` then writes two entries with the same `repo_url`, and the drift replay cannot decide which one parents the grandchild. In `default-stack`, `pr` is both a direct dependency and a transitive one (via `execution`), and it parents `explore`. `repo-maintenance` is also reached both directly and via `skill-creation`, but the lockfile records `explore`'s parent as `pr`, so the failure that surfaces names `pr`:
+**Trigger.** A local package is reachable by **two** paths from the same manifest (once directly, once transitively) **and** is itself the `resolved_by` parent of another local package. `apm install` then writes two entries with the same `repo_url`, and the drift replay cannot decide which one parents the grandchild. `default-stack` lists `coding-style`, `p-stack`, `pr`, `repo-maintenance` and `review` directly, and `execution`, `s-stack` or `skill-creation` also pull each of them in (see the tree in [The meta-package](#the-meta-package)), so its lockfile records each of them twice. None of the five has a sibling dependency, so the replay has no grandchild to resolve and this defect does not fire. `default-stack`'s audit fails for an unrelated reason until `apm install --frozen` has run, as [the next section](#apm-audit---ci-reports-drift-on-default-stacks-relativised-lockfile) shows. `s-stack` likewise reaches `deep-interview` and `review` both directly and via `planning`, and neither of those has a sibling dependency either. Until the `explore` package was removed, `pr` parented `explore`, and `default-stack`'s own audit failed:
 
 ```text
-$ apm audit --ci          # in packages/default-stack
-config-consistency  | 1 MCP config inconsistenc(ies) -- run 'apm install' to reconcile
+$ apm audit --ci          # in packages/default-stack, while pr depended on explore
 drift               | drift replay failed: corrupt local dependency graph in the lockfile
                     | (ambiguous resolved_by parent '_local/pr' of
                     | '_local/explore': 2 local dependencies share that repo_url
                     | (['../pr', '../pr'])). Fix the
                     | resolved_by chain or re-run 'apm install'.
-
-[x] 2 of 8 check(s) failed
 ```
 
 Re-running `apm install` rewrites the identical duplicate, so the suggested remedy does not help.
@@ -255,9 +265,30 @@ config-consistency details:
 
 Two levels are not enough: `meta → {base, mid → base}` alone audits clean. The failure needs the duplicated package to have a child of its own.
 
-**Scope.** Only the package's own lockfile is affected. All ten packages still resolve and deploy — consumer-side installs of `default-stack` pass `apm audit --ci` on `cursor`, `claude` and `copilot`, and `apm install --frozen` succeeds in place. Both are asserted by `tests/structural/run-tier1.sh` and CI.
+**Scope.** Only the meta-package's own lockfile would be affected. Consumer-side installs of the same manifest audit cleanly, and `apm install --frozen` still succeeds in place.
 
-**Handling.** The manifest keeps its eight declared requirements rather than dropping the direct edges that duplicate a transitive path (`pr`, also reached via `execution`, and `repo-maintenance`, also reached via `skill-creation`). Dropping those direct edges would state the default stack's contents only indirectly, so its contract would silently change whenever a sibling's dependencies change. Instead the defect is asserted: `tests/structural/run-tier1.sh` fails if `default-stack`'s audit *passes* or if it fails with a different message, so a fix in a later APM release is noticed rather than silently tolerated. CI does not run that audit.
+**Handling.** The manifest keeps its ten declared requirements rather than dropping the direct edges that duplicate a transitive path (`coding-style`, `p-stack`, `pr`, `repo-maintenance` and `review`). Dropping those direct edges would state the default stack's contents only indirectly, so its contract would silently change whenever a sibling's dependencies change. The cost is that giving any of those five a sibling dependency would break `default-stack`'s own `apm audit --ci`, which `tests/structural/run-tier1.sh` now expects to pass.
+
+### `apm audit --ci` reports drift on `default-stack`'s relativised lockfile
+
+APM 0.32.0 materialises a local dependency that a sibling declares under `apm_modules/_local/<first 12 hex of sha256(anchored_local_path)>/` (`apm_cli/models/dependency/materialization.py`), and rewrites cross-skill links into that directory, such as `../../../apm_modules/_local/<hash>/p-stack/.apm/skills/bro/SKILL.md` in `.agents/skills/ketchup/SKILL.md`. `default-stack` reaches `p-stack` through `s-stack`, so 32 deployed p-stack skill files carry that hash, and `anchored_local_path` is absolute at install time. Their text, and their `sha256:` hashes in the lockfile, therefore depend on the checkout path. Reaching `p-stack` twice is not the cause: with the direct `- path: ../p-stack` edge removed, the lockfile records `p-stack` once and the same 32 files carry the hash.
+
+`scripts/relativise_lockfiles.py` replaces each of those hashes with the hash the file has when its links name the directory of the relative `anchored_local_path`. The committed lockfile is then the same from every checkout, which `tests/versioning/test_relativise_lockfiles.py` asserts. `apm audit --ci` on it fails two checks until `apm install --frozen` rewrites it. `content-integrity` compares its hashes with the deployed files, which still name the directory of the absolute path. `drift` replays the install from the relative `anchored_local_path`, so the replay's links name a different directory from the deployed files'. Rerun it from the repository root with the pinned CLI, outside the agent sandbox, bounding each `apm` call as `AGENTS.md` requires:
+
+```bash
+cd packages/default-stack
+apm install --frozen --target cursor,claude,copilot   # deploys, and writes absolute paths
+python3 ../../scripts/relativise_lockfiles.py apm.lock.yaml
+git diff --exit-code apm.lock.yaml                    # the committed form, so no output
+apm audit --ci                                        # [x] 2 of 9 check(s) failed (content-integrity, drift)
+apm install --frozen --target cursor,claude,copilot
+apm audit --ci                                        # [*] All 10 check(s) passed
+python3 ../../scripts/relativise_lockfiles.py apm.lock.yaml
+```
+
+At `7747021`, before the `s-stack` edge, the same commands pass all 10 checks on the relativised lockfile, and so does `packages/s-stack`, where `p-stack` is a direct dependency and deploys under `apm_modules/_local/p-stack/` with no hash.
+
+CI stays green because nothing audits the relativised lockfile. CI's only APM check, `.githooks/pre-commit`, runs `apm install --frozen`, relativises and diffs the lockfile, and never runs `apm audit`. `tests/structural/run-tier1.sh` runs `apm install --frozen` before `apm audit --ci` in each package, so the audit sees APM's own lockfile, and relativises again before its stability diff. A consumer's own lockfile records no sibling path and audits cleanly. Run `apm install --frozen` before auditing `packages/default-stack` by hand.
 
 ### Plugin-format archives do not translate instruction frontmatter
 

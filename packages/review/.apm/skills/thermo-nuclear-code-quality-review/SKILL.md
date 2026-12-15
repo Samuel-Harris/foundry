@@ -1,7 +1,6 @@
 ---
 name: thermo-nuclear-code-quality-review
-description: Run an extremely strict maintainability review for abstraction quality, giant files, and spaghetti-condition growth. Use for a thermo-nuclear code quality review, thermonuclear review, deep code quality audit, or especially harsh maintainability review.
-disable-model-invocation: true
+description: Run an extremely strict maintainability review for abstraction quality, the project's own rules, tests that cannot fail, giant files, and spaghetti-condition growth. Use for a thermo-nuclear code quality review, thermonuclear review, deep code quality audit, or especially harsh maintainability review.
 ---
 
 # Thermo-Nuclear Code Quality Review
@@ -19,6 +18,15 @@ Start from this baseline:
 > Work to improve abstractions, modularity, reduce Spaghetti code, improve succinctness and legibility.
 > Be ambitious, if there is a clear path to improving the implementation that involves restructuring some of the codebase, go for it.
 > Be extremely thorough and rigorous. Measure twice, cut once.
+
+## Project Rules
+
+Before you review, read every instruction file that applies to a changed path, and check the diff against each rule in it:
+
+- `AGENTS.md` and `CLAUDE.md` at the repository root and in each directory above a changed file.
+- Deployed rules under `.claude/rules/`, `.cursor/rules/` and `.github/instructions/`. A rule applies when its `paths`, `globs` or `applyTo` pattern matches a changed path, or when it has no pattern.
+
+Report each violation with the rule's file and its words. Where a project rule and this rubric disagree, follow the project rule.
 
 ## Non-Negotiable Additional Standards
 
@@ -56,35 +64,29 @@ Apply the baseline prompt above, plus these explicit review rules:
 5. **Push hard on type and boundary cleanliness when they affect maintainability.**
    - Question unnecessary optionality, `unknown`, `any`, or cast-heavy code when a clearer type boundary could exist.
    - Prefer explicit typed models or shared contracts over loosely-shaped ad-hoc objects.
-   - If a branch relies on silent fallback to paper over an unclear invariant, ask whether the boundary should be made explicit instead.
+   - Flag any fallback, default or `None` branch for a state the code's own types or callers cannot produce. Ask for it to be deleted, or for the invariant to be made explicit at the boundary.
 
 6. **Keep logic in the canonical layer and reuse existing helpers.**
    - Call out feature logic leaking into shared paths or implementation details leaking through APIs.
-   - Prefer existing canonical utilities/helpers over bespoke one-offs.
-   - Push code toward the right package, service, or module instead of normalizing architectural drift.
+   - For every helper, constant, type or route the diff adds, search the repository (`rg` for its key call or name) for one that already does the job. When you flag a duplicate, cite the existing one by path.
+   - For every new function or module, name the module or layer that owns its concept (for example, data-access modules own queries, domain services own policy, schemas own shape only). Flag code that lands anywhere else, including grab-bag `utils` folders.
 
 7. **Treat unnecessary sequential orchestration and non-atomic updates as design smells when the cleaner structure is obvious.**
    - If independent work is serialized for no good reason, ask whether the flow should run in parallel instead.
    - If related updates can leave state half-applied, push for a more atomic structure.
    - Do not over-index on micro-optimizations, but do flag avoidable orchestration complexity that makes the implementation more brittle.
 
-## Primary Review Questions
+8. **Leave nothing stale behind.**
+   - After a move, rename or migration, flag wrappers, parameters, constants and helpers that nothing calls any more.
+   - Flag comments and docstrings that describe the old behaviour.
 
-For every meaningful change, ask:
+9. **Names must say what the code does.**
+   - Flag a name that misdescribes its value, collides with another concept, or names shared infrastructure after one feature.
 
-- Is there a "code judo" move that would make this dramatically simpler?
-- Can this change be reframed so fewer concepts, branches, or helper layers are needed?
-- Does this improve or worsen the local architecture?
-- Did the diff add branching complexity where a better abstraction should exist?
-- Did a previously cohesive module become more coupled, more stateful, or harder to scan?
-- Is this logic living in the right file and layer?
-- Did this change enlarge a file or component past a healthy size boundary?
-- Are there repeated conditionals that signal a missing model or missing helper?
-- Is the implementation direct and legible, or does it rely on special cases and incidental control flow?
-- Is this abstraction actually earning its keep, or is it just a wrapper?
-- Did the diff introduce casts, optionality, or ad-hoc object shapes that obscure the real invariant?
-- Is this logic living in the canonical layer, or did the diff leak details across a boundary?
-- Is this orchestration more sequential or less atomic than it needs to be?
+10. **Every new test must be able to fail because behaviour broke.**
+    - For each test the diff adds, name a behaviour change that would make it fail while the code still builds. Flag the test when you cannot, for example a file-exists or config-string check, a mock that asserts which collaborators were called, a grep of the source, or a constructor that sets fields.
+    - Flag a test that repeats a case a lower-layer test already covers, a test that passes whenever the library or framework works, and a test pinned to data that is meant to change.
+    - Ask for each flagged test to be deleted, or rewritten to assert an output or side effect a caller can observe.
 
 ## What to Flag Aggressively
 
@@ -139,29 +141,19 @@ Do not be rude, but do not soften major maintainability issues into mild suggest
 If the code is making the codebase messier, say so clearly.
 If the implementation missed an opportunity for a dramatic simplification, say that clearly too.
 
-Good phrases:
-
-- `this pushes the file past 1k lines. can we decompose this first?`
-- `this adds another special-case branch into an already busy flow. can we move this behind its own abstraction?`
-- `this works, but it makes the surrounding code more spaghetti. let's keep the behavior and restructure the implementation.`
-- `this feels like feature logic leaking into a shared path. can we isolate it?`
-- `this abstraction seems unnecessary. can we just keep the direct flow?`
-- `why does this need a cast / optional here? can we make the boundary more explicit instead?`
-- `this looks like a bespoke helper for something we already have elsewhere. can we reuse the canonical one?`
-- `i think there's a code-judo move here that makes this much simpler. can we reframe this so these branches disappear?`
-- `this refactor moves complexity around, but doesn't really delete it. is there a way to make the model itself simpler?`
-
 ## Output Expectations
 
 Prioritize findings in this order:
 
 1. Structural code-quality regressions
-2. Missed opportunities for dramatic simplification / code-judo restructuring
-3. Spaghetti / branching complexity increases
-4. Boundary / abstraction / type-contract problems that make the code harder to reason about
-5. File-size and decomposition concerns
-6. Modularity and abstraction issues
-7. Legibility and maintainability concerns
+2. Project-rule violations
+3. Missed opportunities for dramatic simplification / code-judo restructuring
+4. Spaghetti / branching complexity increases
+5. Boundary / abstraction / type-contract problems that make the code harder to reason about
+6. Tests that cannot fail because behaviour broke
+7. File-size and decomposition concerns
+8. Modularity and abstraction issues
+9. Legibility and maintainability concerns
 
 Do not flood the review with low-value nits if there are larger structural issues.
 Prefer a smaller number of high-conviction comments over a long list of cosmetic notes.
@@ -172,6 +164,8 @@ Do not approve merely because behavior seems correct.
 The bar for approval is:
 
 - no clear structural regression
+- no violation of an applicable project rule
+- no new test that cannot fail because behaviour broke
 - no obvious missed opportunity to make the implementation dramatically simpler when such a path is visible
 - no unjustified file-size explosion
 - no obvious spaghetti-growth from special-case branching

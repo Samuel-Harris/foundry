@@ -1,7 +1,7 @@
 # Working in this repository
 
-Operational notes for agents editing Foundry. This repository publishes nineteen
-[APM](https://microsoft.github.io/apm/) packages — eighteen content packages plus
+Operational notes for agents editing Foundry. This repository publishes twenty-one
+[APM](https://microsoft.github.io/apm/) packages — twenty content packages plus
 a meta-package. Almost everything surprising about it comes from the pinned CLI,
 so this file records **empirically verified APM 0.32.0 behaviour**, not a
 restatement of the design. For what each package contains, see `README.md`; for
@@ -132,17 +132,16 @@ dependencies:
   Local dependencies are for development only. Replace them with remote references (e.g., 'owner/repo') before packing.
   ```
 
-  The eight packages that declare one — `default-stack`, `deep-interview`,
-  `execution`, `planning`, `pr`, `repo-init`, `repo-maintenance` and
-  `skill-creation` — are
+  The six packages that declare one — `default-stack`, `execution`,
+  `planning`, `repo-init`, `s-stack` and `skill-creation` — are
   therefore **pack-blocked** from their committed manifests. The local Tier 1
   suite asserts that guardrail instead of skipping those packages silently.
 - **Keep the `path:` form permanently.** A remote install rewrites each
   `path: ../<name>` to `packages/<name>` in the same repository at the same
   commit, so `apm install Samuel-Harris/foundry/packages/<name>#<ref>` gives a
   consumer mutually consistent siblings from one tag or branch. Verified with
-  `swarm#main`, before that package was removed: `architect` and `explore`
-  resolved at the same commit, and the consumer lockfile records no local path. The remote form
+  `swarm#main`, before that package and `explore` were removed: `architect`
+  and `explore` resolved at the same commit, and the consumer lockfile records no local path. The remote form
   `{git: Samuel-Harris/foundry, path: packages/<name>, ref: "^0.1.0"}` would pin
   siblings to a tag, so a change spanning packages could not be tested on a
   branch. If bundles are needed,
@@ -153,14 +152,18 @@ dependencies:
   `Samuel-Harris/foundry/packages/<name>#<branch>` in an empty directory.
 - **A transitive sibling dependency is written with an absolute path.** Direct
   dependencies get a portable `local_path: ../<name>`, but a local dependency
-  reached through another local package (for example `explore` via `pr`) also
+  reached through another local package (for example `deep-interview` via `s-stack` in `default-stack`) also
   gets `anchored_local_path`, and its deployment owners are recorded as
   `local:<path>`. APM only relativises paths inside the project root
   (`packages/<name>`), and siblings are outside it, so every install writes
   `/absolute/path/to/packages/<name>`. The committed form is relative
   (`../<name>`): run `python3 scripts/relativise_lockfiles.py
-  packages/<name>/apm.lock.yaml` after any `apm install`. The pre-commit hook
-  and Tier 1 run it before diffing. Both fields must stay relative together;
+  packages/<name>/apm.lock.yaml` straight after any `apm install`. It also
+  rewrites the content hashes of files whose links name the sibling's hashed
+  `apm_modules/_local/<hash>/` directory, so it reads the deployed files and
+  exits `1` when one is missing or edited; reinstall, then rerun it. The
+  pre-commit hook and Tier 1 run it before diffing. `anchored_local_path` and
+  the `local:` owners must stay relative together;
   `apm audit --ci` rejects a relative owner whose `anchored_local_path` is
   absolute.
 - **Only the direct-dependency form dedupes.** When a package is reachable both
@@ -182,7 +185,7 @@ working on Foundry with Foundry; consumers keep installing individual packages.
   [Validate, audit and pack](#validate-audit-and-pack)). Listing every package
   directly reproduced exactly that failure for `deep-interview`.
 - `default-stack` is not listed. It ships no primitives of its own, and its
-  eight dependencies would duplicate siblings the root already reaches.
+  ten dependencies would duplicate siblings the root already reaches.
 - `tests/structural/check_root_manifest.py` enforces both rules: every package
   that ships anything under `.apm/` must be reachable, and no listed package may
   be reachable through another. It runs in the pre-commit hook and Tier 1. Add
@@ -285,15 +288,20 @@ Generated, committed, and never hand-edited. Regenerate with `apm install`.
 - `apm audit --ci` is the real gate for a lockfile and its deployed tree. It runs
   nine or ten baseline checks plus drift detection and replays the install into a
   scratch tree; it also skips gitignored deploy paths automatically, which is what
-  makes it usable here.
+  makes it usable here. In `packages/default-stack`, run `apm install --frozen`
+  first: its committed, relativised lockfile reports drift in p-stack's files,
+  which `docs/DEPENDENCY-CONTRACTS.md` explains. Do not edit the lockfile to fix
+  it.
 - **`apm audit --ci` cannot replay a lockfile that records a local package
   twice.** If a local package is reachable directly *and* transitively *and* it
   parents another local package, the drift replay fails with `ambiguous
   resolved_by parent ...: 2 local dependencies share that repo_url`. Re-running
-  `apm install` rewrites the same duplicate. `default-stack` is the only
-  package here affected; its eight-dependency manifest is kept deliberately and
-  the failure is asserted rather than being worked around by trimming the
-  manifest. Consumer installs of the same manifest audit cleanly. The repro is in
+  `apm install` rewrites the same duplicate. No package here triggers it:
+  `default-stack` reaches `coding-style`, `p-stack`, `pr`, `repo-maintenance`
+  and `review` twice, and `s-stack` reaches `deep-interview` and `review`
+  twice, but none of the six has a dependency of its own. Giving any of them a
+  sibling dependency would break the audit of the package that reaches it
+  twice. The repro is in
   `docs/DEPENDENCY-CONTRACTS.md`.
 - `apm pack --archive -o ./dist` emits a **Claude plugin bundle** (default
   format) as a `.zip`; installing it round-trips the file inventory but not
@@ -330,20 +338,20 @@ change merged without a bump never reaches them.
   every commit. Pass `minor` or `major` for a larger bump. Under `0.x`, `^0.1.0`
   accepts only `0.1.x`, so a minor bump is a breaking release for consumers.
 - `python3 scripts/versioning.py check origin/main` is the CI gate. It fails
-  when a changed package's version is not greater than the base's. On a push to
-  `main` it checks against the previous tip, which catches two PRs that merged
-  the same bump.
-- After every check passes on `main`, the `tag` job creates a lightweight
+  when a changed package's version is not greater than the base's. Because the
+  `main` ruleset requires an up-to-date branch, a PR whose base moved must
+  rebase and rerun it, which catches two PRs that bump to the same version.
+- On every push to `main`, the `tag` job creates a lightweight
   `<name>--v<version>` tag for each version that has none, and pushes it. Never
   create, move or delete these tags by hand. The tags are lightweight because
   APM 0.32.0's resolver ignores peeled `^{}` refs and records the SHA of the
   tag ref itself, which for an annotated tag is the tag object, not the commit.
 
-## Updating pstack from upstream
+## Updating p-stack from upstream
 
-`packages/pstack` is an adapted port of
+`packages/p-stack` is an adapted port of
 [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack), and
-`packages/pstack/upstream.json` pins the upstream commit it is based on. Run
+`packages/p-stack/upstream.json` pins the upstream commit it is based on. Run
 `uv run scripts/pstack_upstream.py status`, then `sync`, which three-way merges
 each upstream change since the pin into the mapped local file and moves the pin.
 Resolve the conflict markers it leaves, re-applying the British English and
@@ -353,24 +361,38 @@ script; `status` reports drift when a file falls outside them, and exits `1`.
 
 ## CI
 
-`.github/workflows/ci.yml` runs `pre-commit` plus a job for each of pstack's
-script test suites, which `packages/pstack/README.md` describes. `pre-commit`
+`.github/workflows/ci.yml` runs `pre-commit` plus a job for each of p-stack's
+script test suites, which `packages/p-stack/README.md` describes, and a
+`data-visualisation-tools-tests` job that runs the data-visualisation tools'
+unit tests with `uv run --frozen`, a `foundry-maintenance-tests` job for
+`packages/foundry-maintenance/tests`, an `s-stack-launcher-tests` job that
+installs tmux and runs `packages/s-stack/tests`, and a `claude-code-usage-tests`
+job for `packages/claude-code-usage/tests`. `pre-commit`
 checks out the full history, installs the CLI with `microsoft/apm-action@v1` and
 `setup-only: true`, then runs `.githooks/pre-commit`. `setup-only` matters: the action must not
 install packages itself, or it would rewrite lockfiles before the hook could
 see them. The action's `apm-version` input defaults to `0.14.0`, so always pass
 `apm-version: "0.32.0"`.
 
-On a pull request the hook's range is `origin/<base>...HEAD`. On a push it is
-the push's previous tip to `HEAD`. A manual run, or a push that creates a
-branch, sets `FOUNDRY_CHECK_ALL=1` and checks every package. The Tier 1 suite
-is local: `bash tests/structural/run-tier1.sh`.
+CI runs on pull requests and manual dispatch, not on pushes to `main`. On a
+pull request the hook's range is `origin/<base>...HEAD`. A manual run sets
+`FOUNDRY_CHECK_ALL=1` and checks every package. The Tier 1 suite is local:
+`bash tests/structural/run-tier1.sh`.
 
 `versions` runs the `tests/versioning` and `tests/pstack_upstream` unit tests
-and `scripts/versioning.py check` over the same range. On a push to `main`, `tag`
-runs after every other job passes and pushes the new `<name>--v<version>` tags
-with the job's `contents: write` token. Tags pushed with `GITHUB_TOKEN` start no
-further workflow runs.
+and `scripts/versioning.py check` over the same range.
+
+`ci-passed` (check name `CI passed`) is the only required status check in the
+`main` ruleset, which also requires the branch to be up to date before merging.
+Because main only squash-merges, the commit that lands is the merge result CI
+tested, so main needs no second run. Add every new job to `ci-passed`'s
+`needs`, or a failure in it will not block merging. `ci-passed` runs with
+`if: always()` because a job whose dependency failed is skipped, and GitHub
+counts a skipped required check as passing.
+
+`.github/workflows/tag.yml` runs `tag` on each push to `main`. It pushes the new
+`<name>--v<version>` tags with the job's `contents: write` token. Tags pushed
+with `GITHUB_TOKEN` start no further workflow runs.
 
 ## Generated-file policy
 
@@ -380,7 +402,7 @@ further workflow runs.
   `.gitignore` already ignores `apm_modules/`. `apm install` appends
   `# APM dependencies` and `apm_modules/` to the `.gitignore` in its working
   directory whenever that exact line is absent there, so a package without one
-  grows an untracked file on the next install and dirties the tree. Nineteen
+  grows an untracked file on the next install and dirties the tree. Twenty-one
   byte-identical 33-byte files are the expected end state.
 - Never commit deploy output. `.gitignore` excludes `apm_modules/`, `dist/`,
   `build/`, `.claude/`, `.agents/`, `.cursor/rules/`, `.cursor/agents/`,

@@ -1,9 +1,15 @@
 ---
-description: Gate backward-compatibility and dual code paths. Default to one canonical contract, and ask the user before adding parallel APIs, legacy modes, or compatibility parameters. Use when adding a second way to do something, preserving old CLI, JSON or schema shapes, or adding just-in-case adapters.
+description: "Persisted data, queued payloads, stored tool calls and wire contracts must stay readable across a deploy in both directions; everything else gets one canonical contract and no compatibility shims. Use when changing a stored shape, schema, enum, API response or payload, or when tempted to keep an old name, alias, re-export or second endpoint."
 applyTo: "**/*"
 ---
 
 # Compatibility surfaces
+
+## Data that outlives the process is an obligation
+
+Persisted rows and JSON, pickled task payloads, queue messages, saved tool calls, and requests from a client bundle still open during a deploy are read by code you cannot update in the same change. Before changing or removing such a shape, field, discriminator value or pickled symbol, check that the previous release can still read the new shape and the new release can still read the old one. That compatibility is required; do not ask. In-process callers, data that is always re-parsed, and constructors for data never persisted are not obligations: change them and update the callers.
+
+Release order follows from this. Write a new enum value or column only in a release after the migration that adds it has shipped. Drop a table, column, field or endpoint only in a release after the last reader has stopped using it. Give a newly required field on stored data a default or a backfill.
 
 ## When this rule applies (engage deliberately)
 
@@ -22,17 +28,13 @@ Prefer **one canonical implementation** and **one contract**. Do **not** add a c
 
 You do **not** need to ask the user before **choosing not to add** compatibility. Omitting a compat path is the default.
 
-## Data that outlives the process is an obligation
-
-Persisted rows and JSON, pickled task payloads, queue messages, saved tool calls, and requests from a client bundle still open during a deploy are read by code you cannot update in the same change. Before changing or removing such a shape, field, discriminator value or pickled symbol, check that the previous release can still read the new shape and the new release can still read the old one. That compatibility is required; do not ask. In-process callers, data that is always re-parsed, and constructors for data never persisted are not obligations: change them and update the callers.
+Before handing off, search your diff for aliases, re-exports, old-name fallbacks, schema version bumps, second endpoints and schemas duplicated in another format. Delete each one that no persisted data or deployed client needs.
 
 ## Before adding a compatibility surface
 
 1. **Verify necessity** — not convenience, imagined callers, or fear of churn. Compat is for obligations you cannot move in the same change.
 
 2. If there is **any** doubt, **ask the user** whether they want that surface **before** implementing it. Be specific: what stays supported, who depends on it, and for how long.
-
-3. If the user has **not** asked for compatibility and you are not certain it is mandatory, **do not add it**. Prefer updating callers, docs, and on-disk contracts to the canonical path.
 
 ## Why this matters
 

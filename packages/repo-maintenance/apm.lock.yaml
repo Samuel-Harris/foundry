@@ -10,7 +10,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:0186cf9cb4de69a9439a1447c9e6f05f4db712e64eb703c0f4e847724598e121
+  content_hash: sha256:9fe654c2d62758f87f9c73a57cfc77fc465ef426d56a28b555be83cccff8d1d7
 - kind: project-relative
   target: claude
   value: .claude/skills/agents-md
@@ -28,25 +28,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:a3345abc63961bb4e98a3efbf5d1af7ace707b9af86ce30ca4a05806e29e3807
-- kind: project-relative
-  target: claude
-  value: .claude/skills/generate-agent-docs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/generate-agent-docs/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:c67a2e97da2c47b45e02c8a3a5c22ad2647034594c46459e16f92ff406f5fddb
+  content_hash: sha256:65191e56101c3d8a6dedf892b5dd21c2054680722dc1751d8226eaff4f982813
 - kind: project-relative
   target: claude
   value: .claude/skills/optimise-agent-config
@@ -73,7 +55,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:36e95c7ff5379e536f2853543e16db9dd8e7914dfcc6c5ed37de1d0078afba3e
+  content_hash: sha256:437580f713454fb2a8409ed1ed93e1c1f4e2eab20c2fe1ea12abd1112dfec154
 - kind: project-relative
   target: claude
   value: .claude/skills/optimise-agent-config/references/audit-process.md
@@ -109,7 +91,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:6c090c283307ed4a059bef6496bac757d4789cd75c8266d4dd3c1d9e13d8cfc4
+  content_hash: sha256:6a90087b8ab4174c9f6c821127a2c4ee5b82af24b362fa1ca433a3fd6788895b
 - kind: project-relative
   target: cursor
   value: .cursor/rules/keep-agent-mds-up-to-date.mdc
@@ -118,7 +100,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:954e609b2dec62936d39477e5d2c922266b1de50c49e5eb8aec89b9cb6085f42
+  content_hash: sha256:0a30615e1644484bf65162e4fe00f28ab1d687de94abc2308f6c18a3526f86f1
 - kind: project-relative
   target: legacy
   value: .agents/skills/agents-md
@@ -136,7 +118,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:a3345abc63961bb4e98a3efbf5d1af7ace707b9af86ce30ca4a05806e29e3807
+  content_hash: sha256:65191e56101c3d8a6dedf892b5dd21c2054680722dc1751d8226eaff4f982813
 - kind: project-relative
   target: legacy
   value: .agents/skills/generate-agent-docs
@@ -181,7 +163,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:36e95c7ff5379e536f2853543e16db9dd8e7914dfcc6c5ed37de1d0078afba3e
+  content_hash: sha256:437580f713454fb2a8409ed1ed93e1c1f4e2eab20c2fe1ea12abd1112dfec154
 - kind: project-relative
   target: legacy
   value: .agents/skills/optimise-agent-config/references/audit-process.md
@@ -223,8 +205,6 @@ local_deployed_files:
 - .claude/rules/keep-agent-mds-up-to-date.md
 - .claude/skills/agents-md
 - .claude/skills/agents-md/SKILL.md
-- .claude/skills/generate-agent-docs
-- .claude/skills/generate-agent-docs/SKILL.md
 - .claude/skills/optimise-agent-config
 - .claude/skills/optimise-agent-config/SKILL.md
 - .claude/skills/optimise-agent-config/references/audit-commands.md
@@ -234,20 +214,19 @@ local_deployed_files:
 - .cursor/rules/keep-agent-mds-up-to-date.mdc
 - .github/instructions/keep-agent-mds-up-to-date.instructions.md
 local_deployed_file_hashes:
-  .agents/skills/agents-md/SKILL.md: sha256:a3345abc63961bb4e98a3efbf5d1af7ace707b9af86ce30ca4a05806e29e3807
+  .agents/skills/agents-md/SKILL.md: sha256:65191e56101c3d8a6dedf892b5dd21c2054680722dc1751d8226eaff4f982813
   .agents/skills/generate-agent-docs/SKILL.md: sha256:c67a2e97da2c47b45e02c8a3a5c22ad2647034594c46459e16f92ff406f5fddb
   .agents/skills/optimise-agent-config/SKILL.md: sha256:7b03e8f2f22e05b9840242c617bb5580e1947ba5078e07e80af88a4e202b6651
-  .agents/skills/optimise-agent-config/references/audit-commands.md: sha256:36e95c7ff5379e536f2853543e16db9dd8e7914dfcc6c5ed37de1d0078afba3e
+  .agents/skills/optimise-agent-config/references/audit-commands.md: sha256:437580f713454fb2a8409ed1ed93e1c1f4e2eab20c2fe1ea12abd1112dfec154
   .agents/skills/optimise-agent-config/references/audit-process.md: sha256:18a7432580213e5c63d785f658fb2e1de687fffbf3315a4fffd4de2fca9c0ebb
   .agents/skills/optimise-agent-config/references/migration-examples.md: sha256:e6e3d3e2f4d774191c191e8850f622605d731c6b1476e75150243f4a9efc59bd
   .agents/skills/optimise-agent-config/scripts/validate-artefacts.sh: sha256:0eef0d85caf2f09391ff7a30b562eefdffe12d12f6eb6e9b9689d23c3292dc64
-  .claude/rules/keep-agent-mds-up-to-date.md: sha256:0186cf9cb4de69a9439a1447c9e6f05f4db712e64eb703c0f4e847724598e121
-  .claude/skills/agents-md/SKILL.md: sha256:a3345abc63961bb4e98a3efbf5d1af7ace707b9af86ce30ca4a05806e29e3807
-  .claude/skills/generate-agent-docs/SKILL.md: sha256:c67a2e97da2c47b45e02c8a3a5c22ad2647034594c46459e16f92ff406f5fddb
+  .claude/rules/keep-agent-mds-up-to-date.md: sha256:9fe654c2d62758f87f9c73a57cfc77fc465ef426d56a28b555be83cccff8d1d7
+  .claude/skills/agents-md/SKILL.md: sha256:65191e56101c3d8a6dedf892b5dd21c2054680722dc1751d8226eaff4f982813
   .claude/skills/optimise-agent-config/SKILL.md: sha256:7b03e8f2f22e05b9840242c617bb5580e1947ba5078e07e80af88a4e202b6651
-  .claude/skills/optimise-agent-config/references/audit-commands.md: sha256:36e95c7ff5379e536f2853543e16db9dd8e7914dfcc6c5ed37de1d0078afba3e
+  .claude/skills/optimise-agent-config/references/audit-commands.md: sha256:437580f713454fb2a8409ed1ed93e1c1f4e2eab20c2fe1ea12abd1112dfec154
   .claude/skills/optimise-agent-config/references/audit-process.md: sha256:18a7432580213e5c63d785f658fb2e1de687fffbf3315a4fffd4de2fca9c0ebb
   .claude/skills/optimise-agent-config/references/migration-examples.md: sha256:e6e3d3e2f4d774191c191e8850f622605d731c6b1476e75150243f4a9efc59bd
   .claude/skills/optimise-agent-config/scripts/validate-artefacts.sh: sha256:0eef0d85caf2f09391ff7a30b562eefdffe12d12f6eb6e9b9689d23c3292dc64
-  .cursor/rules/keep-agent-mds-up-to-date.mdc: sha256:954e609b2dec62936d39477e5d2c922266b1de50c49e5eb8aec89b9cb6085f42
-  .github/instructions/keep-agent-mds-up-to-date.instructions.md: sha256:6c090c283307ed4a059bef6496bac757d4789cd75c8266d4dd3c1d9e13d8cfc4
+  .cursor/rules/keep-agent-mds-up-to-date.mdc: sha256:0a30615e1644484bf65162e4fe00f28ab1d687de94abc2308f6c18a3526f86f1
+  .github/instructions/keep-agent-mds-up-to-date.instructions.md: sha256:6a90087b8ab4174c9f6c821127a2c4ee5b82af24b362fa1ca433a3fd6788895b

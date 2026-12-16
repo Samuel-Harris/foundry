@@ -1,6 +1,6 @@
 name: review
-version: "0.1.4"
-description: "Branch-level correctness, security and maintainability audits, plus a pull-request context canvas."
+version: "0.1.5"
+description: "Branch-level correctness, security and maintainability audits, plus a pull-request context page."
 author: sam
 license: MIT
 repository: https://github.com/Samuel-Harris/foundry

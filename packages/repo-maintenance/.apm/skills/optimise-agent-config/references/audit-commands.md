@@ -15,7 +15,7 @@ Where a command is host-specific, the pattern is repeated per host. The portable
 | Repository entry document                       | `AGENTS.md`                       | `CLAUDE.md` (bridged to `AGENTS.md`)       | `AGENTS.md` and `.github/copilot-instructions.md`   |
 | Instructions                                    | `.cursor/rules/*.mdc`             | `.claude/rules/*.md`                       | `.github/instructions/*.instructions.md`            |
 | Agents (subagents)                              | `.cursor/agents/*.md`             | `.claude/agents/*.md`                      | `.github/agents/*.md`                               |
-| Skills                                          | `.cursor/skills/*/SKILL.md`       | `.claude/skills/*/SKILL.md`                | `.agents/skills/*/SKILL.md` (shared deployment)     |
+| Skills                                          | `.agents/skills/*/SKILL.md` (shared deployment) | `.claude/skills/*/SKILL.md`                | `.agents/skills/*/SKILL.md` (shared deployment)     |
 | Commands (legacy)                               | `.cursor/commands/*.md`           | `.claude/commands/*.md`                    | `.github/prompts/*.prompt.md`                       |
 | Hooks                                           | `.cursor/hooks.json`              | `.claude/settings.json`                    | not supported                                       |
 | MCP configuration                               | `.cursor/mcp.json`                | `.mcp.json` and `.claude/settings.json`    | `.vscode/mcp.json`                                  |
@@ -92,9 +92,6 @@ wc -l AGENTS.md CLAUDE.md 2>/dev/null
 
 # Check the Copilot fallback instruction file
 wc -l .github/copilot-instructions.md 2>/dev/null
-
-# Check timestamps
-grep "Updated:" */AGENTS.md 2>/dev/null
 ```
 
 ## 4. Context Weight

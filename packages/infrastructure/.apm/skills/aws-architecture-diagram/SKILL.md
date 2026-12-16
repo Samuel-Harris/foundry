@@ -10,20 +10,19 @@ Generate AWS architecture diagrams as **Mermaid** `flowchart TB` diagrams. Do no
 
 ## Purpose
 
-Show account boundary, VPCs, and data flow the way an AWS reference diagram would: title, numbered steps, a legend when the flow branches, nested containment (AWS Cloud → VPC → subnet/cluster), orthogonal left-to-right or top-to-bottom flow.
+Show account boundary, VPCs, and data flow the way an AWS reference diagram would: title, numbered steps, a legend when the flow branches, nested containment (AWS Cloud → VPC → subnet/cluster), top-to-bottom flow.
 
 ## Placement overlay
 
 - Output location: write to `.foundry/architecture-diagrams/<descriptive-name>.md`, creating the directory with `mkdir -p` when it does not exist. Do not commit the diagram unless the user asks.
 - **Same-account placement.** App servers, APIs, batch producers, and any other compute that runs in the AWS account stay **inside** the `AWS Cloud` subgraph. Put them in the product VPC as service nodes (ECS/Fargate/EC2), not as Users nodes outside the cloud. Isolated VPCs are **sibling** subgraphs in the same `AWS Cloud`. Cross-VPC traffic that is actually SQS/S3 must be drawn through those regional services, not as peering unless the infra has a peering resource.
 - Users / on-premises / third-party SaaS are the only nodes that sit **outside** `AWS Cloud`.
-- If the user already named a concrete system, skip the extra "confirm the architecture" prompt and generate.
 
 ## Instructions
 
 ### Step 1: Determine mode
 
-**Mode A — Codebase analysis:** If the user asks to analyse or scan the code, or points at a repo:
+**Mode A — Codebase analysis:** If the user asks to analyse or scan the code, points at a repo, or names a system in it:
 
 1. Scan CloudFormation, CDK, or Terraform (`resource "aws_*"`).
 2. Extract services, relationships, VPC structure, and data flow.
@@ -39,7 +38,6 @@ Show account boundary, VPCs, and data flow the way an AWS reference diagram woul
 ### Step 2: Styling
 
 - **Legend**: on by default for 7+ services or branching paths. Off only if the user says "no legend", "without legend", "skip steps", or "no sidebar".
-- Render the mermaid in the chat reply as well as the file.
 
 ### Step 3: Write Mermaid
 
@@ -108,19 +106,14 @@ Apply `vpc` / `subnetPriv` / `subnetPub` / `ext` to the matching subgraphs and t
 
 ### Step 4: Write the file
 
-1. Write `.foundry/architecture-diagrams/<descriptive-name>.md` with the title, subtitle, mermaid fence, and (if the legend is on) the same numbered steps as markdown below the fence so they remain readable if mermaid fails to render.
+1. Write `.foundry/architecture-diagrams/<descriptive-name>.md` (a new kebab-case file, unless the user asked to update an existing diagram) with the title, subtitle, mermaid fence, and (if the legend is on) the same numbered steps as markdown below the fence so they remain readable if mermaid fails to render.
 2. Tell the user: file path, services shown, and alt text under 100 characters. Include the mermaid fence in the reply.
-
-## Defaults
-
-- Mode: brainstorm if there is no codebase context; analyse if they pointed at a repo or named a system in it
-- File: markdown + mermaid fence, kebab-case name, new file unless the user asked to update an existing diagram
 
 ## Stop conditions
 
-- Stop after writing a valid mermaid markdown file (and showing it in chat)
+- Stop after Step 4
 - Stop and ask if the user wants a diagram of something that is not AWS and has no sensible node mapping
-- Do not install host plugins, do not run `terraform apply` or edit infrastructure, and do not commit the diagram unless asked
+- Do not run `terraform apply` or edit infrastructure
 
 ## Verification
 

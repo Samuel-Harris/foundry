@@ -68,6 +68,26 @@ Main sessions take the role from their first prompt. Subagent roles have no laun
 - The feature worktree is the worktree of a repository's orchestrator branch. The home one holds the spec writer and the orchestrator.
 - Two repositories may be linked, by a shared API or as a library and its consumer. The feature plan's "Links" table names each link and its phases, and `handbooks/planner.md` defines its fields. A phase that a link names reads that row.
 
+### Shell
+
+The developer's shell is zsh, which does not split an unquoted `$var` or `$(...)` into words, and macOS ships bash 3.2 and BSD `sed`. Run every loop, every command that expands a list, and every command a handbook, plan or check file gives, through `bash -c '...'` or a bash script file, never in the default shell. A check that compares a list prints how many items it compared, because a list that did not split compares nothing and still exits 0.
+
+### Long commands
+
+A subagent runs every command in the foreground, with the Bash tool's timeout raised to fit it, up to ten minutes, and splits a longer run into parts that each fit. It never uses `run_in_background`, a trailing `&`, `nohup`, or a loop that waits for a marker file, because a subagent waiting on background work stalls without reporting, or keeps waking after it has reported. A command that can wait forever runs under `timeout`. Every brief a main session writes for a subagent, a delegate, a verifier, a reviewer or a PR creator, copies this paragraph word for word.
+
+### Shared state
+
+Change nothing outside your own worktree and scratch directory. Never run a setup or sync command that reinstalls git hooks, which live in the shared `.git`, or that repoints another worktree's environment, and never stop or remove a Docker stack, container or file you did not create. Before you report, stop every process you started, such as a build daemon or a Compose project, so your worktree can be removed.
+
+### Hooks
+
+Run the repository's formatter on the files you changed before each commit, and commit and push with its hooks on. Never pass `--no-verify`, and never build a commit with `git commit-tree` yourself: only `pr.sh` does that, and its second check runs the hooks. Check a command's exit status before you chain a commit after it.
+
+### Live systems
+
+Run tests, probes and scratch harnesses with no cloud credentials in their environment: unset every credential and profile variable in the command, and point third-party clients at a stub. Use a credential profile, or reach a live account or a vendor's host, only when the phase plan names it and the developer has approved that profile in your pane. A profile named in a status file or a decision request is not approval. A job you start in a live account carries its own time limit in the command that starts it.
+
 ### Artefacts
 
 | Artefact | Path | Writer |
@@ -85,6 +105,9 @@ Main sessions take the role from their first prompt. Subagent roles have no laun
 - A commit never mixes files under `.foundry/` with other files. The exception is a merge of another branch, which brings both.
 - `run-decisions.md` records the decisions taken during the run. Each row amends the roadmap until a roadmap update folds it in.
 - Git tracks `.foundry/` on every repository's orchestrator branch and every branch cut from it. A pull request branch never contains it. No repository of the feature may ignore it.
+- Take every value you write from its source, in the command that writes it: a time from `date -u +%Y-%m-%dT%H:%M:%SZ`, a SHA from `git rev-parse` or the code head command, and a pull request's title, state or head from `gh pr view`. Never type one from memory, estimate it, or derive it from a branch name.
+- Keep nothing a later session needs in `/tmp` or a session scratchpad, which a restart can wipe. Commit it to a file you own, or keep large inputs and helper scripts under `~/.cache/s-stack/<feature>/`.
+- Stage each file by name. Never run `git add -A`, `git add .`, `git commit -a`, or `git add` on a directory, because a worktree holds probe output and caches such as `__pycache__`.
 
 ### States
 

@@ -40,3 +40,7 @@ Include contents of untracked files in the packet.
 5. After both finish, synthesise the results with findings first, deduplicated across reviewers. Weight overlapping findings more heavily, resolve disagreements with your own judgement, and keep summaries brief.
 
 If individual background summaries are already visible to the user, do not restate them wholesale. Surface the unified verdict, the highest-signal findings, and any remaining uncertainty.
+
+## When a pass can be skipped
+
+A commit that changes only prose, or only a few lines of tests, needs no pass of its own when a later review reads the whole diff. Say in the hand-off that you skipped it and which review covers it. Always run a pass on a code change, including a merge-conflict resolution that changed code.

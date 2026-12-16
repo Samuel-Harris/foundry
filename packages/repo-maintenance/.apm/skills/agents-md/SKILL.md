@@ -55,6 +55,18 @@ This creates a navigable hierarchy:
 
 Omit any empty section. Do not list files, subdirectories, dependencies or code patterns the code already shows. Create an `AGENTS.md` only for a directory that has at least one rule or trap; a directory with none gets no file.
 
+## Before you write a line
+
+An AGENTS.md holds traps only. Most drafted lines fail these checks; delete them.
+
+Each line must pass all of these. Delete the line if it fails one.
+
+- **Verified.** You read the code, config or test that makes it true in this session. Run `ls` or `rg` on every path, symbol, config key, skill name and command it names, from the directory the reader starts in. A behaviour claim ("every X does Y", "nothing else writes Z", "the test checks W") holds only if you found the code that enforces it; otherwise say it is a convention, or leave it out.
+- **Not visible in the code.** It is a trap, contract, invariant, or cross-file consequence that reading the file would not show. Do not restate signatures, docstrings, a pipeline's stages, a directory's files, or a rule a hook or linter already enforces and explains.
+- **Concrete.** Name the thing: the replacement when you say what not to use, the field when you say what a value carries.
+- **Owned here.** It is not already stated in another `AGENTS.md`, rule or docstring; link to that owner instead. It sits under the heading it is about.
+- **Follows the repository's prose rules** for always-loaded files.
+
 ## Execution Workflow
 
 ### Step 1: Map Directory Structure
@@ -120,23 +132,3 @@ find . -name "AGENTS.md" -type f
 # Check parent references
 grep -r "<!-- Parent:" --include="AGENTS.md" .
 ```
-
-## Before you write a line
-
-Each line must pass all of these. Delete the line if it fails one.
-
-- **Verified.** You read the code, config or test that makes it true in this session. Run `ls` or `rg` on every path, symbol, config key, skill name and command it names, from the directory the reader starts in. A behaviour claim ("every X does Y", "nothing else writes Z", "the test checks W") holds only if you found the code that enforces it; otherwise say it is a convention, or leave it out.
-- **Not visible in the code.** It is a trap, contract, invariant, or cross-file consequence that reading the file would not show. Do not restate signatures, docstrings, a pipeline's stages, a directory's files, or a rule a hook or linter already enforces and explains.
-- **Concrete.** Name the thing: the replacement when you say what not to use, the field when you say what a value carries.
-- **Owned here.** It is not already stated in another `AGENTS.md`, rule or docstring; link to that owner instead. It sits under the heading it is about.
-- **Follows the repository's prose rules** for always-loaded files.
-
-## Triggering Update Mode
-
-When running on an existing codebase with AGENTS.md files:
-
-1. Detect existing files first
-2. Read and parse existing content
-3. Analyze current directory state
-4. Generate diff between existing and current
-5. Apply updates while preserving manual sections

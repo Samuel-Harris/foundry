@@ -7,6 +7,18 @@ applyTo: "**/*.py"
 
 These add to the Software Engineering Rules. Where a project's own convention differs, follow the project.
 
+## Before handing off
+
+List the Python lines your diff adds (`git diff -U0 origin/<base>... -- '*.py' | rg '^\+'`) and fix each of these:
+
+- A `def` with more than one parameter that does not start with `*` or `self, *`, or a new parameter whose default lets a caller skip a decision.
+- `raise ValueError`, `RuntimeError`, `TypeError`, `KeyError` or `Exception` in a domain path, a `raise` whose message interpolates a value, and a re-raise without `from err`.
+- `assert` outside tests.
+- `case _:` in a `match` over an enum or union, and `zip(` without `strict=True`.
+- An `async def` you added or changed that does synchronous I/O, or holds a database session or transaction open across an `await` of external work.
+- Prompt or tool-description text split across adjacent string literals, a `{PLACEHOLDER}` in a string the model reads that is never interpolated, and a stable tool description built by conditional concatenation.
+- An `import` below the top of the file.
+
 ## Signatures
 
 **Every function with more than one parameter starts with `*` (or `self, *`).** Before handing off, check each `def` you added or changed. A one-parameter function may end with `/`. Never write `/, *` in the middle of a list, and never insert a positional parameter into an existing signature.
@@ -25,7 +37,9 @@ A positional parameter inserted into an existing signature silently shifts every
 
 ## Types
 
-**Use the project's identifier and domain aliases.** Before typing an id, path, slug or digest as `str`, `int` or `UUID`, search the project for an existing `NewType` or alias (often in a shared types module) and use it in every new signature, field and return type. Only define a new `NewType` when none exists. Convert once, where the value is created; never wrap a value that already has the type (`RequestId(request_id)`, `str(path)`) or widen it back to the primitive.
+**Use the project's identifier and domain aliases.** Before typing an id, path, slug or digest as `str`, `int` or `UUID`, search the project for an existing `NewType` or alias (often in a shared types module) and use it in every new signature, field and return type. Only define a new `NewType` when none exists. Convert once, where the value is created; never wrap a value that already has the type (`RequestId(request_id)`, `str(path)`) or widen it back to the primitive. This holds in standalone scripts, CI tooling and tests too.
+
+**Make invalid values unrepresentable.** Model a date, range or count with a structured type (`date`, a `NamedTuple`, a constrained type) instead of a string or a bare `int` guarded by checks. Return a named result variant, not `None` or an error string, for a failure the caller handles.
 
 **No anonymous tuples for structured data.** A function returning more than one value, a multi-field dict or set key, and two lists paired by position all become a `NamedTuple` (or two distinct `NewType`s). Never read a tuple by index, and never explain tuple slots in a docstring.
 

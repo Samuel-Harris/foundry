@@ -16,8 +16,6 @@ ready or a genuine blocker requires the user.
 
 ## Guardrails
 
-- Read the repository's `AGENTS.md` files and obey the instructions that apply
-  to every file changed.
 - Preserve unrelated work in a dirty worktree. Never discard user changes,
   force-push, rewrite published history, merge the PR, approve reviews, dismiss
   reviews, or weaken branch protections unless the user explicitly requests it.
@@ -97,10 +95,8 @@ comments as change requests.
 
 ### 4. Diagnose CI
 
-Inspect the failed required job and its relevant log excerpt. Reproduce the
-failure locally when practical, then fix its root cause if it is attributable to
-the PR. Run the narrow failing check first, followed by the repository's broader
-required checks in proportion to the change.
+Inspect the failed required job and its relevant log excerpt. Fix the root cause
+if the failure is attributable to the PR.
 
 For a failure that appears unrelated:
 
@@ -119,9 +115,8 @@ worktree changes. Refresh the PR using its new head SHA, then continue the loop
 while checks are pending or new review activity is arriving.
 
 After each push, reread the PR description against the new diff and fix every
-line the push made false, such as a renamed function, a removed file or a
-changed scope. Edit only lines an agent wrote; when a line may be human-written,
-ask before rewriting it.
+line it made false. Edit only lines an agent wrote; ask before rewriting a line
+a person may have written.
 
 Use bounded polling or the available wait mechanism so the user receives an
 update at least once per minute.
@@ -134,8 +129,12 @@ current head SHA:
 - GitHub reports no merge conflict;
 - every required check has completed successfully or with an allowed neutral or
   skipped conclusion;
-- there are no unresolved actionable review threads or requested changes; and
-- no repository rule still blocks merging.
+- there are no unresolved actionable review threads or requested changes;
+- no repository rule still blocks merging; and
+- every factual sentence in the PR description is true of the current head
+  diff: nothing describes code that was later removed, reverted or moved to
+  another PR in the stack, and no behaviour change in the diff is missing from
+  it.
 
 Report the PR URL and head SHA, changes pushed, checks run, current required-check
 status, and review-thread status. Clearly distinguish checks run locally from

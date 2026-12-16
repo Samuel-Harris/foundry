@@ -252,6 +252,9 @@ scope_rows=(
   "python-rules|**/*.py"
   "plan-handoff-standard|**/*"
   "keep-agent-mds-up-to-date|**/*"
+  "agent-context|**/*.md"
+  "shell-commands|**/*"
+  "skill-text-checks|**/SKILL.md"
 )
 scope_failures=0
 for row in "${scope_rows[@]}"; do
@@ -271,7 +274,7 @@ for row in "${scope_rows[@]}"; do
   fi
 done
 if (( scope_failures == 0 )); then
-  echo "  [+] scoping keys translated for all five instructions on $TARGETS"
+  echo "  [+] scoping keys translated for all eight default-stack instructions on $TARGETS"
 fi
 
 echo

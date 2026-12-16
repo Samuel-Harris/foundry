@@ -99,7 +99,10 @@ which no owner or repository name contains.
   checks        "passing", "failing", "pending" or "none"
   base          string, the base branch
   depends_on    list of the pull request ids this one depends on, in any
-                repository, empty when there are none
+                repository, empty when there are none. A stack is a set of
+                draft or open pull requests joined by these links, so the
+                page groups Ready for your review by stack. merge_after
+                joins no stack.
   merge_after   list of the ids of pull requests in other repositories that
                 should merge into their default branch before this one, such
                 as an API's provider before its consumer, written from the
@@ -119,8 +122,9 @@ chosen by the orchestrator:
   ref      string, the short id the developer uses, such as "AFK-1",
            "alpha-r1" or "run-3", or null
   detail   string, the decision in full, or null. For a decision, the
-           question's options and the recommendation; for an afk-decision,
-           the choice and its reason. The page shows it as plain text.
+           question's options, one line each, then the recommendation on
+           its own line; for an afk-decision, the choice and its reason.
+           The page shows it as plain text and keeps its line breaks.
   prs      list of the ids of the pull requests the item concerns, such as
            those that carry an afk-decision, or an empty list
   door     "one-way", "two-way" or null
@@ -320,7 +324,7 @@ leave needs_update null.
   .step.done::before { background: var(--accent); opacity: 0.55; }
   .step.now::before { background: var(--accent); }
   .step.now { color: var(--fg); font-weight: 600; }
-  .map-heading { margin: 6px 0 0; font-size: 0.85rem; font-weight: 600; }
+  .map-heading, .group-heading { margin: 6px 0 0; font-size: 0.85rem; font-weight: 600; }
   .map { overflow-x: auto; max-width: 100%; min-width: 0; }
   .map svg { display: block; }
   .map text { font-family: var(--font-mono); font-size: 12px; fill: var(--fg); }
@@ -610,9 +614,24 @@ leave needs_update null.
   const unmergedIds = (prs) =>
     new Set(prs.filter((p) => p.state === "draft" || p.state === "open").map((p) => p.id));
 
-  // A dependency cycle falls back to rank order, so no draft drops off the list.
+  // A stack is a connected set of unmerged pull requests, so two ready pull requests joined only through one
+  // that is not ready still share one. Returns the stack's size for each pull request id.
+  function stackSizes(prs) {
+    const unmerged = unmergedIds(prs);
+    const parent = new Map([...unmerged].map((id) => [id, id]));
+    const root = (id) => (parent.get(id) === id ? id : root(parent.get(id)));
+    for (const p of prs) {
+      if (!unmerged.has(p.id)) continue;
+      for (const dep of prIds(p.depends_on)) if (unmerged.has(dep)) parent.set(root(dep), root(p.id));
+    }
+    const size = new Map();
+    for (const id of unmerged) size.set(root(id), (size.get(root(id)) || 0) + 1);
+    return new Map([...unmerged].map((id) => [id, {root: root(id), size: size.get(root(id))}]));
+  }
+
+  // A dependency cycle falls back to rank order, so no pull request drops off the list.
   function reviewOrder(prs) {
-    const remaining = prs.filter((p) => p.state === "draft").sort(byRankThenRepo);
+    const remaining = prs.filter((p) => (p.state === "draft" || p.state === "open") && p.needs_update === false && p.checks !== "failing").sort(byRankThenRepo);
     const inList = new Set(remaining.map((p) => p.id));
     const emitted = new Set();
     const ordered = [];
@@ -628,6 +647,24 @@ leave needs_update null.
       ordered.push(pr);
     }
     return ordered;
+  }
+
+  // Stacks come first, in the order of each stack's first pull request in reviewOrder, then the pull requests
+  // in no stack of two or more. With no stack at all the one group has no heading.
+  function reviewGroups(prs) {
+    const stacks = stackSizes(prs);
+    const stacked = new Map();
+    const alone = [];
+    for (const p of reviewOrder(prs)) {
+      const {root, size} = stacks.get(p.id);
+      if (size < 2) alone.push(p);
+      else if (stacked.has(root)) stacked.get(root).prs.push(p);
+      else stacked.set(root, {size, prs: [p]});
+    }
+    const groups = [...stacked.values()].map(({size, prs: members}) => ({
+      heading: "Stack of " + size + (members.length < size ? ", " + members.length + " ready" : ""), prs: members}));
+    if (alone.length) groups.push({heading: groups.length ? "Not stacked" : null, prs: alone});
+    return groups;
   }
 
   function staleness(body) {
@@ -781,29 +818,35 @@ leave needs_update null.
     section.append(el("ul", {class: "items"}, ...gates.map(gateItem)));
   }
 
+  function reviewItem(p, unmerged) {
+    const after = prIds(p.depends_on).filter((id) => unmerged.has(id));
+    const mergeAfter = prIds(p.merge_after).filter((id) => unmerged.has(id));
+    return el("li", {"data-pr": p.id},
+      el("div", {class: "row"},
+        el("span", {class: "num"}, link(p.id, p.url, "review-" + p.id)),
+        el("span", {class: "summary"}, str(p.title))),
+      el("div", {class: "row"},
+        el("span", {class: "mono sub"}, str(p.phase)),
+        checksChip(p.checks),
+        updateChip(p),
+        after.length ? el("span", {class: "sub num"}, "after " + after.join(", ")) : null,
+        mergeAfter.length ? el("span", {class: "sub num"}, "merge after " + mergeAfter.join(", ")) : null));
+  }
+
   function renderReview() {
-    const ordered = reviewOrder(state.prs);
+    const groups = reviewGroups(state.prs);
+    const total = groups.reduce((n, g) => n + g.prs.length, 0);
     const unmerged = unmergedIds(state.prs);
-    const section = sectionShell("s-review", "Ready for your review", isLoaded("prs") ? ordered.length : null);
+    const section = sectionShell("s-review", "Ready for your review", isLoaded("prs") ? total : null);
     if (!renderLoadState(section, "prs")) return;
-    if (!ordered.length) {
-      section.append(el("p", {class: "empty"}, "No draft pull requests yet."));
+    if (!total) {
+      section.append(el("p", {class: "empty"}, "No pull requests are ready for your review."));
       return;
     }
-    section.append(el("ul", {class: "items", id: "review-list"}, ...ordered.map((p) => {
-      const after = prIds(p.depends_on).filter((id) => unmerged.has(id));
-      const mergeAfter = prIds(p.merge_after).filter((id) => unmerged.has(id));
-      return el("li", {"data-pr": p.id},
-        el("div", {class: "row"},
-          el("span", {class: "num"}, link(p.id, p.url, "review-" + p.id)),
-          el("span", {class: "summary"}, str(p.title))),
-        el("div", {class: "row"},
-          el("span", {class: "mono sub"}, str(p.phase)),
-          checksChip(p.checks),
-          updateChip(p),
-          after.length ? el("span", {class: "sub num"}, "after " + after.join(", ")) : null,
-          mergeAfter.length ? el("span", {class: "sub num"}, "merge after " + mergeAfter.join(", ")) : null));
-    })));
+    for (const {heading, prs} of groups) {
+      if (heading) section.append(el("h3", {class: "group-heading"}, heading));
+      section.append(el("ul", {class: "items"}, ...prs.map((p) => reviewItem(p, unmerged))));
+    }
   }
 
   function renderPrs() {

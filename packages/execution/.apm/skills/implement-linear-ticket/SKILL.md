@@ -30,7 +30,6 @@ This skill requires the Linear MCP server. It is a runtime prerequisite and is n
 - Never commit likely secrets: `.env`, `.env.*`, credential files, private keys, tokens, passwords, or certificates.
 - Never amend commits, force push, or update an existing PR description unless the user explicitly asks.
 - Never mark the GitHub PR ready for review, enable auto-merge, or merge it unless the user explicitly asks. This workflow opens drafts by default.
-- Before calling any MCP tool, read that tool's descriptor/schema first.
 - If a bug or follow-up is discovered outside this ticket's scope, do not implement it on the current branch. Create a Linear ticket with all known detail: what failed, where (links, logs, file paths, PRs), suspected cause, and how to fix. Implement that ticket on a separate branch only after the user asks, or after they invoke this skill on the new issue. Do not mix it into the current PR, stack layer, or unstaged set unless the user explicitly says to include it.
 
 ## Workflow
@@ -105,7 +104,7 @@ This skill requires the Linear MCP server. It is a runtime prerequisite and is n
 
    If creating the PR would require renaming the branch, updating an existing PR, amending, or force-pushing, stop and ask instead.
 
-   Create a GitHub draft by default so the work is not reviewable while CI still runs:
+   Create a GitHub draft by default:
 
    ```bash
    gh pr create --draft --base "$BASE" --title "<issue-key>: <short title>" --body "$(cat <<'EOF'
@@ -122,7 +121,7 @@ This skill requires the Linear MCP server. It is a runtime prerequisite and is n
 
 8. **Babysit the PR until merge-ready**
 
-   Load and follow the `babysit` skill for the newly created PR, passing its number or URL. That skill owns the merge-conflict, comment, and CI loop. Do not declare completion while checks are pending or failing. If permissions, an external service, an incompatible conflict, or an out-of-scope failure prevents a merge-ready result, stop and report the exact blocker and failed check or unresolved thread.
+   Load and follow the `babysit` skill for the newly created PR, passing its number or URL. That skill owns the merge-conflict, comment, and CI loop. Before waiting on checks, list which checks ran on the draft with `gh pr checks`. If the repository skips its test jobs on draft PRs, do not wait for them and do not mark the PR ready to trigger them. Run the skipped suites locally, then finish with the PR reported as merge-ready apart from CI, naming each skipped check and the local command that stood in for it. Do not declare completion while checks are pending or failing. If permissions, an external service, an incompatible conflict, or an out-of-scope failure prevents a merge-ready result, stop and report the exact blocker and failed check or unresolved thread.
 
 ## Stop Conditions
 
@@ -151,4 +150,4 @@ Fail and stop when any stop condition above is hit.
 
 ## Final Response
 
-Keep the final response concise. Include the Linear issue key, branch name, final commit SHA, PR URL, whether the PR is still a GitHub draft, tests/checks run, whether quick-review feedback was fully addressed, and the final mergeability, review-thread, and CI/CD status. Name any remaining external blocker precisely.
+Keep the final response concise. Include the Linear issue key, branch name, final commit SHA, PR URL, whether the PR is still a GitHub draft, whether CI ran or was skipped because the PR is a draft, tests/checks run, whether quick-review feedback was fully addressed, and the final mergeability, review-thread, and CI/CD status. Name any remaining external blocker precisely.

@@ -53,4 +53,4 @@ Four labels distinguish statements: FIXED is a convention of this skill; DECISIO
 
 A resolved exclusion is complete. For example: “Existing remote deployment workflows and settings are outside this setup scope and must remain byte-for-byte/configuration-equivalent unchanged.” “Configure deployment later” is not a resolution.
 
-The baseline is repository preparation and bounded, credential-free validation. Cloud operations and changes to existing live deployment controls are excluded from executable setup tasks. If the user requests them, stop that workstream and require a separate operation-specific plan and approval; do not append them to bootstrap. Local preparation of precise, non-secret configuration may be authorised without activation. Do not treat a workflow with a manual trigger as inert.
+The baseline is repository preparation and bounded, credential-free validation. If the user requests cloud operations, stop that workstream rather than appending them to bootstrap. Local preparation of precise, non-secret configuration may be authorised without activation. Do not treat a workflow with a manual trigger as inert.

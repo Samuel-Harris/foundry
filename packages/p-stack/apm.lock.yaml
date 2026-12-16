@@ -18,7 +18,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:bebe5e4dee3411d78950ad5eeeffc9fe2f327b28123ae6d5252688533b87b521
+  content_hash: sha256:cd04ed34d59e4603556a577660cb7cce8a0fc8dca7fbdae64602b0b200e4f7f1
 - kind: project-relative
   target: claude
   value: .claude/skills/architect
@@ -54,7 +54,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:3bcd673d887d27bfa62cd647271ebdc0ae706f90444d645f829af70fad4ca76f
+  content_hash: sha256:b1c862e7de6de4348e18977c3ef72fba071c3ba5a8e92c9282b6e6dd5360d8ae
 - kind: project-relative
   target: claude
   value: .claude/skills/automate-me
@@ -108,7 +108,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:4248d03e22365207d2e5f90c9542720f80a88a6b42fd542ef88dde3cf9f9223f
+  content_hash: sha256:8b60e6438bc838279268253c7b55b60085c0175911da027f5e723a3d920a5dc7
 - kind: project-relative
   target: claude
   value: .claude/skills/bro
@@ -279,7 +279,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:9ff58aaecb898d89e56fa74f0996824028fd08f90ef20831d9b7887bc333d1b9
+  content_hash: sha256:e89bd563f455e093d1405c50d722fa92c1e2de61f698cdab433d9768e9b37d05
 - kind: project-relative
   target: claude
   value: .claude/skills/ketchup
@@ -450,7 +450,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:bb7c91958e38b3cd8622a0aea55cf65e9a838d2b3fb4d661065698e6859dea64
+  content_hash: sha256:368729b027e262d79d5f98e4197034052952735223f132bb25be1e58a596ac6f
 - kind: project-relative
   target: claude
   value: .claude/skills/poteto-help/references/guide/06-verify-and-ship.md
@@ -594,7 +594,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:8248405d205a44ee2a1002afc458efb0f7335c6a4e77ad48dfb2b2af762b8abf
+  content_hash: sha256:ceaf4d12cc2cf7d4f2f4b61fb15cef3e43822dbe15282f141a1a2a8f650ca768
 - kind: project-relative
   target: claude
   value: .claude/skills/poteto-mode/playbooks/authoring-a-skill.md
@@ -693,7 +693,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:98e0ed1acc5410fd23ed52cc399346c7c3f83f9f6f7068f8cc52d95ff84ab653
+  content_hash: sha256:86397aa6c8289860af224d3aa64c664ca4eb88c0a2f12e9abfe76a66ddda8a6a
 - kind: project-relative
   target: claude
   value: .claude/skills/poteto-mode/playbooks/opening-a-pr.md
@@ -702,7 +702,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:82f65a525c8df0e0f3e2ec1e5cf7733e5a57017fbc33e43d425a4f86e04e9d27
+  content_hash: sha256:449c3fb00de427bfd6c5363e4cb9f4d11122029ca1ddb47d6a4ca1fb597ea8f6
 - kind: project-relative
   target: claude
   value: .claude/skills/poteto-mode/playbooks/pause-safely.md
@@ -756,7 +756,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:8c1d5704a46440cc0788daf9148b259beeb379e9c2e1b89f16068d55b2c68409
+  content_hash: sha256:24951fa25b809e40f4dcddb5f3369f643807b573ee018284f3e73daa91b22c26
 - kind: project-relative
   target: claude
   value: .claude/skills/poteto-mode/playbooks/shipping.md
@@ -936,7 +936,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:c02c26cca3906bfd57829535f8fa7ee9e00df037b4dbb24e5f85ec9e12710b48
+  content_hash: sha256:1be1aac0b59ff2a6deec6a0b696af0311dbc270ac99fdac748a33cca161e306d
 - kind: project-relative
   target: claude
   value: .claude/skills/principle-build-the-lever
@@ -972,7 +972,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:3186fc7431b49f8b7dd9869b878fc20225a1104c640756dfdc6f4c10461d631e
+  content_hash: sha256:2964c77c8a29ff9da9fce8235351d5810defdc185ea60d04f95500d2ed75a01e
 - kind: project-relative
   target: claude
   value: .claude/skills/principle-exhaust-the-design-space
@@ -1026,7 +1026,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:7985e3bf4be25a965c4c2644207840831e2cc4b2bd6ab884c0d2aeaf9bb80a06
+  content_hash: sha256:263a1327bd1f56f0d2ee07234a7ac0b8076e2e36645c7cabd3f5a9da33d13c11
 - kind: project-relative
   target: claude
   value: .claude/skills/principle-fix-root-causes
@@ -1098,7 +1098,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:0bccb1f0b1009e0ac0e687b8bfce8b956c595175e37874ce53e2fc370efab792
+  content_hash: sha256:2ccef7860f5b263c70170b6462b74dab5b87e19091ca26622ac7fa3d65d442a8
 - kind: project-relative
   target: claude
   value: .claude/skills/principle-make-operations-idempotent
@@ -1116,7 +1116,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:04881dc3f5a49d33c5b5b4252105cfaa4ba89b35e9d1c70293bdf41fcab1a570
+  content_hash: sha256:0e6d250fce392a0c6132e67c7d7f5b43ae95131d8f4278e377dc00dcecc7d33a
 - kind: project-relative
   target: claude
   value: .claude/skills/principle-migrate-callers-then-delete-legacy-apis
@@ -1134,7 +1134,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:9a02e9d50d1135e62069fbd496905956c291e22dd64f002c2cd8dfe0071201ab
+  content_hash: sha256:825a2f1fa5bd2fd9ad94c397dd5deb79a1050f3f7a937df4238c8036f9bca35a
 - kind: project-relative
   target: claude
   value: .claude/skills/principle-minimize-reader-load
@@ -1170,7 +1170,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:eb621feeab9ca4fa345900fc342644d96768ba7e8286e37b09ec93fb9ec9f2ab
+  content_hash: sha256:5a41aefe80e842684ce03174a8253d2199b474fe0ca49591b4c5ab28c9b70aa1
 - kind: project-relative
   target: claude
   value: .claude/skills/principle-never-block-on-the-human
@@ -1188,7 +1188,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:ab820ce4700ed5d786df115101c236282d00f19140958fe8e8fcab87c06e9450
+  content_hash: sha256:8fc345faa145a9808d309bef5f46641d6291312c7e6bc2c360142c2c467ad24b
 - kind: project-relative
   target: claude
   value: .claude/skills/principle-outcome-oriented-execution
@@ -1224,7 +1224,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:eb3113100ac15817e944996a89f26fcdb766934e980d8d43c4d8ef17628fa32f
+  content_hash: sha256:85f481d2b228d1278ec9c7e51e29956420e48d98766e179b521b31da24433789
 - kind: project-relative
   target: claude
   value: .claude/skills/principle-redesign-from-first-principles
@@ -1314,7 +1314,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:db3fed4409c776af84f22fe541bcff13fd0db1bb2c16485baa5111b0552401d9
+  content_hash: sha256:4c6e8ae90ea936db547c652d0093bc9c99f979b6230a4ddc9a279567921a4f09
 - kind: project-relative
   target: claude
   value: .claude/skills/principle-type-system-discipline
@@ -1332,7 +1332,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:04f7d2209469db8f95f1e4ca13c36b9e82f3bee38870bd5b81312f0ea63d9949
+  content_hash: sha256:5702465da9307753b07e51113eae04805488d4eb55a40bb1f590991cdb20ac57
 - kind: project-relative
   target: claude
   value: .claude/skills/recall
@@ -2079,7 +2079,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:481eccadfbcabb5baef7a3933290603d04214147873cd873074afe2f948b51b2
+  content_hash: sha256:7d07644b37bf4a3093ec4ad59bf79308c792cb1972018e1fb159491e55745837
 - kind: project-relative
   target: claude
   value: .claude/skills/why
@@ -2115,7 +2115,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:bebe5e4dee3411d78950ad5eeeffc9fe2f327b28123ae6d5252688533b87b521
+  content_hash: sha256:cd04ed34d59e4603556a577660cb7cce8a0fc8dca7fbdae64602b0b200e4f7f1
 - kind: project-relative
   target: cursor
   value: .cursor/agents/comment-sicko.md
@@ -2133,7 +2133,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:bebe5e4dee3411d78950ad5eeeffc9fe2f327b28123ae6d5252688533b87b521
+  content_hash: sha256:cd04ed34d59e4603556a577660cb7cce8a0fc8dca7fbdae64602b0b200e4f7f1
 - kind: project-relative
   target: legacy
   value: .agents/skills/architect
@@ -2196,7 +2196,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:3bcd673d887d27bfa62cd647271ebdc0ae706f90444d645f829af70fad4ca76f
+  content_hash: sha256:b1c862e7de6de4348e18977c3ef72fba071c3ba5a8e92c9282b6e6dd5360d8ae
 - kind: project-relative
   target: legacy
   value: .agents/skills/automate-me
@@ -2250,7 +2250,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:4248d03e22365207d2e5f90c9542720f80a88a6b42fd542ef88dde3cf9f9223f
+  content_hash: sha256:8b60e6438bc838279268253c7b55b60085c0175911da027f5e723a3d920a5dc7
 - kind: project-relative
   target: legacy
   value: .agents/skills/bro
@@ -2439,7 +2439,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:9ff58aaecb898d89e56fa74f0996824028fd08f90ef20831d9b7887bc333d1b9
+  content_hash: sha256:e89bd563f455e093d1405c50d722fa92c1e2de61f698cdab433d9768e9b37d05
 - kind: project-relative
   target: legacy
   value: .agents/skills/ketchup
@@ -2610,7 +2610,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:bb7c91958e38b3cd8622a0aea55cf65e9a838d2b3fb4d661065698e6859dea64
+  content_hash: sha256:368729b027e262d79d5f98e4197034052952735223f132bb25be1e58a596ac6f
 - kind: project-relative
   target: legacy
   value: .agents/skills/poteto-help/references/guide/06-verify-and-ship.md
@@ -2754,7 +2754,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:8248405d205a44ee2a1002afc458efb0f7335c6a4e77ad48dfb2b2af762b8abf
+  content_hash: sha256:ceaf4d12cc2cf7d4f2f4b61fb15cef3e43822dbe15282f141a1a2a8f650ca768
 - kind: project-relative
   target: legacy
   value: .agents/skills/poteto-mode/playbooks/authoring-a-skill.md
@@ -2853,7 +2853,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:98e0ed1acc5410fd23ed52cc399346c7c3f83f9f6f7068f8cc52d95ff84ab653
+  content_hash: sha256:86397aa6c8289860af224d3aa64c664ca4eb88c0a2f12e9abfe76a66ddda8a6a
 - kind: project-relative
   target: legacy
   value: .agents/skills/poteto-mode/playbooks/opening-a-pr.md
@@ -2862,7 +2862,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:82f65a525c8df0e0f3e2ec1e5cf7733e5a57017fbc33e43d425a4f86e04e9d27
+  content_hash: sha256:449c3fb00de427bfd6c5363e4cb9f4d11122029ca1ddb47d6a4ca1fb597ea8f6
 - kind: project-relative
   target: legacy
   value: .agents/skills/poteto-mode/playbooks/orchestrate.md
@@ -2925,7 +2925,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:8c1d5704a46440cc0788daf9148b259beeb379e9c2e1b89f16068d55b2c68409
+  content_hash: sha256:24951fa25b809e40f4dcddb5f3369f643807b573ee018284f3e73daa91b22c26
 - kind: project-relative
   target: legacy
   value: .agents/skills/poteto-mode/playbooks/shipping.md
@@ -3114,7 +3114,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:c02c26cca3906bfd57829535f8fa7ee9e00df037b4dbb24e5f85ec9e12710b48
+  content_hash: sha256:1be1aac0b59ff2a6deec6a0b696af0311dbc270ac99fdac748a33cca161e306d
 - kind: project-relative
   target: legacy
   value: .agents/skills/principle-build-the-lever
@@ -3150,7 +3150,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:3186fc7431b49f8b7dd9869b878fc20225a1104c640756dfdc6f4c10461d631e
+  content_hash: sha256:2964c77c8a29ff9da9fce8235351d5810defdc185ea60d04f95500d2ed75a01e
 - kind: project-relative
   target: legacy
   value: .agents/skills/principle-exhaust-the-design-space
@@ -3204,7 +3204,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:7985e3bf4be25a965c4c2644207840831e2cc4b2bd6ab884c0d2aeaf9bb80a06
+  content_hash: sha256:263a1327bd1f56f0d2ee07234a7ac0b8076e2e36645c7cabd3f5a9da33d13c11
 - kind: project-relative
   target: legacy
   value: .agents/skills/principle-fix-root-causes
@@ -3276,7 +3276,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:0bccb1f0b1009e0ac0e687b8bfce8b956c595175e37874ce53e2fc370efab792
+  content_hash: sha256:2ccef7860f5b263c70170b6462b74dab5b87e19091ca26622ac7fa3d65d442a8
 - kind: project-relative
   target: legacy
   value: .agents/skills/principle-make-operations-idempotent
@@ -3294,7 +3294,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:04881dc3f5a49d33c5b5b4252105cfaa4ba89b35e9d1c70293bdf41fcab1a570
+  content_hash: sha256:0e6d250fce392a0c6132e67c7d7f5b43ae95131d8f4278e377dc00dcecc7d33a
 - kind: project-relative
   target: legacy
   value: .agents/skills/principle-migrate-callers-then-delete-legacy-apis
@@ -3312,7 +3312,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:9a02e9d50d1135e62069fbd496905956c291e22dd64f002c2cd8dfe0071201ab
+  content_hash: sha256:825a2f1fa5bd2fd9ad94c397dd5deb79a1050f3f7a937df4238c8036f9bca35a
 - kind: project-relative
   target: legacy
   value: .agents/skills/principle-minimize-reader-load
@@ -3348,7 +3348,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:eb621feeab9ca4fa345900fc342644d96768ba7e8286e37b09ec93fb9ec9f2ab
+  content_hash: sha256:5a41aefe80e842684ce03174a8253d2199b474fe0ca49591b4c5ab28c9b70aa1
 - kind: project-relative
   target: legacy
   value: .agents/skills/principle-never-block-on-the-human
@@ -3366,7 +3366,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:ab820ce4700ed5d786df115101c236282d00f19140958fe8e8fcab87c06e9450
+  content_hash: sha256:8fc345faa145a9808d309bef5f46641d6291312c7e6bc2c360142c2c467ad24b
 - kind: project-relative
   target: legacy
   value: .agents/skills/principle-outcome-oriented-execution
@@ -3402,7 +3402,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:eb3113100ac15817e944996a89f26fcdb766934e980d8d43c4d8ef17628fa32f
+  content_hash: sha256:85f481d2b228d1278ec9c7e51e29956420e48d98766e179b521b31da24433789
 - kind: project-relative
   target: legacy
   value: .agents/skills/principle-redesign-from-first-principles
@@ -3492,7 +3492,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:db3fed4409c776af84f22fe541bcff13fd0db1bb2c16485baa5111b0552401d9
+  content_hash: sha256:4c6e8ae90ea936db547c652d0093bc9c99f979b6230a4ddc9a279567921a4f09
 - kind: project-relative
   target: legacy
   value: .agents/skills/principle-type-system-discipline
@@ -3510,7 +3510,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:04f7d2209469db8f95f1e4ca13c36b9e82f3bee38870bd5b81312f0ea63d9949
+  content_hash: sha256:5702465da9307753b07e51113eae04805488d4eb55a40bb1f590991cdb20ac57
 - kind: project-relative
   target: legacy
   value: .agents/skills/recall
@@ -4293,7 +4293,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:481eccadfbcabb5baef7a3933290603d04214147873cd873074afe2f948b51b2
+  content_hash: sha256:7d07644b37bf4a3093ec4ad59bf79308c792cb1972018e1fb159491e55745837
 - kind: project-relative
   target: legacy
   value: .agents/skills/why
@@ -4917,10 +4917,10 @@ local_deployed_file_hashes:
   .agents/skills/architect/references/design-red-flags.md: sha256:6851acb68728048a9a01038c68654612f184719c84d465500f596cafea48c627
   .agents/skills/architect/references/rationale-template.md: sha256:17762ab8024664d3eb5f5dc81a9f14987464c161dba7812ba3b9996ae4a277f5
   .agents/skills/architect/references/runner-prompt.md: sha256:10d5a91722b7f9eeef241b566b906b6283513f4367a64796676f801a1d386598
-  .agents/skills/arena/SKILL.md: sha256:3bcd673d887d27bfa62cd647271ebdc0ae706f90444d645f829af70fad4ca76f
+  .agents/skills/arena/SKILL.md: sha256:b1c862e7de6de4348e18977c3ef72fba071c3ba5a8e92c9282b6e6dd5360d8ae
   .agents/skills/automate-me/SKILL.md: sha256:4dc144d1704114296d6b074ba9c38f1ceda1599a9c988b7f25055563a64dd56e
   .agents/skills/benchmark-checklist/SKILL.md: sha256:0d5d13c33fe86efb3a5ce0503c2230a2895f65b76506259c03a2b79e2e6aed45
-  .agents/skills/blast-radius/SKILL.md: sha256:4248d03e22365207d2e5f90c9542720f80a88a6b42fd542ef88dde3cf9f9223f
+  .agents/skills/blast-radius/SKILL.md: sha256:8b60e6438bc838279268253c7b55b60085c0175911da027f5e723a3d920a5dc7
   .agents/skills/bro/SKILL.md: sha256:aa329d0ceeeecb6822a7174ad76bb07a7826a3c52ceb6a588dec4138815084bb
   .agents/skills/correct/SKILL.md: sha256:6ff3f98e79ea83142d0ff01a07e145f128c9472da282a6f7e0e5d72b01fa1e8b
   .agents/skills/create-formal-verification-skill/SKILL.md: sha256:cac82009e3f126c84e1e35644c910451906c442288663511afa3e2bb6c3dd95b
@@ -4933,7 +4933,7 @@ local_deployed_file_hashes:
   .agents/skills/how/references/explainer-prompt.md: sha256:cd4791cdcf597ff09bc9262854af1269a49dd476e49a8653d12b34d135c48a3d
   .agents/skills/how/references/explorer-prompt.md: sha256:9d1e1c1255dab8b8e34e726974c508725e2338c995622d8ab1b4b23eb3f89b66
   .agents/skills/in-your-own-words/SKILL.md: sha256:fa8ba74e27d7be371dc270ec78bbf816411477d0dfab185356c861ac8dd413ad
-  .agents/skills/interrogate/SKILL.md: sha256:9ff58aaecb898d89e56fa74f0996824028fd08f90ef20831d9b7887bc333d1b9
+  .agents/skills/interrogate/SKILL.md: sha256:e89bd563f455e093d1405c50d722fa92c1e2de61f698cdab433d9768e9b37d05
   .agents/skills/ketchup-video/SKILL.md: sha256:501251f66a491969cd06c754e12db1f5f7091007434b6808847418c97c9ab426
   .agents/skills/ketchup/SKILL.md: sha256:cb5e0d5969f22efe21745f9d39c23263e190c19e121eaecbb405c73edddd9b96
   .agents/skills/maintain-formal-verification-skill/SKILL.md: sha256:0c96f54293542d3818b68754562b338073958781a9684454611dca37592e2d2c
@@ -4945,7 +4945,7 @@ local_deployed_file_hashes:
   .agents/skills/poteto-help/references/guide/02-poteto-mode.md: sha256:b18ae407f0c8eceb38f16a7d3fb775050dbbf79e80aa5564f6fbd904bd80ce2e
   .agents/skills/poteto-help/references/guide/03-understand.md: sha256:ec2ef326baaeed4ee827caa44777f7bf0b2d8f0c69275dd703b297b9db714813
   .agents/skills/poteto-help/references/guide/04-design.md: sha256:9721ada41041d45ab118c330af02c4613410c63a0050bde508faa4b35f136e70
-  .agents/skills/poteto-help/references/guide/05-build-and-clean.md: sha256:bb7c91958e38b3cd8622a0aea55cf65e9a838d2b3fb4d661065698e6859dea64
+  .agents/skills/poteto-help/references/guide/05-build-and-clean.md: sha256:368729b027e262d79d5f98e4197034052952735223f132bb25be1e58a596ac6f
   .agents/skills/poteto-help/references/guide/06-verify-and-ship.md: sha256:09413f573f48d404b20c59476c824b12f50169656a8bbf204e288909502146ca
   .agents/skills/poteto-help/references/guide/07-overnight.md: sha256:a51fa7693dc8e3ad8ae76cb1b930356f3ec1d330fd89d3ce4c0e9652ea24eea4
   .agents/skills/poteto-help/references/guide/08-principles.md: sha256:5eb13679448dc2bd228f48f6f3c05dba435422ab27e3215424a0fe6357bc6ff4
@@ -4960,7 +4960,7 @@ local_deployed_file_hashes:
   .agents/skills/poteto-help/references/guide/images/verification.jpg: sha256:2a76b52007a1cd2866ba67fd47d7d9ef3e1118bb5a09c4665eee8c3f161bd09a
   .agents/skills/poteto-help/references/prompting.md: sha256:da55d284628a3c84e8e38cb5331775583e517bbde93797fd264be49e523c738a
   .agents/skills/poteto-help/references/recipes.md: sha256:5323aca73a39a3b607c2bb22cd33551fe893563dfd4b104df838da010e9fc702
-  .agents/skills/poteto-mode/SKILL.md: sha256:8248405d205a44ee2a1002afc458efb0f7335c6a4e77ad48dfb2b2af762b8abf
+  .agents/skills/poteto-mode/SKILL.md: sha256:ceaf4d12cc2cf7d4f2f4b61fb15cef3e43822dbe15282f141a1a2a8f650ca768
   .agents/skills/poteto-mode/playbooks/authoring-a-skill.md: sha256:91aa29e2724a667861a7ce8e458ee3cbbbcaa620d832c4d0ad99654e850fb284
   .agents/skills/poteto-mode/playbooks/autonomous-run.md: sha256:50219e94714da53c30b228650217a0d5ef3675a42ce3c3c298886dce77ac4158
   .agents/skills/poteto-mode/playbooks/autopilot-full.md: sha256:67310d949c2033b105ca5b3d28f7bea563fd0f54055dc16176fecc4516ed455c
@@ -4971,15 +4971,15 @@ local_deployed_file_hashes:
   .agents/skills/poteto-mode/playbooks/feature.md: sha256:1827e4a3b56add57213a1e5a444fc76244d44d308736140dd4bd2323fc9d67f6
   .agents/skills/poteto-mode/playbooks/hillclimb.md: sha256:49902255e9a4d86f9e8df8b4f74a8cc6a9f0551ba83119b907bd24d35ebdd18f
   .agents/skills/poteto-mode/playbooks/investigation.md: sha256:b0ac32bd0ea0ad37c7bf0923dce8e42a81ee1157ed751bee904233544fe16b4e
-  .agents/skills/poteto-mode/playbooks/multi-phase-plan.md: sha256:98e0ed1acc5410fd23ed52cc399346c7c3f83f9f6f7068f8cc52d95ff84ab653
-  .agents/skills/poteto-mode/playbooks/opening-a-pr.md: sha256:82f65a525c8df0e0f3e2ec1e5cf7733e5a57017fbc33e43d425a4f86e04e9d27
+  .agents/skills/poteto-mode/playbooks/multi-phase-plan.md: sha256:86397aa6c8289860af224d3aa64c664ca4eb88c0a2f12e9abfe76a66ddda8a6a
+  .agents/skills/poteto-mode/playbooks/opening-a-pr.md: sha256:449c3fb00de427bfd6c5363e4cb9f4d11122029ca1ddb47d6a4ca1fb597ea8f6
   .agents/skills/poteto-mode/playbooks/orchestrate.md: sha256:4764ff66eda2a2bcfa37bde781490baccde7177149d7dfd012ecdae9bb01139a
   .agents/skills/poteto-mode/playbooks/pause-safely.md: sha256:77968cfe5f4a71a8cd33e0ae8ffcdbd88dd693a212c240457773e6c40c96c21d
   .agents/skills/poteto-mode/playbooks/perf-issue.md: sha256:5876baa4a6e6aa35ed84478b6e8af95c396180f92041c91bcb6c24c6581cc3bc
   .agents/skills/poteto-mode/playbooks/prototype.md: sha256:80ec27b9221654ee81df36b11e2f5fbda99dfd2f4a3e6b2c85605a3baa14a7dc
   .agents/skills/poteto-mode/playbooks/refactoring.md: sha256:b9dea0167846d94eddc09dae26b82a0667c1f699e3f19b492a75e4a465d745d4
   .agents/skills/poteto-mode/playbooks/runtime-forensics.md: sha256:a8f5de8db066d0d0a599731939926797ba6bce7ca91cc762c1b7f1554ea1da92
-  .agents/skills/poteto-mode/playbooks/session-pickup.md: sha256:8c1d5704a46440cc0788daf9148b259beeb379e9c2e1b89f16068d55b2c68409
+  .agents/skills/poteto-mode/playbooks/session-pickup.md: sha256:24951fa25b809e40f4dcddb5f3369f643807b573ee018284f3e73daa91b22c26
   .agents/skills/poteto-mode/playbooks/shipping.md: sha256:199f6c96008fad8bd614a35791457b2ddd861fc034b33855f1faba2cb01c6057
   .agents/skills/poteto-mode/playbooks/trace-forensics.md: sha256:51841b9c1a00749b6519ea2d969be25a09c0a096dccf844accf13bf13aac3f48
   .agents/skills/poteto-mode/playbooks/visual-parity.md: sha256:301d4c2ed2a4be3eb03a41e414e1ca54c8bed8cc1cfbcb84a7dc5b6ed36a637e
@@ -4998,29 +4998,29 @@ local_deployed_file_hashes:
   .agents/skills/poteto-mode/scripts/worktree-audit.sh: sha256:010481a0692d7fb9c222ce7976113f72664b568edc68f23506777a8e599f21d5
   .agents/skills/poteto-mode/worker.md: sha256:d051060527ab1649fb1e69d1e7d416950264f9955c3de3635c0d63569f1b90d8
   .agents/skills/principle-attack-the-premise/SKILL.md: sha256:831e916c540f4b6b720b7472aeea6e6ef93996655e36cc2517221f6f2081b480
-  .agents/skills/principle-boundary-discipline/SKILL.md: sha256:c02c26cca3906bfd57829535f8fa7ee9e00df037b4dbb24e5f85ec9e12710b48
+  .agents/skills/principle-boundary-discipline/SKILL.md: sha256:1be1aac0b59ff2a6deec6a0b696af0311dbc270ac99fdac748a33cca161e306d
   .agents/skills/principle-build-the-lever/SKILL.md: sha256:ba2b87b9dbbfbfc31014a664f546099093fca19495ddfa5a634b0212272e4d34
-  .agents/skills/principle-encode-lessons-in-structure/SKILL.md: sha256:3186fc7431b49f8b7dd9869b878fc20225a1104c640756dfdc6f4c10461d631e
+  .agents/skills/principle-encode-lessons-in-structure/SKILL.md: sha256:2964c77c8a29ff9da9fce8235351d5810defdc185ea60d04f95500d2ed75a01e
   .agents/skills/principle-exhaust-the-design-space/SKILL.md: sha256:2de83d99f93f60ec6313455b0bc9aa9f0bfb93dd59f414f403691322db00d4db
   .agents/skills/principle-experience-first/SKILL.md: sha256:58903529d733b1c1a7c9ccf127d45ef3c7d0d9f0b81164a4dc6b80efe6f2912b
-  .agents/skills/principle-explain-the-number/SKILL.md: sha256:7985e3bf4be25a965c4c2644207840831e2cc4b2bd6ab884c0d2aeaf9bb80a06
+  .agents/skills/principle-explain-the-number/SKILL.md: sha256:263a1327bd1f56f0d2ee07234a7ac0b8076e2e36645c7cabd3f5a9da33d13c11
   .agents/skills/principle-fix-root-causes/SKILL.md: sha256:79afd7e67d8951203231f6f1ccfc7b4a1f30d8d6cdb68e92755c80012414dbeb
   .agents/skills/principle-foundational-thinking/SKILL.md: sha256:5c63eecf4b83ea5a99eda7a95a96cac0929d2dce7393d7089c83917bc12cf820
   .agents/skills/principle-guard-the-context-window/SKILL.md: sha256:b009d6dc0dac2b5266fdd6f2890dceec920bd87a5a2026b064134295606bcc53
-  .agents/skills/principle-laziness-protocol/SKILL.md: sha256:0bccb1f0b1009e0ac0e687b8bfce8b956c595175e37874ce53e2fc370efab792
-  .agents/skills/principle-make-operations-idempotent/SKILL.md: sha256:04881dc3f5a49d33c5b5b4252105cfaa4ba89b35e9d1c70293bdf41fcab1a570
-  .agents/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md: sha256:9a02e9d50d1135e62069fbd496905956c291e22dd64f002c2cd8dfe0071201ab
+  .agents/skills/principle-laziness-protocol/SKILL.md: sha256:2ccef7860f5b263c70170b6462b74dab5b87e19091ca26622ac7fa3d65d442a8
+  .agents/skills/principle-make-operations-idempotent/SKILL.md: sha256:0e6d250fce392a0c6132e67c7d7f5b43ae95131d8f4278e377dc00dcecc7d33a
+  .agents/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md: sha256:825a2f1fa5bd2fd9ad94c397dd5deb79a1050f3f7a937df4238c8036f9bca35a
   .agents/skills/principle-minimize-reader-load/SKILL.md: sha256:367b2160434565dae8f17f42c7a7b3dd84575760174c93de077d060c643a83e5
-  .agents/skills/principle-model-the-domain/SKILL.md: sha256:eb621feeab9ca4fa345900fc342644d96768ba7e8286e37b09ec93fb9ec9f2ab
-  .agents/skills/principle-never-block-on-the-human/SKILL.md: sha256:ab820ce4700ed5d786df115101c236282d00f19140958fe8e8fcab87c06e9450
+  .agents/skills/principle-model-the-domain/SKILL.md: sha256:5a41aefe80e842684ce03174a8253d2199b474fe0ca49591b4c5ab28c9b70aa1
+  .agents/skills/principle-never-block-on-the-human/SKILL.md: sha256:8fc345faa145a9808d309bef5f46641d6291312c7e6bc2c360142c2c467ad24b
   .agents/skills/principle-outcome-oriented-execution/SKILL.md: sha256:415e6ca95f3cf061ce4f995f55144d2ecb8b6a4a20092da34c87d26da9a0a068
-  .agents/skills/principle-prove-it-works/SKILL.md: sha256:eb3113100ac15817e944996a89f26fcdb766934e980d8d43c4d8ef17628fa32f
+  .agents/skills/principle-prove-it-works/SKILL.md: sha256:85f481d2b228d1278ec9c7e51e29956420e48d98766e179b521b31da24433789
   .agents/skills/principle-redesign-from-first-principles/SKILL.md: sha256:170e0a658783e43fee8ec5a8c2422a4abb8f69cef621dd1819a95910b8207034
   .agents/skills/principle-separate-before-serializing-shared-state/SKILL.md: sha256:c95abcd7a06fd40f9428bb0f151d86949fa486ce1cc86c9e77cf8d5ba9782d0d
   .agents/skills/principle-sequence-verifiable-units/SKILL.md: sha256:ab0cc331cf317c07bb0ed6dd13ee9f618338b36e4e851521977bc5c4a8d429e1
   .agents/skills/principle-subtract-before-you-add/SKILL.md: sha256:8c93bb9d1a7f38e2ef37655d93f0e790fa59903105af3d500cc8a663ebe45f3f
-  .agents/skills/principle-test-behavior-not-implementation/SKILL.md: sha256:db3fed4409c776af84f22fe541bcff13fd0db1bb2c16485baa5111b0552401d9
-  .agents/skills/principle-type-system-discipline/SKILL.md: sha256:04f7d2209469db8f95f1e4ca13c36b9e82f3bee38870bd5b81312f0ea63d9949
+  .agents/skills/principle-test-behavior-not-implementation/SKILL.md: sha256:4c6e8ae90ea936db547c652d0093bc9c99f979b6230a4ddc9a279567921a4f09
+  .agents/skills/principle-type-system-discipline/SKILL.md: sha256:5702465da9307753b07e51113eae04805488d4eb55a40bb1f590991cdb20ac57
   .agents/skills/recall/SKILL.md: sha256:51d956fb2f9b9cd186a25a0f277654d583ac9f24ee5b18d7e62008e6daad7c0f
   .agents/skills/reflect/SKILL.md: sha256:479f6f26067a56aec60daa3ee8f782328f634af5b5d27e1979c6cedcdb8a90ef
   .agents/skills/reflect/references/divergent-reviewer.md: sha256:b8e12572a40bc742abb2bec5f2c4af9ed46e55a2606afb118dd0a34bdf99dbc7
@@ -5094,7 +5094,7 @@ local_deployed_file_hashes:
   .agents/skills/technical-writing/SKILL.md: sha256:f6ba71d89dc99ca234232ecb05d013a6debc6f14486493db815474814ff780c0
   .agents/skills/typescript-best-practices/SKILL.md: sha256:3a8ecdb6c108f413008965ed7b74143520df1c324960f01f0ab1b0cb0e73b1f6
   .agents/skills/typescript-best-practices/references/patterns.md: sha256:bf634afdadb0028c6d69c9ec7a160c766b36bd174e2221475d83e6e519fad72f
-  .agents/skills/unslop/SKILL.md: sha256:481eccadfbcabb5baef7a3933290603d04214147873cd873074afe2f948b51b2
+  .agents/skills/unslop/SKILL.md: sha256:7d07644b37bf4a3093ec4ad59bf79308c792cb1972018e1fb159491e55745837
   .agents/skills/why/SKILL.md: sha256:d60b108011a6c056f71e2ffc6a12fcf3ad5cccd9741600a3209aae464bdd3c7f
   .agents/skills/why/references/epistemics.md: sha256:8ab04746c1dc5861dbe2724074756193bb8e455c52a518f29135bf4d7e069256
   .agents/skills/why/references/investigator-prompt.md: sha256:1e7f31b88422e07b80200cf8665c5f67dc387a16fdfddcfeed7af1531871ed0d
@@ -5109,12 +5109,12 @@ local_deployed_file_hashes:
   .agents/skills/why/references/sources/slack.md: sha256:7cc0c790e1cd4fc713db1fd47800548899c500d6f9856defbecc1a15e958a4ab
   .agents/skills/why/references/synthesizer-prompt.md: sha256:2c8c7e325d16fa0354520df52620bd02f063d0d1ce65f7d6548f93e06c5e1d06
   .claude/agents/comment-sicko.md: sha256:0e86afa5f0c0c96bc64de526a3bee926fdeed3738713d14a356aed71130bbd08
-  .claude/agents/poteto-agent.md: sha256:bebe5e4dee3411d78950ad5eeeffc9fe2f327b28123ae6d5252688533b87b521
+  .claude/agents/poteto-agent.md: sha256:cd04ed34d59e4603556a577660cb7cce8a0fc8dca7fbdae64602b0b200e4f7f1
   .claude/skills/architect/SKILL.md: sha256:aea83d7aa109eb73402182701b14c289844663ad9c8f959fedbef2df66787ce0
-  .claude/skills/arena/SKILL.md: sha256:3bcd673d887d27bfa62cd647271ebdc0ae706f90444d645f829af70fad4ca76f
+  .claude/skills/arena/SKILL.md: sha256:b1c862e7de6de4348e18977c3ef72fba071c3ba5a8e92c9282b6e6dd5360d8ae
   .claude/skills/automate-me/SKILL.md: sha256:4dc144d1704114296d6b074ba9c38f1ceda1599a9c988b7f25055563a64dd56e
   .claude/skills/benchmark-checklist/SKILL.md: sha256:0d5d13c33fe86efb3a5ce0503c2230a2895f65b76506259c03a2b79e2e6aed45
-  .claude/skills/blast-radius/SKILL.md: sha256:4248d03e22365207d2e5f90c9542720f80a88a6b42fd542ef88dde3cf9f9223f
+  .claude/skills/blast-radius/SKILL.md: sha256:8b60e6438bc838279268253c7b55b60085c0175911da027f5e723a3d920a5dc7
   .claude/skills/bro/SKILL.md: sha256:aa329d0ceeeecb6822a7174ad76bb07a7826a3c52ceb6a588dec4138815084bb
   .claude/skills/correct/SKILL.md: sha256:6ff3f98e79ea83142d0ff01a07e145f128c9472da282a6f7e0e5d72b01fa1e8b
   .claude/skills/create-formal-verification-skill/SKILL.md: sha256:cac82009e3f126c84e1e35644c910451906c442288663511afa3e2bb6c3dd95b
@@ -5125,7 +5125,7 @@ local_deployed_file_hashes:
   .claude/skills/figure-it-out/SKILL.md: sha256:7a494ee88115ee915dca0962987199b709c5eb1aac74df8d739e44a6eda61f3d
   .claude/skills/how/SKILL.md: sha256:b83041bf792cd1f883fef4a41792069e9f1f91e94679dbeaf1c0a741c9ac4510
   .claude/skills/in-your-own-words/SKILL.md: sha256:fa8ba74e27d7be371dc270ec78bbf816411477d0dfab185356c861ac8dd413ad
-  .claude/skills/interrogate/SKILL.md: sha256:9ff58aaecb898d89e56fa74f0996824028fd08f90ef20831d9b7887bc333d1b9
+  .claude/skills/interrogate/SKILL.md: sha256:e89bd563f455e093d1405c50d722fa92c1e2de61f698cdab433d9768e9b37d05
   .claude/skills/ketchup-video/SKILL.md: sha256:501251f66a491969cd06c754e12db1f5f7091007434b6808847418c97c9ab426
   .claude/skills/ketchup/SKILL.md: sha256:cb5e0d5969f22efe21745f9d39c23263e190c19e121eaecbb405c73edddd9b96
   .claude/skills/maintain-formal-verification-skill/SKILL.md: sha256:0c96f54293542d3818b68754562b338073958781a9684454611dca37592e2d2c
@@ -5137,7 +5137,7 @@ local_deployed_file_hashes:
   .claude/skills/poteto-help/references/guide/02-poteto-mode.md: sha256:b18ae407f0c8eceb38f16a7d3fb775050dbbf79e80aa5564f6fbd904bd80ce2e
   .claude/skills/poteto-help/references/guide/03-understand.md: sha256:ec2ef326baaeed4ee827caa44777f7bf0b2d8f0c69275dd703b297b9db714813
   .claude/skills/poteto-help/references/guide/04-design.md: sha256:9721ada41041d45ab118c330af02c4613410c63a0050bde508faa4b35f136e70
-  .claude/skills/poteto-help/references/guide/05-build-and-clean.md: sha256:bb7c91958e38b3cd8622a0aea55cf65e9a838d2b3fb4d661065698e6859dea64
+  .claude/skills/poteto-help/references/guide/05-build-and-clean.md: sha256:368729b027e262d79d5f98e4197034052952735223f132bb25be1e58a596ac6f
   .claude/skills/poteto-help/references/guide/06-verify-and-ship.md: sha256:09413f573f48d404b20c59476c824b12f50169656a8bbf204e288909502146ca
   .claude/skills/poteto-help/references/guide/07-overnight.md: sha256:a51fa7693dc8e3ad8ae76cb1b930356f3ec1d330fd89d3ce4c0e9652ea24eea4
   .claude/skills/poteto-help/references/guide/08-principles.md: sha256:5eb13679448dc2bd228f48f6f3c05dba435422ab27e3215424a0fe6357bc6ff4
@@ -5152,7 +5152,7 @@ local_deployed_file_hashes:
   .claude/skills/poteto-help/references/guide/images/verification.jpg: sha256:2a76b52007a1cd2866ba67fd47d7d9ef3e1118bb5a09c4665eee8c3f161bd09a
   .claude/skills/poteto-help/references/prompting.md: sha256:da55d284628a3c84e8e38cb5331775583e517bbde93797fd264be49e523c738a
   .claude/skills/poteto-help/references/recipes.md: sha256:5323aca73a39a3b607c2bb22cd33551fe893563dfd4b104df838da010e9fc702
-  .claude/skills/poteto-mode/SKILL.md: sha256:8248405d205a44ee2a1002afc458efb0f7335c6a4e77ad48dfb2b2af762b8abf
+  .claude/skills/poteto-mode/SKILL.md: sha256:ceaf4d12cc2cf7d4f2f4b61fb15cef3e43822dbe15282f141a1a2a8f650ca768
   .claude/skills/poteto-mode/playbooks/authoring-a-skill.md: sha256:91aa29e2724a667861a7ce8e458ee3cbbbcaa620d832c4d0ad99654e850fb284
   .claude/skills/poteto-mode/playbooks/autonomous-run.md: sha256:50219e94714da53c30b228650217a0d5ef3675a42ce3c3c298886dce77ac4158
   .claude/skills/poteto-mode/playbooks/autopilot-full.md: sha256:67310d949c2033b105ca5b3d28f7bea563fd0f54055dc16176fecc4516ed455c
@@ -5163,14 +5163,14 @@ local_deployed_file_hashes:
   .claude/skills/poteto-mode/playbooks/feature.md: sha256:1827e4a3b56add57213a1e5a444fc76244d44d308736140dd4bd2323fc9d67f6
   .claude/skills/poteto-mode/playbooks/hillclimb.md: sha256:49902255e9a4d86f9e8df8b4f74a8cc6a9f0551ba83119b907bd24d35ebdd18f
   .claude/skills/poteto-mode/playbooks/investigation.md: sha256:b0ac32bd0ea0ad37c7bf0923dce8e42a81ee1157ed751bee904233544fe16b4e
-  .claude/skills/poteto-mode/playbooks/multi-phase-plan.md: sha256:98e0ed1acc5410fd23ed52cc399346c7c3f83f9f6f7068f8cc52d95ff84ab653
-  .claude/skills/poteto-mode/playbooks/opening-a-pr.md: sha256:82f65a525c8df0e0f3e2ec1e5cf7733e5a57017fbc33e43d425a4f86e04e9d27
+  .claude/skills/poteto-mode/playbooks/multi-phase-plan.md: sha256:86397aa6c8289860af224d3aa64c664ca4eb88c0a2f12e9abfe76a66ddda8a6a
+  .claude/skills/poteto-mode/playbooks/opening-a-pr.md: sha256:449c3fb00de427bfd6c5363e4cb9f4d11122029ca1ddb47d6a4ca1fb597ea8f6
   .claude/skills/poteto-mode/playbooks/pause-safely.md: sha256:77968cfe5f4a71a8cd33e0ae8ffcdbd88dd693a212c240457773e6c40c96c21d
   .claude/skills/poteto-mode/playbooks/perf-issue.md: sha256:5876baa4a6e6aa35ed84478b6e8af95c396180f92041c91bcb6c24c6581cc3bc
   .claude/skills/poteto-mode/playbooks/prototype.md: sha256:80ec27b9221654ee81df36b11e2f5fbda99dfd2f4a3e6b2c85605a3baa14a7dc
   .claude/skills/poteto-mode/playbooks/refactoring.md: sha256:b9dea0167846d94eddc09dae26b82a0667c1f699e3f19b492a75e4a465d745d4
   .claude/skills/poteto-mode/playbooks/runtime-forensics.md: sha256:a8f5de8db066d0d0a599731939926797ba6bce7ca91cc762c1b7f1554ea1da92
-  .claude/skills/poteto-mode/playbooks/session-pickup.md: sha256:8c1d5704a46440cc0788daf9148b259beeb379e9c2e1b89f16068d55b2c68409
+  .claude/skills/poteto-mode/playbooks/session-pickup.md: sha256:24951fa25b809e40f4dcddb5f3369f643807b573ee018284f3e73daa91b22c26
   .claude/skills/poteto-mode/playbooks/shipping.md: sha256:199f6c96008fad8bd614a35791457b2ddd861fc034b33855f1faba2cb01c6057
   .claude/skills/poteto-mode/playbooks/trace-forensics.md: sha256:51841b9c1a00749b6519ea2d969be25a09c0a096dccf844accf13bf13aac3f48
   .claude/skills/poteto-mode/playbooks/visual-parity.md: sha256:301d4c2ed2a4be3eb03a41e414e1ca54c8bed8cc1cfbcb84a7dc5b6ed36a637e
@@ -5188,29 +5188,29 @@ local_deployed_file_hashes:
   .claude/skills/poteto-mode/scripts/worktree-audit.sh: sha256:010481a0692d7fb9c222ce7976113f72664b568edc68f23506777a8e599f21d5
   .claude/skills/poteto-mode/worker.md: sha256:d051060527ab1649fb1e69d1e7d416950264f9955c3de3635c0d63569f1b90d8
   .claude/skills/principle-attack-the-premise/SKILL.md: sha256:831e916c540f4b6b720b7472aeea6e6ef93996655e36cc2517221f6f2081b480
-  .claude/skills/principle-boundary-discipline/SKILL.md: sha256:c02c26cca3906bfd57829535f8fa7ee9e00df037b4dbb24e5f85ec9e12710b48
+  .claude/skills/principle-boundary-discipline/SKILL.md: sha256:1be1aac0b59ff2a6deec6a0b696af0311dbc270ac99fdac748a33cca161e306d
   .claude/skills/principle-build-the-lever/SKILL.md: sha256:ba2b87b9dbbfbfc31014a664f546099093fca19495ddfa5a634b0212272e4d34
-  .claude/skills/principle-encode-lessons-in-structure/SKILL.md: sha256:3186fc7431b49f8b7dd9869b878fc20225a1104c640756dfdc6f4c10461d631e
+  .claude/skills/principle-encode-lessons-in-structure/SKILL.md: sha256:2964c77c8a29ff9da9fce8235351d5810defdc185ea60d04f95500d2ed75a01e
   .claude/skills/principle-exhaust-the-design-space/SKILL.md: sha256:2de83d99f93f60ec6313455b0bc9aa9f0bfb93dd59f414f403691322db00d4db
   .claude/skills/principle-experience-first/SKILL.md: sha256:58903529d733b1c1a7c9ccf127d45ef3c7d0d9f0b81164a4dc6b80efe6f2912b
-  .claude/skills/principle-explain-the-number/SKILL.md: sha256:7985e3bf4be25a965c4c2644207840831e2cc4b2bd6ab884c0d2aeaf9bb80a06
+  .claude/skills/principle-explain-the-number/SKILL.md: sha256:263a1327bd1f56f0d2ee07234a7ac0b8076e2e36645c7cabd3f5a9da33d13c11
   .claude/skills/principle-fix-root-causes/SKILL.md: sha256:79afd7e67d8951203231f6f1ccfc7b4a1f30d8d6cdb68e92755c80012414dbeb
   .claude/skills/principle-foundational-thinking/SKILL.md: sha256:5c63eecf4b83ea5a99eda7a95a96cac0929d2dce7393d7089c83917bc12cf820
   .claude/skills/principle-guard-the-context-window/SKILL.md: sha256:b009d6dc0dac2b5266fdd6f2890dceec920bd87a5a2026b064134295606bcc53
-  .claude/skills/principle-laziness-protocol/SKILL.md: sha256:0bccb1f0b1009e0ac0e687b8bfce8b956c595175e37874ce53e2fc370efab792
-  .claude/skills/principle-make-operations-idempotent/SKILL.md: sha256:04881dc3f5a49d33c5b5b4252105cfaa4ba89b35e9d1c70293bdf41fcab1a570
-  .claude/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md: sha256:9a02e9d50d1135e62069fbd496905956c291e22dd64f002c2cd8dfe0071201ab
+  .claude/skills/principle-laziness-protocol/SKILL.md: sha256:2ccef7860f5b263c70170b6462b74dab5b87e19091ca26622ac7fa3d65d442a8
+  .claude/skills/principle-make-operations-idempotent/SKILL.md: sha256:0e6d250fce392a0c6132e67c7d7f5b43ae95131d8f4278e377dc00dcecc7d33a
+  .claude/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md: sha256:825a2f1fa5bd2fd9ad94c397dd5deb79a1050f3f7a937df4238c8036f9bca35a
   .claude/skills/principle-minimize-reader-load/SKILL.md: sha256:367b2160434565dae8f17f42c7a7b3dd84575760174c93de077d060c643a83e5
-  .claude/skills/principle-model-the-domain/SKILL.md: sha256:eb621feeab9ca4fa345900fc342644d96768ba7e8286e37b09ec93fb9ec9f2ab
-  .claude/skills/principle-never-block-on-the-human/SKILL.md: sha256:ab820ce4700ed5d786df115101c236282d00f19140958fe8e8fcab87c06e9450
+  .claude/skills/principle-model-the-domain/SKILL.md: sha256:5a41aefe80e842684ce03174a8253d2199b474fe0ca49591b4c5ab28c9b70aa1
+  .claude/skills/principle-never-block-on-the-human/SKILL.md: sha256:8fc345faa145a9808d309bef5f46641d6291312c7e6bc2c360142c2c467ad24b
   .claude/skills/principle-outcome-oriented-execution/SKILL.md: sha256:415e6ca95f3cf061ce4f995f55144d2ecb8b6a4a20092da34c87d26da9a0a068
-  .claude/skills/principle-prove-it-works/SKILL.md: sha256:eb3113100ac15817e944996a89f26fcdb766934e980d8d43c4d8ef17628fa32f
+  .claude/skills/principle-prove-it-works/SKILL.md: sha256:85f481d2b228d1278ec9c7e51e29956420e48d98766e179b521b31da24433789
   .claude/skills/principle-redesign-from-first-principles/SKILL.md: sha256:170e0a658783e43fee8ec5a8c2422a4abb8f69cef621dd1819a95910b8207034
   .claude/skills/principle-separate-before-serializing-shared-state/SKILL.md: sha256:c95abcd7a06fd40f9428bb0f151d86949fa486ce1cc86c9e77cf8d5ba9782d0d
   .claude/skills/principle-sequence-verifiable-units/SKILL.md: sha256:ab0cc331cf317c07bb0ed6dd13ee9f618338b36e4e851521977bc5c4a8d429e1
   .claude/skills/principle-subtract-before-you-add/SKILL.md: sha256:8c93bb9d1a7f38e2ef37655d93f0e790fa59903105af3d500cc8a663ebe45f3f
-  .claude/skills/principle-test-behavior-not-implementation/SKILL.md: sha256:db3fed4409c776af84f22fe541bcff13fd0db1bb2c16485baa5111b0552401d9
-  .claude/skills/principle-type-system-discipline/SKILL.md: sha256:04f7d2209469db8f95f1e4ca13c36b9e82f3bee38870bd5b81312f0ea63d9949
+  .claude/skills/principle-test-behavior-not-implementation/SKILL.md: sha256:4c6e8ae90ea936db547c652d0093bc9c99f979b6230a4ddc9a279567921a4f09
+  .claude/skills/principle-type-system-discipline/SKILL.md: sha256:5702465da9307753b07e51113eae04805488d4eb55a40bb1f590991cdb20ac57
   .claude/skills/recall/SKILL.md: sha256:51d956fb2f9b9cd186a25a0f277654d583ac9f24ee5b18d7e62008e6daad7c0f
   .claude/skills/reflect/SKILL.md: sha256:479f6f26067a56aec60daa3ee8f782328f634af5b5d27e1979c6cedcdb8a90ef
   .claude/skills/reframe/SKILL.md: sha256:b4e4f827fc6e6b9e7b8ce5e078bfe3bddc148de7d9a7cedee4b342a2582ac38d
@@ -5280,9 +5280,9 @@ local_deployed_file_hashes:
   .claude/skills/technical-writing/SKILL.md: sha256:f6ba71d89dc99ca234232ecb05d013a6debc6f14486493db815474814ff780c0
   .claude/skills/typescript-best-practices/SKILL.md: sha256:3a8ecdb6c108f413008965ed7b74143520df1c324960f01f0ab1b0cb0e73b1f6
   .claude/skills/typescript-best-practices/references/patterns.md: sha256:bf634afdadb0028c6d69c9ec7a160c766b36bd174e2221475d83e6e519fad72f
-  .claude/skills/unslop/SKILL.md: sha256:481eccadfbcabb5baef7a3933290603d04214147873cd873074afe2f948b51b2
+  .claude/skills/unslop/SKILL.md: sha256:7d07644b37bf4a3093ec4ad59bf79308c792cb1972018e1fb159491e55745837
   .claude/skills/why/SKILL.md: sha256:d60b108011a6c056f71e2ffc6a12fcf3ad5cccd9741600a3209aae464bdd3c7f
   .cursor/agents/comment-sicko.md: sha256:0e86afa5f0c0c96bc64de526a3bee926fdeed3738713d14a356aed71130bbd08
-  .cursor/agents/poteto-agent.md: sha256:bebe5e4dee3411d78950ad5eeeffc9fe2f327b28123ae6d5252688533b87b521
+  .cursor/agents/poteto-agent.md: sha256:cd04ed34d59e4603556a577660cb7cce8a0fc8dca7fbdae64602b0b200e4f7f1
   .github/agents/comment-sicko.agent.md: sha256:0e86afa5f0c0c96bc64de526a3bee926fdeed3738713d14a356aed71130bbd08
-  .github/agents/poteto-agent.agent.md: sha256:bebe5e4dee3411d78950ad5eeeffc9fe2f327b28123ae6d5252688533b87b521
+  .github/agents/poteto-agent.agent.md: sha256:cd04ed34d59e4603556a577660cb7cce8a0fc8dca7fbdae64602b0b200e4f7f1

@@ -17,7 +17,7 @@ Run every command under bash, and call the script through `bash`. zsh does not s
 Hard rules:
 
 - Push only pull request branches, with a plain `git push`. Never push the phase branch or the orchestrator branch.
-- Open every pull request as a draft. Never mark one ready, never merge one, and never force-push unless the developer says so.
+- Open every pull request as a draft. Never mark one ready, never merge one, and never force-push unless the developer says so. Never turn a pull request back into a draft: when `isDraft` is `false` on one you opened, the developer marked it ready.
 - Use only `gh pr create --draft`, `gh pr edit` and `gh stack link` with pull request numbers, plus read-only `gh` commands. `gh stack sync`, `rebase` and `push` force-push after a rebase, and `gh stack submit`, or `gh stack link` with branch names, pushes branches itself.
 - Never write another phase's branch or pull request, even when yours depends on it.
 - Write no file under `.foundry/`. The phase session records what you report.
@@ -38,10 +38,10 @@ For each pull request, work out exactly which open pull requests it needs, inclu
 | Open dependencies | Base and form | Spec |
 | --- | --- | --- |
 | None | Targets the default branch | `<branch>:<default>` |
-| One, with no other pull request stacked on it, whose branch holds `origin/<default>` | Joins that pull request's stack. Its diff shows only its own change. | `<branch>:<parent branch>` |
+| One, with no other pull request stacked on it, whose branch holds `origin/<default>`, or every default-branch commit the phase holds | Joins that pull request's stack. Its diff shows only its own change. | `<branch>:<parent branch>` |
 | Any other case | Targets the default branch, and its branch contains each dependency's commits | `<branch>:<default>:<dep branch>,<dep branch>` |
 
-The last row exists because a `gh stack` is one linear chain. A pull request has one parent and at most one child, and belongs to one stack. It also holds when the one dependency's branch does not hold `origin/<default>`: check with `git merge-base --is-ancestor origin/<default> <parent branch>` after the parent's refresh, using `origin/<parent branch>` when your round does not build the parent, and otherwise stay in the third row with the parent merged in. The refresh refuses a stacked spec on such a parent. Name each branch by the repository's convention.
+The last row exists because a `gh stack` is one linear chain. A pull request has one parent and at most one child, and belongs to one stack. A parent's branch that does not hold `origin/<default>` still takes a stacked pull request when it holds every default-branch commit that the phase branch and the pull request's own branch hold, and the spec names no merged dependency. That is a stack that takes the default branch from below, such as one built on another feature's stack. The pull request's diff still shows only its own change, it stays behind the default branch with its parent, and it takes the default branch when its parent does. Otherwise the pull request would show default-branch commits its parent lacks, so the refresh refuses the stacked spec: stay in the third row with the parent merged in. Name each branch by the repository's convention.
 
 Append every dependency that has merged into the default branch as the spec's fourth field, such as `<branch>:<default>::<merged branch>`. If its branch ref is gone, restore it with `git fetch origin pull/<number>/head:refs/remotes/origin/<merged branch>`.
 
@@ -65,7 +65,7 @@ A round guarantees these:
 
 - No force-push.
 - Nothing is pushed unless the proof prints `EQUAL` for every branch.
-- `origin/<default>`'s tip is an ancestor of each head, once every branch below it in its stack has had its round.
+- `origin/<default>`'s tip is an ancestor of each head, once every branch below it in its stack has had its round. A stack whose bottom another feature owns has it once that feature refreshes its stack.
 - At most one merge commit and one regenerate commit for each branch.
 - A round on a branch that is already up to date changes nothing.
 
@@ -79,7 +79,7 @@ A round that stopped part-way is finished by the next one, because the next one 
 
 It prints a `STOP` line, leaves the branch where it started and exits 1. Never resolve a hand-written conflict yourself. You act on these yourself:
 
-- **`<base> does not hold origin/<default>`.** You gave a stacked spec on a parent that has not taken the default branch. For a new pull request, use the third row of the base table with the parent merged in. For one already in a stack, follow [Leaving a stack](#change-the-base).
+- **`<base> does not hold origin/<default>`.** You gave a stacked spec on a parent that lacks default-branch commits the phase or the pull request holds, or lacks the default branch while the spec names a merged dependency. For a new pull request, use the third row of the base table with the parent merged in. For one already in a stack, follow [Leaving a stack](#change-the-base).
 - **`<branch> is not a branch here`.** A branch the spec names is missing, or exists only as a local branch outside `<own branches>`. Fetch again, restore a merged dependency's ref as [Dependencies and base](#dependencies-and-base) says, or correct the spec.
 - **`<pr> is not in OWN`.** Add every pull request branch of this phase to `<own branches>`.
 - **`<commit> also changes <path>, which <pr> and its base do not hold`.** The commit spans two pull requests, which is a fault in the split. When the two are not in one stack, chain them as [Dependencies and base](#dependencies-and-base) says for two pull requests that change one path: the later one in phase order depends on the earlier one. Then give the commit to the later one.
@@ -88,7 +88,9 @@ It prints a `STOP` line, leaves the branch where it started and exits 1. Never r
 
 ## Histories the design does not handle
 
-The design cannot finish a round on the histories below. Never work around one. Report the output to the phase session, which sends each one to the orchestrator as a decision request, with the fields `references/status-and-messages.md` defines. A `STOP` leaves the branch where it started, a `FAIL` stops the round before its push, and either way nothing is pushed.
+The design cannot finish a round on the histories below. Report the output to the phase session, which sends each one to the orchestrator as a decision request, with the fields `references/status-and-messages.md` defines. A `STOP` leaves the branch where it started, a `FAIL` stops the round before its push, and either way nothing is pushed.
+
+Never work around one, with one exception. When the phase's status file records a developer decision that accepts a per-path check for the phase, and the round's only stops are the proof's `FAIL` line `edits <path> inside the merge` or the refresh's `STOP` lines `is a shared path` or `changed on <branch> after the phase last took it`, each on a path that phase merges explain, check instead that, for every phase path, `git diff --quiet <phase branch> <topmost pull request branch holding the path> -- <path>` exits 0 and that no pull request changes a path outside the phase diff. Report the commands, their output and the decision's id, and push only when both hold.
 
 | Output | Cause | Decision the orchestrator needs |
 | --- | --- | --- |

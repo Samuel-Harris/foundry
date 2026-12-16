@@ -28,7 +28,7 @@ A repository with no generated files sets `GEN=()` and `LINES=()`, sets `LINES_I
 Both commands describe a pull request as `<pr>:<base>[:<open deps>[:<merged deps>]]`.
 
 - `<pr>` is the pull request's branch.
-- `<base>` is the branch the pull request targets on GitHub: the parent's branch when it is stacked, otherwise the default branch. A parent's branch must hold `origin/<default>`.
+- `<base>` is the branch the pull request targets on GitHub: the parent's branch when it is stacked, otherwise the default branch. A parent's branch must hold `origin/<default>`, or every default-branch commit the phase holds, as [Refresh a branch](#refresh-a-branch) says.
 - `<open deps>` lists, with commas, the branches of the open dependencies merged into a pull request that targets the default branch.
 - `<merged deps>` lists the branches of dependencies that have merged into the default branch, squash-merged or not. Their branch refs must stay, because they keep those commits out of the pull request's own commits.
 
@@ -53,8 +53,8 @@ A branch may be written `main` or `origin/main`. The default branch always resol
 
 `refresh` brings a pull request branch onto its base, carries new commits to it, and sets each of its paths to the phase's content. Run it in the branch's worktree, with the branch checked out. The first build, a fix round, a moved default branch, a merged dependency, a new base and a regenerate-only round all use it.
 
-1. **Check the spec.** `<pr>` must be in `OWN`. Every branch the spec names must exist. A base other than the default branch must hold `origin/<default>`.
-2. **Check for stale paths.** For each owned path of the pull request, it reads the version on the default branch, on each open dependency, and on the base when the base is another phase's pull request. That version must equal the phase tip's, the one at the phase's merge base with that branch, or one the phase branch has held since. So a default branch that holds an earlier version of the phase's file, such as one a merged pull request landed, is not stale.
+1. **Check the spec.** `<pr>` must be in `OWN`. Every branch the spec names must exist. A base other than the default branch must hold `origin/<default>`. Failing that, the spec must name no merged dependency, and the base must hold every default-branch commit that the phase branch and `HEAD` hold, so that the pull request's diff shows no default-branch commit.
+2. **Check for stale paths.** For each owned path of the pull request, it reads the version on the default branch when the base holds it, on each open dependency, and on the base when the base is another phase's pull request. That version must equal the phase tip's, the one at the phase's merge base with that branch, or one the phase branch has held since. So a default branch that holds an earlier version of the phase's file, such as one a merged pull request landed, is not stale.
 3. **Carry.** It carries each `<commit>` given, oldest first. An owned path takes the commit's version of the file, or the phase tip's when no later phase commit changes the path, with the current generated lines. A shared path takes only the commit's own change, through `git apply --3way`. When the pull request and its base hold none of the earlier phase commits on a shared path that no other commit changed, the commit spans two pull requests, and the refresh stops. Each carried commit keeps the original author, date and message, and adds the `(cherry picked from commit <sha>)` line. A commit with nothing left to carry is skipped when it has no paths or the branch, its base or a dependency already holds it or a commit that matches it. Otherwise it is carried as an empty commit, so the pull request accounts for it, as for a phase commit that copies a developer merge's hand edit.
 4. **Overlay.** In a temporary worktree at the base's tip, it merges each open dependency's tip. Then, for each path of the pull request's own commits, an owned path takes the phase tip's version with the base's generated lines, or is deleted when the phase deleted it. A shared path replays, with `git apply --3way`, each phase commit on that path that the pull request carries, oldest first. A conflict in a wholly generated file keeps the base's side. A file with generated lines is merged after both sides take the base's generated lines. Any other conflict stops the refresh.
 5. **Record.** When a base tip is not yet an ancestor of `HEAD`, or the overlaid tree differs from `HEAD` outside generated files and generated lines, it records the tree as one merge commit, `git commit-tree <tree> -p HEAD -p <each new tip>`, with the base's tip as the second parent when no tip is new and `(s-stack refresh)` as the message's last line, and prints `merged <commit>`. Otherwise it prints `up to date with <tips>`. The merge takes the base's generated content, so a regenerate commit usually follows.
@@ -65,7 +65,7 @@ The merge commit and the carried commits run no hook. A stop prints `STOP` lines
 | --- | --- |
 | `<pr> is not in OWN, so it is not one of this phase's pull request branches` | `OWN` leaves out the branch being refreshed |
 | `<branch> is not a branch here` | A branch in the spec is missing, or is outside `OWN` and has no `origin/<branch>` |
-| `<base> does not hold origin/<default>, so <pr> must target it with <base> merged in` | A stacked spec on a parent that has not taken the default branch |
+| `<base> does not hold origin/<default>, so <pr> must target it with <base> merged in` | A stacked spec on a parent that lacks default-branch commits the phase or the pull request holds, or that lacks the default branch while the spec names a merged dependency |
 | `<path> changed on <branch> after the phase last took it, so the phase must merge it first` | An owned path is stale |
 | `<path> conflicts outside generated content`, `<commit> does not apply`, then `<path> is a shared path, so the stop is permanent: no merge or commit on the phase clears it, and it needs a decision` | A shared path's replay or carry conflicts |
 | `<commit> also changes <path>, which <pr> and its base do not hold, so it spans two pull requests and the split must change` | A carried commit changes another pull request's path, and that pull request is not below this one |
@@ -283,17 +283,19 @@ hand_edited() {
   for x in $(edits "$t" "$1"); do [ "$(ver "$1" "$x")" = "$(ver "$PH" "$x")" ] || return 0; done; return 1
 }
 outside() { [ "$(ref "$1")" = "$D" ] || mine_b "$1" || ref "$1"; }
+holds_default_of() { local on=$1 t m; shift; for t; do for m in $(git merge-base --all "$t" "$D"); do git merge-base --is-ancestor "$m" "$on" || return 1; done; done; }
 refresh() {
-  local pr base extra merged wt head tips t new m new_c; IFS=: read -r pr base extra merged <<< "$3"; setup "$1" "$2"; shift 3; new_c=("$@")
+  local pr base extra merged wt head tips t new m new_c taken; IFS=: read -r pr base extra merged <<< "$3"; setup "$1" "$2"; shift 3; new_c=("$@")
   mine_b "$pr" || { echo "STOP $pr is not in OWN, so it is not one of this phase's pull request branches"; exit 1; }
   pushed_here "$pr" HEAD || exit 1
   for t in "$base" $(list "$extra") $(list "$merged"); do git rev-parse -q --verify "$(ref "$t")^{commit}" >/dev/null || { echo "STOP $t is not a branch here"; exit 1; }; done
-  [ "$(ref "$base")" = "$D" ] || git merge-base --is-ancestor "$D" "$(ref "$base")" || { echo "STOP $base does not hold $D, so $pr must target it with $base merged in"; exit 1; }
+  taken=$D; [ "$(ref "$base")" = "$D" ] || git merge-base --is-ancestor "$D" "$(ref "$base")" || { taken=
+    [ -z "$merged" ] && holds_default_of "$(ref "$base")" "$PH" HEAD || { echo "STOP $base does not hold $D, so $pr must target it with $base merged in"; exit 1; }; }
   wt=$(pwd) head=$(git rev-parse HEAD) tips=$(for b in "$base" $(list "$extra"); do ref "$b"; done)
   [ ${#new_c[@]} = 0 ] || new_c=($(git rev-list --no-merges --no-walk=unsorted "${new_c[@]}"))
   mine=($(own "$head" "$D" "$base" $(list "$extra") $(list "$merged")) "${new_c[@]}")
   accounted HEAD $tips $(refs "$merged") $(pins "$pr"); cp "$W/acc" "$W/held"; [ ${#new_c[@]} = 0 ] || printf '%s\n' "${new_c[@]}" >> "$W/acc"
-  stale "$D" $(refs "$extra") $(outside "$base") || exit 1
+  stale $taken $(refs "$extra") $(outside "$base") || exit 1
   paths $(git rev-list --first-parent --no-merges "$PH" "^$D") > "$W/pp"
   for x in $(paths "${mine[@]}" | grep -v -x -F -f "$W/pp"); do
     dev=($(devs "$pr" "$head" "$D" "$base" $(list "$extra") $(list "$merged"))); [ ${#dev[@]} = 0 ] || { echo "DEVELOPER-COMMITS $pr $(printf '%s ' "${dev[@]}")"; exit 1; }

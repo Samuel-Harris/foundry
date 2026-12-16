@@ -12,4 +12,6 @@ Derive each step from the state that exists, not from what the previous run mean
 
 Anything a run leaves behind (a lock, a temporary file, a half-written record, a claimed job) must be recognisable as stale by the next run, by evidence that holds wherever the previous run could have stopped. Write to a temporary path and rename it into place.
 
+A queued task, webhook or client retry can run twice. Before a write, look up what an earlier run of the same request already did, by a natural key rather than a fresh id, and return that result instead of writing again.
+
 The test: what happens if this runs twice? What if the previous run crashed at every possible point? If the answer depends on what was left behind, add a reconciliation step.

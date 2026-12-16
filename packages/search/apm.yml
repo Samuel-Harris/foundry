@@ -1,5 +1,5 @@
 name: search
-version: "0.1.1"
+version: "0.1.2"
 description: "Search the codebase across git worktrees."
 author: sam
 license: MIT

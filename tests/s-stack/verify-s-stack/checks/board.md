@@ -15,12 +15,14 @@ Each line of the `LIST` block is one scenario: a virtual-time budget in millisec
 - `theme` is `light` or `dark`, set as `data-theme`, or `os`, which sets no `data-theme` and runs Chrome with `--blink-settings=preferredColorScheme=0` so the page's own `prefers-color-scheme: dark` block must apply.
 - `tick` is the age of `tick_at` in minutes (5 by default), `tickms` the age in milliseconds, or `bad` for an unreadable 71-character string. `stale` sends `stale_after_min`; without it the field is absent. `hostile` sends a `feature` carrying markup and a `javascript:` architecture URL. `afk` sends `board/meta.afk`: `full` with every part, `notify` with no return time, one session, one round and notifications on, `bad` with every field unreadable, or `null`; without it the field is absent.
 - `fixture` names the first data set (`full` by default). `deliver` is `live` (data after 20 ms), `silent` (never), `late` (after 11 s), `cached` (cached only), `live-cached` (live, then the same data cached at 300 ms, or with a tick `ctick` minutes old when `ctick` is set), `live-cached-error` (that, then the failing listeners fail at 600 ms), `nodb` (`use("db")` resolves `null`), `error-before` or `error-after` (at 300 ms). `error` lists the sources whose listeners fail with `permission-denied`. `swap` sends every source the data of another fixture, live, at 300 ms, and `tick2` sends the same fixture again at 300 ms with a new tick age.
-- `at` lists the virtual times at which the page is read. `interact=focus` focuses the `#11` link in Ready for your review, scrolls the map to 80 px and the page to its end, then sends every listener a second, identical snapshot, and reads the page again after it and after the 30-second re-render. `interact=scroll` widens both tables to 1200 px with a test style, scrolls the Pull requests table to its end, the Phases table to 37 px and the map to its end, then does the same. `words` checks word breaks.
+- `at` lists the virtual times at which the page is read. `interact=focus` focuses the `octo-org/api#21` link in Ready for your review, the first pull request of its second group, scrolls the map to 80 px and the page to its end, then sends every listener a second, identical snapshot, and reads the page again after it and after the 30-second re-render. `interact=scroll` widens both tables to 1200 px with a test style, scrolls the Pull requests table to its end, the Phases table to 37 px and the map to its end, then does the same. `words` checks word breaks.
 
 | Fixture | Holds |
 | --- | --- |
-| `full` | A 66-character orchestrator branch with no hyphen or other break point. This run's phase shape: `foundation` with `[]`, six middle phases on `foundation` until `merged`, `default-stack` on the other seven until `done`, unsorted, every state tone and all four scheduling values. Drafts #11 (rank 1, on `12`), `"12"` (rank 2, a digit string) and #13 (rank 3, on `[11, "12", 100, 9]`, markup in its title, a `javascript:` URL), open `"100"` with an `http:` URL, merged #9 with `needs_update: null`. `board` live with `pane: null`. Eight needs out of order: two AFK decisions, one with a door, markup in its `detail` and `prs` of `[11, "100", 77]` (an `https` pull request, an `http` one and one with no document), the other with a 200-character unbroken string in its `detail` and `prs` of `["12"]`; two decisions, one with a `javascript:` link in its summary, the other with a `ref`, a two-line `detail` and a pane; two prompts, one with a 61-character pane; and two of unknown kinds, each with a door: the retired `restack` and an older `handover`. 22 recent items, two out of time order. |
-| `review` | Seven pull requests, unsorted: null rank, a rank tie between two drafts that can go, a two-draft dependency cycle, a dependency on a closed pull request and a missing `needs_update`. |
+| `full` | A 66-character orchestrator branch with no hyphen or other break point, and one repository, `octo-org/api`, in `board/meta.repos`. Every phase and pull request is in that repository, and a pull request's id is `octo-org/api#<number>`. This run's phase shape: `foundation` with `[]`, six middle phases on `foundation` until `merged`, `default-stack` on the other seven until `done`, unsorted, every state tone and all four scheduling values. Drafts #11 (rank 1, on #12, `needs_update: true`), `"12"` (rank 2, a digit string, the only one that is ready) and #13 (rank 3, on #11, #12, #100 and #9, failing checks, markup in its title, a `javascript:` URL), open `"100"` with an `http:` URL and `needs_update: true`, merged #9 with `needs_update: null`. Joined through #13, #11, #12 and #100 are one stack of four with one ready pull request. `board` live with `pane: null`. Eight needs out of order: two AFK decisions, one with a door, markup in its `detail` and `prs` of `[11, "100", 77]` (an `https` pull request, an `http` one and one with no document), the other with a 200-character unbroken string in its `detail` and `prs` of `["12"]`; two decisions, one with a `javascript:` link in its summary, the other with a `ref`, a two-line `detail` and a pane; two prompts, one with a 61-character pane; and two of unknown kinds, each with a door: the retired `restack` and an older `handover`. 22 recent items, two out of time order. |
+| `review` | Eleven pull requests, unsorted. Ready: a rank tie between two drafts, a null rank, an open pull request, and two drafts in a dependency cycle, which is also a stack of two. Not ready: one with failing checks that depends on a closed pull request, one with `needs_update` true, one with it missing, one with it null, and the closed one. |
+| `stacks` | `full`'s phases and thirteen pull requests in `octo-org/api` and `octo-org/web`. Two stacks of three. In one, a middle pull request needs an update, so the other two are ready and share a stack only through it. The other runs from an `api` pull request to a `web` one. The first group is the stack whose first ready pull request has the lowest rank, which is not the stack with the lowest numbers. Not stacked: the ready pull request with the lowest rank of all, a ready open one with a null rank, one with `merge_after` on the `web` pull request, and one that depends on a merged pull request. Two more are not ready, one needing an update and one with failing checks. |
+| `loose` | Two ready pull requests joined to no stack, one on a merged pull request, and a stack of two in which neither pull request is ready. |
 | `lanes-a`, `lanes-b` | Five phases in three columns and two skipping edges. They differ only in which first-column phase each skipping edge leaves from. |
 | `share` | Four columns and three skipping edges: two share a source, two share a target, and two overlap without sharing an end. Solid and dashed edges share each end. |
 | `long` | Ids of 40 characters that share their first 39, one of 41 characters, and `spec-planner-handbooks`, and a recent item with an unreadable 71-character time. |
@@ -28,13 +30,15 @@ Each line of the `LIST` block is one scenario: a virtual-time budget in millisec
 
 | Promise | Scenarios that assert it |
 | --- | --- |
-| Seven sections, in order, under exact headings | every scenario |
+| Eight sections, in order, under exact headings | every scenario |
 | No `<title>` element, and the tab title from `board/meta.feature` | every scenario; `full` |
 | Header: feature, both branches, an `https` architecture link; markup in `feature` shown as text and a non-`https` architecture link shown as plain text | `full`, `hostile` |
 | Decisions: every item but prompts, AFK decisions then decisions then unknown kinds, the retired `restack` among them, oldest first within a kind; an "AFK decision" chip, door chip only on AFK decisions and decisions, `ref` before the summary, `detail` in full as text with its line break, a long unbroken `detail` wrapping inside the page at every width, `prs` linked to an `https` pull request and plain otherwise, no pane, waiting time, count, empty state | `full`, `empty`, `swap`, every width scenario |
 | Permission prompts: only prompts, oldest first, with summary, phase, pane and waiting time, count, empty state | `full`, `empty`, `swap` |
 | AFK notice in the header, in the notice style and not the stale banner's: every part in order, "back about" only with a readable `until`, singular and plural counts, notifications on or off, unreadable fields skipped; no notice when `afk` is null or absent | `afk=full`, `afk=notify`, `afk=bad`, `afk=null`, every other scenario |
-| Ready for your review: drafts only, rank order with null last and ties by number, dependencies first, cycle fallback, "after" notes for draft and open dependencies, chips, empty state | `full`, `review`, `empty` |
+| Ready for your review: draft and open pull requests whose `needs_update` is exactly false and whose checks do not fail, rank order with null last and ties by number, dependencies first, cycle fallback, "after" and "merge after" notes for unmerged pull requests only, chips, empty state | `full`, `review`, `stacks`, `loose`, `empty` |
+| Ready for your review grouped by stack. A stack is the draft and open pull requests joined by `depends_on`, in any repository, counted over every unmerged pull request, so two ready pull requests joined only through one that is not ready share a stack. `merge_after` and a merged dependency join none. Stacks of two or more come first, in the order of each stack's first ready pull request, each under an `h3` that reads `Stack of n`, with `, m ready` when fewer than n are ready. Pull requests in no stack, and stacks with no other ready member, follow under `Not stacked`. With no stack group there is one list and no heading. The count is every ready pull request, each row keeps its `data-pr`, and focus survives a re-render in a later group | `full`, `review`, `stacks`, `loose`, `interact=focus` |
+| Gates: the heading and the empty state | every scenario, `empty` |
 | Pull requests: every row and cell, ordered by number, digit strings read as numbers, no update chip for a null `needs_update`, empty state | `full`, `review`, `empty` |
 | Phases: every row and cell, scheduling phrases, unknown values, Depends on, a live session with and without a pane, relative time with its `datetime`, empty state | `full`, `missing`, `unreadable`, `cycle`, `flat`, `empty` |
 | Phases: under each state chip a stepper of the seven states, Spec to Done, in order, on one line inside its cell and hidden from screen readers. Passed steps have an accent bar at 0.55 opacity, the current step a full accent bar and a label at weight 600 in `--fg`, later steps a `--line` bar, read by computed style. For `board`, in Verify, Spec, Plan and Implement are passed, Verify is current, and Review, PR and Done are later. An unknown state marks no step. The rows' cell text leaves the stepper out | every scenario, in light, dark and OS dark, at 320 to 1000 px; `full`; `missing` |
@@ -108,7 +112,7 @@ cat > "$dir/stub.js" <<'JS'
   const iso = (ms) => new RealDate(T0 - ms).toISOString();
   const ago = (min) => iso(Math.round(min * 60000));
   const metaWith = (tick, tickms) => {
-    const meta = {feature: "placeholder-feature", orchestrator_branch: "placeholder_feature_orchestrator_with_a_long_unbroken_branch_name", default_branch: "main",
+    const meta = {feature: "placeholder-feature", orchestrator_branch: "placeholder_feature_orchestrator_with_a_long_unbroken_branch_name", repos: [{repo: "octo-org/api", default_branch: "main"}],
       architecture_url: "https://example.com/architecture",
       tick_at: tickms != null ? iso(Number(tickms)) : tick === "bad" ? "unreadable-" + "0123456789".repeat(6) : ago(Number(tick || 5))};
     if (q.has("stale")) meta.stale_after_min = Number(q.get("stale"));
@@ -121,43 +125,46 @@ cat > "$dir/stub.js" <<'JS'
     return meta;
   };
   const dep = (phase, until) => ({phase, until});
+  const REPO = "octo-org/api", WEB = "octo-org/web";
+  const prId = (number, repo = REPO) => repo + "#" + number;
   const middle = ["launcher", "board", "orchestrator-handbook", "phase-handbooks", "pr-handbook", "spec-planner-handbooks"];
   const onFoundation = [dep("foundation", "merged")];
   const phase = (id, state, scheduling, min, depends_on, more) =>
-    ({phase: id, state, scheduling, waits_for: null, session_live: false, pane: null, changed_at: ago(min), depends_on, ...more});
+    ({phase: id, repo: REPO, state, scheduling, waits_for: null, session_live: false, pane: null, changed_at: ago(min), depends_on, ...more});
   const plan = (id, depends_on, state = "Plan") => phase(id, state, "queued", 5, depends_on);
   const LONG = "orchestrator-handbook-and-phase-handboo";
   const lanes = (skips) => [plan("a1", []), plan("a2", []), plan("b1", [dep("a1", "merged")]), plan("b2", [dep("a2", "merged")]),
     ...skips.map(([c, a]) => plan(c, [dep("b" + c[1], "merged"), dep(a, "merged")]))];
-  const pr = (number, state, review_rank, depends_on, checks, needs_update) => ({number, url: "https://example.com/pull/" + number,
-    title: "Review fixture " + number, phase: "alpha", state, checks, base: "main", depends_on, review_rank, needs_update});
+  const pr = (number, state, review_rank, depends_on, checks, needs_update, more) => ({number, repo: REPO, url: "https://example.com/pull/" + number,
+    title: "Review fixture " + number, phase: "alpha", state, checks, base: "main", depends_on, review_rank, needs_update, ...more});
   const recentItems = Array.from({length: 22}, (_, i) => ({
     at: ago([0, 10, 5][i] ?? i * 5), phase: "p" + String(i + 1).padStart(2, "0"), from: i === 0 ? null : "Plan", to: "Implement"}));
+  const fullPhases = [
+    phase("pr-handbook", "Plan", "queued", 50, onFoundation),
+    phase("default-stack", "Spec", "blocked", 90, ["foundation", ...middle].map((p) => dep(p, "done"))),
+    phase("foundation", "PR", "closed", 120, []),
+    phase("launcher", "Implement", "live", 3, onFoundation, {session_live: true, pane: "%12"}),
+    phase("board", "Verify", "live", 20, onFoundation, {session_live: true, pane: null}),
+    phase("orchestrator-handbook", "Review", "queued", 30, onFoundation),
+    phase("phase-handbooks", "Spec", "blocked", 45, onFoundation, {waits_for: "a decision on the handbook layout"}),
+    phase("spec-planner-handbooks", "Done", "closed", 240, onFoundation)];
   const build = (meta) => ({
     full: {
       "board/meta": meta,
       "board/recent": {items: recentItems},
-      phases: [
-        phase("pr-handbook", "Plan", "queued", 50, onFoundation),
-        phase("default-stack", "Spec", "blocked", 90, ["foundation", ...middle].map((p) => dep(p, "done"))),
-        phase("foundation", "PR", "closed", 120, []),
-        phase("launcher", "Implement", "live", 3, onFoundation, {session_live: true, pane: "%12"}),
-        phase("board", "Verify", "live", 20, onFoundation, {session_live: true, pane: null}),
-        phase("orchestrator-handbook", "Review", "queued", 30, onFoundation),
-        phase("phase-handbooks", "Spec", "blocked", 45, onFoundation, {waits_for: "a decision on the handbook layout"}),
-        phase("spec-planner-handbooks", "Done", "closed", 240, onFoundation)],
+      phases: fullPhases,
       prs: [
-        {number: 13, url: "javascript:alert(1)", title: "Pull request C <b>not bold</b><img src=x>", phase: "board", state: "draft", checks: "failing", base: "main", depends_on: [11, "12", 100, 9], review_rank: 3, needs_update: false},
-        {number: 11, url: "https://example.com/pull/11", title: "Pull request A", phase: "launcher", state: "draft", checks: "passing", base: "placeholder-feature-orchestrator", depends_on: [12], review_rank: 1, needs_update: true},
-        {number: "100", url: "http://example.com/pull/100", title: "Ready for a human", phase: "foundation", state: "open", checks: "none", base: "main", depends_on: [9], review_rank: null, needs_update: true},
-        {number: "12", url: "https://example.com/pull/12", title: "Pull request B", phase: "launcher", state: "draft", checks: "pending", base: "main", depends_on: [], review_rank: 2, needs_update: false},
-        {number: 9, url: "https://example.com/pull/9", title: "Merged groundwork", phase: "foundation", state: "merged", checks: "passing", base: "main", depends_on: [], review_rank: null, needs_update: null}],
+        {number: 13, repo: REPO, url: "javascript:alert(1)", title: "Pull request C <b>not bold</b><img src=x>", phase: "board", state: "draft", checks: "failing", base: "main", depends_on: [prId(11), prId(12), prId(100), prId(9)], review_rank: 3, needs_update: false},
+        {number: 11, repo: REPO, url: "https://example.com/pull/11", title: "Pull request A", phase: "launcher", state: "draft", checks: "passing", base: "placeholder-feature-orchestrator", depends_on: [prId(12)], review_rank: 1, needs_update: true},
+        {number: "100", repo: REPO, url: "http://example.com/pull/100", title: "Ready for a human", phase: "foundation", state: "open", checks: "none", base: "main", depends_on: [prId(9)], review_rank: null, needs_update: true},
+        {number: "12", repo: REPO, url: "https://example.com/pull/12", title: "Pull request B", phase: "launcher", state: "draft", checks: "pending", base: "main", depends_on: [], review_rank: 2, needs_update: false},
+        {number: 9, repo: REPO, url: "https://example.com/pull/9", title: "Merged groundwork", phase: "foundation", state: "merged", checks: "passing", base: "main", depends_on: [], review_rank: null, needs_update: null}],
       needs: [
         {kind: "afk-decision", phase: "launcher", summary: "Keep the launcher's retry at three attempts.", ref: "AFK-2",
-          detail: "Chose three attempts <b>not bold</b><img src=x> because the reviews passed with three.", prs: [11, "100", 77], door: "two-way", pane: null, since: ago(30)},
+          detail: "Chose three attempts <b>not bold</b><img src=x> because the reviews passed with three.", prs: [prId(11), prId(100), prId(77)], door: "two-way", pane: null, since: ago(30)},
         {kind: "prompt", phase: "launcher", summary: "Allow the launcher to run tmux.", door: null, pane: "%12", since: ago(15)},
         {kind: "afk-decision", phase: "board", summary: "Name the board's section Decisions.", ref: "AFK-1",
-          detail: "Chose Decisions. Reason: " + "0123456789".repeat(20), prs: ["12"], door: null, pane: null, since: ago(40)},
+          detail: "Chose Decisions. Reason: " + "0123456789".repeat(20), prs: [prId(12)], door: null, pane: null, since: ago(40)},
         {kind: "restack", phase: "launcher", summary: "Restack launcher onto the merged foundation.", door: "two-way", pane: null, since: ago(50)},
         {kind: "handover", phase: "board", summary: "Hand the board session over.", door: "one-way", pane: "%3", since: ago(60)},
         {kind: "prompt", phase: "board", summary: "A permission prompt waits in the session.", door: null, pane: "%" + "1234567890".repeat(6), since: ago(4)},
@@ -166,8 +173,18 @@ cat > "$dir/stub.js" <<'JS'
         {kind: "decision", phase: "default-stack", summary: "Approve the tag <a href=\"javascript:alert(2)\">now</a>", door: "one-way", pane: null, since: ago(23)}],
     },
     review: {"board/meta": meta, prs: [pr(36, "draft", 2, [], "passing", false), pr(30, "draft", null, [], "none", false),
-      pr(34, "draft", 2, [], "passing", false), pr(31, "draft", 2, [32], "passing", true), pr(32, "draft", 3, [31], "pending", undefined),
-      pr(33, "draft", 1, [35], "failing", false), pr(35, "closed", 0, [], "none", false)]},
+      pr(34, "draft", 2, [], "passing", false), pr(31, "draft", 2, [prId(32)], "passing", false), pr(32, "draft", 3, [prId(31)], "pending", false),
+      pr(33, "draft", 1, [prId(35)], "failing", false), pr(35, "closed", 0, [], "none", false), pr(37, "draft", 4, [], "passing", undefined),
+      pr(38, "open", 5, [], "pending", true), pr(39, "open", 6, [], "none", false), pr(40, "draft", 7, [], "passing", null)]},
+    stacks: {"board/meta": meta, phases: fullPhases, prs: [
+      pr(21, "draft", 2, [], "passing", false), pr(22, "draft", 3, [prId(21)], "passing", false),
+      pr(7, "draft", 4, [prId(22)], "pending", false, {repo: WEB, url: "https://example.com/web/pull/7"}),
+      pr(31, "draft", 1, [], "passing", false), pr(32, "draft", 5, [prId(31)], "passing", true), pr(33, "draft", 6, [prId(32)], "passing", false),
+      pr(41, "draft", 0, [], "none", false), pr(42, "open", null, [], "passing", false), pr(43, "draft", 9, [], "passing", true),
+      pr(44, "draft", 10, [], "failing", false), pr(45, "draft", 7, [], "passing", false, {merge_after: [prId(7, WEB)]}),
+      pr(10, "merged", null, [], "passing", null), pr(46, "open", 8, [prId(10)], "passing", false)]},
+    loose: {"board/meta": meta, prs: [pr(51, "draft", 1, [], "passing", false), pr(52, "open", 2, [prId(50)], "none", false),
+      pr(50, "merged", null, [], "passing", null), pr(61, "draft", 3, [], "passing", true), pr(62, "draft", 4, [prId(61)], "failing", false)]},
     missing: {"board/meta": meta, phases: [phase("alpha", "Shipping", "weird", 5, [dep("ghost", "merged"), dep("<b>ghost</b>", "done")])]},
     cycle: {"board/meta": meta, phases: [plan("alpha", [dep("beta", "merged")]), plan("beta", [dep("alpha", "done")]), plan("gamma", [dep("alpha", "merged")])]},
     unreadable: {"board/meta": meta, phases: [
@@ -329,7 +346,11 @@ cat > "$dir/collect.js" <<'JS'
     const box = document.querySelector("main").getBoundingClientRect();
     return [...document.querySelectorAll("main .deps .chip")].filter(shown).map((c) => {
       const r = c.getBoundingClientRect();
-      return {text: c.textContent, clipped: c.scrollWidth > c.clientWidth, inside: r.left >= box.left - 0.5 && r.right <= box.right + 0.5};
+      const cell = c.closest("td").getBoundingClientRect();
+      const wrap = c.closest(".table-wrap");
+      const inPage = r.left >= box.left - 0.5 && r.right <= box.right + 0.5;
+      return {text: c.textContent, clipped: c.scrollWidth > c.clientWidth,
+        inside: r.left >= cell.left - 0.5 && r.right <= cell.right + 0.5 && (inPage || wrap.scrollWidth > wrap.clientWidth)};
     });
   }
   function brokenWords() {
@@ -395,6 +416,10 @@ cat > "$dir/collect.js" <<'JS'
       tables: [...s.querySelectorAll("table")].map((t) => ({head: [...t.querySelectorAll("th")].map((th) => th.textContent),
         headShown: shown(t.tHead), labels: [...(t.tBodies[0]?.rows[0]?.cells || [])].map((td) => cs(td, "::before").content)})),
       mapHeading: [...s.querySelectorAll("h3")].map(text),
+      levels: [...s.querySelectorAll("h1, h2, h3, h4, h5, h6")].map((h) => h.tagName),
+      groups: [...s.querySelectorAll(":scope > ul")].map((ul) => ({
+        heading: ul.previousElementSibling?.tagName === "H3" ? text(ul.previousElementSibling) : null,
+        items: [...ul.children].map(text), prs: [...ul.children].map((li) => li.dataset.pr ?? null)})),
       map: mapOf(s),
     }));
     const focused = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
@@ -453,7 +478,7 @@ cat > "$dir/collect.js" <<'JS'
       map.scrollLeft = map.scrollWidth;
       window.__kept = {prs, phases, map};
     } else {
-      [...bySection("Ready for your review").querySelectorAll("a")].find((a) => a.textContent === "#11").focus();
+      [...bySection("Ready for your review").querySelectorAll("a")].find((a) => a.textContent === "octo-org/api#21").focus();
       map.scrollLeft = 80;
       window.scrollTo(0, document.documentElement.scrollHeight);
       window.__kept = {focused: document.activeElement, map};
@@ -542,10 +567,13 @@ done > "$dir/out.txt" <<'LIST'
 5000 - theme=light&deliver=error-after&error=needs,recent,phases,prs
 5000 - theme=light&fixture=empty&swap=full&at=100,1500
 5000 - theme=dark&fixture=full&swap=empty&at=100,1500
-35000 - theme=light&h=700&interact=focus
+35000 - theme=light&h=700&fixture=stacks&interact=focus
 35000 - theme=light&w=700&interact=scroll
 5000 - theme=light&fixture=empty
 5000 - theme=light&fixture=review
+5000 - theme=light&fixture=stacks
+5000 - theme=light&fixture=loose
+5000 - theme=dark&fixture=stacks&w=320
 5000 - theme=dark&fixture=missing
 5000 - theme=light&fixture=cycle
 5000 - theme=light&fixture=flat
@@ -565,19 +593,20 @@ cat > "$dir/check.py" <<'PY'
 import html, json, re, sys
 from datetime import datetime, timezone
 
-HEADINGS = ["Decisions", "Permission prompts", "Ready for your review", "Phases", "Pull requests", "Recent changes", "Heartbeat"]
-SOURCES = ["board/meta", "board/recent", "needs", "phases", "prs"]
+HEADINGS = ["Decisions", "Gates", "Permission prompts", "Ready for your review", "Phases", "Pull requests", "Recent changes", "Heartbeat"]
+SOURCES = ["board/meta", "board/recent", "gates", "needs", "phases", "prs"]
+REPO, API, WEB = "octo-org/api", "octo-org/api#", "octo-org/web#"
 DECISIONS = [
     "AFK decision | board | waiting 40 min | AFK-1 | Name the board's section Decisions. | Chose Decisions. Reason: "
-    + "0123456789" * 20 + " | In #12",
+    + "0123456789" * 20 + " | In " + API + "12",
     "AFK decision | two-way | launcher | waiting 30 min | AFK-2 | Keep the launcher's retry at three attempts. | "
-    "Chose three attempts <b>not bold</b><img src=x> because the reviews passed with three. | In #11, #100, #77",
+    "Chose three attempts <b>not bold</b><img src=x> because the reviews passed with three. | In " + API + "11, " + API + "100, " + API + "77",
     'decision | one-way | default-stack | waiting 23 min | Approve the tag <a href="javascript:alert(2)">now</a>',
     "decision | two-way | phase-handbooks | waiting 10 min | alpha-r1 | Choose the handbook layout. | "
     "Options: one page per phase, or one page for all. | Recommendation: one page per phase.",
     "handover | board | waiting 1 h 0 min | Hand the board session over.",
     "restack | launcher | waiting 50 min | Restack launcher onto the merged foundation."]
-DECISION_LINKS = [["#12", "https://example.com/pull/12"], ["#11", "https://example.com/pull/11"]]
+DECISION_LINKS = [[API + "12", "https://example.com/pull/12"], [API + "11", "https://example.com/pull/11"]]
 PROMPTS = [
     "prompt | launcher | waiting 15 min | Allow the launcher to run tmux. | pane %12",
     "prompt | board | waiting 4 min | A permission prompt waits in the session. | pane %" + "1234567890" * 6]
@@ -586,43 +615,57 @@ AFK = {
             " · up to 2 sessions · 3 failed rounds per gate · no push notifications",
     "notify": "AFK mode since 31 Jan 2026, 06:05 · up to 1 session · 1 failed round per gate · push notifications on",
     "bad": "AFK mode"}
-REVIEW = [
-    "#12 | Pull request B | launcher | pending | Up to date",
-    "#11 | Pull request A | launcher | passing | Needs update | after #12",
-    "#13 | Pull request C <b>not bold</b><img src=x> | board | failing | Up to date | after #11, #12, #100"]
+REVIEW = [API + "12 | Pull request B | launcher | pending | Up to date"]
+
+
+def group(heading, *prs):
+    return {"heading": heading, "items": [text for _, text in prs], "prs": [pr for pr, _ in prs]}
+
+
+def ready(number, checks, update, *notes, repo=API, phase="alpha"):
+    item = f"{repo}{number} | Review fixture {number} | {phase} | {checks} | {update}" + "".join(" | " + n for n in notes)
+    return f"{repo}{number}", item
+
+
+REVIEW_GROUPS = [group("Stack of 4, 1 ready", (API + "12", REVIEW[0]))]
 PRS = [
-    ["#9", "Merged groundwork", "foundation", "merged", "passing", "main", "none", ""],
-    ["#11", "Pull request A", "launcher", "draft", "passing", "placeholder-feature-orchestrator", "#12", "Needs update"],
-    ["#12", "Pull request B", "launcher", "draft", "pending", "main", "none", "Up to date"],
-    ["#13", "Pull request C <b>not bold</b><img src=x>", "board", "draft", "failing", "main", "#11, #12, #100, #9", "Up to date"],
-    ["#100", "Ready for a human", "foundation", "open", "none", "main", "#9", "Needs update"]]
-REVIEW_FIXTURE = [
-    "#33 | Review fixture 33 | alpha | failing | Up to date",
-    "#34 | Review fixture 34 | alpha | passing | Up to date",
-    "#36 | Review fixture 36 | alpha | passing | Up to date",
-    "#30 | Review fixture 30 | alpha | none | Up to date",
-    "#31 | Review fixture 31 | alpha | passing | Needs update | after #32",
-    "#32 | Review fixture 32 | alpha | pending | after #31"]
-PRS_FIXTURE = [[f"#{n}", f"Review fixture {n}", "alpha", state, checks, "main", deps, update] for n, state, checks, deps, update in [
-    (30, "draft", "none", "none", "Up to date"), (31, "draft", "passing", "#32", "Needs update"), (32, "draft", "pending", "#31", ""),
-    (33, "draft", "failing", "#35", "Up to date"), (34, "draft", "passing", "none", "Up to date"), (35, "closed", "none", "none", "Up to date"),
-    (36, "draft", "passing", "none", "Up to date")]]
+    [API + "9", "Merged groundwork", "foundation", "merged", "passing", "main", "none", ""],
+    [API + "11", "Pull request A", "launcher", "draft", "passing", "placeholder-feature-orchestrator", API + "12", "Needs update"],
+    [API + "12", "Pull request B", "launcher", "draft", "pending", "main", "none", "Up to date"],
+    [API + "13", "Pull request C <b>not bold</b><img src=x>", "board", "draft", "failing", "main",
+     f"{API}11, {API}12, {API}100, {API}9", "Up to date"],
+    [API + "100", "Ready for a human", "foundation", "open", "none", "main", API + "9", "Needs update"]]
+REVIEW_FIXTURE_GROUPS = [
+    group("Stack of 2", ready(31, "passing", "Up to date", "after " + API + "32"), ready(32, "pending", "Up to date", "after " + API + "31")),
+    group("Not stacked", ready(34, "passing", "Up to date"), ready(36, "passing", "Up to date"), ready(39, "none", "Up to date"),
+          ready(30, "none", "Up to date"))]
+PRS_FIXTURE = [[f"{API}{n}", f"Review fixture {n}", "alpha", state, checks, "main", deps, update] for n, state, checks, deps, update in [
+    (30, "draft", "none", "none", "Up to date"), (31, "draft", "passing", API + "32", "Up to date"), (32, "draft", "pending", API + "31", "Up to date"),
+    (33, "draft", "failing", API + "35", "Up to date"), (34, "draft", "passing", "none", "Up to date"), (35, "closed", "none", "none", "Up to date"),
+    (36, "draft", "passing", "none", "Up to date"), (37, "draft", "passing", "none", ""), (38, "open", "pending", "none", "Needs update"),
+    (39, "open", "none", "none", "Up to date"), (40, "draft", "passing", "none", "")]]
+STACKS_GROUPS = [
+    group("Stack of 3, 2 ready", ready(31, "passing", "Up to date"), ready(33, "passing", "Up to date", "after " + API + "32")),
+    group("Stack of 3", ready(21, "passing", "Up to date"), ready(22, "passing", "Up to date", "after " + API + "21"),
+          ready(7, "pending", "Up to date", "after " + API + "22", repo=WEB)),
+    group("Not stacked", ready(41, "none", "Up to date"), ready(45, "passing", "Up to date", "merge after " + WEB + "7"),
+          ready(46, "passing", "Up to date"), ready(42, "passing", "Up to date"))]
 MIDDLE = ["launcher", "board", "orchestrator-handbook", "phase-handbooks", "pr-handbook", "spec-planner-handbooks"]
 PHASES = [
-    ["board", "Verify", "session live", "nothing", "foundation (merged)", "live", "20 min ago"],
-    ["default-stack", "Spec", "blocked", "nothing", " | ".join(p + " (done)" for p in ["foundation"] + MIDDLE), "not live", "1 h 30 min ago"],
-    ["foundation", "PR", "session closed", "nothing", "none", "not live", "2 h 0 min ago"],
-    ["launcher", "Implement", "session live", "nothing", "foundation (merged)", "live in pane %12", "3 min ago"],
-    ["orchestrator-handbook", "Review", "queued to start", "nothing", "foundation (merged)", "not live", "30 min ago"],
-    ["phase-handbooks", "Spec", "blocked", "a decision on the handbook layout", "foundation (merged)", "not live", "45 min ago"],
-    ["pr-handbook", "Plan", "queued to start", "nothing", "foundation (merged)", "not live", "50 min ago"],
-    ["spec-planner-handbooks", "Done", "session closed", "nothing", "foundation (merged)", "not live", "4 h 0 min ago"]]
+    ["board", REPO, "Verify", "session live", "nothing", "foundation (merged)", "live", "20 min ago"],
+    ["default-stack", REPO, "Spec", "blocked", "nothing", " | ".join(p + " (done)" for p in ["foundation"] + MIDDLE), "not live", "1 h 30 min ago"],
+    ["foundation", REPO, "PR", "session closed", "nothing", "none", "not live", "2 h 0 min ago"],
+    ["launcher", REPO, "Implement", "session live", "nothing", "foundation (merged)", "live in pane %12", "3 min ago"],
+    ["orchestrator-handbook", REPO, "Review", "queued to start", "nothing", "foundation (merged)", "not live", "30 min ago"],
+    ["phase-handbooks", REPO, "Spec", "blocked", "a decision on the handbook layout", "foundation (merged)", "not live", "45 min ago"],
+    ["pr-handbook", REPO, "Plan", "queued to start", "nothing", "foundation (merged)", "not live", "50 min ago"],
+    ["spec-planner-handbooks", REPO, "Done", "session closed", "nothing", "foundation (merged)", "not live", "4 h 0 min ago"]]
 PHASE_AGES = [20, 90, 120, 3, 30, 45, 50, 240]
 RECENT = ["p01 | → Implement"] + [f"p{i:02d} | Plan → Implement" for i in range(2, 21)]
 RECENT_AGES = [0, 10, 5] + [i * 5 for i in range(3, 20)]
-PR_COLS = ["Number", "Title", "Phase", "State", "Checks", "Base", "Depends on", "Update"]
-PHASE_COLS = ["Phase", "State", "Scheduling", "Waits for", "Depends on", "Session", "Last change"]
-EMPTIES = ["No decisions wait for you.", "No session waits on a permission prompt.", "No draft pull requests yet.",
+PR_COLS = ["Pull request", "Title", "Phase", "State", "Checks", "Base", "Depends on", "Update"]
+PHASE_COLS = ["Phase", "Repository", "State", "Scheduling", "Waits for", "Depends on", "Session", "Last change"]
+EMPTIES = ["No decisions wait for you.", "No gate is open.", "No session waits on a permission prompt.", "No pull requests are ready for your review.",
            "No phases yet. The orchestrator adds them once the feature plan exists.", "No pull requests yet.", "No state changes yet.", "No tick recorded yet."]
 STOPPED = "This section stopped updating (permission-denied). Reload the page to try again."
 NODB = "This board reads its data from the page's database, which this view cannot open. Open the board in Claude."
@@ -676,7 +719,7 @@ MAPS = {
     "full": {"columns": [["foundation"], sorted(MIDDLE), ["default-stack"]], "lanes": 1,
              "edges": edges([("foundation", p) for p in MIDDLE] + [(p, "default-stack") for p in ["foundation"] + MIDDLE],
                             [(p, "default-stack") for p in ["foundation"] + MIDDLE]),
-             "states": {r[0]: r[1] for r in PHASES}},
+             "states": {r[0]: r[2] for r in PHASES}},
     "lanes-a": {"columns": [["a1", "a2"], ["b1", "b2"], ["c1", "c2"]], "lanes": 2,
                 "edges": edges([("a1", "b1"), ("a2", "b2"), ("b1", "c1"), ("b2", "c2"), ("a1", "c1"), ("a2", "c2")])},
     "lanes-b": {"columns": [["a1", "a2"], ["b1", "b2"], ["c1", "c2"]], "lanes": 2,
@@ -693,6 +736,7 @@ MAPS = {
                 "states": {"alpha": "unknown: Shipping", "ghost": "unknown", "<b>ghost</b>": "unknown"}},
     "unreadable": {"columns": [["alpha", "beta"], ["gamma"]], "lanes": 0, "edges": edges([("alpha", "gamma")])},
 }
+MAPS["stacks"] = MAPS["full"]
 NODE_W, NODE_H, COL_GAP, ROW_GAP, PAD, LANE = 168, 44, 56, 12, 12, 24
 
 
@@ -717,7 +761,7 @@ def contrast(a, b):
 
 def sec(snap, title):
     missing = {"title": title, "count": None, "shown": False, "text": "", "items": [], "links": [], "outside": 0, "rows": [], "times": [], "chips": [],
-               "tables": [], "mapHeading": [], "map": None, "steppers": []}
+               "tables": [], "mapHeading": [], "levels": [], "groups": [], "map": None, "steppers": []}
     return next((s for s in snap["sections"] if s["title"] == title), missing)
 
 
@@ -798,10 +842,10 @@ def chips_ok(c, s, chips):
 def common(c, snap, q):
     c("the page never writes", snap["writes"] == [])
     c("one subscription per source, never renewed", sorted(snap["subs"]) == ([] if q.get("deliver") == "nodb" else SOURCES))
-    c("seven headings in order", [x["title"] for x in snap["sections"]] == HEADINGS)
+    c("eight headings in order", [x["title"] for x in snap["sections"]] == HEADINGS)
     c("no <title> element", snap["htmlTitles"] == 0)
     c("frame at the asked width with no horizontal page scroll", snap["width"] == int(q.get("w", 400)) and snap["noHorizontalScroll"])
-    c("unknown dependency chips wrap inside the page", all(not d["clipped"] and d["inside"] for d in snap["depChips"]))
+    c("unknown dependency chips wrap inside their cells, and inside the page unless their table scrolls in its own box", all(not d["clipped"] and d["inside"] for d in snap["depChips"]))
     c("no data becomes markup or an unsafe link", snap["injected"] == 0 and all(h.startswith("https://") for h in snap["links"]))
     chips_ok(c, snap, [ch for x in snap["sections"] for ch in x["chips"]] + snap["headerChips"])
     stepper_ok(c, snap)
@@ -829,7 +873,7 @@ def full_content(c, s):
     t0 = s["T0"]
     c("header names the feature, both branches and the architecture page", s["h1"] == "placeholder-feature"
       and s["title"] == "placeholder-feature status board" and s["headerLinks"] == ["https://example.com/architecture"]
-      and s["metaLine"] == "orchestrator placeholder_feature_orchestrator_with_a_long_unbroken_branch_name | default main | Architecture")
+      and s["metaLine"] == "orchestrator placeholder_feature_orchestrator_with_a_long_unbroken_branch_name | octo-org/api default main | Architecture")
     c("Decisions: AFK decisions, then decisions, then unknown kinds, oldest first", sec(s, "Decisions")["items"] == DECISIONS)
     c("Decisions: count, and pull requests linked only to an https document", sec(s, "Decisions")["count"] == "6"
       and sec(s, "Decisions")["links"] == DECISION_LINKS)
@@ -837,10 +881,10 @@ def full_content(c, s):
       and sec(s, "Permission prompts")["count"] == "2")
     c("Decisions: the long detail wraps inside the page", s["longWordLines"] >= 2
       and sec(s, "Decisions")["outside"] == 0 and sec(s, "Permission prompts")["outside"] == 0)
-    c("Ready for your review: drafts in dependency order with after notes", sec(s, "Ready for your review")["items"] == REVIEW
-      and sec(s, "Ready for your review")["count"] == "3")
+    c("Ready for your review: only the up-to-date pull request with no failing checks, under its stack's heading",
+      sec(s, "Ready for your review")["groups"] == REVIEW_GROUPS and sec(s, "Ready for your review")["count"] == "1")
     c("Pull requests: every row, ordered by number", sec(s, "Pull requests")["rows"] == PRS and sec(s, "Pull requests")["count"] == "5")
-    c("Pull requests: a null needs_update shows no update chip", sec(s, "Pull requests")["rows"][0][:1] == ["#9"]
+    c("Pull requests: a null needs_update shows no update chip", sec(s, "Pull requests")["rows"][0][:1] == [API + "9"]
       and sec(s, "Pull requests")["rows"][0][7] == "")
     phases = sec(s, "Phases")
     c("Phases: every row with scheduling labels and Depends on", phases["rows"] == PHASES and phases["count"] == "8")
@@ -900,7 +944,7 @@ def check(name, r):
     if "hostile" in q:
         c("markup in feature stays text and a javascript: architecture URL is no link", s["h1"] == "placeholder-feature <b>bold</b><img src=x>"
           and s["title"] == "placeholder-feature <b>bold</b><img src=x> status board" and s["headerLinks"] == []
-          and s["metaLine"].endswith(" | default main | Architecture"))
+          and s["metaLine"].endswith(" | octo-org/api default main | Architecture"))
     if q.get("at") == "1500,29900,30100":
         heartbeat(c, snaps[0], "before the 30-second re-render", tick_ms, "fresh", tick_ms)
         heartbeat(c, snaps[1], "just before 30 s", tick_ms, "fresh")
@@ -925,11 +969,12 @@ def check(name, r):
                 c(f"{key} scroll kept after the {k} render", a[key]["replaced"] and a[key]["left"] == b[key]["left"])
     elif q.get("interact"):
         b = r["before"]
-        c("focus, map scroll and page scroll set before the second snapshot", b["focus"] and b["focus"]["text"] == "#11"
+        c("focus, map scroll and page scroll set before the second snapshot", b["focus"] and b["focus"]["text"] == API + "21"
           and b["scrollers"]["map"]["left"] == 80 and b["scrollY"] > 0)
         for k in ("after", "later"):
             a = r[k]
-            c(f"focus kept after the {k} render", a["focus"] == {"section": "Ready for your review", "text": "#11", "replaced": True})
+            c(f"focus kept after the {k} render", a["focus"] == {"section": "Ready for your review", "text": API + "21", "replaced": True})
+            c(f"review groups kept after the {k} render", sec(a, "Ready for your review")["groups"] == STACKS_GROUPS)
             c(f"map scroll kept after the {k} render", a["scrollers"]["map"]["replaced"] and a["scrollers"]["map"]["left"] == 80)
             c(f"page scroll kept after the {k} render", a["scrollY"] == b["scrollY"])
     if q.get("words"):
@@ -947,16 +992,31 @@ def check(name, r):
             c("every section empties when its documents go", [x["text"].split(" | ")[-1] for x in snaps[1]["sections"]] == EMPTIES
               and snaps[1]["banner"] == [NO_TICK])
     if fixture == "review":
-        c("review order: rank, null last, ties by number, dependencies first, a cycle in rank order",
-          sec(s, "Ready for your review")["items"] == REVIEW_FIXTURE)
+        review = sec(s, "Ready for your review")
+        c("review filter: draft and open pull requests with needs_update false and no failing checks, and no others",
+          review["count"] == "6" and sorted(pr for g in review["groups"] for pr in g["prs"]) == sorted(
+              API + str(n) for n in (30, 31, 32, 34, 36, 39)))
+        c("review order: rank, null last, ties by number, dependencies first, a cycle in rank order, within each group",
+          review["groups"] == REVIEW_FIXTURE_GROUPS)
         c("review fixture: every pull request row", sec(s, "Pull requests")["rows"] == PRS_FIXTURE)
+    if fixture == "loose":
+        review = sec(s, "Ready for your review")
+        c("loose: no stack group, so one list with no heading", review["groups"] == [group(None, ready(51, "passing", "Up to date"),
+          ready(52, "none", "Up to date"))] and review["levels"] == ["H2"] and review["count"] == "2")
+    if fixture == "stacks":
+        review = sec(s, "Ready for your review")
+        c("stacks: stack groups in the order of their first ready pull request, then Not stacked, each in review order",
+          review["groups"] == STACKS_GROUPS)
+        c("stacks: count is every ready pull request, whatever its group", review["count"] == "9")
+        c("stacks: one h2 and an h3 for each group, so headings stay in order", review["levels"] == ["H2"] + ["H3"] * 3)
+        c("stacks: group headings and rows stay inside the page", review["outside"] == 0)
     phases = sec(s, "Phases")
-    deps = {row[0]: row[4] for row in phases["rows"]}
+    deps = {row[0]: row[5] for row in phases["rows"]}
     if fixture == "long":
         c("an unreadable recent time shown raw", sec(s, "Recent changes")["items"] == [
             "unreadable-" + "0123456789" * 6 + " | " + LONG + "cd | Review → Implement"])
     if fixture == "missing":
-        c("an unknown state and scheduling read as unknown", phases["rows"][0][1:3] == ["unknown: Shipping", "unknown: weird"])
+        c("an unknown state and scheduling read as unknown", phases["rows"][0][2:4] == ["unknown: Shipping", "unknown: weird"])
         c("an unknown state marks no step", [(x["bar"], x["opacity"], x["weight"] == "600") for x in phases["steppers"][0]["steps"]]
           == [(s["tokens"]["line"], "1", False)] * 7)
     if fixture == "cycle":
@@ -1059,7 +1119,7 @@ python3 "$dir/check.py" "$dir/out.txt"
 EOF
 ```
 
-Expected: exit `0`, one `ok` line for each of the 53 scenarios and one for `lanes-a against lanes-b`, then `board renders as specified`. A failing assertion prints `FAIL`, the scenario and the name of each failed check, then `<n> failed checks`, and exits `1`. A page that crashes, produces no result or times out twice fails its scenario the same way.
+Expected: exit `0`, one `ok` line for each of the 56 scenarios and one for `lanes-a against lanes-b`, then `board renders as specified`. A failing assertion prints `FAIL`, the scenario and the name of each failed check, then `<n> failed checks`, and exits `1`. A page that crashes, produces no result or times out twice fails its scenario the same way.
 
 ## Evidence
 

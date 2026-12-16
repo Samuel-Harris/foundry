@@ -36,19 +36,18 @@ Every change of state is two steps, in this order:
 1. Commit the status file with the new `state`, `changed_at` and `code_head`.
 2. Send the orchestrator a `state` message with the new state and the code head.
 
-When the commit moves the phase from Implement to Verify, or records a Verify or Review verdict together with the state it leads to, send the `state` message and then end your turn, starting nothing more. The orchestrator then relaunches your session with `--fresh`, and the fresh session continues as [After a restart](#after-a-restart) says, so commit everything it needs first. A message that wakes you before then is handled as usual, and when it leaves the phase where it was, end your turn again. A `fix-round`, or an `instruction` from the orchestrator, keeps its conversation until its `prs-open`, and so does every other change of state.
-
 Whenever you wait, for an answer, a blocked merge, a `move-back` or the end of a `park`, set `waits_for` to one line saying what for, in the commit that records the request or the state, before you send the message. Set it back to `null` in the commit that ends the wait.
 
 ## Plan
 
 1. Commit your status file in state Plan, then send `started` with your session name and branch.
-2. Write the phase plan at `.foundry/plans/<id>/phases/<phase>.md`, against the code as it stands now. It follows the `planning` package's plan handoff standard. It names the intended pull requests before any code exists, and the commits that make up each one. It adds detail to your phase's entry and never contradicts it.
+2. Write the phase plan at `.foundry/plans/<id>/phases/<phase>.md`, against the code as it stands now. It follows the `planning` package's plan handoff standard. It names the intended pull requests before any code exists, and the commits that make up each one. When the repository's branch convention needs an issue key, such as a Linear id, it names one for each pull request, creating the issue when none exists, or sends a decision request when it cannot. It adds detail to your phase's entry and never contradicts it.
 3. Commit the plan, then move to Implement.
 
 ## Implement
 
-- Build the plan with delegates where that helps. Give each delegate one step, the paths it may edit, and the decisions already made. Take a delegate's work onto the phase branch with `git cherry-pick -x`, never by merging its branch. The only merges on the phase branch's first-parent line are merges of the orchestrator branch and, in a conflict round or after the PR creator reports that a path differs from the default branch, of `origin/<default>` or the commit the round names. `pr-creator.md`'s proof fails on a delegate's merged branch.
+- Build the plan with delegates where that helps. Give each delegate one step, the paths it may edit, and the decisions already made. Create its worktree yourself with `git worktree add -b <delegate branch> <path> <phase branch>`, name the path in its brief, and once you have taken its commits, remove it with `git worktree remove <path>` and `git branch -D <delegate branch>`. `scripts/clean-worktree.sh` refuses it, because a cherry-pick leaves the delegate branch unmerged. Do not rely on the Agent tool's own worktree isolation, which has cut delegates from an old default branch. Take a delegate's work onto the phase branch with `git cherry-pick -x`, never by merging its branch. The only merges on the phase branch's first-parent line are merges of the orchestrator branch and, in a conflict round or after the PR creator reports that a path differs from the default branch, of `origin/<default>` or the commit the round names. `pr-creator.md`'s proof fails on a delegate's merged branch.
+- Run your repository's setup command in each new worktree, yours and each delegate's, before its first check.
 - Commit along the planned pull request split, so each commit belongs to one pull request.
 - Run review's `quick-review` skill on each planned pull request layer, and fix its findings before you start the next layer. Pass it the layer's own diff as the packet, `git diff <layer's first commit>^ <layer's last commit> -- . ':(exclude).foundry'`, because the orchestrator branch may not exist on the remote.
 - Run the verification skill yourself whenever it helps. Your own run is not a verdict.
@@ -129,7 +128,7 @@ A row of the Links table that names your phase adds these rules. `handbooks/plan
 
 **Feedback on a pull request.** The developer's review, a failed check, or commits the developer made on a pull request branch, with the pull request and its comments, the check or the commits.
 
-1. Move back to Implement. Take each commit the developer made into the phase branch with `git cherry-pick -x <commit>`. For a developer's merge with hand edits, make an ordinary commit that gives those paths the merge's content. Then make any other fix on the phase branch.
+1. Move back to Implement. Take each commit the developer made into the phase branch with `git cherry-pick -x <commit>`. For a developer's merge with hand edits, make an ordinary commit that gives those paths the merge's content. Then make any other fix on the phase branch. Commit each fix on its own, touching only paths of the pull request the comment or check names, so the PR creator carries it there. A fix that needs a lower pull request's code goes in that lower pull request, and the pull requests above it take it in their round.
 2. Pass Verify and Review again for the new code head.
 3. Follow [PR](#pr) steps 1 to 3. The PR creator carries the fix commits to the pull request that owns each one. The `prs-open` that step 3 sends answers the round, so the orchestrator can merge the phase branch again.
 

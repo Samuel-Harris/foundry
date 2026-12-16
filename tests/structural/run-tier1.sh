@@ -255,7 +255,6 @@ scope_rows=(
   "agent-context|**/*.md"
   "shell-commands|**/*"
   "skill-text-checks|**/SKILL.md"
-  "ui-floor|**/*.{tsx,jsx,vue,svelte,html}"
 )
 scope_failures=0
 for row in "${scope_rows[@]}"; do
@@ -275,7 +274,7 @@ for row in "${scope_rows[@]}"; do
   fi
 done
 if (( scope_failures == 0 )); then
-  echo "  [+] scoping keys translated for all nine instructions on $TARGETS"
+  echo "  [+] scoping keys translated for all eight default-stack instructions on $TARGETS"
 fi
 
 echo

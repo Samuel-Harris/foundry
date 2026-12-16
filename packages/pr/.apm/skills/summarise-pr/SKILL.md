@@ -38,7 +38,7 @@ Rules:
 
 - Lead with the outcome, not the mechanics. Say why the change exists before listing what moved.
 - One bullet per idea. Prefer a few high-signal bullets over an exhaustive list.
-- Name every user-facing feature and every production or infrastructure effect in the supplied context; these may not be compressed away by 'a few high-signal bullets'.
+- Before returning, list each behaviour change in the supplied diff (a removed or added capability, a changed default, a UI change, an infrastructure effect) and confirm each one has a bullet. Add a bullet for any that is missing, however small. Do not describe a file as "only rewiring imports" unless its hunks show nothing else.
 - Summarise by logical change, not by file.
 - Keep the description consistent with the repository's existing PR style when one is available.
 - Omit a section entirely when it has nothing meaningful to say; never emit empty placeholder bullets.

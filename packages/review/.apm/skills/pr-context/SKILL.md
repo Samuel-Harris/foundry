@@ -1,11 +1,11 @@
 ---
 name: pr-context
-description: "Build a Cursor canvas of state charts that gives a pull request's reviewer the high-level picture, covering the behaviour the PR introduces and the system it is introduced into. Not a code review and no walkthrough of the diff. Use when asked for state charts, a big-picture overview, a high-level map or review context for a PR."
+description: "Build a page of state charts (a Cursor canvas, or a private artifact page in Claude Code) that gives a pull request's reviewer the high-level picture, covering the behaviour the PR introduces and the system it is introduced into. Not a code review and no walkthrough of the diff. Use when asked for state charts, a big-picture overview, a high-level map or review context for a PR."
 ---
 
 # PR Context
 
-Build a Cursor canvas of state charts for one pull request, so its reviewer sees the
+Build a page of state charts for one pull request, so its reviewer sees the
 behaviour the PR introduces and the system it is introduced into before reading the
 diff. The reviewer decides whether the PR is right. This skill only gives them the
 picture. It changes nothing in the repository or on the PR.
@@ -69,11 +69,12 @@ Draw existing state machines from the design documents without modelling them.
 
 ### 3. Draw the canvas
 
-Read the `canvas` skill. Paste
-[`references/state-chart.tsx`](references/state-chart.tsx) into the canvas. A canvas
-is one file, so this component cannot be imported. Merge its `cursor/canvas` import
-into the canvas file's own import. Give each `StateChart` a unique `id`, a `width`
-and `height` for its viewBox, and its nodes and edges. Layout is by hand:
+Pick the page by host. In Cursor, read the `canvas` skill and paste
+[`references/state-chart.tsx`](references/state-chart.tsx) into the canvas, merging
+its `cursor/canvas` import into the canvas file's own import. In Claude Code with the
+claude-artifacts tools, publish a private artifact page that draws the same charts as
+inline SVG with the layout rules below. Give each chart a unique `id`, a `width` and
+`height` for its viewBox, and its nodes and edges. Layout is by hand:
 
 - A node has a top-left corner (`x`, `y`), a size (`w`, `h`), a `title` and optional
   `sub` lines. A line fits about one character per 6 px of width.
@@ -105,12 +106,15 @@ Order the canvas top to bottom:
    hold the PR against.
 7. The sources read.
 
-Without the canvas tool, give the same charts as Mermaid `stateDiagram-v2` and
+With neither, give the same charts as Mermaid `stateDiagram-v2` and
 `flowchart` blocks, and the same tables in Markdown.
 
 ### 4. Reply
 
-- Link the canvas and say its layout is unchecked, since you cannot see it.
+- Before you hand off, look at the rendered charts with a browser or screenshot
+  tool, fix overlapping labels and edges, and look again. If the browser refuses a
+  local file, publish the page privately and open its address. Say the layout is
+  unchecked only when no tool can show you the page, then link it.
 - List what it contains in a few bullets and name the sources read.
 - Name anything included that sits close to the review line, so the user can ask
   for it to be removed.

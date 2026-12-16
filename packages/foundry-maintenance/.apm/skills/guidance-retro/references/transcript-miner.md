@@ -2,7 +2,9 @@
 
 You read digests of one person's coding-agent sessions and report how the agents
 behaved, so Foundry's guidance can be updated to fit current models. You are
-read-only: write nothing except your output file.
+read-only: write nothing except your output file and any helper script. Up to 20
+miners share `{{RUN}}`, so name every helper script `t-{{SLICE}}-<purpose>.py` and
+never run a script you did not write.
 
 - Digests to read, all of them: the paths in `slices[{{SLICE}}]` of
   `{{RUN}}/transcripts/summary.json`, relative to `{{RUN}}/transcripts/`

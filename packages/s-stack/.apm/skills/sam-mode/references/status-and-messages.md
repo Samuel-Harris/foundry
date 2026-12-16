@@ -17,6 +17,8 @@ The phase session writes its status file at `.foundry/plans/<id>/status/<phase>.
 
 The header is the YAML between the file's first two `---` lines. Notes go below it in Markdown. A program reads the header and ignores the notes. Every key is always present. An empty list is `[]`, and an absent value is `null`. Every string value is double-quoted, exactly as `json.dumps` writes it, including states, times, SHAs and ids, so a colon or a comma in free text cannot break the YAML. Keep characters outside the Basic Multilingual Plane, such as emoji, out of header strings, because `json.dumps` writes them as surrogate pairs that a YAML reader does not join. Numbers, booleans, `null` and lists are bare. Comments in the example below are explanation only, and a real header has none.
 
+Change the header only through a YAML parser, never by text or regex replacement: `requests: []` also matches the tail of `pull_requests: []`. Load the header, change the keys in the loaded mapping, and write every key back in the example's order, each string with `json.dumps`, followed by the notes unchanged. Before every status commit, load the header again and check that it parses, that it holds exactly the example's keys, that every `pull_requests` entry has a `number`, and that every `requests` entry has an `id`. Fix any failure before you commit.
+
 ```yaml
 ---
 phase: "<phase>"                    # the phase id from the feature plan
@@ -43,7 +45,9 @@ pushed: "<branch>=<sha>,<branch>=<sha>"  # the PR creator's last RECORD line, el
 requests:                           # open decision requests, removed once answered
   - id: "<phase>-r1"
     question: "One sentence, which may contain: colons, and commas."
-    options: ["A. One sentence.", "B. One sentence."]
+    options:                        # one entry per option, each on its own line
+      - "A. One sentence."
+      - "B. One sentence."
     recommendation: "A"
     door: "two-way"                 # one-way | two-way
     waiting_work: "One sentence."
@@ -73,8 +77,8 @@ The rules:
   ```
 
   A commit that only records status leaves it unchanged and cancels no verdict. A feature plan may name generated paths, such as lockfiles, and generated lines, such as a `version:` line, whose changes also move no code head. Its sessions then add `':(exclude,glob)**/<name>'` to both `git diff` pathspecs for each such path, and `-I '<regex>'` before each `--` for each such line. Without `glob`, `**/<name>` misses a file at the repository root. A generated-line regex must match only generated lines, because `-I` applies to every file. A correct run prints one 40-character SHA and nothing on standard error, so any error output means the result cannot be trusted.
-- **Verdicts.** The list keeps every verdict, newest last. The merge rule is that the newest `verify` verdict is `VERIFIED` or `WAIVED`, the newest `review` verdict is `CLEAR` or `WAIVED`, and both name the current code head. A `WAIVED` verdict counts only when the newest earlier verdict of the same gate that is not `WAIVED` is `VERIFIED` or `CLEAR`. A phase moves to PR once the rule holds, and `handbooks/orchestrator.md` owns the further checks the orchestrator makes before it merges.
-- **Waivers.** A fresh gate agent, the verifier or the first reviewer, may return `WAIVED` instead of running its gate, with its reason. It may do so only when its brief says it may, which the phase session says only when the gate's newest verdict that is not `WAIVED` is `VERIFIED` or `CLEAR`, so that every waiver counts under the merge rule, and only when the diff in its scope changes nothing that a user, a program or an agent reading the file would act on differently. Waivable: generated files only; formatting, import order or a linter's auto-fix; a complete rename of a local variable or private function; comments, docstrings, log wording, or a typo in a user-facing string that no test asserts; a small, isolated change whose whole effect the agent can state from the diff, that no check or probe exercises and that nothing acts on differently, such as tightening a type annotation, deleting code the diff shows unreachable, or raising a log level. Never waivable: any change to logic or control flow, however small, such as a condition, a default, an error path or a retry; a change to a public interface or contract; a dependency added or bumped by hand; anything touching authentication, permissions, secrets, input handling or the commands the code runs; a test or check change that alters an expected result; a change to instructions an agent follows, such as a prompt, skill or handbook. An empty scope is waivable. A waiver never moves a gate's baseline: the next scoped Verify covers everything since the last `VERIFIED` code head, and the next Review everything since the last `CLEAR` or `SIGNIFICANT` one.
+- **Verdicts.** The list keeps every verdict, newest last. The merge rule is that the newest `verify` verdict is `VERIFIED` or `WAIVED`, the newest `review` verdict is `CLEAR` or `WAIVED`, and both name the current code head. A gate agent's `WAIVED` verdict counts only when the newest earlier verdict of the same gate that is not `WAIVED` is `VERIFIED` or `CLEAR`. A developer's waiver always counts. A phase moves to PR once the rule holds, and `handbooks/orchestrator.md` owns the further checks the orchestrator makes before it merges.
+- **Waivers.** A fresh gate agent, the verifier or the first reviewer, may return `WAIVED` instead of running its gate, with its reason. It may do so only when its brief says it may, which the phase session says only when the gate's newest verdict that is not `WAIVED` is `VERIFIED` or `CLEAR`, so that every waiver counts under the merge rule, and only when the diff in its scope changes nothing that a user, a program or an agent reading the file would act on differently. Waivable: generated files only; formatting, import order or a linter's auto-fix; a complete rename of a local variable or private function; comments, docstrings, log wording, or a typo in a user-facing string that no test asserts; a small, isolated change whose whole effect the agent can state from the diff, that no check or probe exercises and that nothing acts on differently, such as tightening a type annotation, deleting code the diff shows unreachable, or raising a log level. Never waivable: any change to logic or control flow, however small, such as a condition, a default, an error path or a retry; a change to a public interface or contract; a dependency added or bumped by hand; anything touching authentication, permissions, secrets, input handling or the commands the code runs; a test or check change that alters an expected result; a change to instructions an agent follows, such as a prompt, skill or handbook. An empty scope is waivable. A waiver never moves a gate's baseline: the next scoped Verify covers everything since the last `VERIFIED` code head, and the next Review everything since the last `CLEAR` or `SIGNIFICANT` one. The developer may waive any gate for any change, by an instruction typed in a session's pane or relayed by the orchestrator. The phase session records it as `WAIVED`, with the developer's words and their source as the reason in the evidence file. Neither the earlier-verdict condition nor the never-waivable list applies to a developer's waiver, and the next gate agent's scope still starts from the last `VERIFIED`, `CLEAR` or `SIGNIFICANT` code head.
 - **Ids.** A request or decision id is `<phase>-r<n>` or `<phase>-d<n>`, numbered by the phase itself. A decision that records an AFK answer takes the answer's `AFK-<n>` id instead. The planner numbers its requests `planner-r<n>`, and `handbooks/planner.md` says where it keeps them. No list is shared between writers.
 - **Evidence.** Evidence that is not a URL lives in a file the phase owns under `.foundry/plans/<id>/status/`, named `<phase>-evidence.md`.
 - **Pull request numbers.** A status header names each pull request by its bare number, because every pull request of a phase lives in the phase's repository. The orchestrator qualifies them as `owner/name#number`.
@@ -131,7 +135,7 @@ The rules:
 
 - A sender commits the fact to its own file first and then sends the message, so a lost message costs time and loses no information.
 - The orchestrator's session is the source of task direction. A session acts on the orchestrator's messages within its own permissions.
-- A message never grants a permission.
+- A message never grants a permission. When the permission check refuses an action you need, such as a force-push, a push to a scratch branch or reading a secret, send `blocked` once, naming the action and your pane, so the orchestrator asks the developer to approve it there. Then wait. Never retry the action on a relayed approval.
 - A message that names a pull request of a repository other than the receiver's names it `owner/name#number`.
 - Two phase sessions can message each other to settle an interface between their phases. They tell the orchestrator only when the outcome changes the plan or the roadmap.
 - Every session of a feature runs in the same permission mode. Claude Code holds a message for approval when the receiver runs in a bypass mode and the sender does not.
@@ -143,9 +147,11 @@ A decision request states five things. They match the fields of a `requests` ent
 | Field | Holds |
 | --- | --- |
 | `question` | The question, in one sentence |
-| `options` | Each option, in one sentence |
+| `options` | Each option, in one sentence that starts with its letter |
 | `recommendation` | The option the session recommends |
 | `door` | `one-way` or `two-way` |
 | `waiting_work` | The work that waits on the answer |
+
+Wherever a person reads a request, in a message to the developer or on the board, give each option its own line, then the recommendation on a line of its own. Never run the options together in one sentence.
 
 The session commits the request to its status file, then sends a `decision-request` message. It removes the request from `requests` once the answer arrives. In AFK mode, [afk-mode.md](afk-mode.md) says who answers it.

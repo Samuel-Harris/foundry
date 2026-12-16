@@ -40,3 +40,4 @@ Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
 31. Use the plain word: "use", not "utilise" or "leverage".
 32. No metaphor, aphorism, personified code, or figurative verb where a literal phrase exists.
 33. Write whole sentences with their articles and verbs. Spell out arrows and abbreviations.
+34. Match the length of the text beside it. A description, docstring or UI string runs no longer than its neighbours, and user-facing copy leaves out how the code works.

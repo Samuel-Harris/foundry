@@ -130,12 +130,10 @@ sequenceDiagram
     Note over P: Plan. Writes the phase plan.
     P->>O: state Implement
     Note over P: Builds with delegates, runs quick-review on each layer,<br/>merges the orchestrator branch
-    P->>O: state Verify, then ends its turn
-    O->>P: relaunch with --fresh
+    P->>O: state Verify
     P->>S: verifier
     S-->>P: VERIFIED at the code head
-    P->>O: state Review, then ends its turn
-    O->>P: relaunch with --fresh
+    P->>O: state Review
     P->>S: first reviewer, then a second on another model family
     S-->>P: CLEAR
     P->>O: state PR
@@ -160,9 +158,8 @@ sequenceDiagram
     Note over O: Closes the pane, then removes the worktree
 ```
 
-Two details in the sequence are easy to miss.
+One detail in the sequence is easy to miss.
 
-- **Fresh sessions at gate boundaries.** When a phase moves from Implement to Verify, or records a Verify or Review verdict, it ends its turn. The orchestrator relaunches it with `--fresh`, and the new conversation continues from the committed files. Each gate starts with a short context.
 - **The orchestrator merges before you do.** Once a phase sends `prs-open` and its verdicts cover its current code head, the orchestrator merges the phase branch into the orchestrator branch and runs the checks in that merge's blast radius. Phases that start later build on that merged code. Only your merge of a pull request into the default branch counts as merged on the board.
 
 ## Where state lives
@@ -171,7 +168,7 @@ Every fact lives in a committed file or in live state that git, tmux or GitHub r
 
 ### Repositories
 
-A feature can span several repositories. The home repository is the one where you ran `/sam-mode start`. The roadmap names every repository and which is home, and the feature plan's Repositories table gives each one's checkout path, default branch, check command and regenerate command. Every phase works in exactly one repository and changes files there only. Each repository has its own orchestrator branch, `<feature>`, which the launcher cuts from that repository's default branch when the first phase starts there. A feature in one repository works the same way, with one row. [`SKILL.md`](.apm/skills/sam-mode/SKILL.md#repositories) owns the rules.
+A feature can span several repositories. The home repository is the one where you ran `/sam-mode start`. The roadmap names every repository and which is home, and the feature plan's Repositories table gives each one's checkout path, default branch, check command, setup command and regenerate command. Every phase works in exactly one repository and changes files there only. Each repository has its own orchestrator branch, `<feature>`, which the launcher cuts from that repository's default branch when the first phase starts there. A feature in one repository works the same way, with one row. [`SKILL.md`](.apm/skills/sam-mode/SKILL.md#repositories) owns the rules.
 
 ### Links between repositories
 
@@ -261,7 +258,7 @@ The board has seven sections under its header. In AFK mode the header also shows
 | --- | --- |
 | Decisions | Decision requests waiting for you, decisions the orchestrator took alone (`run-<n>`) and AFK decisions (`AFK-<n>`), each with its id and the decision in full |
 | Permission prompts | Sessions waiting on a permission prompt, with the pane that shows it |
-| Ready for your review | Draft pull requests, ordered so that each comes after the pull requests it depends on and those it must merge after in another repository |
+| Ready for your review | Draft and open pull requests that are up to date and have no failing checks, ordered so that each comes after the pull requests it depends on and those it must merge after in another repository |
 | Phases | A dependency map of the phases, then each phase's place in the seven states and its session |
 | Pull requests | Every pull request with its state, checks, base and whether it needs an update |
 | Recent changes | The last 20 state changes |
@@ -328,7 +325,7 @@ A gate may return WAIVED instead of running when its brief allows a waiver and t
 | A small, isolated change whose whole effect the agent can state from the diff | A test change that alters an expected result |
 | | A change to a prompt, skill or handbook |
 
-A waiver counts only when the gate's last verdict that was not a waiver passed. The next real Verify or Review covers everything since the last one that ran. The full rule is in [`references/status-and-messages.md`](.apm/skills/sam-mode/references/status-and-messages.md#status-files).
+A gate agent's waiver counts only when the gate's last verdict that was not a waiver passed. You may waive any gate for any change, and your waiver always counts. The next real Verify or Review covers everything since the last one that ran. The full rule is in [`references/status-and-messages.md`](.apm/skills/sam-mode/references/status-and-messages.md#status-files).
 
 ### Checks after a phase merges
 
@@ -355,9 +352,9 @@ The owners are [`pr-creator.md`](.apm/skills/sam-mode/handbooks/pr-creator.md) a
 
 Once you approve the roadmap and then the planned architecture, the orchestrator runs on its own and asks you only for real decisions. These rules keep it going whether or not you watch. [AFK mode](#afk-mode) adds rules for when you are away.
 
-- **The tick.** The orchestrator arms a recurring Claude Code scheduled task every 20 minutes, off the hour and half hour. Each tick reconciles every status file, session and pull request, merges each repository's default branch, starts phases whose dependencies are met, merges at most one phase per repository, puts new decisions to you, sends fix rounds and updates the board. A scheduled task fires only while the orchestrator runs and is idle, and expires after seven days, so the orchestrator creates it again at every start.
+- **The tick.** The orchestrator arms a recurring Claude Code scheduled task every 20 minutes, off the hour and half hour. Each tick reconciles every status file, session and pull request, merges each repository's default branch, starts phases whose dependencies are met, merges at most one phase per repository, puts new decisions to you, sends fix rounds and updates the board. A scheduled task fires only while the orchestrator runs and is idle, and expires after seven days, so the orchestrator creates it again at every start. When two ticks in a row find nothing changed and every session waits on you, a gate or a known time, it swaps the recurring tick for one at your return, or two hours ahead.
 - **Review queue.** The orchestrator holds back a new phase by default while three or more pull requests wait for your review. It may start one anyway with a reason, for example when the phase is on the critical path. You can change the limit or turn it off by telling it. AFK mode ignores the limit.
-- **Short contexts.** At the end of every tick, the orchestrator reads its own context size from its transcript with [`scripts/context-size.py`](.apm/skills/sam-mode/scripts/context-size.py), and relaunches itself with a fresh conversation once it passes 300,000 tokens. It runs the same check on each quiet phase session and replaces one that has passed it, as it does at a gate boundary, when nothing it sent the session is unanswered. Phase sessions also start fresh at each gate boundary.
+- **Short contexts.** At the end of every tick, the orchestrator reads its own context size from its transcript with [`scripts/context-size.py`](.apm/skills/sam-mode/scripts/context-size.py), and relaunches itself with a fresh conversation once it passes 300,000 tokens. It runs the same check on each quiet phase session and replaces one that has passed it when nothing it sent the session is unanswered.
 - **Stalled sessions.** The orchestrator judges a session by its commits and pull request activity. A session that still has work, waits for nothing, and has made no commit or pull request change for two ticks gets `stop`, then a fresh relaunch, then every message it left unanswered.
 - **Restarts.** The launcher resumes a session's last conversation. Every session reads its committed files again before it continues, and the orchestrator resends unanswered messages.
 - **Permission prompts.** The orchestrator sends you a push notification naming the pane and the action, and lists the prompt under **Permission prompts** on the board. Only you approve it, in that pane.
@@ -456,7 +453,7 @@ The 5% headroom pays for the park messages and the next ticks.
 
 - **Start.** A usage pause starts only while AFK mode is on: at a signal, at a limit you report, or when the orchestrator chooses to wait for a reset.
 - **Parks.** Every phase without a park gets one, with the reason "usage pause".
-- **Holds.** While the pause holds, in AFK mode or not, the orchestrator starts no phase session, sends no `unpark` and relaunches no session at a gate boundary.
+- **Holds.** While the pause holds, in AFK mode or not, the orchestrator starts no phase session, sends no `unpark` and relaunches no session over the context limit.
 - **End.** A pause that ends at a time ends at the first tick after it. Any pause ends when you tell the orchestrator to go on. Your return alone, and the end of AFK mode, do not end it.
 
 A session that a plan limit stopped waits for its own reset. The orchestrator never replaces a session for being rate-limited.
@@ -514,7 +511,7 @@ From there the orchestrator starts the planner. Once the plan is ready, the orch
 | --- | --- |
 | The roadmap, and when it is approved | The spec writer's pane |
 | The planned architecture, after the first plan and after each roadmap update | The planner's pane, with the page linked from **Decisions** on the board |
-| Every one-way door, and product or preference calls | The orchestrator relays each decision request with its options and a recommendation |
+| Every one-way door, and product or preference calls | The orchestrator relays each decision request with its options, one per line, and a recommendation |
 | A change to the roadmap | Ask the orchestrator. It starts an update spec writer in its column. |
 | Permission prompts | The pane named in the notification, or under **Permission prompts** on the board |
 | Going away, and the AFK settings | Tell the orchestrator, for example "AFK until 08:00". Your next message in its pane ends AFK mode. |

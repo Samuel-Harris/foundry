@@ -25,8 +25,7 @@ Socratic questioning with mathematical ambiguity scoring. Replaces vague ideas w
    - If source files exist AND the user's idea references modifying/extending something: **brownfield**
    - Otherwise: **greenfield**
 3. **For brownfield**: Use the same read-only exploration to map relevant codebase areas, store as `codebase_context`
-4. **Track interview progress** in a todo list (rounds, current phase)
-5. **Announce the interview** to the user:
+4. **Announce the interview** to the user:
 
 > Starting deep interview. I'll ask targeted questions to understand your idea thoroughly before building anything. After each answer, I'll show your clarity score. We'll proceed to execution once ambiguity drops below 20%.
 >
@@ -91,10 +90,6 @@ Round {n} complete.
 {score <= threshold ? "Clarity threshold met! Ready to proceed." : "Focusing next on: {weakest_dimension}"}
 ```
 
-### Step 2e: Check Soft Limits
-
-- **Round 3+**: Allow early exit if user says "enough", "let's go", "build it"
-
 ## Phase 3: Challenge Modes
 
 At specific round thresholds, shift the questioning perspective. Each mode is used ONCE then normal questioning resumes.
@@ -104,8 +99,6 @@ At specific round thresholds, shift the questioning perspective. Each mode is us
 | Contrarian | Round 4+                      | Challenge assumptions | "What if the opposite were true?" |
 | Simplifier | Round 6+                      | Remove complexity     | "What's the simplest version?"    |
 | Ontologist | Round 8+ (if ambiguity > 0.3) | Find essence          | "What IS this, really?"           |
-
-Track which modes have been used in the todo list to prevent repetition.
 
 ## Phase 4: Crystallise Spec
 

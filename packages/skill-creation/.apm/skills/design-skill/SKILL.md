@@ -37,14 +37,6 @@ Optional:
 
 - `disable-model-invocation: true` marks the skill as manually invoked rather than auto-discovered. Always restate the manual-only intent in `description`, because some hosts ignore the key.
 
-### Body structure
-
-- Open with a one-line purpose statement.
-- Give a step-by-step workflow.
-- State clear stop conditions and escalation paths.
-- Include verification instructions with a concrete test case.
-- List required references or scripts.
-
 ### Authoring rules
 
 - Keep `SKILL.md` concise. Move long examples, checklists, or domain material into `references/`.
@@ -102,7 +94,7 @@ Do not draft the skill while material design decisions are unresolved.
 
 Create or update the skill according to the [skill-authoring standard](#skill-authoring-standard).
 
-Before editing, search the repository for every other skill, prompt, chart or template that names this skill, its outputs, its labels or the tools and paths it changes, and update each in the same change. When the new skill overlaps an existing one, decide which owns the behaviour and remove or point the other at it; never leave two skills that both own one prompt, save location or rule.
+Before editing, search the repository for every other skill, prompt, chart or template that names this skill, its outputs, its labels or the tools and paths it changes, and update each in the same change. For each rule you add, name the one skill that owns its subject; when that is another skill, put the rule there and leave at most a pointer here. Never copy one rule into several skills. When this skill points at another, state which part applies and that the rest does not.
 
 ### 5. Validate the Draft
 
@@ -110,16 +102,18 @@ Run the repository's own artefact validator when it has one. Otherwise run the `
 
 Also manually check that:
 
-- Every tool, argument, enum value, schema field, template, script and file the skill names exists in the form the skill uses. Open each one's definition (tool schema, model class, registry, script source, cited regulation) and confirm the name, the accepted values, list limits and what it can actually do. Fix or remove any instruction a tool or script cannot satisfy, and give a fallback for a tool the host may not attach.
-- After any edit, reread the whole skill, not only the changed lines. No two sections, and no rule and its worked example, disagree; one outcome has one label; no sentence appears twice; and every reference to a step or section by number or name still points at the right one after renumbering. Prefer referring to steps by name rather than number.
-- For each branch or condition, list the cases that can reach it. Every reachable case has exactly one branch; branches do not overlap through a catch-all `Otherwise`; a step runs only after the decision it depends on; each branch takes every later required step its siblings take; and no branch writes final state before the user confirms it.
-- The description is specific and includes trigger terms.
+- The draft passes the checks in the skill-text-checks instruction. Where the skill names a command, import path or guard, run it in the real environment and keep the output; where the skill says a check catches or blocks something, make that thing happen and show the check fails. Remove any claim you could not demonstrate.
+- After any edit, reread the whole skill, not only the changed lines. No two sections, no rule and its worked example or table, no rule and its stated exception, and no rule and a sibling skill or the product's actual output disagree; an exception names exactly what to do instead; one outcome has one label; no sentence appears twice; and every reference to a step or section by number or name still points at the right one after renumbering. Prefer referring to steps by name rather than number.
+- For each branch or condition, list the cases that can reach it. Every reachable case has exactly one branch; branches do not overlap through a catch-all `Otherwise`; a step runs only after the decision it depends on; each branch takes every later required step its siblings take; and no branch writes final state before the user confirms it. For each step, name the earlier step that produces every input it uses. For each early exit, list the later steps it skips and confirm none of them is still needed. For each file or data format the skill handles, list its variants and give each one a path.
+- For each rule, name the source that justifies it (a specification, guideline, tool schema or the user's instruction) and confirm the rule claims no more than that source says. Delete any rule that only fits the test case you ran, and any line outside the skill's stated purpose.
+- The description triggers only on the cases the skill handles. Name one nearby request it must not trigger on, and check the description excludes it.
 - The skill body stays under 500 lines unless there is a deliberate reason.
-- File references are one level deep from `SKILL.md`.
 - The workflow has a concrete test case.
 - The skill does not duplicate existing AGENTS.md or instruction guidance.
 
-## 6. Ask Before Realistic Subagent Testing
+Last, give a fresh subagent only the drafted files and ask it to list every instruction it could read two ways, every undefined term (such as `shortlist` or `closest`) and every step it could not carry out. Fix each item before showing the draft. This is a read-only review, so it needs no confirmation.
+
+### 6. Ask Before Realistic Subagent Testing
 
 After drafting and validating, ask the user whether to run a fresh subagent test or stop there. If testing is approved, ask what realistic test case the subagent should use unless the user has already provided one explicitly.
 
@@ -131,7 +125,7 @@ Ask as a single question with these options (use the host's structured-question 
 Never run the subagent test without this confirmation.
 Never invent the test case when the user has not provided enough detail; ask for the exact scenario, inputs, target files or branches, and success evidence.
 
-## 7. Realistic Subagent Test Protocol
+### 7. Realistic Subagent Test Protocol
 
 When the user approves automated testing:
 

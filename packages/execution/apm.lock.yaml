@@ -3,7 +3,7 @@ apm_version: 0.32.0
 dependencies:
 - repo_url: _local/pr
   name: pr
-  version: 0.1.2
+  version: 0.1.3
   package_type: apm_package
   deployed_files:
   - .agents/skills/babysit
@@ -19,18 +19,18 @@ dependencies:
   - .claude/skills/summarise-pr
   - .claude/skills/summarise-pr/SKILL.md
   deployed_file_hashes:
-    .agents/skills/babysit/SKILL.md: sha256:6ca5cae9301652a60f6523561c197fa4ecbb9cef0f40deb51cf9f102f525e15d
-    .agents/skills/code-tour/SKILL.md: sha256:63d778b539851c08a3e9b556701b7f9634e93ef6dc0f8324ba94ef832b4a1c46
-    .agents/skills/summarise-pr/SKILL.md: sha256:1972bb2d9ba9f789dcf4a503f1b16ce175a6cb9138a8d668d8d3fdb5b2b80e3f
-    .claude/skills/babysit/SKILL.md: sha256:6ca5cae9301652a60f6523561c197fa4ecbb9cef0f40deb51cf9f102f525e15d
-    .claude/skills/code-tour/SKILL.md: sha256:63d778b539851c08a3e9b556701b7f9634e93ef6dc0f8324ba94ef832b4a1c46
-    .claude/skills/summarise-pr/SKILL.md: sha256:1972bb2d9ba9f789dcf4a503f1b16ce175a6cb9138a8d668d8d3fdb5b2b80e3f
+    .agents/skills/babysit/SKILL.md: sha256:5a5796c400cdcc8921d0bcb9b7573f23d48a8e82999c4b1fbb147f629abff8b9
+    .agents/skills/code-tour/SKILL.md: sha256:9b206437714ca3e172657907484c67ec0e25a016a11143d0ce3cca4f1f295677
+    .agents/skills/summarise-pr/SKILL.md: sha256:ea8529bfa27ba10d2a2acacec1a998c3bedebec022c033b437d21f22c8b0ec1e
+    .claude/skills/babysit/SKILL.md: sha256:5a5796c400cdcc8921d0bcb9b7573f23d48a8e82999c4b1fbb147f629abff8b9
+    .claude/skills/code-tour/SKILL.md: sha256:9b206437714ca3e172657907484c67ec0e25a016a11143d0ce3cca4f1f295677
+    .claude/skills/summarise-pr/SKILL.md: sha256:ea8529bfa27ba10d2a2acacec1a998c3bedebec022c033b437d21f22c8b0ec1e
   source: local
   local_path: ../pr
   declared_license: MIT
 - repo_url: _local/review
   name: review
-  version: 0.1.4
+  version: 0.1.5
   package_type: apm_package
   deployed_files:
   - .agents/skills/pr-context
@@ -58,22 +58,22 @@ dependencies:
   - .github/agents/thermo-nuclear-code-quality-review-subagent.agent.md
   - .github/agents/thermo-nuclear-review-subagent.agent.md
   deployed_file_hashes:
-    .agents/skills/pr-context/SKILL.md: sha256:b3a77ef40aa97a30c5f929af114edd09f6d8c531860569a51b84d61054569716
+    .agents/skills/pr-context/SKILL.md: sha256:fef550771f3a98698069405114da5af12645adeadbdca47fc171ea3a86f0613b
     .agents/skills/pr-context/references/state-chart.tsx: sha256:e07493a4e37df362f50e49e0dd09d44f31c74145289f2b107934c21af7d34d36
-    .agents/skills/quick-review/SKILL.md: sha256:ee896c3ae8ca23bb8718757de19622a4922b20d25b7f0c6ebf40e15d757b8796
-    .agents/skills/thermo-nuclear-code-quality-review/SKILL.md: sha256:0251f136ecde034349c34baeedd6405dc4d3d18b5dea9c21fffbb932d5ca1fea
-    .agents/skills/thermo-nuclear-review/SKILL.md: sha256:eaa3d064e98eac24bd07c235aeded1436fbec7838cfa25a8e27c843417bfc751
-    .claude/agents/thermo-nuclear-code-quality-review-subagent.md: sha256:95b96bb3d2750e3a56a25b9b81458b56ec0a551d5e795986339a4937f569c0bb
-    .claude/agents/thermo-nuclear-review-subagent.md: sha256:ff26a7fc4eb791747c45e511595edd973f88d78b9fe7c34e6577610e674541e4
-    .claude/skills/pr-context/SKILL.md: sha256:b3a77ef40aa97a30c5f929af114edd09f6d8c531860569a51b84d61054569716
+    .agents/skills/quick-review/SKILL.md: sha256:484bc0f4de79d8fee0911f72e3887518a604b2355d0e1d2deff7d726f2a21f90
+    .agents/skills/thermo-nuclear-code-quality-review/SKILL.md: sha256:a50932b952ebf9384ff33982b435e87f039461fe3ab91cefbb854c16cddcef29
+    .agents/skills/thermo-nuclear-review/SKILL.md: sha256:2552b13e82f41e95b15fe33026f047f3a8d539bf5a54666fa303d6db7eba2940
+    .claude/agents/thermo-nuclear-code-quality-review-subagent.md: sha256:9cb8d4723bd9c230aa22aad9ed916fc7e96cca718065ca8e57409a9bc9cf0816
+    .claude/agents/thermo-nuclear-review-subagent.md: sha256:cac6ed987fbf0b777b7a7cc8261f67268c8a126890b01a339275898f17b7a0db
+    .claude/skills/pr-context/SKILL.md: sha256:fef550771f3a98698069405114da5af12645adeadbdca47fc171ea3a86f0613b
     .claude/skills/pr-context/references/state-chart.tsx: sha256:e07493a4e37df362f50e49e0dd09d44f31c74145289f2b107934c21af7d34d36
-    .claude/skills/quick-review/SKILL.md: sha256:ee896c3ae8ca23bb8718757de19622a4922b20d25b7f0c6ebf40e15d757b8796
-    .claude/skills/thermo-nuclear-code-quality-review/SKILL.md: sha256:0251f136ecde034349c34baeedd6405dc4d3d18b5dea9c21fffbb932d5ca1fea
-    .claude/skills/thermo-nuclear-review/SKILL.md: sha256:eaa3d064e98eac24bd07c235aeded1436fbec7838cfa25a8e27c843417bfc751
-    .cursor/agents/thermo-nuclear-code-quality-review-subagent.md: sha256:95b96bb3d2750e3a56a25b9b81458b56ec0a551d5e795986339a4937f569c0bb
-    .cursor/agents/thermo-nuclear-review-subagent.md: sha256:ff26a7fc4eb791747c45e511595edd973f88d78b9fe7c34e6577610e674541e4
-    .github/agents/thermo-nuclear-code-quality-review-subagent.agent.md: sha256:95b96bb3d2750e3a56a25b9b81458b56ec0a551d5e795986339a4937f569c0bb
-    .github/agents/thermo-nuclear-review-subagent.agent.md: sha256:ff26a7fc4eb791747c45e511595edd973f88d78b9fe7c34e6577610e674541e4
+    .claude/skills/quick-review/SKILL.md: sha256:484bc0f4de79d8fee0911f72e3887518a604b2355d0e1d2deff7d726f2a21f90
+    .claude/skills/thermo-nuclear-code-quality-review/SKILL.md: sha256:a50932b952ebf9384ff33982b435e87f039461fe3ab91cefbb854c16cddcef29
+    .claude/skills/thermo-nuclear-review/SKILL.md: sha256:2552b13e82f41e95b15fe33026f047f3a8d539bf5a54666fa303d6db7eba2940
+    .cursor/agents/thermo-nuclear-code-quality-review-subagent.md: sha256:9cb8d4723bd9c230aa22aad9ed916fc7e96cca718065ca8e57409a9bc9cf0816
+    .cursor/agents/thermo-nuclear-review-subagent.md: sha256:cac6ed987fbf0b777b7a7cc8261f67268c8a126890b01a339275898f17b7a0db
+    .github/agents/thermo-nuclear-code-quality-review-subagent.agent.md: sha256:9cb8d4723bd9c230aa22aad9ed916fc7e96cca718065ca8e57409a9bc9cf0816
+    .github/agents/thermo-nuclear-review-subagent.agent.md: sha256:cac6ed987fbf0b777b7a7cc8261f67268c8a126890b01a339275898f17b7a0db
   source: local
   local_path: ../review
   declared_license: MIT
@@ -86,7 +86,7 @@ deployments:
   owners:
   - ../review
   active_owner: ../review
-  content_hash: sha256:95b96bb3d2750e3a56a25b9b81458b56ec0a551d5e795986339a4937f569c0bb
+  content_hash: sha256:9cb8d4723bd9c230aa22aad9ed916fc7e96cca718065ca8e57409a9bc9cf0816
 - kind: project-relative
   target: claude
   value: .claude/agents/thermo-nuclear-review-subagent.md
@@ -95,7 +95,7 @@ deployments:
   owners:
   - ../review
   active_owner: ../review
-  content_hash: sha256:ff26a7fc4eb791747c45e511595edd973f88d78b9fe7c34e6577610e674541e4
+  content_hash: sha256:cac6ed987fbf0b777b7a7cc8261f67268c8a126890b01a339275898f17b7a0db
 - kind: project-relative
   target: claude
   value: .claude/skills/babysit
@@ -113,7 +113,7 @@ deployments:
   owners:
   - ../pr
   active_owner: ../pr
-  content_hash: sha256:6ca5cae9301652a60f6523561c197fa4ecbb9cef0f40deb51cf9f102f525e15d
+  content_hash: sha256:5a5796c400cdcc8921d0bcb9b7573f23d48a8e82999c4b1fbb147f629abff8b9
 - kind: project-relative
   target: claude
   value: .claude/skills/code-tour
@@ -131,7 +131,7 @@ deployments:
   owners:
   - ../pr
   active_owner: ../pr
-  content_hash: sha256:63d778b539851c08a3e9b556701b7f9634e93ef6dc0f8324ba94ef832b4a1c46
+  content_hash: sha256:9b206437714ca3e172657907484c67ec0e25a016a11143d0ce3cca4f1f295677
 - kind: project-relative
   target: claude
   value: .claude/skills/implement-linear-ticket
@@ -149,7 +149,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:09331626b8ccd6e5d3f88e508db74362f0dab08b6e829eef0db7b0b00f8a6efe
+  content_hash: sha256:2e11e4e185f3255f0e5e07eec06f3dcd09ae0c9e0d66520601032ae543c08254
 - kind: project-relative
   target: claude
   value: .claude/skills/pr-context
@@ -167,7 +167,7 @@ deployments:
   owners:
   - ../review
   active_owner: ../review
-  content_hash: sha256:b3a77ef40aa97a30c5f929af114edd09f6d8c531860569a51b84d61054569716
+  content_hash: sha256:fef550771f3a98698069405114da5af12645adeadbdca47fc171ea3a86f0613b
 - kind: project-relative
   target: claude
   value: .claude/skills/pr-context/references/state-chart.tsx
@@ -194,7 +194,7 @@ deployments:
   owners:
   - ../review
   active_owner: ../review
-  content_hash: sha256:ee896c3ae8ca23bb8718757de19622a4922b20d25b7f0c6ebf40e15d757b8796
+  content_hash: sha256:484bc0f4de79d8fee0911f72e3887518a604b2355d0e1d2deff7d726f2a21f90
 - kind: project-relative
   target: claude
   value: .claude/skills/summarise-pr
@@ -212,7 +212,7 @@ deployments:
   owners:
   - ../pr
   active_owner: ../pr
-  content_hash: sha256:1972bb2d9ba9f789dcf4a503f1b16ce175a6cb9138a8d668d8d3fdb5b2b80e3f
+  content_hash: sha256:ea8529bfa27ba10d2a2acacec1a998c3bedebec022c033b437d21f22c8b0ec1e
 - kind: project-relative
   target: claude
   value: .claude/skills/thermo-nuclear-code-quality-review
@@ -230,7 +230,7 @@ deployments:
   owners:
   - ../review
   active_owner: ../review
-  content_hash: sha256:0251f136ecde034349c34baeedd6405dc4d3d18b5dea9c21fffbb932d5ca1fea
+  content_hash: sha256:a50932b952ebf9384ff33982b435e87f039461fe3ab91cefbb854c16cddcef29
 - kind: project-relative
   target: claude
   value: .claude/skills/thermo-nuclear-review
@@ -248,7 +248,7 @@ deployments:
   owners:
   - ../review
   active_owner: ../review
-  content_hash: sha256:eaa3d064e98eac24bd07c235aeded1436fbec7838cfa25a8e27c843417bfc751
+  content_hash: sha256:2552b13e82f41e95b15fe33026f047f3a8d539bf5a54666fa303d6db7eba2940
 - kind: project-relative
   target: copilot
   value: .agents/skills/babysit
@@ -266,7 +266,7 @@ deployments:
   owners:
   - ../pr
   active_owner: ../pr
-  content_hash: sha256:6ca5cae9301652a60f6523561c197fa4ecbb9cef0f40deb51cf9f102f525e15d
+  content_hash: sha256:5a5796c400cdcc8921d0bcb9b7573f23d48a8e82999c4b1fbb147f629abff8b9
 - kind: project-relative
   target: copilot
   value: .agents/skills/code-tour
@@ -284,7 +284,7 @@ deployments:
   owners:
   - ../pr
   active_owner: ../pr
-  content_hash: sha256:63d778b539851c08a3e9b556701b7f9634e93ef6dc0f8324ba94ef832b4a1c46
+  content_hash: sha256:9b206437714ca3e172657907484c67ec0e25a016a11143d0ce3cca4f1f295677
 - kind: project-relative
   target: copilot
   value: .agents/skills/pr-context
@@ -302,7 +302,7 @@ deployments:
   owners:
   - ../review
   active_owner: ../review
-  content_hash: sha256:b3a77ef40aa97a30c5f929af114edd09f6d8c531860569a51b84d61054569716
+  content_hash: sha256:fef550771f3a98698069405114da5af12645adeadbdca47fc171ea3a86f0613b
 - kind: project-relative
   target: copilot
   value: .agents/skills/pr-context/references/state-chart.tsx
@@ -329,7 +329,7 @@ deployments:
   owners:
   - ../review
   active_owner: ../review
-  content_hash: sha256:ee896c3ae8ca23bb8718757de19622a4922b20d25b7f0c6ebf40e15d757b8796
+  content_hash: sha256:484bc0f4de79d8fee0911f72e3887518a604b2355d0e1d2deff7d726f2a21f90
 - kind: project-relative
   target: copilot
   value: .agents/skills/summarise-pr
@@ -347,7 +347,7 @@ deployments:
   owners:
   - ../pr
   active_owner: ../pr
-  content_hash: sha256:1972bb2d9ba9f789dcf4a503f1b16ce175a6cb9138a8d668d8d3fdb5b2b80e3f
+  content_hash: sha256:ea8529bfa27ba10d2a2acacec1a998c3bedebec022c033b437d21f22c8b0ec1e
 - kind: project-relative
   target: copilot
   value: .agents/skills/thermo-nuclear-code-quality-review
@@ -365,7 +365,7 @@ deployments:
   owners:
   - ../review
   active_owner: ../review
-  content_hash: sha256:0251f136ecde034349c34baeedd6405dc4d3d18b5dea9c21fffbb932d5ca1fea
+  content_hash: sha256:a50932b952ebf9384ff33982b435e87f039461fe3ab91cefbb854c16cddcef29
 - kind: project-relative
   target: copilot
   value: .agents/skills/thermo-nuclear-review
@@ -383,7 +383,7 @@ deployments:
   owners:
   - ../review
   active_owner: ../review
-  content_hash: sha256:eaa3d064e98eac24bd07c235aeded1436fbec7838cfa25a8e27c843417bfc751
+  content_hash: sha256:2552b13e82f41e95b15fe33026f047f3a8d539bf5a54666fa303d6db7eba2940
 - kind: project-relative
   target: copilot
   value: .github/agents/thermo-nuclear-code-quality-review-subagent.agent.md
@@ -392,7 +392,7 @@ deployments:
   owners:
   - ../review
   active_owner: ../review
-  content_hash: sha256:95b96bb3d2750e3a56a25b9b81458b56ec0a551d5e795986339a4937f569c0bb
+  content_hash: sha256:9cb8d4723bd9c230aa22aad9ed916fc7e96cca718065ca8e57409a9bc9cf0816
 - kind: project-relative
   target: copilot
   value: .github/agents/thermo-nuclear-review-subagent.agent.md
@@ -401,7 +401,7 @@ deployments:
   owners:
   - ../review
   active_owner: ../review
-  content_hash: sha256:ff26a7fc4eb791747c45e511595edd973f88d78b9fe7c34e6577610e674541e4
+  content_hash: sha256:cac6ed987fbf0b777b7a7cc8261f67268c8a126890b01a339275898f17b7a0db
 - kind: project-relative
   target: cursor
   value: .cursor/agents/thermo-nuclear-code-quality-review-subagent.md
@@ -410,7 +410,7 @@ deployments:
   owners:
   - ../review
   active_owner: ../review
-  content_hash: sha256:95b96bb3d2750e3a56a25b9b81458b56ec0a551d5e795986339a4937f569c0bb
+  content_hash: sha256:9cb8d4723bd9c230aa22aad9ed916fc7e96cca718065ca8e57409a9bc9cf0816
 - kind: project-relative
   target: cursor
   value: .cursor/agents/thermo-nuclear-review-subagent.md
@@ -419,7 +419,7 @@ deployments:
   owners:
   - ../review
   active_owner: ../review
-  content_hash: sha256:ff26a7fc4eb791747c45e511595edd973f88d78b9fe7c34e6577610e674541e4
+  content_hash: sha256:cac6ed987fbf0b777b7a7cc8261f67268c8a126890b01a339275898f17b7a0db
 - kind: project-relative
   target: legacy
   value: .agents/skills/implement-linear-ticket
@@ -437,12 +437,12 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:09331626b8ccd6e5d3f88e508db74362f0dab08b6e829eef0db7b0b00f8a6efe
+  content_hash: sha256:2e11e4e185f3255f0e5e07eec06f3dcd09ae0c9e0d66520601032ae543c08254
 local_deployed_files:
 - .agents/skills/implement-linear-ticket
 - .agents/skills/implement-linear-ticket/SKILL.md
 - .claude/skills/implement-linear-ticket
 - .claude/skills/implement-linear-ticket/SKILL.md
 local_deployed_file_hashes:
-  .agents/skills/implement-linear-ticket/SKILL.md: sha256:09331626b8ccd6e5d3f88e508db74362f0dab08b6e829eef0db7b0b00f8a6efe
-  .claude/skills/implement-linear-ticket/SKILL.md: sha256:09331626b8ccd6e5d3f88e508db74362f0dab08b6e829eef0db7b0b00f8a6efe
+  .agents/skills/implement-linear-ticket/SKILL.md: sha256:2e11e4e185f3255f0e5e07eec06f3dcd09ae0c9e0d66520601032ae543c08254
+  .claude/skills/implement-linear-ticket/SKILL.md: sha256:2e11e4e185f3255f0e5e07eec06f3dcd09ae0c9e0d66520601032ae543c08254

@@ -42,9 +42,7 @@ Think Linear. Think Raycast. Think Stripe. Think GitHub. They don't try to grab 
 - Generic dark SaaS blue-black + cyan composition
 - Decorative sidebar blobs
 - "Control room" cosplay (unless explicitly requested)
-- Serif headline + system sans fallback combo as shortcut to "premium"
 - `Segoe UI`, `Trebuchet MS`, `Arial`, `Inter`, `Roboto` or safe default font stacks (unless the product already uses them)
-- Sticky left rail unless the IA truly needs it
 - Metric-card grid as the first instinct
 - Fake charts that exist only to fill space
 - Random glows, blur haze, conic-gradient donuts as decoration
@@ -77,14 +75,10 @@ Priority order — do not skip steps:
 
 | Palette         | Background | Surface   | Primary   | Secondary | Accent    | Text      |
 | --------------- | ---------- | --------- | --------- | --------- | --------- | --------- |
-| Midnight Canvas | `#0a0e27`  | `#151b3d` | `#6c8eff` | `#a78bfa` | `#f472b6` | `#e2e8f0` |
-| Obsidian Depth  | `#0f0f0f`  | `#1a1a1a` | `#00d4aa` | `#00a3cc` | `#ff6b9d` | `#f5f5f5` |
 | Carbon Elegance | `#121212`  | `#1e1e1e` | `#bb86fc` | `#03dac6` | `#cf6679` | `#e1e1e1` |
 | Charcoal Studio | `#1c1c1e`  | `#2c2c2e` | `#0a84ff` | `#5e5ce6` | `#ff375f` | `#f2f2f7` |
 | Graphite Pro    | `#18181b`  | `#27272a` | `#a855f7` | `#ec4899` | `#14b8a6` | `#fafafa` |
-| Void Space      | `#0d1117`  | `#161b22` | `#58a6ff` | `#79c0ff` | `#f78166` | `#c9d1d9` |
 | Twilight Mist   | `#1a1625`  | `#2d2438` | `#9d7cd8` | `#7aa2f7` | `#ff9e64` | `#dcd7e8` |
-| Onyx Matrix     | `#0e0e10`  | `#1c1c21` | `#00ff9f` | `#00e0ff` | `#ff0080` | `#f0f0f0` |
 
 ### Light Palettes
 
@@ -100,18 +94,6 @@ Priority order — do not skip steps:
 | Alabaster Pure  | `#fcfcfc`  | `#ffffff` | `#1d4ed8` | `#2563eb` | `#dc2626` | `#1e293b` |
 | Sand Warm       | `#faf8f5`  | `#ffffff` | `#b45309` | `#d97706` | `#059669` | `#451a03` |
 | Frost Bright    | `#f1f5f9`  | `#f8fafc` | `#0f766e` | `#14b8a6` | `#e11d48` | `#0f172a` |
-
----
-
-## Accessibility Floor
-
-Check every control you add or change against these before you hand off:
-
-- A tooltip or hover card opens on keyboard focus too. Its trigger is a focusable element, never a `span`, `div` or natively `disabled` control; never use a native `title` for text a user needs.
-- Never remove a focus outline (`outline-none`, `ring-0`) without a visible `focus-visible` replacement, and keep focus on a sensible element when the control a user acted on re-renders or unmounts.
-- Loading, status and error text sits in a live region (`role="status"` or `role="alert"`), and field errors are tied to their input with `aria-describedby`.
-- Keep `aria-label` and `aria-expanded` when you swap an icon or component, and give every pointer interaction a keyboard path.
-- Alt text describes what the image shows, not the heading or control name; mark decorative images `alt=""`, and update alt text when you replace an image.
 
 ---
 

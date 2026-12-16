@@ -65,16 +65,19 @@ Apply the baseline prompt above, plus these explicit review rules:
    - Question unnecessary optionality, `unknown`, `any`, or cast-heavy code when a clearer type boundary could exist.
    - Prefer explicit typed models or shared contracts over loosely-shaped ad-hoc objects.
    - Flag any fallback, default or `None` branch for a state the code's own types or callers cannot produce. Ask for it to be deleted, or for the invariant to be made explicit at the boundary.
+   - Flag a model that can hold a state the domain cannot: correlated booleans, a flag plus optional fields that must agree, two representations of one state, two copies of one list, or a stored value derivable from its source.
 
 6. **Keep logic in the canonical layer and reuse existing helpers.**
    - Call out feature logic leaking into shared paths or implementation details leaking through APIs.
    - For every helper, constant, type or route the diff adds, search the repository (`rg` for its key call or name) for one that already does the job. When you flag a duplicate, cite the existing one by path.
    - For every new function or module, name the module or layer that owns its concept (for example, data-access modules own queries, domain services own policy, schemas own shape only). Flag code that lands anywhere else, including grab-bag `utils` folders.
+   - Reuse the project's error and identifier types. Flag a bare or generic exception where the repository defines a named subclass or a structured error handler, an exception raised for an expected outcome, and a bare `int` or `str` where the repository has an identifier type.
 
 7. **Treat unnecessary sequential orchestration and non-atomic updates as design smells when the cleaner structure is obvious.**
    - If independent work is serialized for no good reason, ask whether the flow should run in parallel instead.
    - If related updates can leave state half-applied, push for a more atomic structure.
    - Do not over-index on micro-optimizations, but do flag avoidable orchestration complexity that makes the implementation more brittle.
+   - Flag work the change repeats without need: re-reading data the caller already holds, one fetch per rendered item or row, an expensive lookup on every call path instead of once, derived data rebuilt when its inputs have not changed, or more rows and columns loaded than the code uses.
 
 8. **Leave nothing stale behind.**
    - After a move, rename or migration, flag wrappers, parameters, constants and helpers that nothing calls any more.
@@ -82,33 +85,13 @@ Apply the baseline prompt above, plus these explicit review rules:
 
 9. **Names must say what the code does.**
    - Flag a name that misdescribes its value, collides with another concept, or names shared infrastructure after one feature.
+   - Flag a function that hides a side effect its name does not say: it mutates an argument, writes into state the caller owns, or ends a transaction it did not open. Prefer returning the value.
 
-10. **Every new test must be able to fail because behaviour broke.**
+10. **Every new test, guard and check must be able to fail.**
     - For each test the diff adds, name a behaviour change that would make it fail while the code still builds. Flag the test when you cannot, for example a file-exists or config-string check, a mock that asserts which collaborators were called, a grep of the source, or a constructor that sets fields.
     - Flag a test that repeats a case a lower-layer test already covers, a test that passes whenever the library or framework works, and a test pinned to data that is meant to change.
     - Ask for each flagged test to be deleted, or rewritten to assert an output or side effect a caller can observe.
-
-## What to Flag Aggressively
-
-Escalate findings when you see:
-
-- A complicated implementation where a cleaner reframing could delete whole categories of complexity.
-- Refactors that move code around but fail to reduce the number of concepts a reader must hold in their head.
-- A file crossing 1000 lines due to the PR, especially if the new code could be split out.
-- New conditionals bolted onto unrelated code paths.
-- One-off booleans, nullable modes, or flags that complicate existing control flow.
-- Feature-specific logic leaking into general-purpose modules.
-- Generic "magic" handling that hides simple structure and makes the code harder to reason about.
-- Thin wrappers or identity abstractions that add indirection without simplifying anything.
-- Unnecessary casts, `any`, `unknown`, or optional params that muddy the real contract.
-- Copy-pasted logic instead of extracted helpers.
-- Narrow edge-case handling implemented in the middle of an already busy function.
-- Refactors that technically pass tests but make the code less modular or less readable.
-- "Temporary" branching that is likely to become permanent debt.
-- Bespoke helpers where the codebase already has a canonical utility for the job.
-- Logic added in the wrong layer/package when it should live somewhere more central.
-- Sequential async flow where obviously independent work could stay simpler and clearer with parallel execution.
-- Partial-update logic that leaves state less atomic than necessary.
+    - Apply the same test to every guard, assertion, lint rule or optimisation the diff adds: name the input that makes it fire. Flag a condition that is constant, a guard the code before it already rules out, a check nothing runs, and a guardrail whose exemptions or unmatched config entries switch it off.
 
 ## Preferred Remedies
 
@@ -161,18 +144,7 @@ Prefer a smaller number of high-conviction comments over a long list of cosmetic
 ## Approval Bar
 
 Do not approve merely because behavior seems correct.
-The bar for approval is:
-
-- no clear structural regression
-- no violation of an applicable project rule
-- no new test that cannot fail because behaviour broke
-- no obvious missed opportunity to make the implementation dramatically simpler when such a path is visible
-- no unjustified file-size explosion
-- no obvious spaghetti-growth from special-case branching
-- no obviously hacky or magical abstraction that makes the code harder to reason about
-- no unnecessary wrapper/cast/optionality churn obscuring the real design
-- no clear architecture-boundary leak or avoidable canonical-helper duplication
-- no missed opportunity for an obvious decomposition that would materially improve maintainability
+Approve only when none of the presumptive blockers below holds, no applicable project rule is broken, and every new test, guard and check passes rule 10.
 
 Treat these as presumptive blockers unless the author can justify them clearly:
 

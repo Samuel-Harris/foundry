@@ -8,4 +8,8 @@ disable-model-invocation: true
 
 Validate, narrow types, and handle errors where data crosses a system boundary (CLI args, config files, external APIs, network). Inside, trust the types: no re-validation and no redundant nil checks. Parse raw data into domain types at the boundary, and keep transport and framework types out of the public surface. Business logic lives in pure functions with no framework dependencies. The shell that calls them is thin.
 
+Fail closed at the boundary. A missing, partial, truncated or unreadable input is an error the caller sees, not an empty result, a success or an allow-all. Never catch a broad exception and return empty, and never let an optional client-supplied field skip an authorisation check.
+
+When you re-raise, keep the cause (`raise X from exc`) and its specific message. If the cause carries a credential or a signed URL, raise a new error that names the failure without it.
+
 Two tests. Is this data crossing a boundary right now? If not, the validation is redundant. Can this be a pure function the shell just calls? If yes, extract it.

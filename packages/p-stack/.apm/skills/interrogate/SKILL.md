@@ -10,7 +10,7 @@ Adversaries try to break a change or a design. A finding survives only when a ru
 
 ## Frame
 
-The scope is what the user names. Otherwise it is the branch diff from its merge base with the base branch, through the working tree. State the intent with the **in-your-own-words** skill, from the user's message, the commits, and the PR description. Ask the user when the intent is unclear.
+The scope is what the user names. Otherwise it is the branch diff from its merge base with the base branch, through the working tree. State the intent with the **in-your-own-words** skill, from the user's message, the commits, the PR description and the repository's design docs. When the change consumes data another repository produces, give the adversaries that producer's code too. Ask the user when the intent is unclear.
 
 ## Fan out
 
@@ -29,3 +29,4 @@ Skip arena Phases C, D, and E. Adversaries find different failures, so the verdi
 - **Intent**: the restatement.
 - **Findings**: for each verified finding, the command, its output, how it breaks the intent, and the adversaries that found it. Say "no verified findings" when none survive.
 - **Dropped**: for each adversary, the count of dropped findings and why.
+- **Comments**: when the scope is a pull request, a ready-to-post review comment for each verified finding, labelled blocking or optional with a one-line reason, so the operator can say which to post.

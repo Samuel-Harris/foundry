@@ -1,14 +1,16 @@
 # coding-style
 
-Core engineering rules, compatibility guardrails and Python style for agent-written code.
+Core engineering rules, compatibility guardrails, Python style, shell-command and agent-context guidance for agent-written code.
 
 ## What it installs
 
 | Primitive   | Name                         | Purpose                                                                                                                                 |
 | ----------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Instruction | `compatibility-surface-gate` | Gate backward-compatibility and dual code paths.                                                                                        |
+| Instruction | `agent-context`              | Keep agent instruction files progressively disclosed, applied to `**/*.md` — orientation and routing up top, detail in the file that owns it. |
+| Instruction | `compatibility-surface-gate` | Keep persisted data and wire contracts readable across a deploy; give everything else one canonical contract and no compatibility shims. |
 | Instruction | `python-rules`               | Python style rules, applied to `**/*.py` — keyword-only parameters, the project's identifier aliases, `NamedTuple` and enums for domain values, named exceptions, prompt text, async I/O, top-of-file imports and no unused export surfaces. |
-| Instruction | `software-engineering-rules` | Core engineering rules for agent-written code — read before writing, think before coding, keep changes surgical, verify with tests, and keep agent context progressively disclosed. |
+| Instruction | `shell-commands`             | How to write commands for the agent's own shell tool when the shell is zsh and the tools are BSD, as on macOS. |
+| Instruction | `software-engineering-rules` | Core engineering rules for agent-written code — read before writing, think before coding, keep changes surgical, verify with tests. |
 
 ## Install
 

@@ -17,7 +17,7 @@ Run every command under bash, and call the script through `bash`. zsh does not s
 Hard rules:
 
 - Push only pull request branches, with a plain `git push`. Never push the phase branch or the orchestrator branch.
-- Open every pull request as a draft. Never mark one ready, never merge one, and never force-push unless the developer says so.
+- Open every pull request as a draft. Never mark one ready, never merge one, and never force-push unless the developer says so. Never turn a pull request back into a draft: when `isDraft` is `false` on one you opened, the developer marked it ready.
 - Use only `gh pr create --draft`, `gh pr edit` and `gh stack link` with pull request numbers, plus read-only `gh` commands. `gh stack sync`, `rebase` and `push` force-push after a rebase, and `gh stack submit`, or `gh stack link` with branch names, pushes branches itself.
 - Never write another phase's branch or pull request, even when yours depends on it.
 - Write no file under `.foundry/`. The phase session records what you report.
@@ -88,7 +88,9 @@ It prints a `STOP` line, leaves the branch where it started and exits 1. Never r
 
 ## Histories the design does not handle
 
-The design cannot finish a round on the histories below. Never work around one. Report the output to the phase session, which sends each one to the orchestrator as a decision request, with the fields `references/status-and-messages.md` defines. A `STOP` leaves the branch where it started, a `FAIL` stops the round before its push, and either way nothing is pushed.
+The design cannot finish a round on the histories below. Report the output to the phase session, which sends each one to the orchestrator as a decision request, with the fields `references/status-and-messages.md` defines. A `STOP` leaves the branch where it started, a `FAIL` stops the round before its push, and either way nothing is pushed.
+
+Never work around one, with one exception. When the phase's status file records a developer decision that accepts a per-path check for the phase, and the round's only stops are the proof's `FAIL` line `edits <path> inside the merge` or the refresh's `STOP` lines `is a shared path` or `changed on <branch> after the phase last took it`, each on a path that phase merges explain, check instead that, for every phase path, `git diff --quiet <phase branch> <topmost pull request branch holding the path> -- <path>` exits 0 and that no pull request changes a path outside the phase diff. Report the commands, their output and the decision's id, and push only when both hold.
 
 | Output | Cause | Decision the orchestrator needs |
 | --- | --- | --- |

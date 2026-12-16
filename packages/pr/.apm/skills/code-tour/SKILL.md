@@ -265,22 +265,3 @@ Do not send the tour until all checks pass:
 
 If the diff is unavailable, authentication definitively fails, or the requested refs do not exist,
 report the blocker and stop. Do not guess at missing changes.
-
-## Acceptance Test
-
-Invoke the skill on a branch with an open pull request.
-
-Pass only when:
-
-- The current branch's PR is resolved without asking for a base.
-- The response is chat-only and creates no report file.
-- The main tour covers every behaviour-affecting hunk in the PR.
-- It explains material design evolution and explicitly accepted risks as context.
-- Every behavioural group has clickable citations to final code.
-- Meaningful tests appear beside the behaviour they prove.
-- Every remaining path is named in the non-behavioural appendix.
-- The final deep-dive choices are specific to this PR.
-
-Fail when the response only summarises the final diff, silently omits behaviour because the PR is
-large, uses plain paths or `story-diff` instead of code citations, performs a new review, or
-writes an output file.

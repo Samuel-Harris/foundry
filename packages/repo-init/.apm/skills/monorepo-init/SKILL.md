@@ -59,7 +59,7 @@ Produce the complete scaffold:
 2. Full chosen directory tree with installable, testable packages. Each member has its own manifest, `src/`, and `tests/`.
 3. Root AGENTS.md and one per top-level package.
 4. Boundary configs: `tach.toml` with `check-external`, `.importlinter`, and/or Nx `depConstraints` or dependency-cruiser.
-5. Root `justfile`, or a Makefile when confirmed, with `test`, `lint`, `typecheck`, `boundaries`, and `check`.
+5. Root `justfile`, or a Makefile when confirmed, with `fmt`, `test`, `lint`, `typecheck`, `boundaries`, and `check`.
 6. Pre-commit configuration running the fast checks.
 7. CI pipeline with the boundary check as a required gate.
 8. CODEOWNERS with per-directory rules and a catch-all.

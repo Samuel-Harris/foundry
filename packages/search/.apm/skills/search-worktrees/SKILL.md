@@ -62,18 +62,7 @@ done
 
 ### Searching git history
 
-Git history is shared across all worktrees (single `.git` object store), so run this once from any worktree:
-
-```bash
-# Commits that touched files matching a path pattern
-git log --all --oneline --name-only -- '<path pattern>'
-
-# Commits that added such a file
-git log --all --oneline --diff-filter=A --name-only -- '<path pattern>'
-
-# Commits whose message mentions a keyword
-git log --all --oneline --grep='<keyword>'
-```
+Git history is shared across all worktrees (single `.git` object store), so run `git log --all` once from any worktree.
 
 ## Directories to always exclude
 
@@ -98,13 +87,18 @@ git worktree list --porcelain | sed -n 's/^worktree //p' | while IFS= read -r wt
   find "$wt" \
     -path '*/node_modules' -prune -o \
     -path '*/.venv' -prune -o \
+    -path '*/venv' -prune -o \
     -path '*/.tox' -prune -o \
+    -path '*/.conda' -prune -o \
     -path '*/.turbo' -prune -o \
+    -path '*/.nx' -prune -o \
     -path '*/.ruff_cache' -prune -o \
+    -path '*/.mypy_cache' -prune -o \
     -path '*/__pycache__' -prune -o \
     -path '*/.terraform' -prune -o \
     -path '*/dist' -prune -o \
     -path '*/build' -prune -o \
+    -path '*/target' -prune -o \
     -type f -name '*.md' -print 2>/dev/null
 done
 ```
@@ -122,15 +116,10 @@ done
 
 ### Search generated agent configuration
 
-Agent configuration directories are usually small and are sometimes partially gitignored. Search them directly with an explicit glob rather than relying on `.gitignore`:
+Agent configuration directories are usually small and are often gitignored. `rg` still applies the repository's `.gitignore` beneath a directory you name, so pass `--no-ignore`, and include `*.mdc` for Cursor rules:
 
 ```bash
 git worktree list --porcelain | sed -n 's/^worktree //p' | while IFS= read -r wt; do
-  rg -l '<pattern>' "$wt/.agents" "$wt/.cursor" "$wt/.claude" "$wt/.github" --glob '*.md' 2>/dev/null
+  rg -l --no-ignore '<pattern>' "$wt/.agents" "$wt/.cursor" "$wt/.claude" "$wt/.github" --glob '*.md' --glob '*.mdc' 2>/dev/null
 done
 ```
-
-## Key principles
-
-1. **Prefer `rg` over `find | grep`.** Ripgrep respects `.gitignore` automatically, skipping most bloat.
-2. **Scope to the smallest subtree that could contain the result.** Searching one configuration directory is instant; searching the full worktree is not.

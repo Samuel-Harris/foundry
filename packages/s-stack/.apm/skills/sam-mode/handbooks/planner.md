@@ -32,11 +32,12 @@ Before any phase builds the plan, the developer reviews it with you in your pane
 
 ## Shaping the phases
 
+- **Reuse first.** Before you design a store, registry, workflow or other mechanism, search every repository for one that already does the job, by behaviour, and build on it. Add no phase, limit or mechanism that no requirement in the roadmap needs now.
 - **One session each.** Size every phase so one Claude Code session can plan, build and verify it. Put work that shares context in the same phase.
 - **One repository each.** A phase works in one repository and changes files there only. Split work that spans repositories into one phase for each.
 - **Parallel by default.** Make as many phases as possible independent of each other. Draw a dependency only where a phase needs another phase's code.
 - **Owned paths.** Give each phase the set of paths it may change. No two phases that can run at the same time own the same file. When many phases must change one file, such as a lockfile or a version line, treat it as generated: no phase owns it, and the plan names the command that regenerates it.
-- **Exclusive resources.** Name each resource that only one phase can use at a time, such as a port, a local stack or a GPU, and the phases that need it. The orchestrator never runs two phases that need the same exclusive resource at the same time, so those phases run one after the other. Name each shared resource that is not exclusive and say why.
+- **Exclusive resources.** Name each resource that only one phase can use at a time, such as a port, a local stack or a GPU, and the phases that need it. The orchestrator never runs two phases that need the same exclusive resource at the same time, so those phases run one after the other. Name each shared resource that is not exclusive and say why. A host's local test database, its container runtime and its free disk count too. Give each phase's checks a container project name and port unique to its worktree, or name the database as exclusive, and record how large a phase's worktrees and caches grow when it is more than a few gigabytes.
 - **Verification first.** When no existing verification skill in a repository covers the feature, make writing one the first phase in that repository. Each phase's per-phase checks live in its check file under `.foundry/`, not in the skill.
 - **Dependencies and pull requests.** Read the PR creator's handbook, `handbooks/pr-creator.md`, before you draw the dependencies. A pull request stacks cleanly on one parent only, so prefer a split in which no phase depends on two phases whose pull requests can be open at the same time. When no split avoids it, keep the dependency and say so in the phase entry. That phase's pull request then targets the default branch and carries both parents' changes, as the PR creator's handbook describes.
 - **Contracts.** Write down every interface between phases, such as a file layout, a data schema or a command line, so a phase can build against a neighbour that does not exist yet. A phase that needs to change a contract sends the orchestrator a decision request.
@@ -80,6 +81,7 @@ The other handbooks read repository-specific facts from your plan's "Repositorie
 | Home | Yes for exactly one row, the repository the roadmap names as home | Orchestrator |
 | Default branch | Its name, resolved, never assumed | Orchestrator |
 | Check command | The repository's check command, for merges and for the merged-branch check | Orchestrator |
+| Setup command | The command that makes a fresh worktree ready to run the check command, and anything it changes outside the worktree, such as git hooks or a shared environment | Every phase session, verifier, reviewer and PR creator |
 | Generated paths and lines | The paths and lines whose changes move no code head | Every phase session |
 | Regenerate command | The command that regenerates the generated paths, and the subject of the regenerate commit | Orchestrator and PR creator |
 | Verification skill | Its path | Verifier |

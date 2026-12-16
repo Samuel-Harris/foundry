@@ -66,6 +66,7 @@ A round keeps the guarantees when the old `origin/<branch>` is an ancestor of th
 | `round 2 orchestrator merged, delete` | The phase deletes `README`, the orchestrator merges the phase | `EQUAL`, no `README` on `pr1` |
 | `round 2 merge commit` | Parent `pr1` merged into `main` with a merge commit, then `pr2:main::pr1` | guarantees kept, diff `b.txt`, `EQUAL` |
 | `round 2 row 3 to row 2` | `pr3:main:depA,depB`, `depA` squash-merged; `depB` lacks the new `main`. First `pr3:depB::depA`, then `pr3:main:depB:depA` | first: exit `1`, `STOP depB does not hold origin/main, so pr3 must target it with depB merged in`, `origin/pr3` unchanged. Then guarantees kept, both child lines, `EQUAL`. |
+| `round 2 parent behind main` | Another feature's `par` is behind `main`, which changed `shared.txt` line 9, and the phase holds the same `main` as `par`. `child:par` with a commit on `c.txt` and `shared.txt` line 3; then the phase merges `main` and the round runs again; then `par` merges `main` and the round runs again. In a second repository, `child:main:par` is built first, then `child:par`. | first: exit `0`, `origin/main` is not an ancestor of `origin/child`, diff against `par` is `c.txt shared.txt`, `EQUAL`. Second: exit `1`, `STOP par does not hold origin/main, so child must target it with par merged in`, `origin/child` unchanged. Third: guarantees kept, the same diff, `EQUAL`. Second repository: the same `STOP`, `origin/child` unchanged. |
 | `round 2 grandchild` | Stack `pr1`, `pr2`, `pr3`, where `pr2` rewrites `pr1`'s line. `pr1` squash-merged, the forge rewrites `pr2` only, then `pr2:main::pr1` and `pr3:pr2` | the rewrite `STOP` for `pr2`, from the proof of both, `pr3` and `origin/pr3` unchanged with line 2 `line 2 Y` |
 | `round 2 delete package` | `main` holds package `old/` with its lockfile; the phase deletes `old/` | nothing under `old/` on `pr1`, `EQUAL` |
 | `round 2 undeclared` | `pr2` cut from `pr1`'s unpushed head in the same round, given as `pr2:main` | `NOT EQUAL`, a `FAIL` line naming `a.txt`, neither branch pushed |
@@ -482,6 +483,35 @@ c_r2_merge_commit() {
   round pr2 pr2:main::pr1; o="$code $out"
   [ "${o%% *}" = 0 ] && guarded "$h" origin/pr2 && [ "$(hand origin/main origin/pr2)" = 'b.txt ' ] && equal pr2:main::pr1 \
     && pass "round 2, a parent merged with a merge commit: the child's round and the proof, EQUAL" || fail "r2-merge-commit: $o; proof $out"
+}
+
+c_r2_parent_behind() {
+  init r2-parent-behind
+  other par 'feat: par' write p.txt 'p 1'
+  orch; take origin/par; phase
+  main_moves() { readme moved && put_line 9 'line 9 main' shared.txt; }; on_main 'docs: main moves' main_moves
+  echo c > c.txt; put_line 3 'line 3 phase' shared.txt; commit 'feat: child'; c1=$(sha)
+  round child child:par "$c1"; o="$code $out"
+  [ "${o%% *}" = 0 ] && ! anc origin/main origin/child && [ "$(hand origin/par origin/child)" = 'c.txt shared.txt ' ] && equal child:par \
+    && pass "round 2, a parent behind main that holds all the main the phase holds: stacked, EQUAL" || fail "r2-parent-behind stacked: $o; proof $out"
+  take origin/main; h=$(git rev-parse origin/child)
+  round child child:par; o="$code $out"
+  [ "${o%% *}" = 1 ] && has 'STOP par does not hold origin/main, so child must target it with par merged in' && [ "$(git rev-parse origin/child)" = "$h" ] \
+    && pass "round 2, the phase holds main commits its parent lacks: STOP, branch unchanged" || fail "r2-parent-behind phase ahead: $o"
+  in_wt origin/par sh -c 'git merge -q --no-ff --no-edit origin/main && git push -q origin HEAD:par' || fail "r2-parent-behind: par could not take main"
+  round child child:par; o="$code $out"
+  [ "${o%% *}" = 0 ] && guarded "$h" origin/child && [ "$(hand origin/par origin/child)" = 'c.txt shared.txt ' ] && equal child:par \
+    && pass "round 2, the parent takes main: the child takes it from below, EQUAL" || fail "r2-parent-behind from below: $o; proof $out"
+  init r2-parent-behind-held
+  other par 'feat: par' write p.txt 'p 1'
+  orch; take origin/par; phase
+  on_main 'docs: readme' readme moved
+  echo c > c.txt; commit 'feat: child'; c1=$(sha)
+  round child child:main:par "$c1" || fail "r2-parent-behind-held build: $out"
+  h=$(git rev-parse origin/child)
+  round child child:par; o="$code $out"
+  [ "${o%% *}" = 1 ] && has 'STOP par does not hold origin/main, so child must target it with par merged in' && [ "$(git rev-parse origin/child)" = "$h" ] \
+    && pass "round 2, the branch holds main commits its new parent lacks: STOP, branch unchanged" || fail "r2-parent-behind-held: $o"
 }
 
 c_r2_row3_to_row2() {
@@ -1437,7 +1467,7 @@ c_record() {
 }
 
 for c in c_split c_rounds c_rewrite c_r1_squash_fix c_r1_version_fix c_r1_version_build c_r1_orch_merged c_r1_two_squashed c_r1_stack_moves c_r1_spaces \
-  c_r2_conflict_commit c_r2_conflict_merge c_r2_clean_merge c_r2_orch_line c_r2_orch_delete c_r2_merge_commit c_r2_row3_to_row2 c_r2_grandchild \
+  c_r2_conflict_commit c_r2_conflict_merge c_r2_clean_merge c_r2_orch_line c_r2_orch_delete c_r2_merge_commit c_r2_row3_to_row2 c_r2_parent_behind c_r2_grandchild \
   c_r2_delete_package c_r2_undeclared c_r2_adjacent c_uncarried c_leak c_identity c_assumptions c_missing \
   c_revert c_origin_names c_stop_shared c_stop_owned c_stop_forge c_stop_delegate c_stop_file_to_dir c_stop_dir_to_file c_chain c_merged_listed \
   c_delegate_first_parent c_delegate_after_push c_stack_local c_foreign_local c_retry c_stale_other_stacked c_stale_other_row3 \

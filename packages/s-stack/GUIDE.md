@@ -258,7 +258,7 @@ The board has seven sections under its header. In AFK mode the header also shows
 | --- | --- |
 | Decisions | Decision requests waiting for you, decisions the orchestrator took alone (`run-<n>`) and AFK decisions (`AFK-<n>`), each with its id and the decision in full |
 | Permission prompts | Sessions waiting on a permission prompt, with the pane that shows it |
-| Ready for your review | Draft and open pull requests that are up to date and have no failing checks, ordered so that each comes after the pull requests it depends on and those it must merge after in another repository |
+| Ready for your review | Draft and open pull requests that are up to date and have no failing checks, grouped by pull request stack so that you review one stack at a time. A stack is the unmerged pull requests joined by `depends_on`, in any repository, and its heading reads `Stack of 3`, or `Stack of 3, 2 ready` when one of them is not ready. Stacks come first, then the rest under `Not stacked`. Inside a group each pull request comes after the pull requests it depends on and those it must merge after in another repository |
 | Phases | A dependency map of the phases, then each phase's place in the seven states and its session |
 | Pull requests | Every pull request with its state, checks, base and whether it needs an update |
 | Recent changes | The last 20 state changes |

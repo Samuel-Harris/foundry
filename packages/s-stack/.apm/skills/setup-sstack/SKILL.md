@@ -23,7 +23,7 @@ The rule is `~/.claude/rules/sstack-models.md`. Claude Code loads every file in 
 
 The rule has two kinds of line, and when it exists its values are the current choices:
 
-- Subagent roles, `pr creator` and `exploration`, which poteto-mode reads. Without the rule both start at `claude-sonnet-5-5-medium`, which costs half of Opus 5.5 on every token type and does work that is cheap to check. A role the user wants left on its pstack-models line or default gets no line.
+- Subagent roles, `pr creator` and `exploration`, which poteto-mode reads. Without the rule both start at `claude-sonnet-5-5-medium`, which costs half of Opus 5.6 on every token type and does work that is cheap to check. A role the user wants left on its pstack-models line or default gets no line.
 - Main sessions, `spec session`, `orchestrator session`, `planner session` and `phase session`, which `sam-mode/scripts/launch.sh` reads when it starts a session. Each value is a Claude Code model id with an optional `-low`, `-medium`, `-high`, `-xhigh` or `-max` effort suffix, such as `claude-fable-5-2-medium`; the launcher passes them to claude as `--model` and `--effort`. A role with no line starts on Claude Code's default model. Without the rule none has a line.
 
 Show every role with its value and ask the user to accept them or name another model for any role.
@@ -40,7 +40,7 @@ These lines override poteto-mode's defaults for the s-stack subagents they name,
 - spec session: claude-fable-5-2-medium (the spec writer's main session)
 - orchestrator session: claude-fable-5-2-medium (the orchestrator's main session)
 - planner session: claude-fable-5-2-medium (the planner's main session)
-- phase session: claude-opus-5-5-medium (each phase's main session)
+- phase session: claude-opus-5-6-medium (each phase's main session)
 ```
 
 The launcher takes the fourth space-separated word of a session line as its value, so keep `- <role> session: <value>` with the value straight after the colon.

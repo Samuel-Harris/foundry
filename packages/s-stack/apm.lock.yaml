@@ -2814,7 +2814,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:000524d2a0739e0155210d10936262abdbad5358a1e399d9c671309070410a9f
+  content_hash: sha256:07bad44b63d455478985b52014eb449c41826954bad4f583708c025cb36b6d46
 - kind: project-relative
   target: claude
   value: .claude/skills/sharpen
@@ -6207,7 +6207,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:000524d2a0739e0155210d10936262abdbad5358a1e399d9c671309070410a9f
+  content_hash: sha256:07bad44b63d455478985b52014eb449c41826954bad4f583708c025cb36b6d46
 local_deployed_files:
 - .agents/skills/sam-mode
 - .agents/skills/sam-mode/SKILL.md
@@ -6276,7 +6276,7 @@ local_deployed_file_hashes:
   .agents/skills/sam-mode/scripts/clean-worktree.sh: sha256:cf3213cb07dde74702690360830cc6b4334a652e3e40fb30a2a7cea5ae832a4a
   .agents/skills/sam-mode/scripts/context-size.py: sha256:7e2668601c75fe49f38dc3d163124ac3db7e819e911beadfb55c08028029e409
   .agents/skills/sam-mode/scripts/launch.sh: sha256:ce2efbc6d4f50d0f7f29c1b9e87f3c474ea5b4db83744e6d91ae04d641bc3b07
-  .agents/skills/setup-sstack/SKILL.md: sha256:000524d2a0739e0155210d10936262abdbad5358a1e399d9c671309070410a9f
+  .agents/skills/setup-sstack/SKILL.md: sha256:07bad44b63d455478985b52014eb449c41826954bad4f583708c025cb36b6d46
   .claude/skills/sam-mode/SKILL.md: sha256:63c909401119934ea1e3f989d9ff195443d0fe88cc97b8e12b47ca14fbe66e50
   .claude/skills/sam-mode/assets/status-board.html: sha256:12c7789af96523b877fe6b79e2fc57a797447ff64372ad1136d24d2c27353062
   .claude/skills/sam-mode/assets/usage-mod/.claude-plugin/plugin.json: sha256:72c497ec5d96d1cdfde0608b67b0bb7760d3bd2ccb0186b675cd8f4c516bb2cc
@@ -6297,4 +6297,4 @@ local_deployed_file_hashes:
   .claude/skills/sam-mode/scripts/clean-worktree.sh: sha256:cf3213cb07dde74702690360830cc6b4334a652e3e40fb30a2a7cea5ae832a4a
   .claude/skills/sam-mode/scripts/context-size.py: sha256:7e2668601c75fe49f38dc3d163124ac3db7e819e911beadfb55c08028029e409
   .claude/skills/sam-mode/scripts/launch.sh: sha256:ce2efbc6d4f50d0f7f29c1b9e87f3c474ea5b4db83744e6d91ae04d641bc3b07
-  .claude/skills/setup-sstack/SKILL.md: sha256:000524d2a0739e0155210d10936262abdbad5358a1e399d9c671309070410a9f
+  .claude/skills/setup-sstack/SKILL.md: sha256:07bad44b63d455478985b52014eb449c41826954bad4f583708c025cb36b6d46

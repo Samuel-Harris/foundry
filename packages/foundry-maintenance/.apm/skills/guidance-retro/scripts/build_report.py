@@ -2,19 +2,27 @@
 """Render a guidance-retro run as an HTML page or a Cursor canvas.
 
 Run from the root of the Foundry checkout the candidates name paths in. Reads
-RUN/transcripts/summary.json, RUN/reviews/summary.json, RUN/routed/summary.json
-and every RUN/candidates/*.json (each a JSON list of candidates), applies the
-evidence bar, groups the result by package and file, and writes the page to
-stdout.
+RUN/transcripts/summary.json, RUN/reviews/summary.json, RUN/routed/summary.json,
+every RUN/candidates/*.json (each a JSON list of candidates) and, once it exists,
+RUN/decisions.json (a JSON list of decisions), and writes the page to stdout.
+
+A candidate's id is its file's stem and index, such as `review[3]`. One named by a
+decision is shown under that decision, whatever its evidence. The rest are placed
+by the evidence bar and grouped by package and file.
 
     build_report.py RUN --format html   > RUN/report.html
     build_report.py RUN --format canvas > RUN/report.canvas.tsx
-    build_report.py RUN --format json   > RUN/report.json   (the page's data, for the reply)
+    build_report.py RUN --format json   > RUN/report.json   (the page's data with every quote)
+
+The two pages refuse to render while `unplaced` in the JSON is not empty: it lists
+the candidates that no decision names although they change what the developer would
+notice, and either clear the bar or come from candidates/workflow.json, whose
+proposals the developer always discusses.
 
 Evidence bar:
     add                    3 distinct sources (sessions plus PRs), else watching
     update, delete         one static item or 3 distinct sources, else watching
-    delete, judgement      recommended, labelled as judgement
+    delete, judgement      trusted, labelled as judgement
     delete, silence        always listed under "possibly obsolete"
 """
 
@@ -36,12 +44,16 @@ TEMPLATE_FILES = {"html": "report.html", "canvas": "report.canvas.tsx"}
 REPORT_TOKEN = "__REPORT_JSON__"
 TITLE_TOKEN = "__TITLE__"
 MIN_SOURCES = 3
+PAGE_QUOTES = 3
+WORKFLOW_IDS = "workflow["
 HOST_PREFIX = re.compile(r"^(claude-code|cursor)-")
+PART_SUFFIX = re.compile(r"\.part\d+$")
 PR_REF = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+#\d+")
 
 ACTIONS = ("add", "update", "delete")
 BASES = ("evidence", "judgement", "silence")
 EVIDENCE_SOURCES = ("transcript", "review", "static")
+VERDICTS = ("agreed", "changed", "declined")
 
 
 class Invalid(SystemExit):
@@ -62,6 +74,13 @@ def choice(raw: dict[str, Any], key: str, allowed: tuple[str, ...], field: str) 
     value = raw.get(key)
     if value not in allowed:
         raise Invalid(f"{field}.{key}", f"expected one of {', '.join(allowed)}, got {value!r}")
+    return value
+
+
+def flag(raw: dict[str, Any], key: str, field: str) -> bool:
+    value = raw.get(key)
+    if not isinstance(value, bool):
+        raise Invalid(f"{field}.{key}", f"expected true or false, got {value!r}")
     return value
 
 
@@ -107,6 +126,7 @@ class Candidate:
     section: str | None
     change: str
     rationale: str
+    visible: str | None
     evidence: tuple[Evidence, ...]
 
     @classmethod
@@ -123,6 +143,8 @@ class Candidate:
             raise Invalid(f"{field}.path", f"{path!r} is not inside an existing packages/<name>/ directory")
         if action != "add" and not (root / path).exists():
             raise Invalid(f"{field}.path", f"{path!r} does not exist, so it cannot be updated or deleted")
+        if "visible" not in raw:
+            raise Invalid(f"{field}.visible", "missing; say what the developer would notice, or null")
         evidence = raw.get("evidence", [])
         if not isinstance(evidence, list):
             raise Invalid(f"{field}.evidence", "expected a list")
@@ -135,6 +157,7 @@ class Candidate:
             section=text(raw, "section", field, optional=True),
             change=text(raw, "change", field),
             rationale=text(raw, "rationale", field),
+            visible=text(raw, "visible", field, optional=True),
             evidence=tuple(Evidence.parse(item, f"{field}.evidence[{index}]") for index, item in enumerate(evidence)),
         )
 
@@ -148,6 +171,52 @@ class Candidate:
 
 
 @dataclass(frozen=True)
+class Answer:
+    verdict: str
+    note: str | None
+
+    @classmethod
+    def parse(cls, raw: Any, field: str) -> Answer | None:
+        if raw is None:
+            return None
+        if not isinstance(raw, dict):
+            raise Invalid(field, "expected an object or null")
+        return cls(verdict=choice(raw, "verdict", VERDICTS, field), note=text(raw, "note", field, optional=True))
+
+
+@dataclass(frozen=True)
+class Decision:
+    """One question for the developer, covering every candidate it would settle."""
+
+    title: str
+    today: str
+    proposed: str
+    recommendation: str
+    major: bool
+    trial: bool
+    members: tuple[str, ...]
+    answer: Answer | None
+
+    @classmethod
+    def parse(cls, raw: Any, field: str) -> Decision:
+        if not isinstance(raw, dict):
+            raise Invalid(field, "expected an object")
+        members = raw.get("members")
+        if not isinstance(members, list) or not members or not all(isinstance(member, str) for member in members):
+            raise Invalid(f"{field}.members", "expected a non-empty list of candidate ids")
+        return cls(
+            title=text(raw, "title", field),
+            today=text(raw, "today", field),
+            proposed=text(raw, "proposed", field),
+            recommendation=text(raw, "recommendation", field),
+            major=flag(raw, "major", field),
+            trial=flag(raw, "trial", field),
+            members=tuple(members),
+            answer=Answer.parse(raw.get("answer"), f"{field}.answer"),
+        )
+
+
+@dataclass(frozen=True)
 class Digests:
     """The sessions and PRs the collectors wrote, so evidence can cite only what was read."""
 
@@ -157,7 +226,7 @@ class Digests:
     @classmethod
     def read(cls, run: Path) -> Digests:
         return cls(
-            sessions=frozenset(HOST_PREFIX.sub("", path.stem) for path in (run / "transcripts" / "sessions").glob("*.md")),
+            sessions=frozenset(PART_SUFFIX.sub("", HOST_PREFIX.sub("", path.stem)) for path in (run / "transcripts" / "sessions").glob("*.md")),
             prs=frozenset(f"{path.parent.parent.name}/{path.parent.name}#{path.stem}" for path in (run / "reviews" / "prs").glob("*/*/*.md")),
         )
 
@@ -183,11 +252,11 @@ def placement(candidate: Candidate) -> tuple[str, str | None]:
     if candidate.basis == "silence":
         return "obsolete", None
     if candidate.basis == "judgement":
-        return "recommendations", None
+        return "trusted", None
     if candidate.action != "add" and candidate.has_static:
-        return "recommendations", None
+        return "trusted", None
     if candidate.distinct_sources >= MIN_SOURCES:
-        return "recommendations", None
+        return "trusted", None
     return "watching", f"{candidate.distinct_sources} of {MIN_SOURCES} distinct sources"
 
 
@@ -214,6 +283,25 @@ def read_json(path: Path) -> Any:
         raise SystemExit(f"{path}: invalid JSON: {error}") from error
 
 
+def read_decisions(run: Path, known: set[str]) -> list[Decision]:
+    path = run / "decisions.json"
+    if not path.exists():
+        return []
+    raw = read_json(path)
+    if not isinstance(raw, list):
+        raise Invalid(path.name, "expected a JSON list of decisions")
+    decisions = [Decision.parse(item, f"{path.name}[{index}]") for index, item in enumerate(raw)]
+    seen: set[str] = set()
+    for index, decision in enumerate(decisions):
+        for member in decision.members:
+            if member not in known:
+                raise Invalid(f"{path.name}[{index}].members", f"no candidate has the id {member!r}")
+            if member in seen:
+                raise Invalid(f"{path.name}[{index}].members", f"{member!r} is already in a decision")
+            seen.add(member)
+    return decisions
+
+
 def foundry_commit(root: Path) -> str:
     result = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=root, capture_output=True, text=True, check=False)
     return result.stdout.strip() or "unknown"
@@ -236,11 +324,35 @@ def coverage_notes(transcripts: dict[str, Any], reviews: dict[str, Any], routed:
     return notes
 
 
+def decision_entry(decision: Decision, candidates: dict[str, Candidate]) -> dict[str, Any]:
+    members = [candidates[member] for member in decision.members]
+    evidence = [item for candidate in members for item in candidate.evidence]
+    return {
+        **asdict(decision),
+        "members": [
+            {"id": member, "title": item.title, "action": item.action, "path": item.path, "change": item.change}
+            for member, item in zip(decision.members, members)
+        ],
+        "sources": len({(item.source, item.ref) for item in evidence if item.source != "static"}),
+        "evidence": [asdict(item) for item in evidence],
+    }
+
+
+def page_data(value: Any) -> Any:
+    """Cut every evidence list to the quotes a page shows, keeping the source counts."""
+    if isinstance(value, dict):
+        return {key: page_data(item[:PAGE_QUOTES] if key == "evidence" else item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [page_data(item) for item in value]
+    return value
+
+
 def build_report(run: Path, root: Path) -> dict[str, Any]:
     transcripts = read_json(run / "transcripts" / "summary.json")
     reviews = read_json(run / "reviews" / "summary.json")
     routed = read_json(run / "routed" / "summary.json")
-    sections: dict[str, list[dict[str, Any]]] = {"recommendations": [], "obsolete": [], "watching": []}
+    sections: dict[str, list[dict[str, Any]]] = {"trusted": [], "obsolete": [], "watching": []}
+    candidates: dict[str, Candidate] = {}
     digests = Digests.read(run)
     unmatched = 0
     for path in sorted((run / "candidates").glob("*.json")):
@@ -251,14 +363,24 @@ def build_report(run: Path, root: Path) -> dict[str, Any]:
             candidate = Candidate.parse(item, f"{path.name}[{index}]", root)
             cited = [digests.canonical(evidence) for evidence in candidate.evidence]
             unmatched += cited.count(None)
-            candidate = replace(candidate, evidence=tuple(evidence for evidence in cited if evidence))
-            section, shortfall = placement(candidate)
-            entry = {**asdict(candidate), "sources": candidate.distinct_sources}
-            if shortfall:
-                entry["shortfall"] = shortfall
-            sections[section].append(entry)
+            candidates[f"{path.stem}[{index}]"] = replace(candidate, evidence=tuple(evidence for evidence in cited if evidence))
 
-    recommended = sections["recommendations"]
+    decisions = read_decisions(run, set(candidates))
+    decided = {member for decision in decisions for member in decision.members}
+    unplaced = []
+    for candidate_id, candidate in candidates.items():
+        if candidate_id in decided:
+            continue
+        section, shortfall = placement(candidate)
+        if candidate_id.startswith(WORKFLOW_IDS) or (candidate.visible and section == "trusted"):
+            unplaced.append(candidate_id)
+            continue
+        entry = {"id": candidate_id, **asdict(candidate), "sources": candidate.distinct_sources}
+        if shortfall:
+            entry["shortfall"] = shortfall
+        sections[section].append(entry)
+
+    trusted = sections["trusted"]
     return {
         "repos": reviews["repos"],
         "window": transcripts["window"],
@@ -271,20 +393,27 @@ def build_report(run: Path, root: Path) -> dict[str, Any]:
             "sessions_by_host": transcripts["by_host"],
             "sessions_per_model": transcripts["sessions_per_model"],
         },
-        "counts": {action: sum(1 for entry in recommended if entry["action"] == action) for action in ACTIONS},
+        "counts": {
+            "decisions": len(decisions),
+            **{action: sum(1 for entry in trusted if entry["action"] == action) for action in ACTIONS},
+        },
         "coverage": coverage_notes(transcripts, reviews, routed, unmatched),
-        "recommendations": group(recommended),
+        "unplaced": unplaced,
+        "decisions": [decision_entry(decision, candidates) for decision in decisions],
+        "trusted": group(trusted),
         "obsolete": group(sections["obsolete"]),
         "watching": group(sections["watching"]),
     }
 
 
 def render(report: dict[str, Any], page_format: str) -> str:
+    if report["unplaced"]:
+        raise SystemExit(f"decisions.json: no decision names {', '.join(report['unplaced'])}")
     template_path = TEMPLATES / TEMPLATE_FILES[page_format]
     template = template_path.read_text(encoding="utf-8")
     if template.count(REPORT_TOKEN) != 1:
         raise SystemExit(f"{template_path}: expected {REPORT_TOKEN} exactly once")
-    payload = json.dumps(report, indent=2)
+    payload = json.dumps(page_data(report), indent=2)
     if page_format == "html":
         payload = payload.replace("<", "\\u003c")
     title = f"{' and '.join(repo.split('/')[-1] for repo in report['repos'])} guidance retro"

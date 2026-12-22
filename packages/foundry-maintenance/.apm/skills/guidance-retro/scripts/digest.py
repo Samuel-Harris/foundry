@@ -73,4 +73,5 @@ def write_summary(out: Path, summary: dict[str, object]) -> None:
 
 def print_summary(summary: dict[str, object]) -> None:
     """Print the summary with the slice lists replaced by their count."""
-    print(json.dumps({**summary, "slices": len(summary["slices"])}))
+    counts = {key: len(value) for key, value in summary.items() if key.endswith("slices")}
+    print(json.dumps({**summary, **counts}))

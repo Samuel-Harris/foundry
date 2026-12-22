@@ -28,6 +28,7 @@ interface Evidence {
 }
 
 interface Item {
+  id: string;
   title: string;
   action: Action;
   basis: Basis;
@@ -36,9 +37,23 @@ interface Item {
   section: string | null;
   change: string;
   rationale: string;
+  visible: string | null;
   evidence: Evidence[];
   sources: number;
   shortfall?: string;
+}
+
+interface Decision {
+  title: string;
+  today: string;
+  proposed: string;
+  recommendation: string;
+  major: boolean;
+  trial: boolean;
+  answer: { verdict: "agreed" | "changed" | "declined"; note: string | null } | null;
+  members: { id: string; title: string; action: Action; path: string; change: string }[];
+  sources: number;
+  evidence: Evidence[];
 }
 
 interface PackageGroup {
@@ -58,9 +73,11 @@ interface Report {
     sessions_by_host: Record<string, number>;
     sessions_per_model: Record<string, number>;
   };
-  counts: Record<Action, number>;
+  counts: Record<Action | "decisions", number>;
   coverage: string[];
-  recommendations: PackageGroup[];
+  unplaced: string[];
+  decisions: Decision[];
+  trusted: PackageGroup[];
   obsolete: PackageGroup[];
   watching: PackageGroup[];
 }
@@ -85,11 +102,11 @@ function itemCount(groups: PackageGroup[]): number {
   );
 }
 
-function EvidenceList({ items }: { items: Evidence[] }) {
+function EvidenceList({ items, sources }: { items: Evidence[]; sources: number }) {
   const theme = useHostTheme();
   if (items.length === 0) return null;
   return (
-    <CollapsibleSection title="Evidence" count={items.length}>
+    <CollapsibleSection title={`Quotes from ${plural(sources, "source")}`} count={items.length}>
       <Stack gap={6}>
         {items.map((item, index) => (
           <div
@@ -113,51 +130,84 @@ function EvidenceList({ items }: { items: Evidence[] }) {
   );
 }
 
-function ItemCard({ item }: { item: Item }) {
+function Change({ text }: { text: string }) {
   const theme = useHostTheme();
-  const basis = item.basis === "evidence" ? plural(item.sources, "source") : item.basis;
+  return (
+    <div
+      style={{
+        background: theme.fill.quaternary,
+        borderRadius: theme.radius.md,
+        padding: 10,
+        whiteSpace: "pre-wrap",
+        fontFamily: "monospace",
+        fontSize: 12,
+      }}
+    >
+      {text}
+    </div>
+  );
+}
+
+function DecisionCard({ item, number }: { item: Decision; number: number }) {
   return (
     <Card>
       <CardHeader
         trailing={
           <Row gap={6}>
-            <Pill size="sm">{item.action}</Pill>
-            <Pill size="sm">{basis}</Pill>
+            {item.major && <Pill size="sm">separate feature</Pill>}
+            {item.trial && <Pill size="sm">trial</Pill>}
+            <Pill size="sm">{item.answer ? item.answer.verdict : "to discuss"}</Pill>
           </Row>
         }
       >
-        {item.title}
+        {number}. {item.title}
       </CardHeader>
       <CardBody>
         <Stack gap={10}>
-          {item.section && (
-            <Text size="small" tone="tertiary">
-              Section: {item.section}
-            </Text>
-          )}
-          {item.shortfall && (
-            <Text size="small" tone="tertiary">
-              Short of the bar: {item.shortfall}
-            </Text>
-          )}
-          <div
-            style={{
-              background: theme.fill.quaternary,
-              borderRadius: theme.radius.md,
-              padding: 10,
-              whiteSpace: "pre-wrap",
-              fontFamily: "monospace",
-              fontSize: 12,
-            }}
-          >
-            {item.change}
-          </div>
-          <Text>{item.rationale}</Text>
-          {item.evidence.length > 0 && <Divider />}
-          <EvidenceList items={item.evidence} />
+          <Text>Today: {item.today}</Text>
+          <Text>Proposed: {item.proposed}</Text>
+          <Text>{item.recommendation}</Text>
+          {item.answer?.note && <Text>Your answer: {item.answer.note}</Text>}
+          <EvidenceList items={item.evidence} sources={item.sources} />
+          <CollapsibleSection title="Exact wording" count={item.members.length}>
+            <Stack gap={10}>
+              {item.members.map((member) => (
+                <Stack key={member.id} gap={6}>
+                  <Text size="small">
+                    {member.action}: {member.title}
+                  </Text>
+                  <Code>{member.path}</Code>
+                  <Change text={member.change} />
+                </Stack>
+              ))}
+            </Stack>
+          </CollapsibleSection>
         </Stack>
       </CardBody>
     </Card>
+  );
+}
+
+function ItemRow({ item }: { item: Item }) {
+  return (
+    <CollapsibleSection title={`${item.action}: ${item.title}`}>
+      <Stack gap={10}>
+        <Code>{item.path}</Code>
+        {item.section && (
+          <Text size="small" tone="tertiary">
+            Section: {item.section}
+          </Text>
+        )}
+        {item.shortfall && (
+          <Text size="small" tone="tertiary">
+            Short of the bar: {item.shortfall}
+          </Text>
+        )}
+        <Text>{item.rationale}</Text>
+        <Change text={item.change} />
+        <EvidenceList items={item.evidence} sources={item.sources} />
+      </Stack>
+    </CollapsibleSection>
   );
 }
 
@@ -170,13 +220,8 @@ function Packages({ groups, empty }: { groups: PackageGroup[]; empty: string }) 
       {groups.map((group) => (
         <Stack key={group.package} gap={12}>
           <H3>{group.package}</H3>
-          {group.files.map((file) => (
-            <Stack key={file.path} gap={8}>
-              <Code>{file.path}</Code>
-              {file.items.map((item) => (
-                <ItemCard key={`${item.path}-${item.title}`} item={item} />
-              ))}
-            </Stack>
+          {group.files.flatMap((file) => file.items).map((item) => (
+            <ItemRow key={item.id} item={item} />
           ))}
         </Stack>
       ))}
@@ -206,9 +251,8 @@ export default function GuidanceRetro() {
         </Stack>
 
         <Row gap={24} wrap>
-          <Stat value={counts.add} label="To add" />
-          <Stat value={counts.update} label="To update" />
-          <Stat value={counts.delete} label="To delete" />
+          <Stat value={counts.decisions} label="To discuss" />
+          <Stat value={counts.add + counts.update + counts.delete} label="Trusted changes" />
           <Stat value={sources.pull_requests} label="PRs with comments" />
           <Stat value={sources.review_comments} label="Review comments" />
           <Stat value={sources.sessions} label="Agent sessions" />
@@ -226,8 +270,22 @@ export default function GuidanceRetro() {
         <Divider />
 
         <Stack gap={16}>
-          <H2>Recommendations</H2>
-          <Packages groups={REPORT.recommendations} empty="No change cleared the evidence bar." />
+          <H2>Decisions</H2>
+          {REPORT.decisions.length === 0 && (
+            <Text tone="secondary">Nothing you would notice changes.</Text>
+          )}
+          {REPORT.decisions.map((item, index) => (
+            <DecisionCard key={item.title} item={item} number={index + 1} />
+          ))}
+        </Stack>
+
+        <Stack gap={16}>
+          <H2>Trusted changes</H2>
+          <Text size="small" tone="secondary">
+            {counts.add} to add, {counts.update} to update, {counts.delete} to delete. None should
+            change what you see agents do.
+          </Text>
+          <Packages groups={REPORT.trusted} empty="No change cleared the evidence bar." />
         </Stack>
 
         <CollapsibleSection title="Possibly obsolete" count={itemCount(REPORT.obsolete)}>

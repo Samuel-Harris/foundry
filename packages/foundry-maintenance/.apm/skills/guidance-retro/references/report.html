@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-  /* One reading column: summary first, then package > file > change cards, then the low-confidence lists. */
+  /* One reading column: summary, then a card per decision, then one folded row per trusted change. */
   :root {
     --bg: #f6f7f9;
     --surface: #ffffff;
@@ -55,11 +55,17 @@
   section { display: grid; gap: 16px; min-width: 0; }
   .package { display: grid; gap: 12px; }
   .package > h3 { font-family: var(--font-mono); font-size: 15px; }
-  .file { display: grid; gap: 10px; }
-  .file > .path { color: var(--muted); overflow-wrap: anywhere; }
+  .row { border-top: 1px solid var(--line); padding-block: 8px; min-width: 0; }
+  .row > summary { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; font-size: 15px; color: var(--fg); }
+  .row > summary .title { flex: 1 1 280px; min-width: 0; }
+  .row > summary code { color: var(--muted); overflow-wrap: anywhere; }
+  .row[open] > summary { margin-bottom: 10px; }
+  .row .body { display: grid; gap: 10px; min-width: 0; }
+  .shift { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px; }
+  .shift p { margin: 4px 0 0; }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 10px; min-width: 0; }
   .card-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .card-head h4 { margin: 0; font-size: 15px; font-weight: 600; flex: 1 1 240px; min-width: 0; }
+  .card-head h3 { flex: 1 1 240px; min-width: 0; }
   .pill { font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); letter-spacing: 0.02em; }
   .pill.add { color: var(--add); background: var(--add-bg); border-color: transparent; }
   .pill.update { color: var(--update); background: var(--update-bg); border-color: transparent; }
@@ -87,7 +93,7 @@
       if (key === "class") node.className = value;
       else node.setAttribute(key, value);
     }
-    for (const child of children.flat()) {
+    for (const child of children.flat(2)) {
       if (child === null || child === undefined || child === false) continue;
       node.append(child instanceof Node ? child : document.createTextNode(String(child)));
     }
@@ -102,28 +108,49 @@
     return item.ref;
   }
 
-  function evidenceList(items) {
+  function evidenceList(items, sources) {
     if (items.length === 0) return null;
     return h("details", {},
-      h("summary", {}, `Evidence (${plural(items.length, "item")})`),
+      h("summary", {}, `${plural(items.length, "quote")} from ${plural(sources, "source")}`),
       h("ul", { class: "evidence" }, items.map((item) =>
         h("li", {},
           item.url ? h("a", { href: item.url }, evidenceLabel(item)) : h("span", { class: "mono" }, evidenceLabel(item)),
           " ", h("q", {}, item.quote)))));
   }
 
-  function card(item) {
-    const basis = item.basis === "evidence" ? plural(item.sources, "source") : item.basis;
+  const actionPill = (action) => h("span", { class: `pill ${action}` }, action);
+
+  function decision(item, index) {
+    const answer = item.answer;
     return h("article", { class: "card" },
       h("div", { class: "card-head" },
-        h("h4", {}, item.title),
-        h("span", { class: `pill ${item.action}` }, item.action),
-        h("span", { class: "pill" }, basis)),
-      item.section ? h("p", { class: "label" }, `Section: ${item.section}`) : null,
-      item.shortfall ? h("p", { class: "label" }, `Short of the bar: ${item.shortfall}`) : null,
-      h("pre", { class: "change" }, item.change),
-      h("p", { class: "rationale" }, item.rationale),
-      evidenceList(item.evidence));
+        h("h3", {}, `${index + 1}. ${item.title}`),
+        item.major ? h("span", { class: "pill" }, "separate feature") : null,
+        item.trial ? h("span", { class: "pill" }, "trial") : null,
+        h("span", { class: "pill" }, answer ? answer.verdict : "to discuss")),
+      h("div", { class: "shift" },
+        h("div", {}, h("p", { class: "label" }, "Today"), h("p", {}, item.today)),
+        h("div", {}, h("p", { class: "label" }, "Proposed"), h("p", {}, item.proposed))),
+      h("p", { class: "rationale" }, item.recommendation),
+      answer && answer.note ? h("p", { class: "rationale" }, `Your answer: ${answer.note}`) : null,
+      evidenceList(item.evidence, item.sources),
+      h("details", {},
+        h("summary", {}, `Exact wording (${plural(item.members.length, "change")})`),
+        item.members.map((member) => h("div", { class: "row" },
+          h("p", {}, actionPill(member.action), " ", member.title, " ", h("code", {}, member.path)),
+          h("pre", { class: "change" }, member.change)))));
+  }
+
+  function row(item) {
+    return h("details", { class: "row" },
+      h("summary", {}, actionPill(item.action), h("span", { class: "title" }, item.title),
+        h("code", {}, item.path.split("/").slice(-2).join("/"))),
+      h("div", { class: "body" },
+        h("p", { class: "rationale" }, item.rationale),
+        item.shortfall ? h("p", { class: "label" }, `Short of the bar: ${item.shortfall}`) : null,
+        h("p", { class: "label" }, item.section ? `${item.path}, ${item.section}` : item.path),
+        h("pre", { class: "change" }, item.change),
+        evidenceList(item.evidence, item.sources)));
   }
 
   function packages(groups, emptyText) {
@@ -131,10 +158,7 @@
     return groups.map((group) =>
       h("div", { class: "package" },
         h("h3", {}, group.package),
-        group.files.map((file) =>
-          h("div", { class: "file" },
-            h("code", { class: "path" }, file.path),
-            file.items.map(card)))));
+        h("div", {}, group.files.map((file) => file.items.map(row)))));
   }
 
   const count = (groups) => groups.reduce((total, group) =>
@@ -152,14 +176,17 @@
           h("span", {}, `${span.start} to ${span.end}`),
           h("span", {}, "Foundry at ", h("code", {}, REPORT.foundry_commit)))),
       h("div", { class: "stats" },
-        [[counts.add, "to add"], [counts.update, "to update"], [counts.delete, "to delete"],
+        [[counts.decisions, "to discuss"], [counts.add + counts.update + counts.delete, "trusted changes"],
          [sources.pull_requests, "PRs with comments"], [sources.review_comments, "review comments"],
          [sources.sessions, "agent sessions"]].map(([value, label]) =>
           h("div", { class: "stat" }, h("b", {}, value), h("span", {}, label)))),
       h("p", { class: "meta" }, `Sessions: ${hosts || "none"}. Models: ${models || "not recorded"}.`),
       REPORT.coverage.length ? h("ul", { class: "notes" }, REPORT.coverage.map((note) => h("li", {}, note))) : null,
-      h("section", {}, h("h2", {}, "Recommendations"),
-        packages(REPORT.recommendations, "No change cleared the evidence bar.")),
+      h("section", {}, h("h2", {}, "Decisions"),
+        REPORT.decisions.length ? REPORT.decisions.map(decision) : h("p", { class: "empty" }, "Nothing you would notice changes.")),
+      h("section", {}, h("h2", {}, "Trusted changes"),
+        h("p", { class: "rationale" }, `${counts.add} to add, ${counts.update} to update, ${counts.delete} to delete. None should change what you see agents do.`),
+        packages(REPORT.trusted, "No change cleared the evidence bar.")),
       h("details", { class: "fold" },
         h("summary", {}, `Possibly obsolete (${count(REPORT.obsolete)})`),
         h("section", {},

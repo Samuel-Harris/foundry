@@ -3,7 +3,7 @@ apm_version: 0.32.0
 dependencies:
 - repo_url: _local/pr
   name: pr
-  version: 0.1.3
+  version: 0.1.4
   package_type: apm_package
   deployed_files:
   - .agents/skills/babysit
@@ -30,7 +30,7 @@ dependencies:
   declared_license: MIT
 - repo_url: _local/review
   name: review
-  version: 0.1.5
+  version: 0.1.6
   package_type: apm_package
   deployed_files:
   - .agents/skills/pr-context

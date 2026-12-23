@@ -18,7 +18,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:4c3c333cd8f2dd3540fa4ba1f66056d6627e920e47fce595d2ee9dbd1ae518a3
+  content_hash: sha256:118929c4bf2ad066a6d39cddce5d9cc103fb97cf56f0decee5fd1f0a1c408eb1
 - kind: project-relative
   target: claude
   value: .claude/skills/guidance-retro/references/friction-miner.md
@@ -27,7 +27,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:1599963890ba1e13b107ab44c4cb4f4546d07128e3d779304bde03b83211ad0c
+  content_hash: sha256:63c732c68a31c15968f88a4c35f8e2c2ac8a4b28561cbf98d692e0cd1a38c6ab
 - kind: project-relative
   target: claude
   value: .claude/skills/guidance-retro/references/new-model.md
@@ -36,7 +36,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:ed62dbb87122b75597674fdad9bc8ebc20af07510c3a63cafa4635805d846264
+  content_hash: sha256:ac5f541c1aa723df19347eff77d72ef11a500782ab16c9709a2d2521a0e3cd49
 - kind: project-relative
   target: claude
   value: .claude/skills/guidance-retro/references/package-cutter.md
@@ -45,7 +45,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:312e4f5e45fb4ea5e67232a2c533231b3c2acadb8369ebfcbbe63b19f9e2c98f
+  content_hash: sha256:6838aff6fbc63c053ab180b5f8ac6e55c6d3bcd6b4b1f463f1e6c40bd12c4763
 - kind: project-relative
   target: claude
   value: .claude/skills/guidance-retro/references/package-synthesiser.md
@@ -54,7 +54,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:066c5a98860c3d1d4bc2519f4f1384f1bd1812e455d8d4b97273ff6626d49ea6
+  content_hash: sha256:e0907555a3b7551a135d10d968dfbe5f8a7fb6b9e6d20b797f4fe0b58354a946
 - kind: project-relative
   target: claude
   value: .claude/skills/guidance-retro/references/report.canvas.tsx
@@ -81,7 +81,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:b911c1093c3439f3f6761ba134a4407443220a9973805a3c10cce454a81ad987
+  content_hash: sha256:56bc3f4fb9fd097b08edebffac66290795603e44c6c7c770f07690acec7979ea
 - kind: project-relative
   target: claude
   value: .claude/skills/guidance-retro/references/sorter.md
@@ -90,7 +90,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:fad22d30c27e2fca8d6826656a5f9ca52ef04d56a3e77a6484819b39cd620fdf
+  content_hash: sha256:c6554f9f485ac86587ba0d365b375e4215a69528a78836e86e23bfe7e41c8f99
 - kind: project-relative
   target: claude
   value: .claude/skills/guidance-retro/references/transcript-miner.md
@@ -99,7 +99,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:adce081bbcd9a2167a3c0bb9cd9df7fd7b9f6e1a76bbf13550cba517a11edb9c
+  content_hash: sha256:bebb097552eff98f5a616a426afa79e4fd515048c7ec455acb3d4a5c112ba7c6
 - kind: project-relative
   target: claude
   value: .claude/skills/guidance-retro/references/trial-record.md
@@ -108,7 +108,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:6831d4d9d9b8426753b70266de4c001005dd24e8a12159dc5a63c1118a9834a5
+  content_hash: sha256:339e99266788e4d11e653db299372f5daa70b3e3a8866cf83f5250b5673c83ab
 - kind: project-relative
   target: claude
   value: .claude/skills/guidance-retro/references/verdict.md
@@ -117,7 +117,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:112399fa874eeb6c1a318e7680b8b94b8f060ec293846f25aad9adb502a5661d
+  content_hash: sha256:c85c242ecc209d22bf76598453ba4a9e15a203e706decc0dfc412df38755756a
 - kind: project-relative
   target: claude
   value: .claude/skills/guidance-retro/references/workflow-proposer.md
@@ -126,7 +126,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:1fdae7ddd9945b260463dbe5afca426dd0a99fddf284d6873872ddd114ed8e21
+  content_hash: sha256:d05f9fe9e4c882e60f0a7da7d73feb9d0b137247aa0bd4795c34b5ed85b0e234
 - kind: project-relative
   target: claude
   value: .claude/skills/guidance-retro/scripts/build_report.py
@@ -189,7 +189,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:4c3c333cd8f2dd3540fa4ba1f66056d6627e920e47fce595d2ee9dbd1ae518a3
+  content_hash: sha256:118929c4bf2ad066a6d39cddce5d9cc103fb97cf56f0decee5fd1f0a1c408eb1
 - kind: project-relative
   target: legacy
   value: .agents/skills/guidance-retro/references/friction-miner.md
@@ -198,7 +198,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:1599963890ba1e13b107ab44c4cb4f4546d07128e3d779304bde03b83211ad0c
+  content_hash: sha256:63c732c68a31c15968f88a4c35f8e2c2ac8a4b28561cbf98d692e0cd1a38c6ab
 - kind: project-relative
   target: legacy
   value: .agents/skills/guidance-retro/references/new-model.md
@@ -207,7 +207,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:ed62dbb87122b75597674fdad9bc8ebc20af07510c3a63cafa4635805d846264
+  content_hash: sha256:ac5f541c1aa723df19347eff77d72ef11a500782ab16c9709a2d2521a0e3cd49
 - kind: project-relative
   target: legacy
   value: .agents/skills/guidance-retro/references/package-cutter.md
@@ -216,7 +216,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:312e4f5e45fb4ea5e67232a2c533231b3c2acadb8369ebfcbbe63b19f9e2c98f
+  content_hash: sha256:6838aff6fbc63c053ab180b5f8ac6e55c6d3bcd6b4b1f463f1e6c40bd12c4763
 - kind: project-relative
   target: legacy
   value: .agents/skills/guidance-retro/references/package-synthesiser.md
@@ -225,7 +225,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:066c5a98860c3d1d4bc2519f4f1384f1bd1812e455d8d4b97273ff6626d49ea6
+  content_hash: sha256:e0907555a3b7551a135d10d968dfbe5f8a7fb6b9e6d20b797f4fe0b58354a946
 - kind: project-relative
   target: legacy
   value: .agents/skills/guidance-retro/references/report.canvas.tsx
@@ -252,7 +252,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:b911c1093c3439f3f6761ba134a4407443220a9973805a3c10cce454a81ad987
+  content_hash: sha256:56bc3f4fb9fd097b08edebffac66290795603e44c6c7c770f07690acec7979ea
 - kind: project-relative
   target: legacy
   value: .agents/skills/guidance-retro/references/sorter.md
@@ -261,7 +261,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:fad22d30c27e2fca8d6826656a5f9ca52ef04d56a3e77a6484819b39cd620fdf
+  content_hash: sha256:c6554f9f485ac86587ba0d365b375e4215a69528a78836e86e23bfe7e41c8f99
 - kind: project-relative
   target: legacy
   value: .agents/skills/guidance-retro/references/transcript-miner.md
@@ -270,7 +270,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:adce081bbcd9a2167a3c0bb9cd9df7fd7b9f6e1a76bbf13550cba517a11edb9c
+  content_hash: sha256:bebb097552eff98f5a616a426afa79e4fd515048c7ec455acb3d4a5c112ba7c6
 - kind: project-relative
   target: legacy
   value: .agents/skills/guidance-retro/references/trial-record.md
@@ -279,7 +279,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:6831d4d9d9b8426753b70266de4c001005dd24e8a12159dc5a63c1118a9834a5
+  content_hash: sha256:339e99266788e4d11e653db299372f5daa70b3e3a8866cf83f5250b5673c83ab
 - kind: project-relative
   target: legacy
   value: .agents/skills/guidance-retro/references/verdict.md
@@ -288,7 +288,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:112399fa874eeb6c1a318e7680b8b94b8f060ec293846f25aad9adb502a5661d
+  content_hash: sha256:c85c242ecc209d22bf76598453ba4a9e15a203e706decc0dfc412df38755756a
 - kind: project-relative
   target: legacy
   value: .agents/skills/guidance-retro/references/workflow-proposer.md
@@ -297,7 +297,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:1fdae7ddd9945b260463dbe5afca426dd0a99fddf284d6873872ddd114ed8e21
+  content_hash: sha256:d05f9fe9e4c882e60f0a7da7d73feb9d0b137247aa0bd4795c34b5ed85b0e234
 - kind: project-relative
   target: legacy
   value: .agents/skills/guidance-retro/scripts/build_report.py
@@ -383,37 +383,37 @@ local_deployed_files:
 - .claude/skills/guidance-retro/scripts/digest.py
 - .claude/skills/guidance-retro/scripts/guidance.py
 local_deployed_file_hashes:
-  .agents/skills/guidance-retro/SKILL.md: sha256:4c3c333cd8f2dd3540fa4ba1f66056d6627e920e47fce595d2ee9dbd1ae518a3
-  .agents/skills/guidance-retro/references/friction-miner.md: sha256:1599963890ba1e13b107ab44c4cb4f4546d07128e3d779304bde03b83211ad0c
-  .agents/skills/guidance-retro/references/new-model.md: sha256:ed62dbb87122b75597674fdad9bc8ebc20af07510c3a63cafa4635805d846264
-  .agents/skills/guidance-retro/references/package-cutter.md: sha256:312e4f5e45fb4ea5e67232a2c533231b3c2acadb8369ebfcbbe63b19f9e2c98f
-  .agents/skills/guidance-retro/references/package-synthesiser.md: sha256:066c5a98860c3d1d4bc2519f4f1384f1bd1812e455d8d4b97273ff6626d49ea6
+  .agents/skills/guidance-retro/SKILL.md: sha256:118929c4bf2ad066a6d39cddce5d9cc103fb97cf56f0decee5fd1f0a1c408eb1
+  .agents/skills/guidance-retro/references/friction-miner.md: sha256:63c732c68a31c15968f88a4c35f8e2c2ac8a4b28561cbf98d692e0cd1a38c6ab
+  .agents/skills/guidance-retro/references/new-model.md: sha256:ac5f541c1aa723df19347eff77d72ef11a500782ab16c9709a2d2521a0e3cd49
+  .agents/skills/guidance-retro/references/package-cutter.md: sha256:6838aff6fbc63c053ab180b5f8ac6e55c6d3bcd6b4b1f463f1e6c40bd12c4763
+  .agents/skills/guidance-retro/references/package-synthesiser.md: sha256:e0907555a3b7551a135d10d968dfbe5f8a7fb6b9e6d20b797f4fe0b58354a946
   .agents/skills/guidance-retro/references/report.canvas.tsx: sha256:e45a4bc04c76e453779142808397259a1c86c78167a118ca5dc8be4304ac7a37
   .agents/skills/guidance-retro/references/report.html: sha256:e6b00d04d651727255730cff11ce0ff7c34baff3b502aae7a2da21f2c59c7da2
-  .agents/skills/guidance-retro/references/review-miner.md: sha256:b911c1093c3439f3f6761ba134a4407443220a9973805a3c10cce454a81ad987
-  .agents/skills/guidance-retro/references/sorter.md: sha256:fad22d30c27e2fca8d6826656a5f9ca52ef04d56a3e77a6484819b39cd620fdf
-  .agents/skills/guidance-retro/references/transcript-miner.md: sha256:adce081bbcd9a2167a3c0bb9cd9df7fd7b9f6e1a76bbf13550cba517a11edb9c
-  .agents/skills/guidance-retro/references/trial-record.md: sha256:6831d4d9d9b8426753b70266de4c001005dd24e8a12159dc5a63c1118a9834a5
-  .agents/skills/guidance-retro/references/verdict.md: sha256:112399fa874eeb6c1a318e7680b8b94b8f060ec293846f25aad9adb502a5661d
-  .agents/skills/guidance-retro/references/workflow-proposer.md: sha256:1fdae7ddd9945b260463dbe5afca426dd0a99fddf284d6873872ddd114ed8e21
+  .agents/skills/guidance-retro/references/review-miner.md: sha256:56bc3f4fb9fd097b08edebffac66290795603e44c6c7c770f07690acec7979ea
+  .agents/skills/guidance-retro/references/sorter.md: sha256:c6554f9f485ac86587ba0d365b375e4215a69528a78836e86e23bfe7e41c8f99
+  .agents/skills/guidance-retro/references/transcript-miner.md: sha256:bebb097552eff98f5a616a426afa79e4fd515048c7ec455acb3d4a5c112ba7c6
+  .agents/skills/guidance-retro/references/trial-record.md: sha256:339e99266788e4d11e653db299372f5daa70b3e3a8866cf83f5250b5673c83ab
+  .agents/skills/guidance-retro/references/verdict.md: sha256:c85c242ecc209d22bf76598453ba4a9e15a203e706decc0dfc412df38755756a
+  .agents/skills/guidance-retro/references/workflow-proposer.md: sha256:d05f9fe9e4c882e60f0a7da7d73feb9d0b137247aa0bd4795c34b5ed85b0e234
   .agents/skills/guidance-retro/scripts/build_report.py: sha256:0435559781a90df5406497c595935448bea5fe50d280d58b44952bc87c388008
   .agents/skills/guidance-retro/scripts/collect_reviews.py: sha256:848af09d3951cc1060ba18af423c63ef14831aabca3c88acad3b2f85e0fc54c6
   .agents/skills/guidance-retro/scripts/collect_transcripts.py: sha256:05348bc3d390bc48beee0e558b3597c3ca82071a03106a524b2608d8aa458bd1
   .agents/skills/guidance-retro/scripts/digest.py: sha256:2d98e1a60555dd850ad6b2019f1f3f2755a7ec3fe272731ddcb7842d5290e289
   .agents/skills/guidance-retro/scripts/guidance.py: sha256:e2011411fd066d35cf35b88684975bf0ce5b916d1c38259ef1d37f9fc85dd5e4
-  .claude/skills/guidance-retro/SKILL.md: sha256:4c3c333cd8f2dd3540fa4ba1f66056d6627e920e47fce595d2ee9dbd1ae518a3
-  .claude/skills/guidance-retro/references/friction-miner.md: sha256:1599963890ba1e13b107ab44c4cb4f4546d07128e3d779304bde03b83211ad0c
-  .claude/skills/guidance-retro/references/new-model.md: sha256:ed62dbb87122b75597674fdad9bc8ebc20af07510c3a63cafa4635805d846264
-  .claude/skills/guidance-retro/references/package-cutter.md: sha256:312e4f5e45fb4ea5e67232a2c533231b3c2acadb8369ebfcbbe63b19f9e2c98f
-  .claude/skills/guidance-retro/references/package-synthesiser.md: sha256:066c5a98860c3d1d4bc2519f4f1384f1bd1812e455d8d4b97273ff6626d49ea6
+  .claude/skills/guidance-retro/SKILL.md: sha256:118929c4bf2ad066a6d39cddce5d9cc103fb97cf56f0decee5fd1f0a1c408eb1
+  .claude/skills/guidance-retro/references/friction-miner.md: sha256:63c732c68a31c15968f88a4c35f8e2c2ac8a4b28561cbf98d692e0cd1a38c6ab
+  .claude/skills/guidance-retro/references/new-model.md: sha256:ac5f541c1aa723df19347eff77d72ef11a500782ab16c9709a2d2521a0e3cd49
+  .claude/skills/guidance-retro/references/package-cutter.md: sha256:6838aff6fbc63c053ab180b5f8ac6e55c6d3bcd6b4b1f463f1e6c40bd12c4763
+  .claude/skills/guidance-retro/references/package-synthesiser.md: sha256:e0907555a3b7551a135d10d968dfbe5f8a7fb6b9e6d20b797f4fe0b58354a946
   .claude/skills/guidance-retro/references/report.canvas.tsx: sha256:e45a4bc04c76e453779142808397259a1c86c78167a118ca5dc8be4304ac7a37
   .claude/skills/guidance-retro/references/report.html: sha256:e6b00d04d651727255730cff11ce0ff7c34baff3b502aae7a2da21f2c59c7da2
-  .claude/skills/guidance-retro/references/review-miner.md: sha256:b911c1093c3439f3f6761ba134a4407443220a9973805a3c10cce454a81ad987
-  .claude/skills/guidance-retro/references/sorter.md: sha256:fad22d30c27e2fca8d6826656a5f9ca52ef04d56a3e77a6484819b39cd620fdf
-  .claude/skills/guidance-retro/references/transcript-miner.md: sha256:adce081bbcd9a2167a3c0bb9cd9df7fd7b9f6e1a76bbf13550cba517a11edb9c
-  .claude/skills/guidance-retro/references/trial-record.md: sha256:6831d4d9d9b8426753b70266de4c001005dd24e8a12159dc5a63c1118a9834a5
-  .claude/skills/guidance-retro/references/verdict.md: sha256:112399fa874eeb6c1a318e7680b8b94b8f060ec293846f25aad9adb502a5661d
-  .claude/skills/guidance-retro/references/workflow-proposer.md: sha256:1fdae7ddd9945b260463dbe5afca426dd0a99fddf284d6873872ddd114ed8e21
+  .claude/skills/guidance-retro/references/review-miner.md: sha256:56bc3f4fb9fd097b08edebffac66290795603e44c6c7c770f07690acec7979ea
+  .claude/skills/guidance-retro/references/sorter.md: sha256:c6554f9f485ac86587ba0d365b375e4215a69528a78836e86e23bfe7e41c8f99
+  .claude/skills/guidance-retro/references/transcript-miner.md: sha256:bebb097552eff98f5a616a426afa79e4fd515048c7ec455acb3d4a5c112ba7c6
+  .claude/skills/guidance-retro/references/trial-record.md: sha256:339e99266788e4d11e653db299372f5daa70b3e3a8866cf83f5250b5673c83ab
+  .claude/skills/guidance-retro/references/verdict.md: sha256:c85c242ecc209d22bf76598453ba4a9e15a203e706decc0dfc412df38755756a
+  .claude/skills/guidance-retro/references/workflow-proposer.md: sha256:d05f9fe9e4c882e60f0a7da7d73feb9d0b137247aa0bd4795c34b5ed85b0e234
   .claude/skills/guidance-retro/scripts/build_report.py: sha256:0435559781a90df5406497c595935448bea5fe50d280d58b44952bc87c388008
   .claude/skills/guidance-retro/scripts/collect_reviews.py: sha256:848af09d3951cc1060ba18af423c63ef14831aabca3c88acad3b2f85e0fc54c6
   .claude/skills/guidance-retro/scripts/collect_transcripts.py: sha256:05348bc3d390bc48beee0e558b3597c3ca82071a03106a524b2608d8aa458bd1

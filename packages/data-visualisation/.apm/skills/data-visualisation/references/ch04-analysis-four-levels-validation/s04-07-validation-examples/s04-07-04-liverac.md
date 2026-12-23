@@ -27,13 +27,3 @@ Four validation methods are used [p.113].
 
 - ![Figure 4.12](../../../assets/figures/fig-04-12.png) **Figure 4.12** [p.112]. LiveRAC supports exploration of system management time-series data with a reorderable matrix and semantic zooming. (a) The ﬁrst several dozen rows have been stretched out to show sparklines for the devices. (b) The top three rows have been enlarged more, so the charts appear in full detail. From [McLachlan et al. 08, Figure 3].
 - ![Figure 4.13](../../../assets/figures/fig-04-13.png) **Figure 4.13** [p.113]. LiveRAC [McLachlan et al. 08] validation methods.
-
-## Related
-
-- [7.5.2 Matrix Alignment: Two Keys](../../ch07-arrange-tables/s07-05-separate-order-align-categorical/s07-05-02-matrix-alignment-two-keys.md): reorderable matrix alignments [p.112]
-- [11.5.2 Semantic Zooming](../../ch11-manipulate-view/s11-05-navigate-changing-viewpoint.md#s11.05.02): representations that change with available space [p.112]
-- [14.5 Distort](../../ch14-embed-focus-context/s14-05-distort.md): stretch and squish navigation [p.112]
-- [Semantic Zooming](../../idioms/semantic-zooming.md): the idiom card for semantic zooming [p.112]
-- [Stretch and Squish Navigation](../../idioms/stretch-and-squish-navigation.md): the idiom card for stretch and squish navigation [p.112]
-- [4.3 Four Levels of Design](../s04-03-four-levels-design/node.md): the iterative process this project illustrates [p.113]
-- [4.6.2 Abstraction Validation](../s04-06-validation-approaches/s04-06-02-abstraction-validation.md): the deployed field study as abstraction validation [p.113]

@@ -20,7 +20,6 @@ dependencies:
     - path: ./packages/handoff
     - path: ./packages/infrastructure
     - path: ./packages/repo-init
-    - path: ./packages/search
     - path: ./packages/skill-creation
     - path: ./packages/s-stack
     - path: ./packages/ui

@@ -42,11 +42,3 @@ Attribute filtering is often used with attribute ordering, also called dimension
 ## Figures
 
 - ![Figure 13.4](../../../assets/figures/fig-13-04.png) **Figure 13.4** [p.329]. The DOSFA idiom shown on star glyphs with a medical records dataset of 215 dimensions and 298 points. (a) The full dataset is so dense that patterns cannot be seen. (b) After ordering on similarity and ﬁltering on both similarity and importance, the star glyphs show structure. From [Yang et al. 03a, Figures 3a and 3d].
-
-## Related
-
-- [DOSFA](../../idioms/dosfa.md): the System box and card for the attribute-filtering example [p.329]
-- [7.6.3 Radial Layouts](../../ch07-arrange-tables/s07-06-spatial-axis-orientation/s07-06-03-radial-layouts.md): star plots, the encoding DOSFA is shown with [p.329]
-- [13.3.1 Item Filtering](s13-03-01-item-filtering.md): filtering items rather than attributes; the two combine [p.329]
-- [13.4.3 Attribute Aggregation: Dimensionality Reduction](../s13-04-aggregate/s13-04-03-attribute-aggregation-dimensionality-reduction.md): merging attributes rather than eliminating them, since aggregation also applies to attributes [p.330]
-- [12.4.3 Matrix Alignments](../../ch12-facet-into-multiple-views/s12-04-partition-into-views/s12-04-03-matrix-alignments.md): the small multiples with matrix alignment that DOSFA's System box names [p.329]

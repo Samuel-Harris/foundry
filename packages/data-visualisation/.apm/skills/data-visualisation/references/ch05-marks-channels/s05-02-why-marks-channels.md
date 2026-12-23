@@ -15,10 +15,3 @@ fidelity: mixed
 <!-- /verbatim -->
 
 So any encoding, however complex, can be analysed by identifying its marks and the visual channels that control their appearance [p.120].
-
-## Figures
-
-## Related
-
-- [5.3 Defining Marks and Channels](s05-03-defining-marks-channels.md): what counts as a mark and as a channel, for carrying out that decomposition [p.120]
-- [5.4 Using Marks and Channels](s05-04-using-marks-channels.md): how to judge each mark and channel choice once the encoding is decomposed [p.120]

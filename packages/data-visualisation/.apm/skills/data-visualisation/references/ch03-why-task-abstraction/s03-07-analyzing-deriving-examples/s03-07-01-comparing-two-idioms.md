@@ -33,12 +33,3 @@ The systems differ in how elements are manipulated and arranged: SpaceTree ties 
 
 - ![Figure 3.8](../../../assets/figures/fig-03-08.png) **Figure 3.8** [p.84]. Comparing two idioms. (a) SpaceTree [Plaisant et al. 02]. (b) TreeJuxtaposer. From <http://www.cs.umd>. edu/hcil/spacetree and [Munzner et al. 03, Figure 1].
 - ![Figure 3.9](../../../assets/figures/fig-03-09.png) **Figure 3.9** [p.85]. Analyzing what–why–how comparatively for the SpaceTree and TreeJuxtaposer idioms.
-
-## Related
-
-- [3.4.1 Analyze](../s03-04-actions/s03-04-01-analyze.md): the present goal both tools serve here [p.85]
-- [3.4.3 Search](../s03-04-actions/s03-04-03-search.md): locate, the search type in this scenario [p.85]
-- [3.5 Targets](../s03-05-targets.md): paths, the network target in this scenario [p.85]
-- [11.4 Select Elements](../../ch11-manipulate-view/s11-04-select-elements/node.md): selection and highlighting, shared by both tools [p.85]
-- [11.5 Navigate: Changing Viewpoint](../../ch11-manipulate-view/s11-05-navigate-changing-viewpoint.md): navigation, shared by both tools [p.85]
-- [13 Reduce Items and Attributes](../../ch13-reduce-items-attributes/node.md): the filter and aggregate choices SpaceTree applies on selection [p.85]

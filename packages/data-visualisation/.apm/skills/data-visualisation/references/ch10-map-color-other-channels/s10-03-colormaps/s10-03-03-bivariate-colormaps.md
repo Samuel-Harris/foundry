@@ -32,9 +32,3 @@ The book's summary in Figure 10.6: encoding two attributes at once is safe if on
 ## Figures
 
 - ![Figure 10.6](../../../assets/figures/fig-10-06.png) **Figure 10.6** [p.251]. The colormap categorization partially mirrors the data types: categorical versus ordered, and sequential and diverging within ordered. Bivariate encodings of two separate attributes at once is safe if one has only two levels, but they can be difﬁcult to interpret when both attributes have multiple levels. After [Brewer 99].
-
-## Related
-
-- [Bivariate Colormaps](../../idioms/bivariate-colormaps.md): the card with decision rules and code [p.259]
-- [10.3.2 Ordered Colormaps](s10-03-02-ordered-colormaps.md): the sequential and diverging univariate maps being combined [p.260]
-- [10.3.1 Categorical Colormaps](s10-03-01-categorical-colormaps.md): the colormap taxonomy and the univariate categorical case [p.250]

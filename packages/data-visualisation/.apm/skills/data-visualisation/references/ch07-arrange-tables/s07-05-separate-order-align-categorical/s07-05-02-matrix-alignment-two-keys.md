@@ -54,16 +54,3 @@ fidelity: mixed
 ## Figures
 
 - ![Figure 7.11](../../../assets/figures/fig-07-11.png) **Figure 7.11** [p.184]. Cluster heatmap. A heatmap provides a compact summary of a quantitative value attribute with 2D matrix alignment by two key attributes and small area marks colored with a diverging colormap. The cluster heatmap includes trees drawn on the periphery showing how the matrix is ordered according to the derived data of hierarchical clusterings on its rows and columns.
-
-## Related
-
-- [Heatmaps](../../idioms/heatmaps.md): idiom box, use conditions and plotting code [p.185]
-- [Cluster Heatmaps](../../idioms/cluster-heatmaps.md): idiom box, use conditions and plotting code [p.185]
-- [Scatterplot Matrix (SPLOM)](../../idioms/scatterplot-matrix-splom.md): idiom box, use conditions and plotting code [p.186]
-- [10.3 Colormaps](../../ch10-map-color-other-channels/s10-03-colormaps/node.md): colormap design for heatmap cells [p.183]
-- [10.3.4 Colorblind-Safe Colormap Design](../../ch10-map-color-other-channels/s10-03-colormaps/s10-03-04-colorblind-safe-colormap-design.md): the problem with the red–green genomics convention [p.183]
-- [13.4.1 Item Aggregation](../../ch13-reduce-items-attributes/s13-04-aggregate/s13-04-01-item-aggregation.md): hierarchical clustering in more depth [p.185]
-- [12.3.2 Share Data: All, Subset, None](../../ch12-facet-into-multiple-views/s12-03-juxtapose-coordinate-views/s12-03-02-share-data-all-subset.md): small multiples, of which SPLOMs are an example [p.185]
-- [15.3 Graph-Theoretic Scagnostics](../../ch15-analysis-case-studies/s15-03-graph-theoretic-scagnostics.md): a SPLOM extension using derived attributes [p.186]
-- [15.5 Hierarchical Clustering Explorer](../../ch15-analysis-case-studies/s15-05-hierarchical-clustering-explorer.md): a compact heatmap-style SPLOM overview [p.186]
-- [9.3 Matrix Views](../../ch09-arrange-networks-trees/s09-03-matrix-views.md): adjacency matrices, which use the same 2D alignment for networks [p.183]

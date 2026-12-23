@@ -19,7 +19,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:5a5796c400cdcc8921d0bcb9b7573f23d48a8e82999c4b1fbb147f629abff8b9
+  content_hash: sha256:1215eb3c9471cb80ec47c909725a7006789a4b199f4bb546bd8bcd31713aa403
 - kind: project-relative
   target: claude
   value: .claude/skills/code-tour
@@ -37,7 +37,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:9b206437714ca3e172657907484c67ec0e25a016a11143d0ce3cca4f1f295677
+  content_hash: sha256:5f5c13c08555e8c3a1cab48720a80e6a81fae6801aaf79ef25fbe7e5ba06417a
 - kind: project-relative
   target: claude
   value: .claude/skills/summarise-pr
@@ -55,7 +55,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:ea8529bfa27ba10d2a2acacec1a998c3bedebec022c033b437d21f22c8b0ec1e
+  content_hash: sha256:ad2f1ea975d358ebbb0c2536d8a5d91451f58688bbbd0dea2e72fdaf50eab275
 - kind: project-relative
   target: legacy
   value: .agents/skills/babysit
@@ -73,7 +73,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:5a5796c400cdcc8921d0bcb9b7573f23d48a8e82999c4b1fbb147f629abff8b9
+  content_hash: sha256:1215eb3c9471cb80ec47c909725a7006789a4b199f4bb546bd8bcd31713aa403
 - kind: project-relative
   target: legacy
   value: .agents/skills/code-tour
@@ -91,7 +91,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:9b206437714ca3e172657907484c67ec0e25a016a11143d0ce3cca4f1f295677
+  content_hash: sha256:5f5c13c08555e8c3a1cab48720a80e6a81fae6801aaf79ef25fbe7e5ba06417a
 - kind: project-relative
   target: legacy
   value: .agents/skills/summarise-pr
@@ -109,7 +109,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:ea8529bfa27ba10d2a2acacec1a998c3bedebec022c033b437d21f22c8b0ec1e
+  content_hash: sha256:ad2f1ea975d358ebbb0c2536d8a5d91451f58688bbbd0dea2e72fdaf50eab275
 local_deployed_files:
 - .agents/skills/babysit
 - .agents/skills/babysit/SKILL.md
@@ -124,9 +124,9 @@ local_deployed_files:
 - .claude/skills/summarise-pr
 - .claude/skills/summarise-pr/SKILL.md
 local_deployed_file_hashes:
-  .agents/skills/babysit/SKILL.md: sha256:5a5796c400cdcc8921d0bcb9b7573f23d48a8e82999c4b1fbb147f629abff8b9
-  .agents/skills/code-tour/SKILL.md: sha256:9b206437714ca3e172657907484c67ec0e25a016a11143d0ce3cca4f1f295677
-  .agents/skills/summarise-pr/SKILL.md: sha256:ea8529bfa27ba10d2a2acacec1a998c3bedebec022c033b437d21f22c8b0ec1e
-  .claude/skills/babysit/SKILL.md: sha256:5a5796c400cdcc8921d0bcb9b7573f23d48a8e82999c4b1fbb147f629abff8b9
-  .claude/skills/code-tour/SKILL.md: sha256:9b206437714ca3e172657907484c67ec0e25a016a11143d0ce3cca4f1f295677
-  .claude/skills/summarise-pr/SKILL.md: sha256:ea8529bfa27ba10d2a2acacec1a998c3bedebec022c033b437d21f22c8b0ec1e
+  .agents/skills/babysit/SKILL.md: sha256:1215eb3c9471cb80ec47c909725a7006789a4b199f4bb546bd8bcd31713aa403
+  .agents/skills/code-tour/SKILL.md: sha256:5f5c13c08555e8c3a1cab48720a80e6a81fae6801aaf79ef25fbe7e5ba06417a
+  .agents/skills/summarise-pr/SKILL.md: sha256:ad2f1ea975d358ebbb0c2536d8a5d91451f58688bbbd0dea2e72fdaf50eab275
+  .claude/skills/babysit/SKILL.md: sha256:1215eb3c9471cb80ec47c909725a7006789a4b199f4bb546bd8bcd31713aa403
+  .claude/skills/code-tour/SKILL.md: sha256:5f5c13c08555e8c3a1cab48720a80e6a81fae6801aaf79ef25fbe7e5ba06417a
+  .claude/skills/summarise-pr/SKILL.md: sha256:ad2f1ea975d358ebbb0c2536d8a5d91451f58688bbbd0dea2e72fdaf50eab275

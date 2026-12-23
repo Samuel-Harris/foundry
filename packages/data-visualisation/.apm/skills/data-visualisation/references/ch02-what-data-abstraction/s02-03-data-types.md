@@ -49,9 +49,3 @@ Examples are a latitude–longitude pair on the Earth's surface, or three number
 ## Figures
 
 - ![Figure 2.2](../../assets/figures/fig-02-02.png) **Figure 2.2** [p.48]. The ﬁve basic data types: items, attributes, links, positions, and grids.
-
-## Related
-
-- [2.4 Dataset Types](s02-04-dataset-types/node.md): how these five data types combine into tables, networks, fields and geometry [p.49]
-- [2.4.3 Fields](s02-04-dataset-types/s02-04-03-fields.md): grid types (uniform, rectilinear, structured, unstructured) for sampled continuous data [p.49]
-- [6.3 No Unjustified 3D](../ch06-rules-thumb/s06-03-no-unjustified-3d/node.md): where "dimension" is used for the visual channels of spatial position [p.48]

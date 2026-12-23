@@ -34,10 +34,3 @@ Opponent channel theory explains colour blindness, which in its most common form
 
 - The two common forms of red–green deficiency, deuteranopia and protanopia, are both sex linked [p.245].
 - Tritanopia impairs the blue–yellow channel; it is extremely rare and not sex linked [p.245].
-
-## Figures
-
-## Related
-
-- [10.2.3 Luminance, Saturation, and Hue](s10-02-03-luminance-saturation-hue.md): why only luminance contrast gives edges and legible text, the design consequence of the resolution split [p.245]
-- [10.3.4 Colorblind-Safe Colormap Design](../s10-03-colormaps/s10-03-04-colorblind-safe-colormap-design.md): designing colormaps for red–green deficiency [p.245]

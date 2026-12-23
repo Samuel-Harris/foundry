@@ -63,15 +63,3 @@ HyperSlice uses slicing for attribute reduction on abstract data with many attri
 
 - ![Figure 11.8](../../assets/figures/fig-11-08.png) **Figure 11.8** [p.284]. The slice choice eliminates a dimension/attribute by extracting only the items with a chosen value in that dimension. The cut choice eliminates all data on one side of a spatial cutting plane. (a) Axis-aligned slice. (b) Axis-aligned cut. From [Rieder et al. 08, Figures 7c and 0].
 - ![Figure 11.9](../../assets/figures/fig-11-09.png) **Figure 11.9** [p.285]. The HyperSlice system uses extracting only the items with a chosen value in that dimension. (a) Three 3D planes that intersect at right angles. (b) Four-dimensional dataset where function value is encoded with luminance. From [van Wijk and van Liere 93, Figures 1 and 4].
-
-## Related
-
-- [Slice](../idioms/slice.md): card form with code [p.283]
-- [HyperSlice](../idioms/hyperslice.md): card form of the many-variable slicing system [p.284]
-- [Cut](../idioms/cut.md): card form with code [p.285]
-- [Project](../idioms/project.md): card form with code [p.286]
-- [8.4 Scalar Fields: One Value](../ch08-arrange-spatial-data/s08-04-scalar-fields-one-value/node.md): sampling and interpolation for arbitrary slices [p.283]
-- [8.4.2 Direct Volume Rendering](../ch08-arrange-spatial-data/s08-04-scalar-fields-one-value/s08-04-02-direct-volume-rendering.md): the encoding paired with a cutting plane in Figure 8.6(c) [p.285]
-- [Multidimensional Transfer Functions](../idioms/multidimensional-transfer-functions.md): the second figure printed as 8.6, whose panel (c) is the cut head dataset [p.285]
-- [13.4.3 Attribute Aggregation: Dimensionality Reduction](../ch13-reduce-items-attributes/s13-04-aggregate/s13-04-03-attribute-aggregation-dimensionality-reduction.md): reducing attributes by aggregation rather than navigation [p.283]
-- [11.5 Navigate: Changing Viewpoint](s11-05-navigate-changing-viewpoint.md): the camera metaphor these idioms extend [p.283]

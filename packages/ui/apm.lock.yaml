@@ -9,7 +9,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:3402fe5df37af82f0f157ea44e2c2e779303445bffbd0aef2d4525a4c2ec0c50
+  content_hash: sha256:a380f5758b47a91c589247d4948e1ac40e027e643385e96ea863e436913d000c
 - kind: project-relative
   target: claude
   value: .claude/skills/uncodixify
@@ -27,7 +27,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:fa246cb2cdbc02470209c22b488fc06cd657f38596ef2d69d931b842d25500c6
+  content_hash: sha256:6c642f95d71889af7ef5abe0c07c4dddd9d5a5be2b1da1eff7925a7b76003743
 - kind: project-relative
   target: copilot
   value: .github/instructions/ui-floor.instructions.md
@@ -36,7 +36,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:d64ff981bdc0eeda85551c18e9e9f4c71f3dc4df5be8fd52b75421e4572cf734
+  content_hash: sha256:3053ae299a8a5953ddb930b58f5e80650f2df59988d972b4ede60bf25c18275c
 - kind: project-relative
   target: cursor
   value: .cursor/rules/ui-floor.mdc
@@ -45,7 +45,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:b7f2b91747971d48e6e232b92beba9d76797175051b39600e062f21ab4b84292
+  content_hash: sha256:518c80ba1b5183e026742393b28f18080cf0851a77526f6f7c8d40638169fe5a
 - kind: project-relative
   target: legacy
   value: .agents/skills/uncodixify
@@ -63,7 +63,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:fa246cb2cdbc02470209c22b488fc06cd657f38596ef2d69d931b842d25500c6
+  content_hash: sha256:6c642f95d71889af7ef5abe0c07c4dddd9d5a5be2b1da1eff7925a7b76003743
 local_deployed_files:
 - .agents/skills/uncodixify
 - .agents/skills/uncodixify/SKILL.md
@@ -73,8 +73,8 @@ local_deployed_files:
 - .cursor/rules/ui-floor.mdc
 - .github/instructions/ui-floor.instructions.md
 local_deployed_file_hashes:
-  .agents/skills/uncodixify/SKILL.md: sha256:fa246cb2cdbc02470209c22b488fc06cd657f38596ef2d69d931b842d25500c6
-  .claude/rules/ui-floor.md: sha256:3402fe5df37af82f0f157ea44e2c2e779303445bffbd0aef2d4525a4c2ec0c50
-  .claude/skills/uncodixify/SKILL.md: sha256:fa246cb2cdbc02470209c22b488fc06cd657f38596ef2d69d931b842d25500c6
-  .cursor/rules/ui-floor.mdc: sha256:b7f2b91747971d48e6e232b92beba9d76797175051b39600e062f21ab4b84292
-  .github/instructions/ui-floor.instructions.md: sha256:d64ff981bdc0eeda85551c18e9e9f4c71f3dc4df5be8fd52b75421e4572cf734
+  .agents/skills/uncodixify/SKILL.md: sha256:6c642f95d71889af7ef5abe0c07c4dddd9d5a5be2b1da1eff7925a7b76003743
+  .claude/rules/ui-floor.md: sha256:a380f5758b47a91c589247d4948e1ac40e027e643385e96ea863e436913d000c
+  .claude/skills/uncodixify/SKILL.md: sha256:6c642f95d71889af7ef5abe0c07c4dddd9d5a5be2b1da1eff7925a7b76003743
+  .cursor/rules/ui-floor.mdc: sha256:518c80ba1b5183e026742393b28f18080cf0851a77526f6f7c8d40638169fe5a
+  .github/instructions/ui-floor.instructions.md: sha256:3053ae299a8a5953ddb930b58f5e80650f2df59988d972b4ede60bf25c18275c

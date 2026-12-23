@@ -28,8 +28,3 @@ Its lower panel, "Reducing Items and Attributes", crosses the two choices this c
 ## Figures
 
 - ![Figure 13.1](../../assets/figures/fig-13-01.png) **Figure 13.1** [p.323]. Design choices for reducing (or increasing) the amount of data items and attributes to show.
-
-## Related
-
-- [13.2 Why Reduce?](s13-02-why-reduce.md): the trade-off between filtering and aggregation that these choices pose [p.324]
-- [14 Embed: Focus+Context](../ch14-embed-focus-context/node.md): the third Reduce choice in Figure 13.1, covered in its own chapter [p.324]

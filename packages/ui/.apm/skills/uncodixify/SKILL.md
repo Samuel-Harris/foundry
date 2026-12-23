@@ -5,65 +5,17 @@ description: Guides UI design away from generic AI aesthetic patterns ("Codex UI
 
 # Uncodixify
 
-Break the default AI aesthetic. Build interfaces that feel human-designed, functional, and honest — not like another generic AI dashboard.
+Build plain, functional interfaces with the established patterns of Linear, Raycast, Stripe and GitHub. The product's existing design system, colours and fonts come first. Otherwise, use these preferences unless the user asks for something else.
 
-**When you read this skill, internalise the banned patterns first. In your internal reasoning, list every default move you'd normally make — then don't do any of them.**
+## Style
 
----
+- **Colour:** dark, muted tones rather than blue. No blue-black and cyan SaaS look, gradients, glows, blur or glass.
+- **Type:** one deliberately chosen sans-serif, 14–16px body. Not `Inter`, `Roboto`, `Arial`, `Segoe UI`, `Trebuchet MS` or a default font stack.
+- **Shape:** radius at most 12px on cards and 10px on buttons, 1px subtle borders, shadows at most `0 2px 8px rgba(0,0,0,0.1)`. No pills.
+- **Spacing:** 4/8/12/16/24/32px scale, containers 1200–1400px wide. No overpadding.
+- **Motion:** 100–200ms, opacity and colour only. No transforms on hover.
 
-## Keep It Normal
-
-| Element     | Rule                                                                                                                               |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Sidebars    | Only when the IA needs one. Then 240–260px, solid background, simple `border-right`. No floating shells, no rounded outer corners. |
-| Headers     | Plain `h1`/`h2`. No eyebrow labels, no uppercase, no gradient text.                                                                |
-| Buttons     | Solid fill or simple border, 8–10px radius max. No pill shapes, no gradients.                                                      |
-| Cards       | 8–12px radius max, subtle borders, shadows max `0 2px 8px rgba(0,0,0,0.1)`. No floating, no glass.                                 |
-| Forms       | Labels above fields. No floating labels, no animated underlines.                                                                   |
-| Tabs        | Underline or border indicator. No pill backgrounds, no sliding animations.                                                         |
-| Tables      | Clean rows, subtle hover, left-aligned text. No zebra unless actually needed.                                                      |
-| Typography  | The product's existing font; otherwise one deliberately chosen sans-serif. 14–16px body. No mixed serif/sans combos.               |
-| Spacing     | 4/8/12/16/24/32px scale. No random gaps, no excessive padding.                                                                     |
-| Borders     | 1px solid, subtle colour. No thick decorative or gradient borders.                                                                 |
-| Shadows     | Max `0 2px 8px rgba(0,0,0,0.1)`. No dramatic or coloured shadows.                                                                  |
-| Transitions | 100–200ms ease. Opacity/colour only. No bouncy or transform effects.                                                               |
-| Containers  | max-width 1200–1400px, centered, standard padding.                                                                                 |
-
-Think Linear. Think Raycast. Think Stripe. Think GitHub. They don't try to grab attention. They just work.
-
----
-
-## Hard No
-
-- Oversized rounded corners (20–32px range)
-- Pill overload
-- Glassmorphism / frosted panels as default visual language
-- Soft corporate gradients to fake taste
-- Generic dark SaaS blue-black + cyan composition
-- Decorative sidebar blobs
-- "Control room" cosplay (unless explicitly requested)
-- `Segoe UI`, `Trebuchet MS`, `Arial`, `Inter`, `Roboto` or safe default font stacks (unless the product already uses them)
-- Metric-card grid as the first instinct
-- Fake charts that exist only to fill space
-- Random glows, blur haze, conic-gradient donuts as decoration
-- Hero sections inside internal UIs without a real product reason
-- Alignment that creates dead space to look expensive
-- Overpadded layouts
-- `<small>` eyebrow headers (e.g. `<small>Team Command</small><h2>One place to…</h2>`)
-- Big rounded `<span>` labels
-- Colors drifting blue — dark muted tones are best
-- Decorative copy like "Operational clarity without the clutter" as page headers
-- Section notes explaining what the UI does
-- Transform hover animations (`translateX(2px)` on nav links, etc.)
-- Tag badges on every table row status
-- Nav badges showing "Live" status
-- Footer lines with meta info about the page itself
-- Trend indicators with coloured text classes (`trend-up`, `trend-flat`)
-- Multiple nested panel types (`panel`, `panel-2`, `rail-panel`, `table-panel`)
-
----
-
-## Colour Strategy
+## Colours
 
 Priority order — do not skip steps:
 
@@ -95,10 +47,17 @@ Priority order — do not skip steps:
 | Sand Warm       | `#faf8f5`  | `#ffffff` | `#b45309` | `#d97706` | `#059669` | `#451a03` |
 | Frost Bright    | `#f1f5f9`  | `#f8fafc` | `#0f766e` | `#14b8a6` | `#e11d48` | `#0f172a` |
 
----
+## Components
 
-## The Rule
+- **Sidebars:** only when the information architecture needs one. 240–260px, solid, flush to the edge, with a plain right border.
+- **Headers:** plain `h1`/`h2`. No eyebrow labels, uppercase or slogans.
+- **Forms:** labels above fields.
+- **Tabs:** underline or border indicator.
+- **Tables:** left-aligned, no zebra striping, no badge on every row's status.
+- **Panels:** one panel style, not nested variants.
 
-> If a UI choice feels like a default AI move, ban it and pick the harder, cleaner option.
+## Leave out
 
-Replicate what a designer in Figma would build. Don't invent new components — use the established patterns of the reference products (Linear, Raycast, Stripe, GitHub).
+- Metric-card grids as the first instinct, coloured trend indicators, and charts that only fill space.
+- Hero sections inside internal tools.
+- Text that explains what the UI does, "Live" badges in navigation, and footers about the page itself.

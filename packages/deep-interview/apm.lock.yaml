@@ -19,7 +19,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:d104f377f7dd33d36d66741a9a826bc1c9bfda15617ec1062a749cc9877dd82e
+  content_hash: sha256:7c819f62749e6487e78ab71c824c1be68a2fb8c660445d6072b564e93b01a5f0
 - kind: project-relative
   target: legacy
   value: .agents/skills/deep-interview
@@ -37,12 +37,12 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:d104f377f7dd33d36d66741a9a826bc1c9bfda15617ec1062a749cc9877dd82e
+  content_hash: sha256:7c819f62749e6487e78ab71c824c1be68a2fb8c660445d6072b564e93b01a5f0
 local_deployed_files:
 - .agents/skills/deep-interview
 - .agents/skills/deep-interview/SKILL.md
 - .claude/skills/deep-interview
 - .claude/skills/deep-interview/SKILL.md
 local_deployed_file_hashes:
-  .agents/skills/deep-interview/SKILL.md: sha256:d104f377f7dd33d36d66741a9a826bc1c9bfda15617ec1062a749cc9877dd82e
-  .claude/skills/deep-interview/SKILL.md: sha256:d104f377f7dd33d36d66741a9a826bc1c9bfda15617ec1062a749cc9877dd82e
+  .agents/skills/deep-interview/SKILL.md: sha256:7c819f62749e6487e78ab71c824c1be68a2fb8c660445d6072b564e93b01a5f0
+  .claude/skills/deep-interview/SKILL.md: sha256:7c819f62749e6487e78ab71c824c1be68a2fb8c660445d6072b564e93b01a5f0

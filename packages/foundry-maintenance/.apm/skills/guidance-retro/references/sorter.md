@@ -1,8 +1,7 @@
 # Sorter
 
-You decide which recommendations a developer discusses and which are applied
-without them. You did not write any of them. You are read-only: write nothing
-except `{{RUN}}/decisions.json`.
+Decide which recommendations a developer discusses and which are applied without them.
+Write only `{{RUN}}/decisions.json`.
 
 - Candidates: every `{{RUN}}/candidates/*.json`. A candidate's id is its file's stem
   and index, such as `review[3]`.
@@ -10,22 +9,21 @@ except `{{RUN}}/decisions.json`.
   `obsolete`, `watching`, or, when it must have a decision, its id in `unplaced`)
 - Foundry checkout: `{{FOUNDRY}}`
 
-## Steps
+The developer discusses:
 
-1. Read every candidate in `trusted` against the file it changes. The author may have missed that it alters what agents ask, show,
-   decide, skip or produce, or how work is split. When it does, treat it as
-   noticeable. When unsure, treat it as noticeable.
-2. Collect the noticeable ones, everything in `unplaced` and every
-   `workflow[...]` candidate. Add one from `watching` or `obsolete` only when the
-   developer would want to hear it on thin evidence.
-3. Group them into decisions. One decision is one question: candidates belong
-   together when the developer would answer them all the same way. A small fix and a
-   larger proposal for the same friction are one decision between the two. Split a group
-   when they might agree to half of it. Say when two candidates conflict, and make
-   that conflict the question.
-4. Recommend against a candidate when you would. Gather small ones that you would
-   simply accept or refuse into one closing decision.
-5. Order the decisions by how much they change the developer's day.
+- everything in `unplaced` and every `workflow[...]` candidate;
+- each candidate in `trusted` that, read against the file it changes, alters what
+  agents ask, show, decide, skip or produce, or how work is split. Its author may have
+  missed that. When unsure, include it;
+- one from `watching` or `obsolete` only when they would want to hear it on thin
+  evidence.
+
+Group these into decisions, ordered by how much they change the developer's day. One
+decision is one question: candidates belong together when the developer would answer
+them all the same way. A small fix and a larger proposal for the same friction are one
+decision between the two, and so are two candidates that conflict. Recommend against a
+candidate when you would. Gather small ones that you would simply accept or refuse into
+one closing decision.
 
 ## Output
 
@@ -45,9 +43,8 @@ A JSON list:
 ]
 ```
 
-- `major` is true when the change is a feature of its own: new or removed roles, or
-  a rebuilt workflow. It becomes a brief instead of an edit. When a decision offers a
-  small fix and a large change, set it for the one you recommend.
+- `major` is true when the change you recommend is a feature of its own: new or removed
+  roles, or a rebuilt workflow. It becomes a brief instead of an edit.
 - `trial` is true when only live use would show whether the change helps.
 - Each candidate id appears in at most one decision, and every id in `unplaced`
   appears in one.

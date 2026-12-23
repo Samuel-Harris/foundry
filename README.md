@@ -4,11 +4,11 @@
 
 ![Foundry](assets/foundry-logo.png)
 
-Foundry is a collection of 87 agent skills, 4 subagents and 9 instructions distributed as [APM](https://microsoft.github.io/apm/) packages for Cursor, Claude Code and GitHub Copilot. Install the whole stack in one command, or pick the individual packages you need.
+Foundry is a collection of 86 agent skills, 4 subagents and 8 instructions distributed as [APM](https://microsoft.github.io/apm/) packages for Cursor, Claude Code and GitHub Copilot. Install the whole stack in one command, or pick the individual packages you need.
 
 ## What this is
 
-This repository was previously a Cursor plugin marketplace. It is now an APM monorepo of 21 independently installable packages. Every primitive has a single target-neutral source, and APM handles the per-target directory and frontmatter translation at install time — there are no per-target variants to keep in sync.
+This repository was previously a Cursor plugin marketplace. It is now an APM monorepo of 20 independently installable packages. Every primitive has a single target-neutral source, and APM handles the per-target directory and frontmatter translation at install time — there are no per-target variants to keep in sync.
 
 ## Prerequisites
 
@@ -73,8 +73,7 @@ Each package has its own version and its own tags, named `<package>--v<version>`
 | `repo-init`        | skills: `monorepo-init`, `terraform-monorepo-init`                                                                                                                        | Scaffold a new repository or monorepo with evidence-based agent guidance.                   |
 | `repo-maintenance` | skills: `agents-md`, `optimise-agent-config`; instructions: `keep-agent-mds-up-to-date` | Keep AGENTS.md files and agent configuration accurate and lean.                             |
 | `review`           | skills: `pr-context`, `quick-review`, `thermo-nuclear-code-quality-review`, `thermo-nuclear-review`; agents: `thermo-nuclear-code-quality-review-subagent`, `thermo-nuclear-review-subagent` | Branch-level correctness, security and maintainability audits, plus a pull-request context page. |
-| `search`           | skills: `search-worktrees`                                                                                                                                                | Search the codebase across git worktrees.                                                   |
-| `skill-creation`   | skills: `design-skill`; instructions: `skill-text-checks` | Design, draft, validate and iterate on agent skills.                                        |
+| `skill-creation`   | skills: `design-skill`                                    | Design, draft, validate and iterate on agent skills.                                        |
 | `s-stack`          | skills: `sam-mode`                                                                                                                                                        | Run one large feature as cooperating Claude Code sessions, each in its own worktree and tmux pane. |
 | `ui`               | skills: `uncodixify`; instructions: `ui-floor` | Remove machine-generated UI slop and restore visual quality.                                |
 
@@ -86,7 +85,7 @@ Each package declares its sibling dependencies in `apm.yml`, so installing one p
 | ------------------------------------ | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `claude-code-cost-review` | `claude-code-usage` | Analyse local Claude Code session files to find where Claude Code spend goes and which changes would cut it without lowering engineering quality. Use when the u… |
 | `cursor-cost-review`                 | `cursor-usage`     | Analyse an exported Cursor usage-events CSV together with local agent transcripts to find where Cursor spend goes and which changes would cut it without lo…      |
-| `data-visualisation` | `data-visualisation` | Munzner's Visualization Analysis and Design as a navigable, page-cited reference. Load it when choosing a chart or visualisation idiom for a dataset and qu… |
+| `data-visualisation` | `data-visualisation` | Munzner's Visualization Analysis and Design as a page-cited reference, with the book's figures. Use when choosing, designing, critiquing or improving a cha… |
 | `implement-linear-ticket`            | `execution`        | Take a Linear ticket to a merge-ready draft GitHub pull request. Resolve the issue, branch from origin/$BASE, plan, implement, run quick-review, open a draft PR,…     |
 | `guidance-retro` | `foundry-maintenance` | Improve Foundry's own skills, agents and instructions from evidence: mine PR reviews and transcripts, agree noticeable changes in an interview, open draft PRs, fit Foundry to a new model, and close live trials. |
 | `git-diff-all-changes-main`          | `git-diff`         | Show all changes compared to origin/main. Use when the user asks for a full diff of every local change against main.                                              |
@@ -166,7 +165,6 @@ Each package declares its sibling dependencies in `apm.yml`, so installing one p
 | `quick-review`                       | `review`           | Launch both thermo-nuclear review subagents in parallel, then synthesise their findings. Use for a quick review, thermos, double thermo review, or combined bug/security and…     |
 | `thermo-nuclear-code-quality-review` | `review`           | Run an extremely strict maintainability review for abstraction quality, giant files, and spaghetti-condition growth. Use for a thermo-nuclear code quality re…    |
 | `thermo-nuclear-review`              | `review`           | Comprehensive security and correctness audit of a branch's changes. Use for thermo nuclear, thermonuclear, or deep review requests, or branch/PR diff audits…     |
-| `search-worktrees`                   | `search`           | Find files, code, or content across all git worktrees of the current repository. Use when a search must cover every worktree, or when a naive find or grep ac…    |
 | `design-skill`                       | `skill-creation`   | Design, draft, validate, and iterate on agent skills. Use when the user asks to create, design, improve, or test a skill, especially when the skill's goal, b…    |
 | `sam-mode`                           | `s-stack`          | Run one large feature as a group of cooperating Claude Code sessions (a spec writer, an orchestrator, a planner and one session for each phase), each in its …    |
 | `uncodixify`                         | `ui`               | Guides UI design away from generic AI aesthetic patterns ("Codex UI") toward human-designed, functional interfaces inspired by Linear, Raycast, Stripe, and G…    |

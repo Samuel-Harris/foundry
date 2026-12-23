@@ -52,11 +52,3 @@ fidelity: mixed
 | Rectilinear | Some geometric location information for each row | Nonuniform sampling; efficient where complexity is high in some areas and low in others | [p.54] |
 | Structured | The geometric location of each cell | Curvilinear shapes | [p.54] |
 | Unstructured | Spatial positions plus explicit topology of how cells connect | Complete flexibility | [p.54] |
-
-## Figures
-
-## Related
-
-- [8 Arrange Spatial Data](../../ch08-arrange-spatial-data/node.md): idioms for spatial fields, where spatial position is given [p.54]
-- [2.6.1 Key versus Value Semantics](../s02-06-semantics/s02-06-01-key-value-semantics.md): keys and values in fields, and scalar, vector and tensor fields [p.52]
-- [2.4.4 Geometry](s02-04-04-geometry.md): the other intrinsically spatial dataset type, also tied to shape understanding [p.53]

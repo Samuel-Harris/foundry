@@ -32,15 +32,7 @@ fidelity: mixed
 - **Extra attributes.** Scatterplots are often augmented with colour coding for another attribute; size coding can add yet another, and size-coded scatterplots are sometimes called bubble plots. Figure 7.2 plots infant mortality against life expectancy, with colour for country and size for population [pp.172-173].
 - **Scalability.** Limited by the need to distinguish points, so suited to dozens or hundreds of items [p.173].
 
-The book's what–why–how summary is on the Scatterplots card; every later example in the book ends with a similar summary table [p.173].
-
 ## Figures
 
 - ![Figure 7.2](../../assets/figures/fig-07-02.png) **Figure 7.2** [p.172]. Scatterplot. Each point mark represents a country, with horizontal and vertical spatial position encoding the primary quantitative attributes of life expectancy and infant mortality. The color channel is used for the categorical country attribute and the size channel for quantitative population attribute. From [Robertson et al. 08, Figure 1c].
 - ![Figure 7.3](../../assets/figures/fig-07-03.png) **Figure 7.3** [p.173]. Scatterplots. (a) Original diamond price/carat data. (b) Derived log-scale attributes are highly positively correlated. From [Wickham 10, Figure 10].
-
-## Related
-
-- [Scatterplots](../idioms/scatterplots.md): the idiom box, use conditions and plotting code [p.173]
-- [12.4 Partition into Views](../ch12-facet-into-multiple-views/s12-04-partition-into-views/node.md): further discussion of glyphs and views [p.171]
-- [7.5.2 Matrix Alignment: Two Keys](s07-05-separate-order-align-categorical/s07-05-02-matrix-alignment-two-keys.md): scatterplot matrices, for more than two value attributes [p.171]

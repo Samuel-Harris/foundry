@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Tier 1 structural acceptance suite.
 #
-# Proves structural packaging and deployment for all twenty-one packages: manifests
+# Proves structural packaging and deployment for all twenty packages: manifests
 # resolve, installs succeed, deployed inventory matches the promised primitives,
 # and the pinned CLI's documented limitations are asserted rather than hidden.
 #
@@ -37,13 +37,13 @@ PACK_BLOCKED=" default-stack execution planning repo-init s-stack skill-creation
 
 # Direct dependencies of the meta-package, plus the two packages they pull in
 # transitively (`planning` and `deep-interview`). A default-stack install
-# therefore deploys twelve of the twenty-one packages,
+# therefore deploys twelve of the twenty packages,
 # which is what the scratch-consumer inventory check covers.
 DEFAULT_STACK_DEPLOYED="coding-style deep-interview execution git-diff handoff p-stack planning pr repo-maintenance review s-stack skill-creation"
 
 # Primitives that no longer ship. `design-skill` is deliberately absent: it moved
 # to `skill-creation` and is still deployed.
-RETIRED="pr-contention port-claude-code-artefact sequential-ralplan ralplan explain-pr generate-pr-story optimise-cursor-repo"
+RETIRED="pr-contention port-claude-code-artefact sequential-ralplan ralplan explain-pr generate-pr-story optimise-cursor-repo search-worktrees skill-text-checks"
 
 failures=0
 scratch=""
@@ -254,7 +254,6 @@ scope_rows=(
   "keep-agent-mds-up-to-date|**/*"
   "agent-context|**/*.md"
   "shell-commands|**/*"
-  "skill-text-checks|**/SKILL.md"
 )
 scope_failures=0
 for row in "${scope_rows[@]}"; do
@@ -274,7 +273,7 @@ for row in "${scope_rows[@]}"; do
   fi
 done
 if (( scope_failures == 0 )); then
-  echo "  [+] scoping keys translated for all eight default-stack instructions on $TARGETS"
+  echo "  [+] scoping keys translated for all seven default-stack instructions on $TARGETS"
 fi
 
 echo

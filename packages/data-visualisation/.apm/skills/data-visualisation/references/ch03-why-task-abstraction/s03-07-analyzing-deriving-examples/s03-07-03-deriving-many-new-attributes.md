@@ -44,11 +44,3 @@ In summary, many new quantitative attributes are derived from an original spatia
 
 - ![Figure 3.12](../../../assets/figures/fig-03-12.png) **Figure 3.12** [p.88]. Computational ﬂuid dynamics vis showing the list of many derived attributes (top left), one view of the original spatial ﬁeld (top right), and four other views showing pairs of selected derived attributes. The multiple juxtaposed views are coordinated with shared colored highlights. From [Henze 98, Figure 5].
 - ![Figure 3.13](../../../assets/figures/fig-03-13.png) **Figure 3.13** [p.89]. Analyzing a chained sequence, where many attributes are derived and visually encoded.
-
-## Related
-
-- [12 Facet into Multiple Views](../../ch12-facet-into-multiple-views/node.md): multiple views, discussed further there [p.87]
-- [12.3 Juxtapose and Coordinate Views](../../ch12-facet-into-multiple-views/s12-03-juxtapose-coordinate-views/node.md): juxtaposed views coordinated by shared highlighting [p.89]
-- [3.4.2 Produce](../s03-04-actions/s03-04-02-produce.md): the derive action [p.87]
-- [3.5 Targets](../s03-05-targets.md): features, the target here [p.89]
-- [2.4.3.1 Spatial Fields](../../ch02-what-data-abstraction/s02-04-dataset-types/s02-04-03-fields.md#s02.04.03.01): the spatial field dataset type of the original data [p.87]

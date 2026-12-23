@@ -78,12 +78,3 @@ When all these latencies match, users interact fluidly and stay focused on high-
 <!-- /verbatim -->
 
 If the user must exhaustively check every possibility, the vis may degenerate into human-powered search [p.165]. Automatically detecting features of interest and bringing them to the user's attention through the encoding is a useful goal, yet a task fully solvable automatically would need no vis at all; there is always a trade-off between automating and relying on the human in the loop to detect patterns [p.165].
-
-## Figures
-
-## Related
-
-- [11.4.2 Highlighting](../ch11-manipulate-view/s11-04-select-elements/s11-04-02-highlighting.md): highlighting as selection feedback [p.163]
-- [6.5 Eyes Beat Memory](s06-05-eyes-beat-memory.md): when animated transitions help, the operations timed by the one-second class [p.162]
-- [1.7 Why Use Interactivity?](../ch01-whats-vis-why/s01-07-why-use-interactivity.md): the power of interaction that this section weighs against its cost [p.165]
-- [1.3 Why Have a Computer in the Loop?](../ch01-whats-vis-why/s01-03-why-have-computer-loop.md): the automation trade-off behind the human in the loop [p.165]

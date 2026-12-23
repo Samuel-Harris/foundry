@@ -1,5 +1,5 @@
 name: foundry-maintenance
-version: "0.1.3"
+version: "0.1.4"
 description: "Keep Foundry's own guidance current from PR reviews and agent transcripts, fit it to new models, and trial significant changes."
 author: sam
 license: MIT

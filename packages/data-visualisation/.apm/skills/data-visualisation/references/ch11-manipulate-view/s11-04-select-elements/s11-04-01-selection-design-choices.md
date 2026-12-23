@@ -50,11 +50,3 @@ The book poses the questions: exactly one or many? Is zero acceptable? Is there 
 ## Primary and secondary selection
 
 Some tasks need a distinction between primary and secondary selection, for example path traversal in a directed graph from a source to a target node; some tasks need one item in each set, others multi-item sets for one or both [p.276].
-
-## Figures
-
-## Related
-
-- [11.4.2 Highlighting](s11-04-02-highlighting.md): how the selected set is shown, a separate choice [p.276]
-- [11.4.3 Selection Outcomes](s11-04-03-selection-outcomes.md): what the selected set feeds into next [p.274]
-- [12 Facet into Multiple Views](../../ch12-facet-into-multiple-views/node.md): multiple views, where a view can be a target [p.275]

@@ -61,11 +61,3 @@ Standard filtering widgets can be augmented by concisely encoding information ab
 
 - ![Figure 13.2](../../../assets/figures/fig-13-02.png) **Figure 13.2** [p.327]. FilmFinder features tightly coupled interactive ﬁltering, where the result of moving sliders and pressing buttons is immediately reﬂected in the visual encoding. (a) Exploration begins with an overview of all movies in the dataset. (b) Moving the actor slider to select Sean Connery ﬁlters out most of the other movies, leaving enough room to draw labels. (c) Clicking on the mark representing a movie brings up a detail view. From [Ahlberg and Shneiderman 94, Color Plates 1, 2, and 3].
 - ![Figure 13.3](../../../assets/figures/fig-13-03.png) **Figure 13.3** [p.328]. The scented widget idiom adds visual encoding information directly to standard graphical widgets to make ﬁltering possible with high information density displays. From [Willett et al. 07, Figure 2].
-
-## Related
-
-- [FilmFinder](../../idioms/filmfinder.md): the System box and card for the dynamic queries example [p.326]
-- [13.3.2 Attribute Filtering](s13-03-02-attribute-filtering.md): filtering attributes instead of items, and combining the two [p.328]
-- [13.2 Why Reduce?](../s13-02-why-reduce.md): the "out of sight, out of mind" cost of filtering [p.325]
-- [Improvise](../../idioms/improvise.md): the census vis whose checkbox list acts as a filter [p.328]
-- [Multiform Overview–Detail Microarrays](../../idioms/multiform-overview-detail-microarrays.md): range sliders and line-chart range selection as filters [p.328]

@@ -29,10 +29,3 @@ Figure 9.1 lays the choices out as three rows, each tagged with the data types i
 ## Figures
 
 - ![Figure 9.1](../../assets/figures/fig-09-01.png) **Figure 9.1** [p.225]. Design choices for arranging networks.
-
-## Related
-
-- [9.2 Connection: Link Marks](s09-02-connection-link-marks.md): the node–link family that uses the connection channel [p.226]
-- [9.3 Matrix Views](s09-03-matrix-views.md): the matrix family that shows adjacency directly [p.226]
-- [9.5 Containment: Hierarchy Marks](s09-05-containment-hierarchy-marks.md): containment through nesting for tree structure [p.226]
-- [2.4.2 Networks and Trees](../ch02-what-data-abstraction/s02-04-dataset-types/s02-04-02-networks-trees.md): defines the network and tree data that this chapter arranges in space [p.226]

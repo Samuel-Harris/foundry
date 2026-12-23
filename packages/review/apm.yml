@@ -1,5 +1,5 @@
 name: review
-version: "0.1.5"
+version: "0.1.6"
 description: "Branch-level correctness, security and maintainability audits, plus a pull-request context page."
 author: sam
 license: MIT

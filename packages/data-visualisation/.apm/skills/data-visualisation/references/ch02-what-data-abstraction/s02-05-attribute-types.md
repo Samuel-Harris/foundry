@@ -91,11 +91,3 @@ Many time measurements are cyclic: hour of the day, day of the week, month of th
 ## Figures
 
 - ![Figure 2.7](../../assets/figures/fig-02-07.png) **Figure 2.7** [p.57]. Attribute types are categorical, ordinal, or quantitative. The direction of attribute ordering can be sequential, diverging, or cyclic.
-
-## Related
-
-- [13.4 Aggregate](../ch13-reduce-items-attributes/s13-04-aggregate/node.md): hierarchical aggregation in more detail [p.59]
-- [7.5 Separate, Order, and Align: Categorical Regions](../ch07-arrange-tables/s07-05-separate-order-align-categorical/node.md): visual encoding of attribute hierarchies [p.59]
-- [2.6 Semantics](s02-06-semantics/node.md): semantics, which crosscut attribute type, including whether an attribute is a key [p.59]
-- [2.6.2 Temporal Semantics](s02-06-semantics/s02-06-02-temporal-semantics.md): time as key or value, and the type a temporal key usually has [p.58]
-- [10.3 Colormaps](../ch10-map-color-other-channels/s10-03-colormaps/node.md): categorical and ordered colormaps that match these attribute types and ordering directions [p.58]

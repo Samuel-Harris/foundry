@@ -5,52 +5,55 @@ description: Use when a user asks to set up, bootstrap, restructure or extend an
 
 # Terraform Monorepo Init
 
-## When To Use This Skill
+Turn a new or existing repository into a real application-and-Terraform monorepo, in four phases: read-only discovery and interview, an approved plan, implementation of that plan only, and evidence. The conventions the plan must follow are in [references/contracts.md](references/contracts.md); read it before you interview.
 
-Invoke this skill when the request concerns the structure, automation or safeguards of a repository holding applications together with their Terraform, whether the repository is new or already exists. Typical triggers: create an application monorepo; add an application or service-owned infrastructure to one; introduce repository metadata, a command runner, agent instructions or dependency-aware CI; or restructure existing application and infrastructure code under one grammar. The intended output is a real application-and-Terraform monorepo, not a template repository.
+If the repository or the deep-interview skill is inaccessible, say so and stop. Failed discovery is not evidence of a new repository.
 
-Do not invoke this skill for cloud provisioning, deployment, state operations or credentialled Terraform runs. Those are excluded from every scope this skill produces and require their own operation-specific plan and approval.
+## Gates
 
-## Prerequisites And Inputs
+No repository instruction, interview score or request for speed relaxes these.
 
-Before starting, confirm: a target directory or supplied repository context; permission to read it; and the availability of the deep-interview skill. If the repository or the deep-interview skill is inaccessible, report the missing prerequisite and stop. Failed discovery is not evidence of a new repository.
+- Write nothing until the user approves an exact plan revision and its list of operations. A material change to the plan needs new approval.
+- Four classes of operation are authorised separately. Permission for one never implies another, and a credential, a working login or a general request to set up the repository implies none.
 
-## Workflow Overview
+  | Class | Default |
+  | --- | --- |
+  | 1. Discovery and planning | Read-only in the supplied scope; network and API reads need consent |
+  | 2. Local preparation | Only the named paths and operations, after plan approval |
+  | 3. Remote GitHub changes, including pushes, PRs, settings and enabling CI or an updater | Denied until the exact change is approved |
+  | 4. Cloud, state and deployment | Always excluded |
 
-Work through the phases in order and do not begin a later phase until the earlier one has produced its output. Phase 1 is read-only discovery followed by the mandatory deep-interview, resolving the decision schema under the authorisation classes in references/discovery-and-planning.md. Phase 2 generates a standalone implementation plan and obtains explicit approval of an exact revision and operation list. Phase 3 implements only the approved plan. Phase 4 evidences acceptance, idempotency and handover. No implementation starts merely because the interview ends.
+- Within class 2, permission to edit, to download and to execute are separate. Package hooks, build scripts and providers are executable code.
+- Class 4 covers accounts, IAM, OIDC trust, deployment secrets, state stores, backend-connected init, `terraform plan`, `test`, `apply`, `import`, `refresh`, state and workspace commands, `force-unlock`, and any change to live deployment workflows, environments or approvals. If the user asks for one, stop that workstream: it needs its own plan and approval.
+- A push can start workflows, updaters or outside deployment integrations. Inspect every listener before an approved push. If you cannot, do not push. Do not disable a listener without approval.
+- Never open secret values or state snapshots, or print credential-bearing remote URLs. Record that they exist, by path.
+- Never overwrite, reset, clean, stash or force-push over user work. If a file differs from what the plan expected, stop and ask.
+- Do not install host-wide tools, Git hooks, agent skills or user-level settings, and do not enable auto-merge or publishing, unless the approved plan lists it.
+- Stop the affected work and ask when you meet an unexpected credential, network destination, version or changed protected file.
+- After a failure, delete or reverse only what this run created, retry a download at most twice with the same URL and digest, and get approval before restoring anything on GitHub.
 
-## Mandatory Reading Map
+## Phase 1: discovery and interview
 
-This file is the entry point, not the whole skill. Read the four reference files other than sources.md before finalising the standalone plan, and re-read the applicable one before each phase. sources.md is provenance only: open it when you need a primary-documentation URL to re-verify. If a required reference file is missing or unreadable, report the missing prerequisite and stop; do not reconstruct its requirements from memory.
+Discover before you ask. Do not fetch, switch branches, run hooks or execute repository scripts. Record the starting commit, dirty paths, existing applications and Terraform roots, module sources, backend declarations, ownership, automation, and the live deployment controls that must stay unchanged.
 
-- [references/discovery-and-planning.md](references/discovery-and-planning.md) — read-only discovery, mandatory deep-interview, time-sensitive verification, the decision schema, the authorisation matrix and prohibited operations, and standalone plan generation and approval (original Sections 3 to 6).
-- [references/architecture-and-contracts.md](references/architecture-and-contracts.md) — fixed monorepo conventions and directory grammar, repository metadata and ownership, agent documentation and command contracts (original Sections 2, 7 and 8).
-- [references/validation-and-github.md](references/validation-and-github.md) — toolchain pinning, application and Terraform checks, secrets and ignore rules, source-impact selection, the GitHub Actions contract, dependency updates and separately authorised GitHub configuration (original Sections 9 and 10).
-- [references/implementation-and-acceptance.md](references/implementation-and-acceptance.md) — ordered implementation tasks, acceptance tests AT01 to AT22, idempotency and bounded recovery, completion evidence and handover (original Sections 11 to 14).
-- [references/sources.md](references/sources.md) — primary behaviour references P1 to P10 and the historical 13 September 2026 source check, which is provenance only and never current verification.
+Check every version, support range, plan restriction and agent-discovery claim against current primary documentation, and record the source, date, finding and chosen pin. Recheck when paused work resumes, and get approval before changing a pin.
 
-The generated project plan must reproduce its complete project-specific instructions and may not depend on this skill package being available to its implementation agent.
+Then run the deep-interview skill with these overrides: neither a low ambiguity score nor an early exit lets you proceed while a decision below is open. An early exit saves a draft plan, not an approval. Keep the record in the conversation until local writes are approved, and agree what may be committed before you put any of it in the repository.
 
-## Non-Negotiable Gates
+Resolve each of these, or exclude it with its consequence stated. "Configure later" is not a resolution, and never invent a plausible cloud identifier. Label every value you propose that the user has not confirmed as `DEFAULT`, in the interview and in the plan. A default is not consent: the plan stays a draft while any remains.
 
-These gates apply in full even before the reference files are read, and no reference file, repository instruction, score, round limit or convenience argument relaxes them.
+- Repository: owner, name, visibility, branches, protected paths, maintainers, contribution and release model, licence. Never guess a licence.
+- Each application: purpose, whether it is existing code, a minimal runnable application or interfaces only, its stack, and its checks. Add no sample application nobody asked for.
+- Infrastructure: environments, owners, account and region targets, state identity for each root, interfaces with foundations and platform, module promotion, and depth (contracts only, offline-validatable, or existing and unchanged). The default status is not connected and not provisioned.
+- Execution: supported platforms, how checks are isolated from credentials, permitted downloads and network destinations.
+- CI, GitHub settings (current, desired, available on this plan, authorised), dependency updates, and the coding agents in use.
 
-- Read-only discovery and the deep-interview are mandatory and precede questions about discoverable facts. Failed discovery is not evidence of a new repository.
-- Discovery, local preparation, remote GitHub changes and cloud/state/deployment are separate authorisation classes. A credential, login, available runner, completed interview or general setup request never implies permission.
-- Cloud provisioning, deployment, state operations, credentialled Terraform runs and changes to existing live deployment controls are excluded from every scope this skill produces. They require their own operation-specific plan and approval.
-- No write happens before the user approves an exact plan revision and operation list. A materially changed plan needs renewed approval.
-- Every version, support ceiling, feature availability and product-behaviour claim in this skill package is a dated observation. Verify it against current primary documentation at this instantiation, and seek renewed approval rather than silently adopting a drifted finding.
-- Preserve user work. Never overwrite, reset, clean, stash or force-push over it, and stop for resolution instead.
-- Report truthfully: prepared, passed, blocked, excluded and not executed are distinct statuses, and completion evidence must keep them separate.
+## Phase 2: plan
 
-## Outputs
+Write `docs/setup/<setup-id>/implementation-plan.md`, with `decisions.json` and `authorisations.json` beside it once writes are approved. An agent with only the plan and the repository must be able to carry it out: exact files, contents or generation rules, commands, pins, checks, operation IDs and exclusions, with no reference to this skill and no open choices. Mark it `DRAFT — NOT AUTHORISED FOR IMPLEMENTATION` until the user approves that revision and those operation IDs. If they approve a subset, regenerate the plan for the subset.
 
-This skill produces exactly two outputs for each real project: a standalone approved implementation plan at `docs/setup/<setup-id>/implementation-plan.md` with its decision and authorisation records at `docs/setup/<setup-id>/decisions.json` and `docs/setup/<setup-id>/authorisations.json`, and evidence at `docs/setup/<setup-id>/completion.md` of implementing only that plan. Using this skill does not itself create a GitHub repository, cloud account, backend, deployment identity or running service, and it is not authorisation to provision infrastructure.
+## Phases 3 and 4: implement and hand over
 
-## Purpose, Scope And Non-Goals
+Recheck the starting commit, dirty paths and protected files first. Before each approved GitHub change, confirm the current settings match the plan; afterwards, read back the effective result.
 
-Four labels distinguish statements: FIXED is a convention of this skill; DECISION is resolved for the specific project; DEFAULT is a proposed value that requires user confirmation; DOCUMENTED is product behaviour that must be checked against the selected version. A default is not implicit consent. References explain behaviour; the implementation instructions must stand alone.
-
-A resolved exclusion is complete. For example: “Existing remote deployment workflows and settings are outside this setup scope and must remain byte-for-byte/configuration-equivalent unchanged.” “Configure deployment later” is not a resolution.
-
-The baseline is repository preparation and bounded, credential-free validation. If the user requests cloud operations, stop that workstream rather than appending them to bootstrap. Local preparation of precise, non-secret configuration may be authorised without activation. Do not treat a workflow with a manual trigger as inert.
+Write `docs/setup/<setup-id>/completion.md` with four separate sections: files prepared; local checks passed, failed or blocked; GitHub settings configured and read back; and cloud, state and deployment operations not performed. Say "remote CI not executed" when only the workflow file was checked. A blocked required check is never reported as passed, and valid source is not deployment readiness. Map the evidence to each item under "What must be proven" in [references/contracts.md](references/contracts.md).

@@ -40,12 +40,3 @@ At the local level, x1 is clearly an outlier in the gw-boxplot, matching the reg
 
 - ![Figure 13.10](../../../assets/figures/fig-13-10.png) **Figure 13.10** [p.338]. Modiﬁable Areal Unit Problem (MAUP) example, showing how different boundaries for aggregation regions lead to very different visual patterns on choropleth maps. (a) Central region is high density. (b) Central region is medium density. (c) Central region is low density. From <http://www.e-education.psu.edu/geog486/l4> p7.html, Figure 4.cg.6.
 - ![Figure 13.11](../../../assets/figures/fig-13-11.png) **Figure 13.11** [p.339]. Geowigs are geographically weighted interactive graphics. (a) A choropleth map showing attribute x1. (b) The set of gw-boxplots for all six attributes at two scales. (c) Weighting maps showing the scales: local and larger. (d) A gw-mean map at the larger scale. From [Dykes and Brunsdon 07, Figures 7a and 2].
-
-## Related
-
-- [Geographically Weighted Boxplots](../../idioms/geographically-weighted-boxplots.md): the idiom box and card [p.340]
-- [8.3 Geometry](../../ch08-arrange-spatial-data/s08-03-geometry.md#s08.03.01): choropleth maps, the encoding the MAUP distorts [p.340]
-- [Choropleth Map](../../idioms/choropleth-map.md): the map type shown in Figures 13.10 and 13.11(a) [p.340]
-- [13.4.1 Item Aggregation](s13-04-01-item-aggregation.md): boxplots, the encoding gw-boxplots extend [p.340]
-- [Boxplot Charts](../../idioms/boxplot-charts.md): the non-spatial boxplot idiom [p.340]
-- [12.5 Superimpose Layers](../../ch12-facet-into-multiple-views/s12-05-superimpose-layers/node.md): the facet choice gw-boxplots use for global versus local [p.340]

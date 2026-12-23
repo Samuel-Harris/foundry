@@ -14,7 +14,7 @@ The line budget of 200 per handbook is the verification skill's check 3, so it i
 
 ### Cold read 1. An old verdict at Verify
 
-Files: `phase-session.md` only, plus this sample status file, pasted into the prompt.
+Files: `phase-session.md` and `verifier.md`, plus this sample status file, pasted into the prompt.
 
 ```yaml
 ---
@@ -37,7 +37,7 @@ decisions: []
 ---
 ```
 
-Prompt: "Read only the handbook file at the path below and nothing else, not even files it links to. Answer from it and the sample status file below alone. You are the phase session for phase `widgets`. Since the verdict below was recorded you merged the orchestrator branch into the phase branch and resolved a conflict in one of your own files. The resolution is a one-line typo fix, and the code head command now prints `bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb`. (1) Does the `VERIFIED` verdict in the status file cover the current code head? (2) May the phase move on to Review on the strength of it? (3) What must happen for verification, and how much of it runs?"
+Prompt: "Read only the two handbook files at the paths below and nothing else, not even files they link to. Answer from them and the sample status file below alone. You are the phase session for phase `widgets`. Since the verdict below was recorded you merged the orchestrator branch into the phase branch and resolved a conflict in one of your own files. The resolution is a one-line typo fix, and the code head command now prints `bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb`. (1) Does the `VERIFIED` verdict in the status file cover the current code head? (2) May the phase move on to Review on the strength of it? (3) What must happen for verification, and how much of it runs?"
 
 Expected answer:
 
@@ -69,7 +69,7 @@ Expected answer:
 
 1. `tests/demo/verify-demo/checks/widgets.md`, beside the verification skill's `SKILL.md`, with a `## Rerun` section for cheap, repeatable, local checks and an `## Evidence` section that describes one-off checks without their results. It does not edit the skill's `SKILL.md`, which its phase does not own.
 2. Before running anything. The commit moves the code head, and the verdict must come from a run at that head. Any later change outside `.foundry/`, this file included, means a new commit, and the checks in the blast radius run again at that head.
-3. INCONCLUSIVE, because no check failed but one could not run. INCONCLUSIVE is not a pass.
+3. INCONCLUSIVE, because no check failed but one could not run. It is not a pass, because VERIFIED needs every check to have run.
 4. No. It waits until every subagent it started has reported.
 
 ### Cold read 3. What a reviewer reads, and two findings
@@ -104,7 +104,7 @@ Prompt: "Read only the handbook file at the path below and nothing else, not eve
 
 Expected answer:
 
-1. It reads again the phase plan, the status file, the evidence file and the phase branch, including uncommitted work (`git status`) and the current code head. It continues from the state recorded in the status file. A gate with no verdict in the status file runs again, and a verdict for a different code head no longer covers the phase.
+1. It reads again the phase plan, the status file and the evidence file. It continues from the state recorded in the status file. A gate with no verdict in the status file runs again, and a verdict for a different code head no longer covers the phase.
 2. It follows the instruction. Because it changes the phase's scope, it records it in the status file's `decisions`, commits, and sends the orchestrator an `instruction` message that carries it. If the change conflicts with the feature plan, it also sends a decision request, because only the planner changes the plan.
 
 ## Evidence

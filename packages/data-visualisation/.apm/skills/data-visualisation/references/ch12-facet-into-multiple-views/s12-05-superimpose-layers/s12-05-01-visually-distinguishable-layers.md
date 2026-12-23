@@ -35,13 +35,3 @@ A common choice is two layers, foreground versus background; with careful design
 <!-- /verbatim -->
 
 Layering many views is feasible only if each layer contains very little, such as a single line [p.314]. A layer usually means objects spread through the region, intermixed with objects outside it, but a single highlighted object could be considered a very simple layer [p.314].
-
-## Figures
-
-## Related
-
-- [12.5.2 Static Layers](s12-05-02-static-layers.md): these rules applied to maps, line charts and edge bundles [p.314]
-- [12.5.3 Dynamic Layers](s12-05-03-dynamic-layers.md): layers built from user selection [p.314]
-- [12.4 Partition into Views](../s12-04-partition-into-views/node.md): partitioning items, which static layers follow in spirit [p.314]
-- [12.2 Why Facet?](../s12-02-why-facet.md): the costs of layering weighed against its direct alternative, juxtaposed views [p.313]
-- [11.4.2 Highlighting](../../ch11-manipulate-view/s11-04-select-elements/s11-04-02-highlighting.md): highlighting, which can form a minimal layer [p.314]

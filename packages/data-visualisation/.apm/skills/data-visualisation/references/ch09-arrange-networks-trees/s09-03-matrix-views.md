@@ -33,10 +33,3 @@ Figure 9.6(a) shows node–link and matrix views of the same small network; Figu
 ## Figures
 
 - ![Figure 9.6](../../assets/figures/fig-09-06.png) **Figure 9.6** [p.234]. Comparing node–link matrix and matrix views of a network. (a) Node–link and matrix views of small network. (b) Matrix view of larger network. (c) Node–link view of larger network. From [Gehlenborg and Wong 12, Figures 1 and 2].
-
-## Related
-
-- [Adjacency Matrix View](../idioms/adjacency-matrix-view.md): the idiom box and the choice between this and node–link layouts [p.234]
-- [9.4 Costs and Benefits: Connection versus Matrix](s09-04-costs-benefits-connection-matrix.md): the strengths and weaknesses of matrix views against node–link diagrams [p.234]
-- [7.5.2 Matrix Alignment: Two Keys](../ch07-arrange-tables/s07-05-separate-order-align-categorical/s07-05-02-matrix-alignment-two-keys.md): the 2D alignment that adjacency matrices share with tabular matrix views [p.233]
-- [Cluster Heatmaps](../idioms/cluster-heatmaps.md): another matrix view of small area marks with the same density limit [p.234]

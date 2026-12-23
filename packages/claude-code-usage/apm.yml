@@ -1,5 +1,5 @@
 name: claude-code-usage
-version: "0.1.0"
+version: "0.1.1"
 description: "Analyse Claude Code spend from local session files, and rank ways to reduce it."
 author: sam
 license: MIT

@@ -39,10 +39,3 @@ Most visual information concerns a two-dimensional image plane; information abou
 ## Figures
 
 - ![Figure 6.2](../../../assets/figures/fig-06-02.png) **Figure 6.2** [p.144]. Seeing planar position versus depth. (a) The sideways and up–down axes are fundamentally different from the toward–away depth axis. (b) Along the depth axis we can see only one point for each ray, as opposed to millions of rays for the other two axes. After [Ware 08, page 44].
-
-## Related
-
-- [5.5.1 Accuracy](../../ch05-marks-channels/s05-05-channel-effectiveness/s05-05-01-accuracy.md): the psychophysical power law and Figure 5.7's exponents [p.143]
-- [6.3.1 The Power of the Plane](s06-03-01-power-plane.md): planar position, the channel depth cannot match [p.143]
-- [6.3.3 Occlusion Hides Information](s06-03-03-occlusion-hides-information.md): the consequence of seeing only the nearest object on each ray [p.145]
-- [6.3.4 Perspective Distortion Dangers](s06-03-04-perspective-distortion-dangers.md): its margin note points back here for the disparity between depth and planar perception [p.146]

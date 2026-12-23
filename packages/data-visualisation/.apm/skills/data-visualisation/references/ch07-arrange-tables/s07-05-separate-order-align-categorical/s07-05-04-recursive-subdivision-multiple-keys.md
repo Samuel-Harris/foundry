@@ -17,11 +17,3 @@ fidelity: mixed
 <!-- /verbatim -->
 
 There are many ways to partition data into separate regions with multiple keys; the book discusses these design choices in depth in Section 12.4 [p.186].
-
-## Figures
-
-## Related
-
-- [12.4 Partition into Views](../../ch12-facet-into-multiple-views/s12-04-partition-into-views/node.md): the in-depth treatment of partitioning by multiple keys [p.186]
-- [12.4.4 Recursive Subdivision](../../ch12-facet-into-multiple-views/s12-04-partition-into-views/s12-04-04-recursive-subdivision.md): recursive subdivision as a partitioning choice [p.186]
-- [7.5.3 Volumetric Grid: Three Keys](s07-05-03-volumetric-grid-three-keys.md): the 3D alignment the book offers this as an alternative to for three keys [p.186]

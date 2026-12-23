@@ -64,9 +64,3 @@ Where fine-grained features must be legible, provide enough luminance contrast [
 ## Figures
 
 - ![Figure 10.5](../../../assets/figures/fig-10-05.png) **Figure 10.5** [p.249]. The luminance and saturation channels are automatically interpreted as ordered by our perceptual system, but the hue channel is not.
-
-## Related
-
-- [10.3 Colormaps](../s10-03-colormaps/node.md): how these channel properties decide which colormap fits which attribute type [p.249]
-- [10.2.4 Transparency](s10-02-04-transparency.md): the fourth colour channel and which of these three it may combine with [p.249]
-- [Categorical Colormaps](../../idioms/categorical-colormaps.md): the saturation-by-region-size rule applied to categorical palettes [p.249]

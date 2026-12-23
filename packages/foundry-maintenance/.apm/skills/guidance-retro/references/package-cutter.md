@@ -1,10 +1,9 @@
 # Package cutter
 
 A new model is about to use this guidance. Cut everything it no longer needs from
-one Foundry package. The cut is meant to be deep. It runs in live work for a few
-days, and anything missed is restored from git, so a wrong cut is cheap and a rule
-kept in case it helps is not. Edit the files directly on the current branch. Do not
-commit.
+one Foundry package. Cut deep: the result runs in live work for a few days and anything
+missed is restored from git, so a wrong cut is cheap and a rule kept in case it helps is
+not. Edit the files directly on the current branch. Do not commit.
 
 - Model: `{{MODEL}}`
 - What is known about it: `{{RUN}}/model-notes.md`
@@ -37,9 +36,9 @@ Text that made up for a weaker model:
 - a whole reference file, skill or agent whose content is all of the above.
 
 Replace a long procedure with the outcome it exists to reach and its real
-constraints. Merging and rewriting are fine. When you cannot say what would go wrong
-without a passage, cut it. When a rule looks like the answer to a past failure, cut it
-too unless it is on the Keep list, and name that failure under `harm`.
+constraints. When you cannot say what would go wrong without a passage, cut it. When a
+rule looks like the answer to a past failure, cut it too unless it is on the Keep list,
+and name that failure under `harm`.
 
 Then fix the links, README and tests inside the package that name what you removed.
 List the references outside it instead of editing them: other cutters are at work.

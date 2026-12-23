@@ -29,12 +29,3 @@ Focus+context is an example of nonliteral navigation, in the same spirit as sema
 <!-- /verbatim -->
 
 The focus set changes dynamically as the user interacts, so the visual representation changes too [p.349]. Many idioms use indirect control, inferring the focus set from the user's navigation choices combined with the dataset's inherent structure [p.349].
-
-## Figures
-
-## Related
-
-- [11.5 Navigate: Changing Viewpoint](../ch11-manipulate-view/s11-05-navigate-changing-viewpoint.md): geometric zooming, the standard navigation whose disorientation embedding mitigates [p.348]
-- [Semantic Zooming](../idioms/semantic-zooming.md): the other nonliteral navigation idiom named alongside focus+context [p.349]
-- [6.5 Eyes Beat Memory](../ch06-rules-thumb/s06-05-eyes-beat-memory.md): the external-versus-internal memory trade-off that motivates landmarks in context [p.349]
-- [14.5 Distort](s14-05-distort.md): the carefully chosen distortion many embedding idioms use to unify focus and context [p.349]

@@ -38,13 +38,3 @@ Perceptual grouping arises either from link marks (Figure 5.5) or from identity 
 
 - ![Figure 5.5](../../../assets/figures/fig-05-05.png) **Figure 5.5** [p.125]. Marks can represent individual items, or links between them.
 - ![Figure 5.6](../../../assets/figures/fig-05-06.png) **Figure 5.6** [p.127]. Channels ranked by effectiveness according to data and channel type. Ordered data should be shown with the magnitude channels, and categorical data with the identity channels.
-
-## Related
-
-- [5.3 Defining Marks and Channels](../s05-03-defining-marks-channels.md): connection and containment link marks, defined [p.136]
-- [5.4 Using Marks and Channels](../s05-04-using-marks-channels.md): the identity channel ranking that grouping helps explain [p.136]
-- [9.5 Containment: Hierarchy Marks](../../ch09-arrange-networks-trees/s09-05-containment-hierarchy-marks.md): containment, the strongest grouping cue, used for trees and hierarchies [p.136]
-- [9.2 Connection: Link Marks](../../ch09-arrange-networks-trees/s09-02-connection-link-marks.md): connection marks in node–link layouts [p.136]
-- [10.3.1 Categorical Colormaps](../../ch10-map-color-other-channels/s10-03-colormaps/s10-03-01-categorical-colormaps.md): choosing hues for categorical levels, the similarity cue [p.136]
-- [Shape Channel](../../idioms/shape-channel.md): the shape channel, which needs care to create groupings [p.137]
-- [Motion Channels](../../idioms/motion-channels.md): the motion channels, which need care with several levels [p.137]

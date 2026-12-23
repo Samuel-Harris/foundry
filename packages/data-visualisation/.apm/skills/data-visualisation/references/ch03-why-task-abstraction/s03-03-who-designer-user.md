@@ -28,10 +28,3 @@ Vis tools fall along a continuum from specific to general [p.70].
 Specialised tools target specific contexts with a narrow range of data configurations, especially those created through a problem-driven process. Their datasets are often complex combinations and special cases of the basic data types, and mix original and derived data [p.70].
 
 General tools handle a wide range of data flexibly, for example by accepting any dataset of one type as input: tables, fields or networks. Some particularly broad tools handle several dataset types, for instance supporting transformations between tables and networks [p.70].
-
-## Figures
-
-## Related
-
-- [2.4 Dataset Types](../ch02-what-data-abstraction/s02-04-dataset-types/node.md): the basic dataset types that general tools accept and specialised tools combine [p.70]
-- [3.4.2 Produce](s03-04-actions/s03-04-02-produce.md): the derived data that specialised tools mix with original data [p.70]

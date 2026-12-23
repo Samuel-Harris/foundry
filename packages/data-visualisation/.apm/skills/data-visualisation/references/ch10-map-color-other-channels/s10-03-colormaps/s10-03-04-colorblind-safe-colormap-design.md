@@ -32,11 +32,3 @@ fidelity: mixed
 ## Practice: how to check
 
 Check the design with a colour blindness simulator. Many desktop tools include one, such as Adobe Illustrator and Photoshop, and websites offer them: <http://www.rehue.net>, <http://www.color-blindness.com> and <http://www.etre.com/tools/colourblindsimulator> [p.260].
-
-## Figures
-
-## Related
-
-- [Colorblind-Safe Colormaps](../../idioms/colorblind-safe-colormaps.md): the card with decision rules and code [p.260]
-- [10.2 Color Theory](../s10-02-color-theory/node.md): opponent colour channels, which explain colour deficiency [p.260]
-- [7.5.2 Matrix Alignment: Two Keys](../../ch07-arrange-tables/s07-05-separate-order-align-categorical/s07-05-02-matrix-alignment-two-keys.md): the historical and technical reasons for red–green use in bioinformatics [p.260]

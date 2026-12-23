@@ -23,11 +23,3 @@ fidelity: mixed
 <!-- /verbatim -->
 
 Page 66 is blank [p.66].
-
-## Figures
-
-## Related
-
-- [2.5 Attribute Types](s02-05-attribute-types.md): the attribute types traced to Stevens [p.65]
-- [2.6.1 Key versus Value Semantics](s02-06-semantics/s02-06-01-key-value-semantics.md): the key/value distinction that Polaris builds on [p.65]
-- [2.4.3 Fields](s02-04-dataset-types/s02-04-03-fields.md): the field dataset type the field references cover [p.65]

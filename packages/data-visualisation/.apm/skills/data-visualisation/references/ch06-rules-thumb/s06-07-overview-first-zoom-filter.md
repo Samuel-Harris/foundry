@@ -43,15 +43,3 @@ The mantra helps most with datasets of moderate size; for enormous datasets a us
 <!-- verbatim p.162 -->
 > In slogan form, an alternative approach is Search, Show Context, Expand on Demand [van Ham and Perer 09], where search results provide the starting point for browsing of local neighborhoods.
 <!-- /verbatim -->
-
-## Figures
-
-## Related
-
-- [13.4 Aggregate](../ch13-reduce-items-attributes/s13-04-aggregate/node.md): aggregation, discussed there [p.161]
-- [11.5 Navigate: Changing Viewpoint](../ch11-manipulate-view/s11-05-navigate-changing-viewpoint.md): geometric and semantic zooming, discussed there [p.161]
-- [12 Facet into Multiple Views](../ch12-facet-into-multiple-views/node.md): the multiple-view family [p.162]
-- [13 Reduce Items and Attributes](../ch13-reduce-items-attributes/node.md): data reduction for the single changing view [p.162]
-- [14 Embed: Focus+Context](../ch14-embed-focus-context/node.md): the embedding family [p.162]
-- [3.4.4 Query](../ch03-why-task-abstraction/s03-04-actions/s03-04-04-query.md): the summarize goal that an overview serves [p.161]
-- [6.5 Eyes Beat Memory](s06-05-eyes-beat-memory.md): an overview window as an external aid to orientation [p.161]

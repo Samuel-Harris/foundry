@@ -29,11 +29,3 @@ fidelity: mixed
 <!-- /verbatim -->
 
 Given two equally effective systems, people prefer the beautiful one, and good visual form enhances the effectiveness of visual representations [p.166]. The book leaves graphic design principles to other sources and concentrates on vis effectiveness because of the lack of other resources on it [p.166].
-
-## Figures
-
-## Related
-
-- [1.8 Why Is the Vis Idiom Design Space Huge?](../ch01-whats-vis-why/s01-08-why-vis-idiom-design.md): the size of the design space this rule's argument mirrors [p.166]
-- [1.11 Why Are Most Designs Ineffective?](../ch01-whats-vis-why/s01-11-why-most-designs-ineffective.md): the claim that most designs are ineffective [p.166]
-- [6.11 Further Reading](s06-11-further-reading.md): a starting point for basic graphic design guidelines [p.166]

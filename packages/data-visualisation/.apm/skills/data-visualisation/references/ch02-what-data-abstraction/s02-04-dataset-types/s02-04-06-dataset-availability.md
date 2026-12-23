@@ -26,8 +26,3 @@ Figure 2.6 shows the two kinds of dataset availability: static or dynamic [p.56]
 ## Figures
 
 - ![Figure 2.6](../../../assets/figures/fig-02-06.png) **Figure 2.6** [p.56]. Dataset availability can be either static or dynamic, for any dataset type.
-
-## Related
-
-- [2.6.2 Temporal Semantics](../s02-06-semantics/s02-06-02-temporal-semantics.md): the other meaning of "dynamic", time-varying semantics, which the book keeps distinct from streams [p.65]
-- [2.4.1 Tables](s02-04-01-tables.md): one of the basic dataset types that availability crosscuts [p.56]

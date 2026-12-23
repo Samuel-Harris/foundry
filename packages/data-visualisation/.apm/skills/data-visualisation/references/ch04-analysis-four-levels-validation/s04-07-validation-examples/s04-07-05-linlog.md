@@ -39,10 +39,3 @@ Two methods are used, qualitative and quantitative result image analysis [p.114]
 
 - ![Figure 4.14](../../../assets/figures/fig-04-14.png) **Figure 4.14** [p.114]. The LinLog energy model reveals clusters in node–link graphs. (a) LinLog clearly shows clusters with spatial separation. (b) The popular Fructerman-Reingold model for force-directed placement does not separate the clusters. From [Noack 03, Figure 1].
 - ![Figure 4.15](../../../assets/figures/fig-04-15.png) **Figure 4.15** [p.115]. LinLog [Noack 03] validation methods.
-
-## Related
-
-- [9.2 Connection: Link Marks](../../ch09-arrange-networks-trees/s09-02-connection-link-marks.md): force-directed placement [p.114]
-- [Force-Directed Placement](../../idioms/force-directed-placement.md): the idiom family LinLog's energy model belongs to [p.114]
-- [4.4 Angles of Attack](../s04-04-angles-attack.md): telling a new algorithm from a new idiom [p.114]
-- [4.6.3 Idiom Validation](../s04-06-validation-approaches/s04-06-03-idiom-validation.md): result image analysis and quality metrics [p.115]

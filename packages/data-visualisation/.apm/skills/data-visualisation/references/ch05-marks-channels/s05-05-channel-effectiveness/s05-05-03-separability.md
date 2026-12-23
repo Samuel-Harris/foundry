@@ -43,10 +43,3 @@ Integrality and separability are endpoints of a continuum, not binary categories
 ## Figures
 
 - ![Figure 5.10](../../../assets/figures/fig-05-10.png) **Figure 5.10** [p.133]. Pairs of visual channels fall along a continuum from fully separable to intrinsically integral. Color and location are separable channels well suited to encode different data attributes for two different groupings that can be selectively attended to. However, size interacts with hue, which is harder to perceive for small objects. The horizontal size and and vertical size channels are automatically fused into an integrated perception of area, yielding three groups. Attempts to code separate information along the red and green axes of the RGB color space fail, because we simply perceive four different hues. After [Ware 13, Figure 5.23].
-
-## Related
-
-- [10.2 Color Theory](../../ch10-map-color-other-channels/s10-02-color-theory/node.md): colour in detail, including why the RGB channels are not perceptually separable [p.133]
-- [5.5.4 Popout](s05-05-04-popout.md): another limit on combining channels, for finding a single target [p.134]
-- [5.5.5 Grouping](s05-05-05-grouping.md): how identity channels make categories perceivable as groups [p.133]
-- [10.3.3 Bivariate Colormaps](../../ch10-map-color-other-channels/s10-03-colormaps/s10-03-03-bivariate-colormaps.md): encoding two attributes in colour, where integral colour channels matter [p.133]

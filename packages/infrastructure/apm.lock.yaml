@@ -18,7 +18,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:b8f2c3b08dcd69e8ad15b19ea591675aa5cd418b76ee96d858e01b8044cd0ec4
+  content_hash: sha256:a1b51e8d60d179cc3e96617e732739205d791a88d833d7247fc4f857869161d7
 - kind: project-relative
   target: legacy
   value: .agents/skills/aws-architecture-diagram
@@ -36,7 +36,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:b8f2c3b08dcd69e8ad15b19ea591675aa5cd418b76ee96d858e01b8044cd0ec4
+  content_hash: sha256:a1b51e8d60d179cc3e96617e732739205d791a88d833d7247fc4f857869161d7
 - kind: project-relative
   target: legacy
   value: .agents/skills/aws-architecture-diagram/references/vendor.md
@@ -53,6 +53,6 @@ local_deployed_files:
 - .claude/skills/aws-architecture-diagram
 - .claude/skills/aws-architecture-diagram/SKILL.md
 local_deployed_file_hashes:
-  .agents/skills/aws-architecture-diagram/SKILL.md: sha256:b8f2c3b08dcd69e8ad15b19ea591675aa5cd418b76ee96d858e01b8044cd0ec4
+  .agents/skills/aws-architecture-diagram/SKILL.md: sha256:a1b51e8d60d179cc3e96617e732739205d791a88d833d7247fc4f857869161d7
   .agents/skills/aws-architecture-diagram/references/vendor.md: sha256:58e0ccb67f0cf838d408de79d6df06f9df47dfb9d446f81a3ebc3fe505e6450e
-  .claude/skills/aws-architecture-diagram/SKILL.md: sha256:b8f2c3b08dcd69e8ad15b19ea591675aa5cd418b76ee96d858e01b8044cd0ec4
+  .claude/skills/aws-architecture-diagram/SKILL.md: sha256:a1b51e8d60d179cc3e96617e732739205d791a88d833d7247fc4f857869161d7

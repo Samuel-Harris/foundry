@@ -28,12 +28,3 @@ When the task truly requires understanding the network's topological structure, 
 <!-- verbatim p.156 -->
 > However, some tasks are handled well by linear lists, even if the original data has network structure.
 <!-- /verbatim -->
-
-## Figures
-
-## Related
-
-- [6.3 No Unjustified 3D](s06-03-no-unjustified-3d/node.md): the same justification argument for adding depth [p.156]
-- [9.2 Connection: Link Marks](../ch09-arrange-networks-trees/s09-02-connection-link-marks.md): node–link diagrams and the topology tasks that justify them [p.156]
-- [7.5 Separate, Order, and Align: Categorical Regions](../ch07-arrange-tables/s07-05-separate-order-align-categorical/node.md): ordering, which makes a list good for lookup [p.156]
-- [3.4.3 Search](../ch03-why-task-abstraction/s03-04-actions/s03-04-03-search.md): the lookup task that lists support well [p.156]

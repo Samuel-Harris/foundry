@@ -35,10 +35,3 @@ The Renaissance mastery of perspective makes many people think of it as a good t
 
 - ![Figure 6.4](../../../assets/figures/fig-06-04.png) **Figure 6.4** [p.147]. 3D bar charts are more difﬁcult than 2D bar charts because of both perspective distortion and occlusion. From [Few 07, Question 7].
 - ![Figure 6.5](../../../assets/figures/fig-06-05.png) **Figure 6.5** [p.147]. With perspective distortion, the power of the planar spatial position channel is lost, as is the size channel. From [Mukherjea et al. 96, Figure 1].
-
-## Related
-
-- [6.3.2 The Disparity of Depth](s06-03-02-disparity-depth.md): the disparity between depth and planar perception, as the book's margin note points out [p.146]
-- [6.3.1 The Power of the Plane](s06-03-01-power-plane.md): the planar position power that perspective destroys [p.147]
-- [Bar Charts](../../idioms/bar-charts.md): the 2D idiom the 3D bar chart degrades [p.147]
-- [6.3.5 Other Depth Cues](s06-03-05-other-depth-cues.md): stereo cannot solve any of the problems of perspective distortion [p.148]

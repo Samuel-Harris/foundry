@@ -35,11 +35,3 @@ The book's analysis framework focuses on the what–why abstraction and how idio
 <!-- verbatim p.99 -->
 > Can your new algorithm simply be switched for a previous one, providing a faster way to compute the same visual encoding? Or does your new algorithm result in a visual encoding different enough to constitutes a new idiom that requires justification to show it's a good match for human capabilities and the intended task?
 <!-- /verbatim -->
-
-## Figures
-
-## Related
-
-- [4.3 Four Levels of Design](s04-03-four-levels-design/node.md): the levels these angles move through [p.98]
-- [4.7.5 LinLog](s04-07-validation-examples/s04-07-05-linlog.md): a worked case where an apparent algorithm contribution is really an idiom [p.99]
-- [4.8 Further Reading](s04-08-further-reading.md): design study methodology and its 32 pitfalls [p.98]

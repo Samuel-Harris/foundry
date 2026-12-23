@@ -5,41 +5,26 @@ description: "Launch both thermo-nuclear review subagents in parallel, then synt
 
 # Quick review
 
-Run the two thermo review passes as async background subagents in parallel, then synthesise their results.
-
-This skill owns the review packet, the parallel launch, and the synthesis. Callers pass `$BASE` (and optionally a pre-built packet, the implementation plan, and verification evidence). Do not re-gather in the caller or in the review subagents.
+This skill owns the review packet, the launch of both reviewers and the synthesis. Callers pass `$BASE` and, optionally, a ready-made packet, the implementation plan and verification evidence.
 
 ## Packet
 
-If the caller already passed a packet, use it. Otherwise gather the actual edits from the merge-base with `$BASE` to the working tree, including untracked files.
-
-`$BASE` is the comparison base (branch name, without `origin/`). If the caller does not pass it, take it from the user request or the PR base. Do not default to `main` when a different base is in play. Do not use the current branch's git upstream (`@{upstream}`): on a pushed feature branch that is `origin/<same-branch>`, so `merge-base` collapses to `HEAD` and the packet misses committed work. If `$BASE` is still unknown, ask.
-
-Do not use two-dot `git diff origin/$BASE` (that reverse-diffs later commits on `$BASE`) and do not use three-dot `origin/$BASE...HEAD` alone (that misses uncommitted work).
+Use the caller's packet if there is one. Otherwise gather every edit from the merge-base with `$BASE` to the working tree, with the contents of untracked files:
 
 ```bash
 git fetch origin "$BASE"
 MERGE_BASE=$(git merge-base "origin/$BASE" HEAD)
-git status --porcelain
-git diff --name-only -M "$MERGE_BASE"
+git diff -M "$MERGE_BASE"
 git ls-files --others --exclude-standard
-git diff --numstat -M "$MERGE_BASE"
-git diff "$MERGE_BASE"
 ```
 
-Include contents of untracked files in the packet.
+`$BASE` is a branch name without `origin/`. Without one from the caller, take it from the user's request or the PR's base, never from `@{upstream}` or an assumed `main`. If it is still unknown, ask.
 
-## Workflow
+## Review
 
-1. Determine the review scope from the user request, PR, current branch, or relevant changed files.
-2. Gather the packet above unless the caller already passed one.
-3. Launch both subagents in the same message, in the background if the host supports it:
-   - dispatch the `thermo-nuclear-review-subagent` agent for bugs, breakages, security, devex regressions, feature-flag leaks, and other branch-audit risks.
-   - dispatch the `thermo-nuclear-code-quality-review-subagent` agent for maintainability, structure, file-size growth, spaghetti, abstractions, and codebase-health risks.
-4. Pass each subagent the same scoped packet (and any plan or verification evidence the caller supplied) and ask it to return prioritised findings with file references and evidence.
-5. After both finish, synthesise the results with findings first, deduplicated across reviewers. Weight overlapping findings more heavily, resolve disagreements with your own judgement, and keep summaries brief.
+Dispatch `thermo-nuclear-review-subagent` and `thermo-nuclear-code-quality-review-subagent` in parallel. Give both the same packet, plan and evidence, and ask for prioritised findings with file references.
 
-If individual background summaries are already visible to the user, do not restate them wholesale. Surface the unified verdict, the highest-signal findings, and any remaining uncertainty.
+Then report one verdict and one deduplicated list of findings, with any remaining uncertainty. Judge each finding yourself, and do not repeat the reviewers' reports.
 
 ## When a pass can be skipped
 

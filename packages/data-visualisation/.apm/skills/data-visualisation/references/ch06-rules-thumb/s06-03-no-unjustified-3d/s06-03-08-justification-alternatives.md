@@ -40,11 +40,3 @@ Whether to use two or three channels for spatial position has been extensively s
 
 - ![Figure 6.7](../../../assets/figures/fig-06-07.png) **Figure 6.7** [p.151]. 3D versus 2D. (a) A 3D representation of this time-series dataset introduces the problems of occlusion and perspective distortion. (b) The linked 2D views of derived aggregate curves and the calendar allow direct comparison and show more ﬁne-grained patterns. From [van Wijk and van Selow 99, Figures 1 and 4].
 - ![Figure 6.8](../../../assets/figures/fig-06-08.png) **Figure 6.8** [p.153]. Careful use of 3D. (a) The user can evolve the view from the traditional overlapping eye diagram with the metaphor of opening a drawer. (b) The interaction is carefully designed to avoid the difﬁculties of unconstrained 3D navigation. From [Lopez-Hernandez et al. 10, Figures 3 and 7].
-
-## Related
-
-- [Cluster–Calendar Time-Series Vis](../../idioms/cluster-calendar-time-series-vis.md): the first example as an idiom card [p.150]
-- [Layer-Oriented Time-Series Vis](../../idioms/layer-oriented-time-series-vis.md): the second example as an idiom card [p.153]
-- [12 Facet into Multiple Views](../../ch12-facet-into-multiple-views/node.md): linked views, discussed there [p.152]
-- [6.3.9 Empirical Evidence](s06-03-09-empirical-evidence.md): the studies behind the shift away from 3D for abstract data [p.150]
-- [13.4.1 Item Aggregation](../../ch13-reduce-items-attributes/s13-04-aggregate/s13-04-01-item-aggregation.md): aggregation, as in the cluster averages that replace individual curves [p.152]

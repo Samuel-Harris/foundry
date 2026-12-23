@@ -105,13 +105,3 @@ The rankings are the author's own synthesis of several previous frameworks, a la
 ## Figures
 
 - ![Figure 5.6](../../assets/figures/fig-05-06.png) **Figure 5.6** [p.127]. Channels ranked by effectiveness according to data and channel type. Ordered data should be shown with the magnitude channels, and categorical data with the identity channels.
-
-## Related
-
-- [5.5 Channel Effectiveness](s05-05-channel-effectiveness/node.md): the accuracy, discriminability, separability, popout and grouping evidence behind these rankings [p.128]
-- [5.5.1 Accuracy](s05-05-channel-effectiveness/s05-05-01-accuracy.md): the experimental orderings the magnitude list is primarily based on [p.128]
-- [5.7 Further Reading](s05-07-further-reading.md): the frameworks and studies the rankings synthesise [p.128]
-- [2.5 Attribute Types](../ch02-what-data-abstraction/s02-05-attribute-types.md): categorical versus ordered (ordinal and quantitative) attributes, the split the two lists follow [p.125]
-- [6.3 No Unjustified 3D](../ch06-rules-thumb/s06-03-no-unjustified-3d/node.md): the limitations and benefits of 3D, and why depth ranks low [p.127]
-- [10.2 Color Theory](../ch10-map-color-other-channels/s10-02-color-theory/node.md): luminance, saturation and hue, the colour channels in both lists [p.126]
-- [10.3 Colormaps](../ch10-map-color-other-channels/s10-03-colormaps/node.md): putting the colour channels ranked here into practice as colormaps [p.126]

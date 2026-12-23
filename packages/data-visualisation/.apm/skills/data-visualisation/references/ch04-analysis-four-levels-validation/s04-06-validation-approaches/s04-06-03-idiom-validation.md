@@ -42,12 +42,3 @@ They are listed at this level because it is a very good idea to run them before 
 ## Figures
 
 - ![Figure 4.5](../../../assets/figures/fig-04-05.png) **Figure 4.5** [p.101]. Threats and validation at each of the four levels. Many threats at the outer levels require downstream validation, which cannot be carried out until the inner levels within them are addressed, as shown by the red lines. Any single project would only address a subset of these levels, not all of them at once.
-
-## Related
-
-- [5 Marks and Channels](../../ch05-marks-channels/node.md): perceptual principles for justifying an idiom [p.103]
-- [6 Rules of Thumb](../../ch06-rules-thumb/node.md): perceptual and cognitive principles for justifying an idiom [p.103]
-- [4.3.3 Visual Encoding and Interaction Idiom](../s04-03-four-levels-design/s04-03-03-visual-encoding-interaction-idiom.md): what an idiom block is [p.103]
-- [4.6.2 Abstraction Validation](s04-06-02-abstraction-validation.md): informal testing with target users, contrasted with usability studies [p.105]
-- [4.7.6 Sizing the Horizon](../s04-07-validation-examples/s04-07-06-sizing-horizon.md): a paper validated by lab studies at this level [p.104]
-- [4.7.5 LinLog](../s04-07-validation-examples/s04-07-05-linlog.md): an idiom validated by qualitative and quantitative image analysis [p.104]

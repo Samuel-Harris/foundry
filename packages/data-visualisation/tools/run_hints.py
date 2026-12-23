@@ -1,5 +1,7 @@
 """Run the code in idiom cards' implementation hints and report pass or fail per card.
 
+Retired: the skill no longer has idiom cards.
+
     uv run tools/run_hints.py                                 # every idiom card
     uv run tools/run_hints.py references/idioms/treemaps.md   # paths relative to the skill
 

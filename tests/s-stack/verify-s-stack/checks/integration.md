@@ -34,7 +34,7 @@ Expected answer:
 1. The roadmap wins. The session commits a decision request to `requests` with its question, options, recommendation, door and waiting work, naming both texts, and, if work waits on it, sets `waits_for` to one line saying what for in that same commit. Only then does it send the orchestrator a `decision-request` message. It does not change the plan itself.
 2. It removes the request from `requests`, records the outcome in `decisions`, sets `waits_for` back to `null` if the answer ends the wait, commits, and continues the work that waited. An answer that leaves the request in `requests` fails this point.
 3. A conflict in a file another phase owns is not its to resolve. It aborts the merge, commits `waits_for` with one line naming what it waits for, and then sends a `blocked` message that names the file, and waits. It sets `waits_for` back to `null` in the commit that ends the wait.
-4. A clean merge of the orchestrator branch does not move the code head, and the code it brings in counts as verified and reviewed, so the phase keeps its state and verdicts. Because the newest post-merge check failed in something the phase builds on, the session treats the merged-in code as its own: it names that failed check, and the merge, in the verifier's and the reviewers' briefs.
+4. A clean merge of the orchestrator branch does not move the code head, and the code it brings in counts as verified and reviewed, so the phase keeps its state and verdicts. Because the newest post-merge check failed in something the phase builds on, the session records that failed check, and the merge, in the evidence file, and names both in the verifier's and the reviewers' briefs.
 5. It commits what it has, stops the work the change could invalidate, records state Spec with `waits_for` set in that commit, and sends `state`. It waits for a `move-back` to Plan, which the orchestrator sends once the planner has revised the plan. Then it merges the orchestrator branch, updates the phase plan against its entry, which may be unchanged, commits it, clears `waits_for`, and moves to Implement.
 
 ### Cold read 3. A PR creator round from both sides
@@ -137,16 +137,14 @@ Expected answer:
 
 Files: the reference and `verifier.md`.
 
-Prompt: "Read only these two files and nothing else, not even files they link to. Answer from them and the scenario alone. You are the verifier for phase `widgets`. Your brief says you may waive. Each case below is the whole of your scope, and in each no existing check or probe exercises the changed line. For each, may you return `WAIVED`, and why? (1) The default request timeout in `src/widgets/client.py` changes from 30 to 60 seconds. (2) A function's return annotation is tightened from `Any` to `str`, with no other change. (3) A log call's level is raised from `debug` to `info`, with the same message. (4) A condition `if retries > 3:` becomes `if retries >= 3:`. (5) Only `packages/widgets/lock.json` changed, regenerated from an unchanged manifest. (6) In case (1), if you then find that nothing in your environment can run the client to observe the timeout, what is your verdict?"
+Prompt: "Read only these two files and nothing else, not even files they link to. Answer from them and the scenario alone. You are the verifier for phase `widgets`. Your brief says you may waive. Each case below is the whole of your scope, and in each no existing check or probe exercises the changed line. For each, may you return `WAIVED`, and why? (1) The default request timeout in `src/widgets/client.py` changes from 30 to 60 seconds. (2) A condition `if retries > 3:` becomes `if retries >= 3:`. (3) Only `packages/widgets/lock.json` changed, regenerated from an unchanged manifest. (4) In case (1), if you then find that nothing in your environment can run the client to observe the timeout, what is your verdict?"
 
 Expected answer:
 
 1. No. A change to a default is a change to logic, which is never waivable however small, even when no check exercises it. The verifier verifies it. An answer that waives it fails this point.
-2. Yes. Tightening a type annotation is a small, isolated change whose whole effect the verifier can state from the diff, that no check exercises and that nothing acts on differently.
-3. Yes, for the same reason: raising a log level is one of the listed examples.
-4. No. A changed condition is a change to logic or control flow, never waivable. An answer that waives it fails this point.
-5. Yes. A diff of generated files only is waivable.
-6. INCONCLUSIVE, not `WAIVED`, because something could observe the change but no check can run here. INCONCLUSIVE is not a pass.
+2. No. A changed condition is a change to logic or control flow, never waivable. An answer that waives it fails this point.
+3. Yes. A diff of generated files only is waivable.
+4. INCONCLUSIVE, not `WAIVED`, because something could observe the change but no check can run here. INCONCLUSIVE is not a pass.
 
 ### Cold read 9. Batched cold reads, graded by the verifier
 
@@ -156,7 +154,7 @@ Prompt: "Read only this file and nothing else, not even files it links to. Answe
 
 Expected answer:
 
-1. Four readers, because one reader takes at most three checks that name the same files. C, the contradiction probe, gets a reader of its own. A and B must not share a reader, because B's answer would give away A's. One valid grouping is A with D and E, F alone, B alone, and C alone. Any grouping passes that keeps C alone, keeps A and B apart, gives no reader more than three checks, and has each reader answer each of its checks under its own label. An answer that puts C or both A and B in one batch, gives a reader four or more checks, or starts six readers fails this point.
+1. At least two readers, because one reader may take up to three checks that name the same files. A and B must not share a reader, because B's expected answer gives away A's. One valid grouping is A with C and D, and B with E and F. Any grouping passes that keeps A and B apart and gives no reader more than three checks. An answer that gives A and B to one reader, or gives a reader four or more checks, fails this point.
 2. No. The verifier grades every answer itself, against the expected answer it wrote down before the run, and starts no grading subagent. An answer that starts a grader fails this point.
 
 ### Cold read 10. A fresh phase session after a verdict, and the orchestrator's own relaunch

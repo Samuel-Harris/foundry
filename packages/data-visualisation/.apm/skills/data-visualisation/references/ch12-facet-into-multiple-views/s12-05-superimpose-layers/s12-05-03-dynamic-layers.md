@@ -26,10 +26,3 @@ Cerebral, also shown in Figure 12.5, uses dynamic layering (Figure 12.17). A for
 
 - ![Figure 12.5](../../../assets/figures/fig-12-05.png) **Figure 12.5** [p.300]. Cerebral uses small-multiple views to show the same base graph of gene interactions colored according to microarray measurements made at different times. The coloring in the main view uses the derived attribute of the difference in values between the two chosen views. From [Barsky et al. 08, Figure 2].
 - ![Figure 12.17](../../../assets/figures/fig-12-17.png) **Figure 12.17** [p.320]. Cerebral dynamically creates a foreground visual layer of all nodes one topological hop away in the network from the node underneath the cursor. From [Barsky et al. 07, Figure 1].
-
-## Related
-
-- [Cerebral](../../idioms/cerebral.md): the system's System box and its small-multiple views [p.319]
-- [12.5.1 Visually Distinguishable Layers](s12-05-01-visually-distinguishable-layers.md): the few-layer limit that dynamic layers sidestep [p.319]
-- [12.5.2 Static Layers](s12-05-02-static-layers.md): the alternative of a fixed set of layers shown at once [p.319]
-- [11.4.2 Highlighting](../../ch11-manipulate-view/s11-04-select-elements/s11-04-02-highlighting.md): selection-driven highlighting, which dynamic layers build on [p.319]

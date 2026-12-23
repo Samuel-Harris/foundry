@@ -101,15 +101,3 @@ Stippling is a special case of texture, still in regular use for dotted and dash
 ## Figures
 
 - ![Figure 10.14](../../assets/figures/fig-10-14.png) **Figure 10.14** [p.262]. Tiltmaps using the angle channel to show three different types of ordered data. (a) A sequential attribute can be shown with either a line mark or an arrow glyph in one quadrant. (b) A diverging attribute can be shown with two quadrants and an arrow glyph. (c) A cyclic attribute can be shown with all four quadrants and arrow glyphs.
-
-## Related
-
-- [5.5.1 Accuracy](../ch05-marks-channels/s05-05-channel-effectiveness/s05-05-01-accuracy.md): the effectiveness ranking and Stevens exponents (Figure 5.7) these channels are placed in [p.261]
-- [5.5.3 Separability](../ch05-marks-channels/s05-05-channel-effectiveness/s05-05-03-separability.md): the integral width and height example (Figure 5.10) [p.261]
-- [11.4.2 Highlighting](../ch11-manipulate-view/s11-04-select-elements/s11-04-02-highlighting.md): the highlighting that motion channels suit [p.264]
-- [Size Channels](../idioms/size-channels.md): length, area and volume: accuracy ranking and integrality [pp.261-262]
-- [Angle Channel](../idioms/angle-channel.md): sequential, diverging and cyclic tiltmaps [p.262]
-- [Curvature Channel](../idioms/curvature-channel.md): the low-accuracy channel for line marks [p.263]
-- [Shape Channel](../idioms/shape-channel.md): categorical encoding on point and line marks [p.263]
-- [Motion Channels](../idioms/motion-channels.md): binary highlighting by motion [pp.263-264]
-- [Texture and Stippling](../idioms/texture-and-stippling.md): multi-channel patterns for categorical or ordered data [pp.264-265]

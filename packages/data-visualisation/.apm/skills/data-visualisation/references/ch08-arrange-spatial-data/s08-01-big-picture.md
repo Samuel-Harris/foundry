@@ -34,10 +34,3 @@ Figure 8.1 summarises these choices as a tree: use given, split into geometry (g
 ## Figures
 
 - ![Figure 8.1](../../assets/figures/fig-08-01.png) **Figure 8.1** [p.203]. Design choices for using given spatial data: geometry or spatial ﬁelds.
-
-## Related
-
-- [8.2 Why Use Given?](s08-02-why-use-given.md): why spatial position is spent on the given layout rather than on other attributes [p.204]
-- [2.4.3 Fields](../ch02-what-data-abstraction/s02-04-dataset-types/s02-04-03-fields.md): the spatial field dataset type, with cells and attributes, that this chapter arranges [p.204]
-- [2.4.4 Geometry](../ch02-what-data-abstraction/s02-04-dataset-types/s02-04-04-geometry.md): the geometry dataset type [p.204]
-- [7 Arrange Tables](../ch07-arrange-tables/node.md): where express, separate, order and align do apply, because position is free to encode attributes [p.204]

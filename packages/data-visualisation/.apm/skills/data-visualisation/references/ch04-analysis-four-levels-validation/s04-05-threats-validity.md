@@ -30,9 +30,3 @@ Each level has a different set of threats to validity, that is, different fundam
 ## Figures
 
 - ![Figure 4.4](../../assets/figures/fig-04-04.png) **Figure 4.4** [p.100]. The four nested levels of vis design have different threats to validity at each level.
-
-## Related
-
-- [1.12 Why Is Validation Difficult?](../ch01-whats-vis-why/s01-12-why-validation-difficult.md): the many validation questions this section sorts by level [p.99]
-- [4.6 Validation Approaches](s04-06-validation-approaches/node.md): the methods that address each threat [p.100]
-- [4.3 Four Levels of Design](s04-03-four-levels-design/node.md): what is decided at each level the threats apply to [p.100]

@@ -85,13 +85,3 @@ Network data specifies relationships between nodes as links [p.82].
 ## Figures
 
 - ![Figure 3.6](../../assets/figures/fig-03-06.png) **Figure 3.6** [p.81]. The goals of the user might be to ﬁnd or understand speciﬁc aspects of the data: trends and outliers for all kinds of data; individual values, the minimum or maximum extremes of the range, or the entire distribution of a single attribute; or the dependencies, correlations, or similarities between multiple attributes; topology or paths for network data, and shape for spatial data.
-
-## Related
-
-- [3.4 Actions](s03-04-actions/node.md): the verbs that act on these targets [p.80]
-- [2.5 Attribute Types](../ch02-what-data-abstraction/s02-05-attribute-types.md): attributes in detail [p.80]
-- [2.4.2 Networks and Trees](../ch02-what-data-abstraction/s02-04-dataset-types/s02-04-02-networks-trees.md): the network dataset type whose targets are topology and paths [p.82]
-- [9 Arrange Networks and Trees](../ch09-arrange-networks-trees/node.md): choices for arranging networks [p.82]
-- [2.4.3.1 Spatial Fields](../ch02-what-data-abstraction/s02-04-dataset-types/s02-04-03-fields.md#s02.04.03.01): the spatial field dataset type whose target is shape [p.82]
-- [2.4.4 Geometry](../ch02-what-data-abstraction/s02-04-dataset-types/s02-04-04-geometry.md): the geometry dataset type, also spatial [p.82]
-- [8 Arrange Spatial Data](../ch08-arrange-spatial-data/node.md): choices for arranging spatial data [p.82]

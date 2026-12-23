@@ -44,10 +44,3 @@ Separating why from how, together with chaining, distinguishes means from ends. 
 
 - ![Figure 1.7](../../assets/figures/fig-01-07.png) **Figure 1.7** [p.42]. Three-part analysis framework for a vis instance: why is the task being performed, what data is shown in the views, and how is the vis idiom constructed in terms of design choices.
 - ![Figure 1.8](../../assets/figures/fig-01-08.png) **Figure 1.8** [p.43]. Analyzing vis usage as chained sequences of instances, where the output of one instance is the input to another.
-
-## Related
-
-- [2 What: Data Abstraction](../ch02-what-data-abstraction/node.md): data and the question of what [p.42]
-- [3 Why: Task Abstraction](../ch03-why-task-abstraction/node.md): tasks and the question of why [p.42]
-- [7 Arrange Tables](../ch07-arrange-tables/node.md): the start of Chapters 7 to 14, which answer how idioms are designed [p.42]
-- [15 Analysis Case Studies](../ch15-analysis-case-studies/node.md): the framework applied to whole systems [p.41]

@@ -1,6 +1,6 @@
 # PR creator commands
 
-This file holds the script the PR creator runs. `handbooks/pr-creator.md` says when to run each command. Copy the block at the end of this file, exactly as it stands, into a file outside the repository, such as `pr.sh` in your scratch directory. Set its parameter lines once, then run it with `bash` from a worktree of the repository. It needs bash and git 2.43 or later.
+The script the PR creator runs. `handbooks/pr-creator.md` says when to run each command and what to do with each output. Copy the block at the end of this file, exactly as it stands, into a file outside the repository, such as `pr.sh` in your scratch directory. Set its parameter lines once, then run it with `bash` from a worktree of the repository. It needs bash and git 2.43 or later.
 
 ```text
 OWN=<own branches> PUSHED=<pushed heads> bash pr.sh refresh <phase branch> <default branch> <spec> [<commit> ...]
@@ -21,14 +21,20 @@ The feature plan's Repositories table row for the phase's repository names the g
 | `LINES_IN` | The pathspec those files match |
 | `GEN_LINE` | A generated line, as an extended regular expression |
 
-A repository with no generated files sets `GEN=()` and `LINES=()`, sets `LINES_IN` to a path that does not exist, and sets `REGEN` and `GEN_LINE` to patterns that nothing matches. The script also matches each path against `LINES_IN`, and against each `GEN` pattern without its `:(exclude)`, as a bash pattern, in which `*` matches `/` too.
+A repository with no generated files sets `GEN=()` and `LINES=()`, sets `LINES_IN` to a path that does not exist, and sets `REGEN` and `GEN_LINE` to patterns that nothing matches. The script also matches each path as a bash pattern, in which `*` matches `/` too.
+
+| Variable | A comma-separated list of |
+| --- | --- |
+| `OWN` | Every pull request branch of this phase, earlier rounds' and merged ones included |
+| `MERGED` | The phase's pull request branches that have merged into the default branch |
+| `PUSHED` | `<branch>=<sha>` for each branch of this phase that has been pushed: the last `RECORD` line, without the word `RECORD`, exactly as printed. A branch may appear more than once, and its last entry counts as its recorded head. |
 
 ## Specs
 
 Both commands describe a pull request as `<pr>:<base>[:<open deps>[:<merged deps>]]`.
 
 - `<pr>` is the pull request's branch.
-- `<base>` is the branch the pull request targets on GitHub: the parent's branch when it is stacked, otherwise the default branch. A parent's branch must hold `origin/<default>`, or every default-branch commit the phase holds, as [Refresh a branch](#refresh-a-branch) says.
+- `<base>` is the branch the pull request targets on GitHub: the parent's branch when it is stacked, otherwise the default branch.
 - `<open deps>` lists, with commas, the branches of the open dependencies merged into a pull request that targets the default branch.
 - `<merged deps>` lists the branches of dependencies that have merged into the default branch, squash-merged or not. Their branch refs must stay, because they keep those commits out of the pull request's own commits.
 
@@ -39,86 +45,16 @@ Both commands describe a pull request as `<pr>:<base>[:<open deps>[:<merged deps
 | `pr3:main:pr1,pr2` | Targets `main` and carries `pr1` and `pr2` |
 | `pr2:main::pr1` | `pr1` was squash-merged into `main` |
 
-A branch may be written `main` or `origin/main`. The default branch always resolves to `origin/<default>`. Any other branch resolves to the local branch only when it is named in the environment variable `OWN`, exists, and holds `origin/<branch>`, so a child reads its own phase's parent's unpushed head. `OWN` is a comma-separated list of every pull request branch of this phase, including those opened in earlier rounds and those already merged. Set it on every call. `MERGED` is a comma-separated list of the phase's pull request branches that have merged into the default branch. Set it on every `prove` call. `PUSHED` is a comma-separated list of `<branch>=<sha>` for the pull request branches of this phase that the PR creator has pushed. Set it on every call to the `RECORD` line of the last `prove` that printed `EQUAL`, once that round's pushes have succeeded. A branch may appear more than once: its last entry is the head after that round, and the earlier ones are heads it no longer descends from, as after GitHub rebases a stack child. Every entry's commits count for matching, so a commit the phase took with `git cherry-pick -x` still matches after the commit it names is rewritten. Another phase's branch always resolves to `origin/<branch>`, the state that phase proved and pushed, whatever its local copy holds, and a branch outside `OWN` with no `origin/<branch>` is missing. A pull request's own commits are the commits reachable from its branch and from none of the default branch, its base and its dependencies, leaving out merges and regenerate commits.
+The default branch always resolves to `origin/<default>`. A branch in `OWN` resolves to the local branch when that holds `origin/<branch>`, so a child reads its parent's unpushed head. Any other branch resolves to `origin/<branch>`.
 
-## How the script sees the phase
+## What the commands do
 
-- **Phase commits** are the commits on the phase branch's first-parent line that the default branch lacks, leaving out merges. Work that reached the phase through a merge, such as another phase's commits from the orchestrator branch, is not a phase commit.
-- **A commit's paths** are the files it changes outside `.foundry/`. A wholly generated file counts only when the commit deletes it. A file with generated lines counts only when its hand-written lines change.
-- **A carried commit** ends its message with `(cherry picked from commit <sha>)`, naming its phase commit, as `git cherry-pick -x` writes it. The script matches a pull request's commit to a phase commit by that line or by its own hash, never by author, date, subject or content. A phase commit taken from a pull request's commit with `git cherry-pick -x` also matches that commit. A forge rebase keeps the message, so a head GitHub rewrote still matches.
-- **A phase commit is accounted for** a pull request when the pull request's branch, a merged dependency's branch or the default branch holds it, or holds a commit that matches it. In a refresh, the base's and open dependencies' tips count as the branch, because the merge brings them in. Every head that `PUSHED` names for it counts too, so a commit the phase took with `git cherry-pick -x` still matches after GitHub rebases the pull request.
-- **A shared path** is one that commits other than phase commits changed on the phase branch, or one with a phase commit that is not accounted for, because another pull request of the phase carries it. Every other path of a pull request's own commits is **owned** by it.
+- **Phase commits** are the non-merge commits on the phase branch's first-parent line that the default branch lacks. A pull request's commit matches a phase commit by hash or by the `(cherry picked from commit <sha>)` line that `git cherry-pick -x` writes, never by content.
+- **A shared path** is one that commits other than phase commits also changed, or that two pull requests of the phase change. It takes only the phase commits the pull request carries, replayed as they were first made. An **owned path** takes the phase tip's version.
+- `refresh` runs in the branch's worktree. It carries the given commits onto the branch, sets each of the pull request's paths to the phase's content on its base and open dependencies, and records any change as one merge commit whose message ends with `(s-stack refresh)`. It runs no hook. It prints `merged <commit>` or `up to date with <tips>`. A stop prints `STOP` lines, leaves the branch where it started and exits 1.
+- `prove` checks that the listed pull requests together hold exactly the phase, that none contains `.foundry/`, that every pull request holding a path lies in one dependency chain, and that no developer commit would be reverted. It prints each pull request's hand-written diff size, then `EQUAL` and `RECORD <branch>=<sha>,...` and exits 0, or `FAIL` lines and `NOT EQUAL` and exits 1.
 
-## Refresh a branch
-
-`refresh` brings a pull request branch onto its base, carries new commits to it, and sets each of its paths to the phase's content. Run it in the branch's worktree, with the branch checked out. The first build, a fix round, a moved default branch, a merged dependency, a new base and a regenerate-only round all use it.
-
-1. **Check the spec.** `<pr>` must be in `OWN`. Every branch the spec names must exist. A base other than the default branch must hold `origin/<default>`. Failing that, the spec must name no merged dependency, and the base must hold every default-branch commit that the phase branch and `HEAD` hold, so that the pull request's diff shows no default-branch commit.
-2. **Check for stale paths.** For each owned path of the pull request, it reads the version on the default branch when the base holds it, on each open dependency, and on the base when the base is another phase's pull request. That version must equal the phase tip's, the one at the phase's merge base with that branch, or one the phase branch has held since. So a default branch that holds an earlier version of the phase's file, such as one a merged pull request landed, is not stale.
-3. **Carry.** It carries each `<commit>` given, oldest first. An owned path takes the commit's version of the file, or the phase tip's when no later phase commit changes the path, with the current generated lines. A shared path takes only the commit's own change, through `git apply --3way`. When the pull request and its base hold none of the earlier phase commits on a shared path that no other commit changed, the commit spans two pull requests, and the refresh stops. Each carried commit keeps the original author, date and message, and adds the `(cherry picked from commit <sha>)` line. A commit with nothing left to carry is skipped when it has no paths or the branch, its base or a dependency already holds it or a commit that matches it. Otherwise it is carried as an empty commit, so the pull request accounts for it, as for a phase commit that copies a developer merge's hand edit.
-4. **Overlay.** In a temporary worktree at the base's tip, it merges each open dependency's tip. Then, for each path of the pull request's own commits, an owned path takes the phase tip's version with the base's generated lines, or is deleted when the phase deleted it. A shared path replays, with `git apply --3way`, each phase commit on that path that the pull request carries, oldest first. A conflict in a wholly generated file keeps the base's side. A file with generated lines is merged after both sides take the base's generated lines. Any other conflict stops the refresh.
-5. **Record.** When a base tip is not yet an ancestor of `HEAD`, or the overlaid tree differs from `HEAD` outside generated files and generated lines, it records the tree as one merge commit, `git commit-tree <tree> -p HEAD -p <each new tip>`, with the base's tip as the second parent when no tip is new and `(s-stack refresh)` as the message's last line, and prints `merged <commit>`. Otherwise it prints `up to date with <tips>`. The merge takes the base's generated content, so a regenerate commit usually follows.
-
-The merge commit and the carried commits run no hook. A stop prints `STOP` lines, leaves the branch where it started and exits 1.
-
-| `STOP` line | Cause |
-| --- | --- |
-| `<pr> is not in OWN, so it is not one of this phase's pull request branches` | `OWN` leaves out the branch being refreshed |
-| `<branch> is not a branch here` | A branch in the spec is missing, or is outside `OWN` and has no `origin/<branch>` |
-| `<base> does not hold origin/<default>, so <pr> must target it with <base> merged in` | A stacked spec on a parent that lacks default-branch commits the phase or the pull request holds, or that lacks the default branch while the spec names a merged dependency |
-| `<path> changed on <branch> after the phase last took it, so the phase must merge it first` | An owned path is stale |
-| `<path> conflicts outside generated content`, `<commit> does not apply`, then `<path> is a shared path, so the stop is permanent: no merge or commit on the phase clears it, and it needs a decision` | A shared path's replay or carry conflicts |
-| `<commit> also changes <path>, which <pr> and its base do not hold, so it spans two pull requests and the split must change` | A carried commit changes another pull request's path, and that pull request is not below this one |
-| `<path> conflicts outside generated content` alone | An open dependency conflicts with the base or with another dependency |
-| `<pr> would carry <path>, which the phase does not change` | The pull request's own commits touch a path off the phase's first-parent line: a delegate's branch merged into the phase, or a third-row dependency whose old head GitHub rewrote. The check runs before anything is recorded. When the branch holds a developer commit or merge, by the rule in [Prove the split](#prove-the-split), the refresh prints `DEVELOPER-COMMITS <pr> <sha>...` instead and exits 1, so a file the developer added is not taken for a delegate's |
-| `<pr> was recorded at <sha>, which is not here, so its developer commits cannot be told apart` | `PUSHED` names a head that this repository lacks. Fetch it, or report |
-| `<pr> is at <sha>, which does not descend from its recorded head <sha>, so the branch was rewritten and may hold a developer's edits` | Someone amended, squashed or rebased the branch and force-pushed it, as GitHub does to a stack child after its parent merges. It needs a decision |
-| `<pr> is on origin but has no PUSHED entry, so its developer commits cannot be told apart` | The branch was pushed before, but the brief gave no recorded head for it. Report, and do not guess one |
-| `<path> cannot be written into the tree, as when a file and a directory share its name` | The phase replaced a file with a directory of the same name, or the reverse |
-| `the branch is back at <commit>` | Follows a stopped carry |
-
-A shared path's stop is permanent because the refresh replays only the phase's original commits on it. A merge of the default branch into the phase, or a resolution commit, never changes those commits' context on the pull request's base.
-
-## Prove the split
-
-`prove` checks that the pull requests hold exactly the phase. List every pull request of the phase, merged ones included, bottom of the stack first. Write a merged one with the default branch as its base, and name each merged dependency in the fourth field of every spec that depends on it. Write each pull request as its local branch, `<pr>`, because the proof runs before the push: `prove` reads a pull request's head as written, and `origin/<pr>` names the pushed head. The default branch may be given as `<default>` or `origin/<default>`.
-
-- **Each pull request's head** equals its target tree outside generated files and generated lines. The target tree is the overlay of its own commits, built at the merge base of its base and its head, with each open dependency's merge base merged in. This catches a hand edit inside a merge commit and a path taken from the wrong version.
-- **No own commit is already on the orchestrator branch.** Such a commit belongs to another pull request, so the spec is missing a dependency.
-- **No developer commit or merge.** Each is reported as `DEVELOPER-COMMITS <pr> <sha>...`, which makes the proof `NOT EQUAL`, because the refresh would revert it. The boundary is the last head that `PUSHED` names for the pull request. A branch with no entry and no `origin/<pr>` has not been pushed, so nothing on it is the developer's. A branch on `origin` with no entry stops, because a missing record cannot be told from a first push. The check reads `origin/<pr>` when that ref exists, because a round starts from it. When `PUSHED` names a head that is not here, the proof prints the refresh's `STOP` line for it.
-  - A developer commit is an own commit on the pull request's first-parent line after the pushed head that matches no phase commit, such as GitHub's "Apply suggestions from code review".
-  - When the pull request's head does not descend from the pushed head, as after an amend, a squash or a rebase that was force-pushed, including GitHub's rebase of a stack child, the refresh and the proof print the `STOP` line for it, and nothing is pushed.
-  - A developer merge is a merge after the pushed head, reachable from the pull request and from none of the default branch, its base and its dependencies, whose message does not end with the refresh's `(s-stack refresh)` line. It is reported when its second parent is in none of the default branch, the base and the dependencies, or when it has a hand edit whose version differs from the phase tip's. Its hand edits are the paths where its tree differs from `git merge-tree --write-tree` of its two parents, outside `.foundry/` and wholly generated files, ignoring generated lines. A merge that only brings in the default branch, as GitHub's "Update branch" button makes, is not reported; the refresh starts from it.
-  - The remedy for a developer merge is an ordinary phase commit that gives those paths the merge's content. The phase tip then holds the edit, and the next round proves `EQUAL`.
-- **A landed pull request is history.** A pull request is landed when it is in `MERGED`, a listed spec names it as a merged dependency, or the default branch holds its head. It takes neither the developer check, the head check, the check below for paths the phase does not change, nor the ownership check's rule for a version that is neither the phase's nor its base's. Its head is read as `origin/<pr>` whenever that ref exists, not as a local branch, which nobody updates after the merge. Its paths still count in the ownership check, except a path where both the phase tip's version differs from the default branch's and the landed head's version differs from the phase tip's, such as after a developer commit that merged with it.
-- **No pull request changes a path that the phase commits do not.**
-- **Regenerate commits** change only generated files and generated lines.
-- **No pull request contains `.foundry/`.**
-- **Every path is owned.** Each path of the phase commits whose version on the phase tip differs from the default branch's is in a listed pull request. Every pull request that holds a phase path, whether or not the path differs, lies in one dependency chain, and the topmost of them accounts for every phase commit on the path. When the phase tip's version equals the default branch's, the topmost one's version must also equal the phase tip's or its base's.
-- **No delegate merge.** No merge on the phase's first-parent line brings in a branch that the orchestrator branch, the default branch and the specs' bases and dependencies all lack.
-- **No edit hides in a phase merge.** Each merge on the phase's first-parent line that is not on the orchestrator branch's is merged again with `git merge-tree --write-tree`. A path outside `.foundry/` and generated content that the merge commit holds differently fails with `<merge> edits <path> inside the merge, so no pull request carries the edit`, unless it is a phase path that no other commit changed. Such a path is owned, so it takes the phase tip's content, a conflict resolution included.
-
-It prints each pull request's hand-written diff against its base as `git diff --shortstat` does, then `EQUAL`, then `RECORD <branch>=<sha>,...`, the next value of `PUSHED`, and exits 0, or a `FAIL` line for each fault, then `NOT EQUAL`, and exits 1. Before a head's `FAIL` line, a `git diff --stat` list names each file that differs.
-
-The ownership check prints one of these:
-
-- `<path> has not landed and is in no open pull request, so it needs a new pull request`, when the default branch and the listed landed pull requests lack a phase commit on it;
-- `<path> differs between the phase and <default> and no open pull request holds it: if the phase changed it, open a pull request for its commits; if <default> changed it, for example a developer commit on a merged pull request, merge <default> into the phase`, when they hold every phase commit on it;
-- `<path> is in <pr> and <pr>, which are not in one stack`;
-- `<path>: <pr> lacks phase commits <hash> <subject>;, so they need a pull request`, when the pull request's version of the path also differs from the phase tip's, which catches a pull request that still holds a change the phase later reverted. A path whose version already equals the phase tip's passes, even when older phase commits on it cannot be matched;
-- `<path>: <pr> holds a version that is neither the phase's nor <base>'s`, for such a path with no uncarried commit to name.
-
-## What the proof assumes
-
-The proof relies on three rules from the other handbooks. When one is broken, it prints `NOT EQUAL`, and the round pushes nothing.
-
-- **The phase merges the orchestrator branch with `git merge --no-ff`.** A fast-forward puts the orchestrator's merges on the phase's first-parent line, and the phase's own commits then drop out of the phase commits. The proof prints `<pr>: it changes <path>, which the phase does not`.
-- **The orchestrator commits nothing outside `.foundry/`.** An orchestrator commit outside `.foundry/`, or another phase's branch squash-merged into the phase, becomes a phase commit that no pull request carries. The proof prints `<path> has not landed and is in no open pull request`.
-- **The phase's own commits sit on its first-parent line.** A delegate's branch merged into the phase leaves its commits off that line. The refresh stops with `<pr> would carry <path>, which the phase does not change` when it is given a delegate commit, and the proof prints `<merge> merges <commit>, whose commits are not phase commits: a delegate's branch merged into the phase` in every case. Commits taken with `git cherry-pick -x` are phase commits, and the proof handles them.
-
-Two other histories stop the refresh in every round, so nothing is pushed, and the handbook sends both for a decision. When GitHub rewrites a third-row dependency's head after its parent merges, or a stack parent's head while leaving its child's alone, the refresh prints `<pr> would carry <file>, which the phase does not change` for the parent's or dependency's files. When the phase replaces a file with a directory of the same name, or the reverse, the refresh prints git's own error and then `<path> cannot be written into the tree, as when a file and a directory share its name`.
-
-A commit or a merge with a hand edit made on a pull request branch, and an edit inside one of the phase's merges, fail the proof as the checks above say. One history goes undetected: a merged pull request that the developer reverts on the default branch. The proof counts the merged pull request as holding its paths, so it still prints `EQUAL`.
+The proof assumes that the phase merges the orchestrator branch with `git merge --no-ff`, that the orchestrator commits nothing outside `.foundry/`, and that the phase's own commits sit on its first-parent line.
 
 ## The script
 

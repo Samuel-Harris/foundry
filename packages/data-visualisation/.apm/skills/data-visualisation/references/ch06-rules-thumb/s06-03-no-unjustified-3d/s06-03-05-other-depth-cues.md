@@ -42,12 +42,3 @@ Stereo depth comes from the disparity between two images taken from slightly sep
 ## Atmospheric perspective
 
 Atmospheric perspective, a relatively subtle cue that shifts the colour of distant objects towards blue, would conflict with colour encoding [p.149].
-
-## Figures
-
-## Related
-
-- [6.3.3 Occlusion Hides Information](s06-03-03-occlusion-hides-information.md): occlusion, the most powerful depth cue [p.148]
-- [6.3.4 Perspective Distortion Dangers](s06-03-04-perspective-distortion-dangers.md): the distortion that stereo cannot fix [p.148]
-- [6.6 Resolution over Immersion](../s06-06-resolution-over-immersion.md): immersive displays that deliver stereo imagery and their costs [p.148]
-- [10.2 Color Theory](../../ch10-map-color-other-channels/s10-02-color-theory/node.md): the hue, saturation and luminance channels that shading and atmospheric perspective disrupt [p.148]

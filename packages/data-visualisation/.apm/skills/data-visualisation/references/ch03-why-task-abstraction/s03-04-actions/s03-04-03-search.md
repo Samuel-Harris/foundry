@@ -66,14 +66,3 @@ When users are not even sure of the location, the search type is explore [p.79].
 <!-- /verbatim -->
 
 Examples: outliers in a scatterplot, anomalous spikes or periodic patterns in a time-series line graph, unanticipated spatially dependent patterns in a choropleth map [p.79].
-
-## Figures
-
-## Related
-
-- [3.4.4 Query](s03-04-04-query.md): what the user does with the targets a search returns; identify differs by search type [p.79]
-- [3.4.1 Analyze](s03-04-01-analyze.md): the high-level goals every search serves [p.78]
-- [3.5 Targets](../s03-05-targets.md): the targets a search looks for, such as outliers [p.79]
-- [Scatterplots](../../idioms/scatterplots.md): the idiom in the explore example of searching for outliers [p.79]
-- [Line Charts](../../idioms/line-charts.md): the idiom in the browse and explore examples [p.79]
-- [Choropleth Map](../../idioms/choropleth-map.md): the idiom in the explore example of spatially dependent patterns [p.79]

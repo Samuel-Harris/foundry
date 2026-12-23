@@ -5,100 +5,63 @@ description: Initialise or retrofit a monorepo for structured agentic developmen
 
 # Monorepo Init
 
-Initialise a monorepo so agents and humans can navigate, extend, and verify it by convention alone.
+Produce a repository whose structure a machine can verify. Back every structural rule with a check that fails in pre-commit and CI, and label any rule you cannot enforce as advisory.
 
-## Governing principle
+## Gate
 
-**Structure a machine can verify beats structure that is merely documented.** Empirical evidence (ETH Zurich/LogicStar.ai, arXiv:2602.11988; McMillan, arXiv:2605.10039) shows instruction files alone deliver marginal effects and compliance decays within a session. Tooling that fails a commit when a boundary is crossed is more reliable. Back every structural rule with a CLI-checkable config where possible; identify unenforceable rules as advisory.
+Write no scaffold file until the user explicitly confirms a Design Decision Record. Silence or ambiguity is not confirmation. If the user asks for sensible defaults, fill the record from the defaults and ask for one-line confirmation.
 
-Three pillars, in priority order:
+Infer what you can from the request and the repository, then interview in 3–6 questions, one axis (or two related ones) at a time, saying what each answer changes in the structure. The record covers: languages and runtimes, deployables, directory layout, dependency rules, boundary tooling, versioning and publishing, migrations, testing, task runner, CI, ownership, agent instructions, and what is out of scope.
 
-1. A pre-defined but mutable directory archetype with strict dependency-direction rules.
-2. Machine-enforced module boundaries wired into pre-commit and CI.
-3. Nested, minimal AGENTS.md files that point at executable checks.
+## Structural defaults
 
-## Workflow
+- Deployables go under one top-level directory (`apps/`, or `services/` for many independent services) and shared code under another (`libs/` for Python, `packages/` for TypeScript). Data/ML repositories add `pipelines/`, `notebooks/`, `configs/` and a gitignored `data/`.
+- Deployables import libraries and never each other. Libraries form layers, and a lower layer never imports a higher one. Services share only schemas, through `libs/contracts`.
+- Application code never imports `infra/`, `notebooks/` or `data/`.
+- CLIs are thin entry points over `libs/`.
+- Each member has its own manifest, `src/` and `tests/`. Each service owns its migrations.
+- Keep central registries (route tables, member lists) few, append-only and alphabetised, because parallel agents conflict on them.
+- Default to a modular monolith. Extract a service only for scaling, ownership or compliance.
+- Python: uv, Tach and Import Linter. TypeScript: pnpm, Turborepo and dependency-cruiser, or Nx from roughly ten projects or when affected execution or remote caching is needed.
+- Recommend Pants, Bazel or Buck2 only with at least three languages, 100 targets and a dedicated build engineer. Never scaffold them.
 
-```text
-Phase 1: Design interview → Design Decision Record → USER CONFIRMATION GATE
-Phase 2: Scaffold the complete repository from the confirmed record
-Phase 3: Verify installation, passing checks, and failing illegal imports
-Phase 4: Handover
-```
+Read [references/python-stack.md](references/python-stack.md) for Python members and [references/typescript-stack.md](references/typescript-stack.md) for TypeScript members.
 
-Never write scaffold files before the user explicitly confirms the Design Decision Record. If the user requests sensible defaults, produce a record from those defaults and ask for one-line confirmation.
+## Scaffold
 
-If the target repository contains code, use retrofit mode: read [references/retrofit.md](references/retrofit.md) and follow that flow.
+Besides the workspace configuration and the member packages, produce:
 
-## Phase 1 — Design interview
+- a root `justfile` (a Makefile if the user prefers) with `fmt`, `test`, `lint`, `typecheck`, `boundaries` and `check`; add `makemigrations <service>` and `migrate <service>` where a service has a database;
+- pre-commit with the fast checks, run as local hooks through the workspace environment so versions match the lockfile;
+- CI that installs from the frozen lockfile and runs the boundary checks;
+- CODEOWNERS with a catch-all first, then per-directory rules;
+- `docs/STRUCTURE.md`: how to add or split a package, and how to change a dependency direction, which needs asking first;
+- one sample library to copy, with 2–3 small domain-flavoured pure functions, tests, a public `api` module and enforced private internals. Add no other business logic;
+- a root AGENTS.md and one per top-level package;
+- a check, wired into `just check` or CI, that every top-level package has an AGENTS.md and every command AGENTS.md names exists in the task runner.
 
-Read [references/decision-framework.md](references/decision-framework.md).
+Pin tool versions. Run `git init` only when there is no repository, and commit only when the user asks.
 
-- Ask about one axis at a time, or two tightly related axes.
-- Infer answers from the request, repository, and conversation before asking. Aim for 3–6 questions.
-- Map each answer to a concrete structural consequence using the reference and tell the user that consequence.
-- Produce materially different scaffolds for different answers.
+### AGENTS.md
 
-Present the completed Design Decision Record and ask for explicit confirmation. Offer to amend any line. Proceed only after confirmation.
+Write only what an agent cannot infer from the code: the repository map with its dependency rules, the commands, and boundaries split into Always, Ask first and Never. Ask first covers changing layers, adding a top-level directory and editing `infra/`; Never covers editing generated code. Point to `just check` instead of repeating its flags. Package files are 5–8 lines. Put host-specific rule files in only for what AGENTS.md cannot express.
 
-## Phase 2 — Scaffold
+Claude Code reads `CLAUDE.md`, not AGENTS.md: add a `CLAUDE.md` containing exactly `@AGENTS.md`. Cursor, Copilot and Codex read AGENTS.md natively; Codex silently truncates it at 32 KiB.
 
-Before writing files, read the references relevant to the confirmed design:
+## Existing repositories
 
-| Design involves                       | Read                                                                           |
-| ------------------------------------- | ------------------------------------------------------------------------------ |
-| Directory layout                      | [references/archetypes.md](references/archetypes.md), always                   |
-| Python members                        | [references/python-stack.md](references/python-stack.md)                       |
-| TypeScript/JavaScript members         | [references/typescript-stack.md](references/typescript-stack.md)               |
-| AGENTS.md files                       | [references/agents-md.md](references/agents-md.md), always                     |
-| Cross-cutting files and sample module | [references/scaffold-components.md](references/scaffold-components.md), always |
+Confirm a record that also holds the target layout, the ratchet plan and the migration order. Then:
 
-Produce the complete scaffold:
+1. Map the current coupling and show it to the user. Start with the one or two boundaries whose violation does most harm.
+2. Add CODEOWNERS.
+3. Turn enforcement on now, with existing violations baselined so that only new ones fail and the count can only fall. Keep the baseline in a line-per-entry format that merges cleanly.
+4. Move one module at a time, leaving the old code working, and delete its baseline entries as it lands.
+5. Add AGENTS.md files last, once the commands and boundaries exist.
 
-1. Workspace configuration: root `pyproject.toml` with `[tool.uv.workspace]` and/or `package.json`, `pnpm-workspace.yaml`, and `turbo.json`; one lockfile per ecosystem.
-2. Full chosen directory tree with installable, testable packages. Each member has its own manifest, `src/`, and `tests/`.
-3. Root AGENTS.md and one per top-level package.
-4. Boundary configs: `tach.toml` with `check-external`, `.importlinter`, and/or Nx `depConstraints` or dependency-cruiser.
-5. Root `justfile`, or a Makefile when confirmed, with `fmt`, `test`, `lint`, `typecheck`, `boundaries`, and `check`.
-6. Pre-commit configuration running the fast checks.
-7. CI pipeline with the boundary check as a required gate.
-8. CODEOWNERS with per-directory rules and a catch-all.
-9. At least one fully worked sample module demonstrating every convention: src layout, colocated tests, public interface, workspace sources or tags, passing boundaries, and its own AGENTS.md. Include 2–3 small domain-flavoured functions and tests, but no unrequested application business logic.
-10. `docs/STRUCTURE.md` documenting the safe structure-change process.
+## Done when
 
-Tool schemas change. Pin tool versions in the scaffold. If verification rejects an option, consult documentation for the installed version before changing the design.
+- A clean install and `just check` pass (run `just fmt` first).
+- Both illegal imports have been seen to fail, then been removed: an undeclared cross-package import, and a forbidden import that is declared in the importer's manifest. The sample library's private internals are also seen to be protected.
+- In an existing repository, a violation outside the baseline fails, and so does a higher count.
 
-## Phase 3 — Verify
-
-A scaffold is complete only after proving:
-
-1. Installation succeeds with `uv sync --all-packages` and/or `pnpm install`.
-2. Run `just fmt` once, then confirm `just check` exits 0.
-3. Boundary enforcement fails with legible file-and-line errors for both:
-   - an undeclared cross-package import, caught by `tach check-external` or dependency-cruiser missing-deps;
-   - a declared-but-forbidden import after adding the dependency to the importer's manifest, caught by Import Linter or Nx `depConstraints`.
-4. Remove each deliberate violation and confirm all checks pass again.
-
-Fix failures and repeat verification. A boundary rule that has never been observed failing is unproven.
-
-## Phase 4 — Handover
-
-Summarise:
-
-- the confirmed design in one line;
-- the directory map;
-- canonical commands such as `just check`;
-- proof that checks passed and illegal imports were caught;
-- the structure-change process in `docs/STRUCTURE.md`.
-
-Identify the root AGENTS.md as the agent entry point. Keep it minimal and current: it points to the checks, while the checks enforce the structure.
-
-## References
-
-- [references/decision-framework.md](references/decision-framework.md) — interview axes, mappings, and decision-record template.
-- [references/archetypes.md](references/archetypes.md) — five directory archetypes and dependency rules.
-- [references/python-stack.md](references/python-stack.md) — uv, Tach, Import Linter, src layout, Alembic, and Python checks.
-- [references/typescript-stack.md](references/typescript-stack.md) — pnpm, Turborepo, Nx, dependency-cruiser, and project references.
-- [references/agents-md.md](references/agents-md.md) — evidence-based AGENTS.md rules and templates.
-- [references/scaffold-components.md](references/scaffold-components.md) — cross-cutting templates and sample-module pattern.
-- [references/retrofit.md](references/retrofit.md) — migration flow for existing repositories.
+In the handover, give the evidence for these and tell the user to make the CI job a required status check, and to require Code Owner review if there are several owners.

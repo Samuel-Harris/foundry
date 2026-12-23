@@ -50,10 +50,3 @@ Characterising the domain situation asserts that particular problems of the targ
 ## Figures
 
 - ![Figure 4.5](../../../assets/figures/fig-04-05.png) **Figure 4.5** [p.101]. Threats and validation at each of the four levels. Many threats at the outer levels require downstream validation, which cannot be carried out until the inner levels within them are addressed, as shown by the red lines. Any single project would only address a subset of these levels, not all of them at once.
-
-## Related
-
-- [4.3.1 Domain Situation](../s04-03-four-levels-design/s04-03-01-domain-situation.md): what a domain characterisation should contain [p.102]
-- [4.6.2 Abstraction Validation](s04-06-02-abstraction-validation.md): the next level's validation, including the post-deployment field study [p.102]
-- [4.7.2 MatrixExplorer](../s04-07-validation-examples/s04-07-02-matrixexplorer.md): a domain level validated by interviews and participatory design [p.102]
-- [4.8 Further Reading](../s04-08-further-reading.md): contextual inquiry and field study sources [p.102]

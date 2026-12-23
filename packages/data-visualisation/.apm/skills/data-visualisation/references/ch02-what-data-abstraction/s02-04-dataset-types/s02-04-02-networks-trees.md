@@ -38,11 +38,3 @@ fidelity: mixed
 <!-- /verbatim -->
 
 Examples are a company's organisation chart showing who reports to whom, and the biological tree of life, where humans and monkeys share the parent node of primates [p.52].
-
-## Figures
-
-## Related
-
-- [9 Arrange Networks and Trees](../../ch09-arrange-networks-trees/node.md): the spatial arrangement of networks and trees [p.52]
-- [2.4.5 Other Combinations](s02-04-05-other-combinations.md): paths and compound networks, built on top of the basic network type [p.55]
-- [2.4.1 Tables](s02-04-01-tables.md): items with attributes, which network nodes resemble [p.51]

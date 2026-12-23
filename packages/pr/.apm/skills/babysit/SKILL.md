@@ -11,138 +11,48 @@ description: >-
 
 # Babysit PR
 
-Get the pull request to a merge-ready state and keep monitoring it until it is
-ready or a genuine blocker requires the user.
+Get the pull request to a merge-ready state and keep monitoring it until it is ready or a genuine
+blocker needs the user. If you cannot tell which PR is meant, ask for its URL or number.
 
-## Guardrails
+## Limits
 
-- Preserve unrelated work in a dirty worktree. Never discard user changes,
-  force-push, rewrite published history, merge the PR, approve reviews, dismiss
-  reviews, or weaken branch protections unless the user explicitly requests it.
-- Treat the current pull request as the scope boundary. Do not fix unrelated
-  failures or change CI workflows merely to obtain a green result.
-- Never bypass a local hook or a CI check to make a push or a check pass: no
-  `--no-verify`, no `git update-index --skip-worktree` or `--assume-unchanged`,
-  and no bypass label unless the user explicitly asks. When a hook fails, fix
-  its cause or report it as a blocker.
-- Read only the GitHub fields needed for the next decision. Avoid dumping full
-  API responses or logs into context; filter unresolved threads and failed job
-  output before reading details.
-- Keep the user informed during long checks or monitoring. Do not silently wait
-  for more than 60 seconds.
+- Unless the user explicitly asks, never discard their uncommitted work, force-push, rewrite
+  published history, merge the PR, approve or dismiss reviews, or weaken branch protections.
+- Push only from the PR's head branch, and never commit unrelated worktree changes.
+- Never bypass a hook or a CI check: no `--no-verify`, no `git update-index --skip-worktree` or
+  `--assume-unchanged`, and no bypass label unless the user explicitly asks. Fix the cause or report
+  it as a blocker.
+- Stay within the PR's scope. Report unrelated failures instead of fixing them, and do not change CI
+  workflows to get a green result. Retry a transient failed job at most once.
+- For a CI failure that looks unrelated, check whether the PR is behind the base branch and the
+  base already holds a fix. Merge the base in when it does, before reporting a blocker.
+- Update from the base branch by merging it, never by rebasing. When the two sides' intents
+  conflict, abort the merge and ask.
+- Ask the user about product or architectural questions a review comment raises.
 
-## Establish the target
+## Review threads
 
-1. Inspect the current branch, worktree, remotes, and its open pull request.
-2. Record the PR number, URL, head branch and SHA, base branch and SHA, draft
-   state, mergeability, review decision, unresolved review threads, and required
-   checks for the current head SHA.
-3. Confirm that the checked-out branch is the PR head before editing or pushing.
-   If the branch or PR cannot be identified unambiguously, stop and ask for the
-   PR URL or number.
-4. Treat results for an older head SHA as stale and refresh them.
+Handle every active unresolved thread, including those from bots such as Bugbot. Check that a finding
+is valid before acting on it. Never resolve a thread without a reply that cites the pushed fix commit's
+SHA or gives the concrete reason no change is needed.
 
-Prefer the GitHub connector for concise PR metadata when available. Use `gh`
-for Actions logs and GraphQL queries when thread-level resolution state or inline
-context is required.
+## PR description
 
-## Run the readiness loop
+After each push, fix every line of the description that the new diff made false. Edit only lines an
+agent wrote; ask before rewriting a line a person may have written.
 
-Repeat the following cycle after every push and whenever GitHub state changes.
+## Done
 
-### 1. Refresh and classify
+The PR is merge-ready when all of these hold for the current head SHA:
 
-Fetch the relevant remote refs, then refresh mergeability, review threads, and
-required checks for the current head SHA. Classify each problem as:
+- GitHub reports no merge conflict, and no repository rule still blocks merging;
+- every required check has succeeded, or ended neutral or skipped where that is allowed;
+- no actionable review thread or requested change is outstanding; and
+- the PR description is true of the head diff and omits no behaviour change.
 
-- an unambiguous merge conflict;
-- an actionable, valid review comment;
-- a CI failure caused by this PR;
-- transient or stale external state that should be refreshed or monitored; or
-- a blocker outside the PR's safe scope.
+A draft PR or a missing human approval is waiting state: keep monitoring if the user asked for
+persistence.
 
-Work on causal problems one at a time so each change can be verified.
-
-### 2. Resolve merge conflicts
-
-Merge the latest base branch into the PR branch without rewriting history.
-Resolve conflicts by preserving the intended behavior from both branches, read
-the surrounding code and tests before editing, and run focused verification. If
-the two intents conflict or the correct behavior is ambiguous, abort only the
-merge started by this workflow, preserve the pre-existing worktree, and ask the
-user for a decision.
-
-### 3. Address review threads
-
-Inspect active unresolved threads, including automated reviewers such as
-Bugbot. For each thread:
-
-1. Read the comment body plus only the minimum file, line, diff, and URL context
-   needed to evaluate it.
-2. Reproduce or verify the claim from repository evidence. Do not accept bot
-   findings automatically.
-3. Implement the smallest complete fix when the finding is valid, adding a
-   regression test when practical.
-4. If the finding is invalid, explain the concrete reason. If it exposes a
-   product or architectural ambiguity, ask the user rather than guessing.
-5. Before replying that a thread is fixed, confirm the fix is in the pushed PR
-   head: run `git log origin/<head-branch>` and read the changed lines at the PR
-   head. Cite the commit SHA in the reply. Never resolve a thread without a reply
-   that names the fix commit or the concrete reason no change is needed.
-
-Do not treat general discussion, praise, already-resolved threads, or outdated
-comments as change requests.
-
-### 4. Diagnose CI
-
-Inspect the failed required job and its relevant log excerpt. Fix the root cause
-if the failure is attributable to the PR.
-
-For a failure that appears unrelated:
-
-1. Check whether the PR is behind the base branch and whether the base branch
-   already contains a fix.
-2. Merge the latest base branch when that is the safe, relevant correction.
-3. Retry a demonstrably transient failed job at most once before gathering new
-   evidence.
-4. Report the blocker instead of changing unrelated code or CI policy.
-
-### 5. Publish and monitor
-
-Review the diff and verification evidence. Commit only scoped changes with a
-descriptive message and push normally to the PR branch. Never include unrelated
-worktree changes. Refresh the PR using its new head SHA, then continue the loop
-while checks are pending or new review activity is arriving.
-
-After each push, reread the PR description against the new diff and fix every
-line it made false. Edit only lines an agent wrote; ask before rewriting a line
-a person may have written.
-
-Use bounded polling or the available wait mechanism so the user receives an
-update at least once per minute.
-
-## Stop conditions
-
-Declare the PR merge-ready only when all of the following are true for the
-current head SHA:
-
-- GitHub reports no merge conflict;
-- every required check has completed successfully or with an allowed neutral or
-  skipped conclusion;
-- there are no unresolved actionable review threads or requested changes;
-- no repository rule still blocks merging; and
-- every factual sentence in the PR description is true of the current head
-  diff: nothing describes code that was later removed, reverted or moved to
-  another PR in the stack, and no behaviour change in the diff is missing from
-  it.
-
-Report the PR URL and head SHA, changes pushed, checks run, current required-check
-status, and review-thread status. Clearly distinguish checks run locally from
-checks observed on GitHub.
-
-Stop early only for a genuine blocker: ambiguous conflicting intent, missing
-authorization or access, a required product decision, a failure outside the PR's
-scope, or a repository rule that cannot be satisfied safely. State the exact
-blocker, evidence gathered, and the smallest user action needed. A draft PR or a
-missing human approval is external waiting state rather than permission to make
-unrelated changes; keep monitoring when the user's request requires persistence.
+Report the PR URL and head SHA, the changes pushed, and the check and review-thread status, keeping
+checks run locally apart from checks seen on GitHub. For a blocker, give the smallest action the user
+needs to take.

@@ -26,11 +26,3 @@ When datasets are large enough, the limits of people and of displays preclude sh
 - Different ways of representing and summarizing the data, presented so as to support understanding the connections between the alternatives [p.34].
 
 Before fast computer graphics, visualization was limited to static images on paper; computer-based vis makes interactivity possible and vastly increases the scope of vis tools. Static representations are within the book's scope, but interaction is an intrinsic part of many idioms [p.34].
-
-## Figures
-
-## Related
-
-- [11 Manipulate View](../ch11-manipulate-view/node.md): the book's design choices for changing a view in response to user actions [p.34]
-- [6.7 Overview First, Zoom and Filter, Details on Demand](../ch06-rules-thumb/s06-07-overview-first-zoom-filter.md): the rule of thumb for moving between overview and detail [p.34]
-- [1.13 Why Are There Resource Limitations?](s01-13-why-there-resource-limitations.md): the human and display limits that preclude showing everything at once [p.34]

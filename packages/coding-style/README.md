@@ -10,7 +10,7 @@ Core engineering rules, compatibility guardrails, Python style, shell-command an
 | Instruction | `compatibility-surface-gate` | Keep persisted data and wire contracts readable across a deploy; give everything else one canonical contract and no compatibility shims. |
 | Instruction | `python-rules`               | Python style rules, applied to `**/*.py` — keyword-only parameters, the project's identifier aliases, `NamedTuple` and enums for domain values, named exceptions, prompt text, async I/O, top-of-file imports and no unused export surfaces. |
 | Instruction | `shell-commands`             | How to write commands for the agent's own shell tool when the shell is zsh and the tools are BSD, as on macOS. |
-| Instruction | `software-engineering-rules` | Core engineering rules for agent-written code — read before writing, think before coding, keep changes surgical, verify with tests. |
+| Instruction | `software-engineering-rules` | Core engineering rules for agent-written code — project rules, simplicity, scope, comments, tests, dependencies, reporting, and pull request scope and size. |
 
 ## Install
 

@@ -37,12 +37,3 @@ A few of the systems have simple data abstractions that can be classified unambi
 <!-- verbatim p.367 -->
 > As you read through this chapter, it is a useful exercise to generate a set of alternatives for each choice made by these designers and to consider the pros and cons of each.
 <!-- /verbatim -->
-
-## Figures
-
-## Related
-
-- [1.14 Why Analyze?](../ch01-whats-vis-why/s01-14-why-analyze.md): the case for analysing vis systems with a shared framework, which this chapter applies in full [p.366]
-- [2 What: Data Abstraction](../ch02-what-data-abstraction/node.md): dataset types, attribute types and derived data, the abstraction-level vocabulary [p.367]
-- [3 Why: Task Abstraction](../ch03-why-task-abstraction/node.md): the task abstraction each analysis names [p.367]
-- [4.3 Four Levels of Design](../ch04-analysis-four-levels-validation/s04-03-four-levels-design/node.md): the abstraction and idiom levels each analysis separates [p.367]

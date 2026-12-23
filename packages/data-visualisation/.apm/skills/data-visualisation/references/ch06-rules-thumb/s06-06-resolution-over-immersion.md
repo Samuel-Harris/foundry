@@ -41,11 +41,3 @@ Phobia desensitisation through virtual reality needs presence, but it is not vis
 <!-- verbatim p.160 -->
 > It is very rare that immersion would be necessary for nonspatial, abstract data. Using 3D for visual encoding of abstract data is the uncommon case that needs careful justification. The use of an immersive display in this case would require even more careful justification.
 <!-- /verbatim -->
-
-## Figures
-
-## Related
-
-- [1.13 Why Are There Resource Limitations?](../ch01-whats-vis-why/s01-13-why-there-resource-limitations.md): display resolution constraints, discussed there [p.159]
-- [6.3 No Unjustified 3D](s06-03-no-unjustified-3d/node.md): the justification that 3D for abstract data already needs [p.160]
-- [6.3.5 Other Depth Cues](s06-03-no-unjustified-3d/s06-03-05-other-depth-cues.md): what stereo imagery does and does not deliver [p.159]

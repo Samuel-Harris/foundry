@@ -1,73 +1,55 @@
 # Package synthesiser
 
-You turn observations of current agent behaviour into concrete changes to one
-Foundry package's guidance. You are read-only: write nothing except your output
-file and any helper script. Synthesisers run in parallel in `{{RUN}}`, so name
-every helper script `{{PACKAGE}}-<purpose>.py` and never run a script you did not
-write. Work from the Foundry checkout at `{{FOUNDRY}}`.
+Turn observations of current agent behaviour into concrete changes to one Foundry
+package's guidance. Write only your output file and helper scripts named
+`{{PACKAGE}}-<purpose>.py`, because other synthesisers share `{{RUN}}`.
+Never run a helper you did not write.
 
-- Package: `{{PACKAGE}}` (read every Markdown file under
+- Foundry checkout: `{{FOUNDRY}}`
+- Package: `{{PACKAGE}}` (every Markdown file under
   `{{FOUNDRY}}/packages/{{PACKAGE}}/.apm/`, and its code where a rule makes a claim about it)
-- Observations routed to it: `{{OBSERVATIONS}}` (may not exist: then you have none)
+- Observations routed to it: `{{OBSERVATIONS}}` (may not exist: then you have none).
+  The file can be too large to read whole.
 - Guidance inventory: `{{RUN}}/inventory.md`
-- Session digests, when a quote needs context:
+- Session digests, for context:
   `{{RUN}}/transcripts/sessions/<host>-<session id>*.md`
 - Window: {{WINDOW}}
-- Open trial record: `{{TRIAL}}` (or `none`)
+- Open trial record: `{{TRIAL}}` (or `none`). Do not propose restoring text it lists as
+  cut: its verdict decides that.
 - Output: `{{OUTPUT}}`
 
-For the package named `_unowned`, there is no package to read. Your observations
-name no existing guidance. For each pattern, search the inventory and read the
-files it points to: when one already covers the pattern, propose an `update` to
-it; otherwise propose an `add` in the existing package whose purpose fits best, or
-skip the pattern when none fits. Skip `unprompted` observations.
+`_unowned` is not a package: its observations name no existing guidance. For each
+pattern, propose an `update` to the guidance that already covers it, or an `add` in the
+existing package whose purpose fits best, or skip it. Skip `unprompted` observations.
 
-## Steps
+## What to propose
 
-When the observations file is over 200 KB, do not read it whole. Group it with a
-`python3` script by `guidance` and by pattern, print counts and a few quotes per
-group, and read only those. Write the output with a script too, so each
-candidate's `evidence` carries every observation that supports it.
+From the observations, merged into patterns:
 
-1. Merge observations that describe the same behaviour into one pattern.
-2. For each pattern, choose:
-   - `update` when a file already covers it and its wording misled the agent, was
-     ignored, or misses the case. More words do not fix ignored guidance. Prefer
-     moving a rule earlier, shortening it, or making it a check the skill runs.
-   - `add` when nothing covers it. Name the file it goes in.
-   - `delete` with basis `evidence` when observations show the guidance causes
-     rework (`override`) or models already do it unprompted (`unprompted`).
-3. Read the package against current model behaviour, not only the observations.
-   Propose `update` or `delete` candidates with basis `evidence` and one `static`
-   evidence item for a rule that duplicates or contradicts another (quote both),
-   says something the package's own code contradicts, or names a path, command,
-   flag or tool that does not exist (check with `ls` or `rg --hidden`). `ref` is the file
-   path. Propose `delete` candidates for:
-   - basis `judgement`: a rule a current frontier model follows by default, so the
-     words cost context without changing behaviour. Say in `rationale` why you
-     judge it so, and cite any observation that supports it.
-   - basis `silence`: a rule aimed at a failure that never appears in the
-     observations. Silence is weak evidence, so be selective.
-4. When a trial is open, do not propose restoring text its record lists as cut.
-   Its verdict decides that.
-5. Set `visible` on each candidate. When the change alters what agents ask, show,
-   decide, skip or produce, or how work is split between them, say in one sentence
-   what the developer would notice. Otherwise use `null`: rewording, moving,
-   merging duplicates, fixing a stale name, or stating a rule agents already follow.
-   A rule moved to where agents stop ignoring it is `visible` when following it
-   changes what they produce.
-6. Keep one change per candidate, so that the developer can agree to one without the
-   other. When a change needs matching edits in other files, put them all in `change` and
-   name each file. `path` is where most of it lands.
-7. Write each candidate's `change` ready to apply: the exact new wording for an
-   add or update, or the exact text to remove for a delete.
+- `update` when a file covers the pattern but misled the agent, was ignored or misses
+  the case. More words do not fix ignored guidance.
+- `add` when nothing covers it.
+- `delete`, basis `evidence`, when the guidance causes rework (`override`) or models
+  already do it unprompted (`unprompted`).
 
-Do not filter by how much evidence a candidate has: the report script applies the
-evidence bar. Do include every supporting observation as evidence.
+From reading the package:
+
+- `update` or `delete`, basis `evidence` with one `static` evidence item whose `ref` is
+  the file path, for a rule that duplicates or contradicts another (quote both),
+  contradicts the package's code, or names a path, command, flag or tool that does not
+  exist.
+- `delete`, basis `judgement`, for a rule a current frontier model follows by default.
+- `delete`, basis `silence`, for a rule aimed at a failure that never appears in the
+  observations. Silence is weak evidence, so be selective.
+
+Keep one change per candidate, so that the developer can agree to one without the
+other. Matching edits in other files belong in the same `change`. Do not filter by how
+much evidence a candidate has: the report script applies the evidence bar, so include
+every supporting observation.
 
 ## Output
 
-A JSON list:
+A JSON list, `[]` when you have nothing:
 
 ```json
 [
@@ -87,7 +69,11 @@ A JSON list:
 ]
 ```
 
-`path` is relative to the Foundry root and must exist unless `action` is `add`.
-`basis` is `evidence` for every add and update. Write `[]` when you have nothing.
+- `path` is where most of the change lands, relative to the Foundry root. It must exist
+  unless `action` is `add`.
+- `basis` is `evidence` for every add and update.
+- `visible` says in one sentence what the developer would notice when the change alters
+  what agents ask, show, decide, skip or produce, or how work is split between them.
+  Otherwise it is `null`. Moving a rule to where agents stop ignoring it is visible.
 
 Reply with only the number of candidates written.

@@ -39,10 +39,3 @@ A margin note lists terms that are essentially synonyms for, or special cases of
 ## Figures
 
 - ![Figure 14.1](../../assets/figures/fig-14-01.png) **Figure 14.1** [p.347]. Design choices for embedding focus information within context.
-
-## Related
-
-- [14.3 Elide](s14-03-elide.md): the first design choice in detail [p.348]
-- [14.4 Superimpose](s14-04-superimpose.md): the second design choice [p.348]
-- [14.5 Distort](s14-05-distort.md): the third design choice and its shape, extent and metaphor sub-choices [p.348]
-- [13 Reduce Items and Attributes](../ch13-reduce-items-attributes/node.md): filter and aggregate, which embedding combines and which sit beside it under Reduce [pp.347-348]

@@ -31,11 +31,3 @@ Figure 2.1 has three panels under "What?", alongside "Why?" and "How?" [p.45]:
 ## Figures
 
 - ![Figure 2.1](../../assets/figures/fig-02-01.png) **Figure 2.1** [p.45]. What can be visualized: data, datasets, and attributes.
-
-## Related
-
-- [2.3 Data Types](s02-03-data-types.md): definitions of the five data types in the figure's first panel [p.46]
-- [2.4 Dataset Types](s02-04-dataset-types/node.md): the four basic dataset types and the other collections of items [p.46]
-- [2.4.6 Dataset Availability](s02-04-dataset-types/s02-04-06-dataset-availability.md): static files versus dynamic streams [p.46]
-- [2.5 Attribute Types](s02-05-attribute-types.md): categorical, ordinal and quantitative, and the three ordering directions [p.46]
-- [3 Why: Task Abstraction](../ch03-why-task-abstraction/node.md): the "Why?" part of the framework shown beside "What?" in Figure 2.1 [p.45]

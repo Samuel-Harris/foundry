@@ -23,11 +23,3 @@ fidelity: mixed
 <!-- /verbatim -->
 
 The section gives the rules' sources but states no general criterion for when a rule may be set aside [p.142]. Some rules state their own conditions; No Unjustified 3D, for example, names shape understanding of inherently three-dimensional structures as the case where 3D is easy to justify [pp.142-143].
-
-## Figures
-
-## Related
-
-- [6.1 The Big Picture](s06-01-big-picture.md): the list of rules this section qualifies [p.142]
-- [6.3.9 Empirical Evidence](s06-03-no-unjustified-3d/s06-03-09-empirical-evidence.md): an example of a rule backed by empirical studies [p.142]
-- [6.11 Further Reading](s06-11-further-reading.md): the studies and earlier work behind each rule [p.142]

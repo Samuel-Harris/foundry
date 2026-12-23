@@ -29,10 +29,3 @@ Figure 12.1 organises the choices under three headings: juxtapose and coordinate
 ## Figures
 
 - ![Figure 12.1](../../assets/figures/fig-12-01.png) **Figure 12.1** [p.289]. Design choices of how to facet information between multiple views.
-
-## Related
-
-- [12.2 Why Facet?](s12-02-why-facet.md): the rationale and costs behind these three families [p.290]
-- [12.3 Juxtapose and Coordinate Views](s12-03-juxtapose-coordinate-views/node.md): the coordination choices for juxtaposed views [p.290]
-- [12.4 Partition into Views](s12-04-partition-into-views/node.md): the partitioning choices [p.290]
-- [12.5 Superimpose Layers](s12-05-superimpose-layers/node.md): the layering choices [p.290]

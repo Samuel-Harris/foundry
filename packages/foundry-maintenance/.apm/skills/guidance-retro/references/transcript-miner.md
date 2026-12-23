@@ -13,6 +13,8 @@ never run a script you did not write.
 
 Each digest lists the skills loaded in the session, the models that answered, the
 human's messages, the agent's prose and which tools it ran. Tool output is omitted.
+The human's turns are marked `user`, `user, while the agent worked`,
+`user interrupted`, `user rejected a tool call` and `user answered`.
 
 ## What to record
 

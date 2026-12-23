@@ -6,10 +6,14 @@ file and any helper script. Synthesisers run in parallel in `{{RUN}}`, so name
 every helper script `{{PACKAGE}}-<purpose>.py` and never run a script you did not
 write. Work from the Foundry checkout at `{{FOUNDRY}}`.
 
-- Package: `{{PACKAGE}}` (read every file under `{{FOUNDRY}}/packages/{{PACKAGE}}/.apm/`)
+- Package: `{{PACKAGE}}` (read every Markdown file under
+  `{{FOUNDRY}}/packages/{{PACKAGE}}/.apm/`, and its code where a rule makes a claim about it)
 - Observations routed to it: `{{OBSERVATIONS}}` (may not exist: then you have none)
 - Guidance inventory: `{{RUN}}/inventory.md`
+- Session digests, when a quote needs context:
+  `{{RUN}}/transcripts/sessions/<host>-<session id>*.md`
 - Window: {{WINDOW}}
+- Open trial record: `{{TRIAL}}` (or `none`)
 - Output: `{{OUTPUT}}`
 
 For the package named `_unowned`, there is no package to read. Your observations
@@ -37,14 +41,25 @@ candidate's `evidence` carries every observation that supports it.
    Propose `update` or `delete` candidates with basis `evidence` and one `static`
    evidence item for a rule that duplicates or contradicts another (quote both),
    says something the package's own code contradicts, or names a path, command,
-   flag or tool that does not exist (check with `ls` or `rg`). `ref` is the file
+   flag or tool that does not exist (check with `ls` or `rg --hidden`). `ref` is the file
    path. Propose `delete` candidates for:
    - basis `judgement`: a rule a current frontier model follows by default, so the
      words cost context without changing behaviour. Say in `rationale` why you
      judge it so, and cite any observation that supports it.
    - basis `silence`: a rule aimed at a failure that never appears in the
      observations. Silence is weak evidence, so be selective.
-4. Write each candidate's `change` ready to apply: the exact new wording for an
+4. When a trial is open, do not propose restoring text its record lists as cut.
+   Its verdict decides that.
+5. Set `visible` on each candidate. When the change alters what agents ask, show,
+   decide, skip or produce, or how work is split between them, say in one sentence
+   what the developer would notice. Otherwise use `null`: rewording, moving,
+   merging duplicates, fixing a stale name, or stating a rule agents already follow.
+   A rule moved to where agents stop ignoring it is `visible` when following it
+   changes what they produce.
+6. Keep one change per candidate, so that the developer can agree to one without the
+   other. When a change needs matching edits in other files, put them all in `change` and
+   name each file. `path` is where most of it lands.
+7. Write each candidate's `change` ready to apply: the exact new wording for an
    add or update, or the exact text to remove for a delete.
 
 Do not filter by how much evidence a candidate has: the report script applies the
@@ -64,6 +79,7 @@ A JSON list:
     "section": "the heading the change lands under, or null",
     "change": "exact wording to add, replace or remove",
     "rationale": "what current models do that makes this change right, in two sentences or fewer",
+    "visible": "Agents stop asking before they open a draft PR",
     "evidence": [
       {"source": "transcript", "ref": "<session id>", "url": null, "quote": "<observation quote>"}
     ]

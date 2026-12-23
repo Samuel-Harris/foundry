@@ -81,6 +81,76 @@ class CollectTranscriptsTests(unittest.TestCase):
         self.assertEqual(summary["unreadable_lines"], 1)
         self.assertEqual(summary["sessions_per_model"], {"claude-opus-5-5": 1})
 
+    def write_day(self, name: str, said_at: str, started: str, *extra: object) -> None:
+        write_jsonl(self.claude / "proj" / f"{name}.jsonl", [
+            {"type": "user", "timestamp": started, "message": {"content": f"start {name}"}},
+            {"type": "assistant", "timestamp": started, "message": {"content": [{"type": "text", "text": "x" * 5000 + f" {name} is waiting for you."}]}},
+            {"type": "attachment", "timestamp": said_at, "attachment": {"type": "queued_command", "origin": {"kind": "human"}, "prompt": f"nudge {name}"}},
+            *extra,
+        ])
+
+    def test_keeps_what_the_person_did_mid_turn_with_its_time(self) -> None:
+        at = "2026-11-03T10:05:00.000Z"
+        self.write_day(
+            "s1", at, "2026-11-03T09:00:00.000Z",
+            {"type": "attachment", "timestamp": at, "attachment": {"type": "queued_command", "origin": {"kind": "peer"}, "prompt": "PEER MESSAGE"}},
+            {"type": "attachment", "timestamp": at, "attachment": {"type": "queued_command", "origin": {"kind": "task-notification"}, "prompt": "SUBAGENT DONE"}},
+            {"type": "user", "timestamp": at, "message": {"content": [{"type": "text", "text": "[Request interrupted by user for tool use]"}]}},
+            {"type": "user", "timestamp": at, "toolDenialKind": "user-rejected", "message": {"content": [
+                {"type": "tool_result", "content": "The tool use was rejected. To tell you how to proceed, the user said:\nuse a draft PR"}]}},
+            {"type": "user", "timestamp": at, "message": {"content": [{"type": "text", "text": "[Request interrupted by user for tool use]"}]}},
+            {"type": "user", "timestamp": at, "toolDenialKind": "permission-rule", "message": {"content": [{"type": "tool_result", "content": "BLOCKED BY RULE"}]}},
+            {"type": "user", "timestamp": at, "message": {"content": [{"type": "tool_result", "content": "Your questions have been answered: \"Where?\"=\"main\"."}]}},
+        )
+
+        summary = self.run_collect()
+
+        digest = (self.out / "sessions" / "claude-code-s1.md").read_text()
+        self.assertIn("[11-03 10:05] **user, while the agent worked:** nudge s1", digest)
+        self.assertIn("**user interrupted:** Request interrupted by user for tool use", digest)
+        self.assertIn("**user rejected a tool call:** use a draft PR", digest)
+        self.assertIn('**user answered:** "Where?"="main".', digest)
+        for machine in ("PEER MESSAGE", "SUBAGENT DONE", "BLOCKED BY RULE"):
+            self.assertNotIn(machine, digest)
+        self.assertEqual(summary["signals"], {
+            "user": 1, "user, while the agent worked": 1, "user interrupted": 1, "user rejected a tool call": 1, "user answered": 1,
+        })
+
+    def test_timeline_orders_messages_across_sessions_and_keeps_to_the_window(self) -> None:
+        self.write_day("a", "2026-11-03T10:30:00.000Z", "2026-11-03T09:00:00.000Z")
+        self.write_day("b", "2026-11-03T10:15:00.000Z", "2026-10-30T09:00:00.000Z")
+
+        summary = self.run_collect()
+
+        self.assertEqual(summary["timeline_slices"], [["timeline/2026-11-03.md"]])
+        page = (self.out / "timeline" / "2026-11-03.md").read_text()
+        self.assertLess(page.index("start a"), page.index("nudge b"))
+        self.assertLess(page.index("nudge b"), page.index("nudge a"))
+        self.assertIn("x a is waiting for you.\n\nnudge a", page)
+        self.assertNotIn("start b", page)
+
+    def test_a_long_session_continues_in_parts_and_loses_nothing_said_in_the_window(self) -> None:
+        said = [{"type": "user", "timestamp": f"2026-11-03T10:{minute:02}:00.000Z", "message": {"content": f"message-{minute} " + "x" * 900}} for minute in range(12)]
+        write_jsonl(self.claude / "proj" / "long.jsonl", [{"type": "user", "timestamp": "2026-10-30T09:00:00.000Z", "message": {"content": "before the window"}}, *said])
+
+        summary = collect(self.claude, self.cursor, WINDOW, self.out, 5_000, ())
+
+        pages = [(self.out / path).read_text() for batch in summary["slices"] for path in batch]
+        self.assertGreater(len(pages), 1)
+        self.assertEqual(summary["sessions"], 1)
+        self.assertTrue(all(page.startswith("# claude-code session long\n") and len(page) < 5_100 for page in pages))
+        for minute in range(12):
+            self.assertEqual(sum(f"message-{minute} " in page for page in pages), 1)
+        self.assertNotIn("before the window", "".join(pages))
+
+    def test_started_in_window_drops_sessions_that_began_earlier(self) -> None:
+        self.write_day("new", "2026-11-03T10:30:00.000Z", "2026-11-03T09:00:00.000Z")
+        self.write_day("old", "2026-11-03T10:15:00.000Z", "2026-10-30T09:00:00.000Z")
+
+        summary = collect(self.claude, self.cursor, WINDOW, self.out, 250_000, (), started_in_window=True)
+
+        self.assertEqual(summary["slices"], [["sessions/claude-code-new.md"]])
+
     def test_cursor_digest_extracts_the_query_and_attached_skills(self) -> None:
         text = "<manually_attached_skills>\nSkill Name: poteto-mode\nlong inlined skill</manually_attached_skills>\n<user_query>\nship it\n</user_query>"
         write_jsonl(

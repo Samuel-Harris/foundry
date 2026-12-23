@@ -9,13 +9,14 @@ Run from the root of a Foundry checkout.
         names.
 
     guidance.py route RUN
-        Validates every line of RUN/obs/t-<n>.jsonl and RUN/obs/r-<n>.jsonl
+        Validates every line of RUN/obs/{t,f,r}-<n>.jsonl, written by the
+        transcript, friction and review miners
         (any other file there is a miner's scratch and is ignored) and splits the valid ones into
         RUN/routed/<package>.jsonl by the package that owns the named guidance,
         or RUN/routed/_unowned.jsonl when no guidance is named or the name is
         unknown. Writes RUN/routed/summary.json with the counts, every
         rejected line and every slice in the collectors' summaries that has no
-        RUN/obs/t-<n>.jsonl or RUN/obs/r-<n>.jsonl, so a lost miner is rerun.
+        matching RUN/obs/ file, so a lost miner is rerun.
 """
 
 from __future__ import annotations
@@ -37,8 +38,8 @@ FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
 OBSERVATION_KINDS = {"defect", "friction", "gap", "override", "unprompted"}
 OBSERVATION_SOURCES = {"transcript", "review"}
 UNOWNED = "_unowned"
-MINED_DIGESTS = (("t", "transcripts"), ("r", "reviews"))
-MINER_OUTPUT = re.compile(r"[tr]-\d+\.jsonl")
+MINED_DIGESTS = (("t", "transcripts", "slices"), ("f", "transcripts", "timeline_slices"), ("r", "reviews", "slices"))
+MINER_OUTPUT = re.compile(r"[tfr]-\d+\.jsonl")
 
 
 @dataclass(frozen=True)
@@ -124,8 +125,8 @@ def observation_error(raw: Any) -> str | None:
 
 def missing_slices(run: Path) -> list[str]:
     missing = []
-    for prefix, collector in MINED_DIGESTS:
-        slices = json.loads((run / collector / "summary.json").read_text(encoding="utf-8"))["slices"]
+    for prefix, collector, key in MINED_DIGESTS:
+        slices = json.loads((run / collector / "summary.json").read_text(encoding="utf-8"))[key]
         missing += [f"{prefix}-{index}" for index in range(len(slices)) if not (run / "obs" / f"{prefix}-{index}.jsonl").is_file()]
     return missing
 

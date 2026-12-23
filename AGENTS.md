@@ -343,6 +343,13 @@ change merged without a bump never reaches them.
   APM 0.32.0's resolver ignores peeled `^{}` refs and records the SHA of the
   tag ref itself, which for an annotated tag is the tag object, not the commit.
 
+## Live trials
+
+`docs/trials/` holds a record for each noticeable change being tried in live use.
+While a record's `status` is `open`, do not restore text it lists as cut or undo its
+changes: the `guidance-retro` skill's verdict decides that. The record format is in
+`packages/foundry-maintenance/.apm/skills/guidance-retro/references/trial-record.md`.
+
 ## Updating p-stack from upstream
 
 `packages/p-stack` is an adapted port of

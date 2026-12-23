@@ -9,7 +9,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:f0aefe4748f212793bf37a11a7720e5ce664dcf252b9bb9953d384b160afa2b9
+  content_hash: sha256:69adeaca1bb3e828e1f32c05400c52210be8e66f12a681cb5c5a4317326a056b
 - kind: project-relative
   target: claude
   value: .claude/rules/compatibility-surface-gate.md
@@ -18,7 +18,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:72108276838d23897742e73df87b1fd42556fc4f47be2b30bf5080aa3e6d45fc
+  content_hash: sha256:789a8586b43089c832d659a77d55388fac5b4a799f164c563e85f8c9f97c49ab
 - kind: project-relative
   target: claude
   value: .claude/rules/python-rules.md
@@ -27,7 +27,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:83c38bb1882073d2772ba90166f48815f2e3f45f59cd2edbf60814e77a642917
+  content_hash: sha256:5d9f0d2dba32408931d35e469dfc4f5a76b11d800c254d14b3469eb47232d4df
 - kind: project-relative
   target: claude
   value: .claude/rules/shell-commands.md
@@ -36,7 +36,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:feb80d02625fa475fd7e639c2eb30648df45f95810bdbc1ca45905bee5fba684
+  content_hash: sha256:225670c658dbcda2c8eb9587ee2819ebd083bdb623e7000f37c0c370bdb80f25
 - kind: project-relative
   target: claude
   value: .claude/rules/software-engineering-rules.md
@@ -45,7 +45,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:c3f04546ca5a8f1242c6ffbd84a35e395fcf275583de2bcc2a3d172e3d00be4f
+  content_hash: sha256:2ec3304973ac05b82454d6568e1657bc9541b0f920e0a1d13bece0c3ac6d00e0
 - kind: project-relative
   target: copilot
   value: .github/instructions/agent-context.instructions.md
@@ -54,7 +54,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:d43f7ec69b4e575f70c9e495603e2ff3526b617aee783e49768c93be18fbe3bf
+  content_hash: sha256:2909b10288ee1cb49cb299cf186233adf25621aec0ac22770b036d86320ade56
 - kind: project-relative
   target: copilot
   value: .github/instructions/compatibility-surface-gate.instructions.md
@@ -63,7 +63,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:0e29a40f71448f02995c0966a2c0c76806a545d39da4a40fa5b3b82c0034bd16
+  content_hash: sha256:91604a15d1ce68bba66fce8d193f95f25e8e8f799c98a5f839e4198b75f95b13
 - kind: project-relative
   target: copilot
   value: .github/instructions/python-rules.instructions.md
@@ -72,7 +72,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:87be2a41a379b61f27e3b9fac3db5874b40e35618d11815625382aef7fd66331
+  content_hash: sha256:d6f939ebf6efd28f3ab443fceaf802160107174a681c6e5e4e9ee5e398efac6d
 - kind: project-relative
   target: copilot
   value: .github/instructions/shell-commands.instructions.md
@@ -81,7 +81,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:83f07e5bbfa8a5031f005e45de3830d370dc6b0eecb9ecdf93915fc1b9a88c0a
+  content_hash: sha256:68b5eabfa2294e01c1309d5c681fa589f5c7f3263ef512dfaa78ca5243ec4f32
 - kind: project-relative
   target: copilot
   value: .github/instructions/software-engineering-rules.instructions.md
@@ -90,7 +90,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:28a23a3f359d0d690fee20e76a7f3f3480403f06e5575f9383e1656847871f85
+  content_hash: sha256:bed9718f8a0ceec1dcbdee27c55d3296d861a0728256ae0a385808589052d252
 - kind: project-relative
   target: cursor
   value: .cursor/rules/agent-context.mdc
@@ -99,7 +99,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:878cf500cdb90716eac3a021b9f73f1869bedc29151ae2ce7b566e6e0ee35a6c
+  content_hash: sha256:adc103dd5842ddaa73c58405ebe8b6e58d9fd473b6e6f93075cc6e88b1390918
 - kind: project-relative
   target: cursor
   value: .cursor/rules/compatibility-surface-gate.mdc
@@ -108,7 +108,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:486ac3de0143cdfe510cbd50801db9bd56065024f099905906b8701af21fbc4b
+  content_hash: sha256:c76d53bdf1e02461ec856f7d5adfb3fd8dedba24ac98e4078a909e9b7a3279a9
 - kind: project-relative
   target: cursor
   value: .cursor/rules/python-rules.mdc
@@ -117,7 +117,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:f812ee6057630548748f5e3f533f0a634c802c8768ae951a2d2c0f27465ad247
+  content_hash: sha256:219c08b731811cb8fc996f779a7f2a526347b72f40a54972c77f006010fa0e3a
 - kind: project-relative
   target: cursor
   value: .cursor/rules/shell-commands.mdc
@@ -126,7 +126,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:8c1ce7e43f533ac899d95574e80be6d8f3ec71ffde6c1c08755dd74278513a6d
+  content_hash: sha256:0f55d436a460046836a00e36420dc63a7f053e1279f0cebb17e5f80f780c544e
 - kind: project-relative
   target: cursor
   value: .cursor/rules/software-engineering-rules.mdc
@@ -135,7 +135,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:988c4d6089be5d65f00bd78ccef69c9fbf14e2eb049889b044a413bc550dd871
+  content_hash: sha256:e310139a6bf830a5d196dab1a415f3003e025d83da9abe6dd03427f76778b2be
 local_deployed_files:
 - .claude/rules/agent-context.md
 - .claude/rules/compatibility-surface-gate.md
@@ -153,18 +153,18 @@ local_deployed_files:
 - .github/instructions/shell-commands.instructions.md
 - .github/instructions/software-engineering-rules.instructions.md
 local_deployed_file_hashes:
-  .claude/rules/agent-context.md: sha256:f0aefe4748f212793bf37a11a7720e5ce664dcf252b9bb9953d384b160afa2b9
-  .claude/rules/compatibility-surface-gate.md: sha256:72108276838d23897742e73df87b1fd42556fc4f47be2b30bf5080aa3e6d45fc
-  .claude/rules/python-rules.md: sha256:83c38bb1882073d2772ba90166f48815f2e3f45f59cd2edbf60814e77a642917
-  .claude/rules/shell-commands.md: sha256:feb80d02625fa475fd7e639c2eb30648df45f95810bdbc1ca45905bee5fba684
-  .claude/rules/software-engineering-rules.md: sha256:c3f04546ca5a8f1242c6ffbd84a35e395fcf275583de2bcc2a3d172e3d00be4f
-  .cursor/rules/agent-context.mdc: sha256:878cf500cdb90716eac3a021b9f73f1869bedc29151ae2ce7b566e6e0ee35a6c
-  .cursor/rules/compatibility-surface-gate.mdc: sha256:486ac3de0143cdfe510cbd50801db9bd56065024f099905906b8701af21fbc4b
-  .cursor/rules/python-rules.mdc: sha256:f812ee6057630548748f5e3f533f0a634c802c8768ae951a2d2c0f27465ad247
-  .cursor/rules/shell-commands.mdc: sha256:8c1ce7e43f533ac899d95574e80be6d8f3ec71ffde6c1c08755dd74278513a6d
-  .cursor/rules/software-engineering-rules.mdc: sha256:988c4d6089be5d65f00bd78ccef69c9fbf14e2eb049889b044a413bc550dd871
-  .github/instructions/agent-context.instructions.md: sha256:d43f7ec69b4e575f70c9e495603e2ff3526b617aee783e49768c93be18fbe3bf
-  .github/instructions/compatibility-surface-gate.instructions.md: sha256:0e29a40f71448f02995c0966a2c0c76806a545d39da4a40fa5b3b82c0034bd16
-  .github/instructions/python-rules.instructions.md: sha256:87be2a41a379b61f27e3b9fac3db5874b40e35618d11815625382aef7fd66331
-  .github/instructions/shell-commands.instructions.md: sha256:83f07e5bbfa8a5031f005e45de3830d370dc6b0eecb9ecdf93915fc1b9a88c0a
-  .github/instructions/software-engineering-rules.instructions.md: sha256:28a23a3f359d0d690fee20e76a7f3f3480403f06e5575f9383e1656847871f85
+  .claude/rules/agent-context.md: sha256:69adeaca1bb3e828e1f32c05400c52210be8e66f12a681cb5c5a4317326a056b
+  .claude/rules/compatibility-surface-gate.md: sha256:789a8586b43089c832d659a77d55388fac5b4a799f164c563e85f8c9f97c49ab
+  .claude/rules/python-rules.md: sha256:5d9f0d2dba32408931d35e469dfc4f5a76b11d800c254d14b3469eb47232d4df
+  .claude/rules/shell-commands.md: sha256:225670c658dbcda2c8eb9587ee2819ebd083bdb623e7000f37c0c370bdb80f25
+  .claude/rules/software-engineering-rules.md: sha256:2ec3304973ac05b82454d6568e1657bc9541b0f920e0a1d13bece0c3ac6d00e0
+  .cursor/rules/agent-context.mdc: sha256:adc103dd5842ddaa73c58405ebe8b6e58d9fd473b6e6f93075cc6e88b1390918
+  .cursor/rules/compatibility-surface-gate.mdc: sha256:c76d53bdf1e02461ec856f7d5adfb3fd8dedba24ac98e4078a909e9b7a3279a9
+  .cursor/rules/python-rules.mdc: sha256:219c08b731811cb8fc996f779a7f2a526347b72f40a54972c77f006010fa0e3a
+  .cursor/rules/shell-commands.mdc: sha256:0f55d436a460046836a00e36420dc63a7f053e1279f0cebb17e5f80f780c544e
+  .cursor/rules/software-engineering-rules.mdc: sha256:e310139a6bf830a5d196dab1a415f3003e025d83da9abe6dd03427f76778b2be
+  .github/instructions/agent-context.instructions.md: sha256:2909b10288ee1cb49cb299cf186233adf25621aec0ac22770b036d86320ade56
+  .github/instructions/compatibility-surface-gate.instructions.md: sha256:91604a15d1ce68bba66fce8d193f95f25e8e8f799c98a5f839e4198b75f95b13
+  .github/instructions/python-rules.instructions.md: sha256:d6f939ebf6efd28f3ab443fceaf802160107174a681c6e5e4e9ee5e398efac6d
+  .github/instructions/shell-commands.instructions.md: sha256:68b5eabfa2294e01c1309d5c681fa589f5c7f3263ef512dfaa78ca5243ec4f32
+  .github/instructions/software-engineering-rules.instructions.md: sha256:bed9718f8a0ceec1dcbdee27c55d3296d861a0728256ae0a385808589052d252

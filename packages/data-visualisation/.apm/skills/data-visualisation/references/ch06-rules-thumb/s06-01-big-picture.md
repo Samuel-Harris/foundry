@@ -34,8 +34,3 @@ The figure's wording differs slightly from the section headings: it says "Detail
 ## Figures
 
 - ![Figure 6.1](../../assets/figures/fig-06-01.png) **Figure 6.1** [p.141]. Eight rules of thumb.
-
-## Related
-
-- [6.2 Why and When to Follow Rules of Thumb?](s06-02-why-when-follow-rules.md): the status and evidence behind these rules [p.142]
-- [6.3 No Unjustified 3D](s06-03-no-unjustified-3d/node.md): the first and longest rule, with the five sub-points the figure lists [pp.141-142]

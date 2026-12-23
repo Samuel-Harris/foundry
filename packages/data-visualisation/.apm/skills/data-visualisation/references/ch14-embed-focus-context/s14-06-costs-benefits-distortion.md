@@ -40,14 +40,3 @@ Figure 14.10 applies four approaches to the same node–link graph to show the c
 ## Figures
 
 - ![Figure 14.10](../../assets/figures/fig-14-10.png) **Figure 14.10** [p.361]. Four approaches to graph exploration. (a) Fisheye lens. (b) Magnifying lens. (c) Neighborhood highlighting with layering. (d) Neighborhood highlighting with both layering and Bring and Go interaction. From [Lambert et al. 10, Figures 2a, 2b, 3b, and 4b].
-
-## Related
-
-- [Fisheye Lens](../idioms/fisheye-lens.md): the distortion idiom weighed here against the magnifying lens [p.360]
-- [Hyperbolic Geometry](../idioms/hyperbolic-geometry.md): shows its enclosing circle or sphere to signal distortion [p.359]
-- [Nonlinear Magnification Fields](../idioms/nonlinear-magnification-fields.md): shows a grid or shading to signal distortion [p.360]
-- [9 Arrange Networks and Trees](../ch09-arrange-networks-trees/node.md): the node–link and containment layouts where distortion works best [p.359]
-- [12 Facet into Multiple Views](../ch12-facet-into-multiple-views/node.md): faceting, one of the four alternatives to embedding [p.359]
-- [11 Manipulate View](../ch11-manipulate-view/node.md): a single changing view, another alternative [p.359]
-- [13 Reduce Items and Attributes](../ch13-reduce-items-attributes/node.md): reducing the data shown, another alternative [p.359]
-- [12.5.3 Dynamic Layers](../ch12-facet-into-multiple-views/s12-05-superimpose-layers/s12-05-03-dynamic-layers.md): interactive layering of the kind neighbourhood highlighting uses [p.362]

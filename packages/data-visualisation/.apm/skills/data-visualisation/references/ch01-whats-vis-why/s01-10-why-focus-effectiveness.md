@@ -29,12 +29,3 @@ Art emphasizes emotion, beauty or provoking thought; movies and comics emphasize
 ## Every depiction is an abstraction
 
 No picture can communicate the whole truth and nothing but the truth. Correctness is complicated because any depiction of data is an abstraction, with choices about which aspects to emphasize [p.37]. Cartographers have long experience with the difference between a map and its terrain, and even a photograph involves choices of abstraction and emphasis, such as what to include in the frame [p.37].
-
-## Figures
-
-## Related
-
-- [1.9 Why Focus on Tasks?](s01-09-why-focus-tasks.md): the task-support goal that effectiveness follows from [p.36]
-- [3 Why: Task Abstraction](../ch03-why-task-abstraction/node.md): abstraction is discussed in more detail in Chapters 3 and 4 [p.37]
-- [4 Analysis: Four Levels for Validation](../ch04-analysis-four-levels-validation/node.md): abstraction is discussed in more detail in Chapters 3 and 4 [p.37]
-- [5.5 Channel Effectiveness](../ch05-marks-channels/s05-05-channel-effectiveness/node.md): how effectiveness is judged for visual channels [p.36]

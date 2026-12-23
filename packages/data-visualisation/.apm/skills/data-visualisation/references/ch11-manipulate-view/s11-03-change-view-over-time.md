@@ -41,7 +41,7 @@ Reordering, often called sorting, is a powerful choice for finding patterns by i
 - **Figure 11.4, alignment.** Classical stacked bars (a); any attribute as the baseline from which alignment diverges (b); bars sorted by decreasing size within each row to show which attributes contribute most to an item's score (c); each attribute on its own baseline, giving small multiples with one horizontal bar chart per column (d). Changing alignment triggers an animated transition [pp.272-273].
 - **Derived data on the fly.** Unlike earlier derived-data examples where the designer chooses, with LineUp the user decides what data to derive during the analysis session [p.273].
 
-The book gives LineUp a System box (What: Data Table; Derived ordered attribute; How: Encode stacked bar charts, slope graphs; How: Manipulate reorder, realign, animated transitions; Why: Task compare rankings, distributions); the card quotes it [p.273].
+The book gives LineUp a System box (What: Data Table; Derived ordered attribute; How: Encode stacked bar charts, slope graphs; How: Manipulate reorder, realign, animated transitions; Why: Task compare rankings, distributions) [p.273].
 
 ## Change the amount of data
 
@@ -74,19 +74,3 @@ Many changes over time, including changes to spatial layout, fall into the gener
 - ![Figure 11.3](../../assets/figures/fig-11-03.png) **Figure 11.3** [p.271]. The LineUp system for comparing multiattribute rankings with reordering and realignment. From [Gratzl et al. 13, Figure 1].
 - ![Figure 11.4](../../assets/figures/fig-11-04.png) **Figure 11.4** [p.272]. Changing the alignment in Lineup. (a) Classical stacked bars. (b) Diverging stacked bars. (c) Ordered stacked bars. (d) Separately aligned bars: small multiple bar charts. From [Gratzl et al. 13, Figure 4].
 - ![Figure 11.5](../../assets/figures/fig-11-05.png) **Figure 11.5** [p.274]. Frames from an animated transition showing zoom between levels in a compound network arranged as an adjacency matrix. From [van Ham 03, Figure 4].
-
-## Related
-
-- [Change over Time](../idioms/change-view-over-time.md): card form of what can change and when to reorder [p.269]
-- [LineUp](../idioms/lineup.md): the System box and use conditions [p.273]
-- [Animated Transitions](../idioms/animated-transitions.md): the idiom box and limits [p.274]
-- [7.5 Separate, Order, and Align: Categorical Regions](../ch07-arrange-tables/s07-05-separate-order-align-categorical/node.md): ordering regions containing categorical data [p.271]
-- [5 Marks and Channels](../ch05-marks-channels/node.md): why spatial position is the highest-ranked channel [p.271]
-- [13.3.1 Item Filtering](../ch13-reduce-items-attributes/s13-03-filter/s13-03-01-item-filtering.md): scented widgets, used in LineUp's columns [p.272]
-- [12.4 Partition into Views](../ch12-facet-into-multiple-views/s12-04-partition-into-views/node.md): small multiples, which LineUp's separate alignment yields [p.272]
-- [6.5 Eyes Beat Memory](../ch06-rules-thumb/s06-05-eyes-beat-memory.md): strengths and weaknesses of animation [p.273]
-- [11.5 Navigate: Changing Viewpoint](s11-05-navigate-changing-viewpoint.md): navigation, a common use of animated transitions [p.273]
-- [9.3 Matrix Views](../ch09-arrange-networks-trees/s09-03-matrix-views.md): adjacency matrix encoding used in Figure 11.5 [p.274]
-- [9.5 Containment: Hierarchy Marks](../ch09-arrange-networks-trees/s09-05-containment-hierarchy-marks.md): compound networks, the data type in Figure 11.5 [p.274]
-- [13.4.1 Item Aggregation](../ch13-reduce-items-attributes/s13-04-aggregate/s13-04-01-item-aggregation.md): the hierarchical aggregation levels Figure 11.5 moves between [p.274]
-- [13 Reduce Items and Attributes](../ch13-reduce-items-attributes/node.md): reducing and increasing the data shown [p.273]

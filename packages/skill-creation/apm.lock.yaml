@@ -3,7 +3,7 @@ apm_version: 0.32.0
 dependencies:
 - repo_url: _local/deep-interview
   name: deep-interview
-  version: 0.1.3
+  version: 0.1.4
   package_type: apm_package
   deployed_files:
   - .agents/skills/deep-interview
@@ -11,51 +11,39 @@ dependencies:
   - .claude/skills/deep-interview
   - .claude/skills/deep-interview/SKILL.md
   deployed_file_hashes:
-    .agents/skills/deep-interview/SKILL.md: sha256:d104f377f7dd33d36d66741a9a826bc1c9bfda15617ec1062a749cc9877dd82e
-    .claude/skills/deep-interview/SKILL.md: sha256:d104f377f7dd33d36d66741a9a826bc1c9bfda15617ec1062a749cc9877dd82e
+    .agents/skills/deep-interview/SKILL.md: sha256:7c819f62749e6487e78ab71c824c1be68a2fb8c660445d6072b564e93b01a5f0
+    .claude/skills/deep-interview/SKILL.md: sha256:7c819f62749e6487e78ab71c824c1be68a2fb8c660445d6072b564e93b01a5f0
   source: local
   local_path: ../deep-interview
   declared_license: MIT
 - repo_url: _local/repo-maintenance
   name: repo-maintenance
-  version: 0.1.3
+  version: 0.1.4
   package_type: apm_package
   deployed_files:
   - .agents/skills/agents-md
   - .agents/skills/agents-md/SKILL.md
   - .agents/skills/optimise-agent-config
   - .agents/skills/optimise-agent-config/SKILL.md
-  - .agents/skills/optimise-agent-config/references/audit-commands.md
-  - .agents/skills/optimise-agent-config/references/audit-process.md
-  - .agents/skills/optimise-agent-config/references/migration-examples.md
   - .agents/skills/optimise-agent-config/scripts/validate-artefacts.sh
   - .claude/rules/keep-agent-mds-up-to-date.md
   - .claude/skills/agents-md
   - .claude/skills/agents-md/SKILL.md
   - .claude/skills/optimise-agent-config
   - .claude/skills/optimise-agent-config/SKILL.md
-  - .claude/skills/optimise-agent-config/references/audit-commands.md
-  - .claude/skills/optimise-agent-config/references/audit-process.md
-  - .claude/skills/optimise-agent-config/references/migration-examples.md
   - .claude/skills/optimise-agent-config/scripts/validate-artefacts.sh
   - .cursor/rules/keep-agent-mds-up-to-date.mdc
   - .github/instructions/keep-agent-mds-up-to-date.instructions.md
   deployed_file_hashes:
-    .agents/skills/agents-md/SKILL.md: sha256:65191e56101c3d8a6dedf892b5dd21c2054680722dc1751d8226eaff4f982813
-    .agents/skills/optimise-agent-config/SKILL.md: sha256:7b03e8f2f22e05b9840242c617bb5580e1947ba5078e07e80af88a4e202b6651
-    .agents/skills/optimise-agent-config/references/audit-commands.md: sha256:437580f713454fb2a8409ed1ed93e1c1f4e2eab20c2fe1ea12abd1112dfec154
-    .agents/skills/optimise-agent-config/references/audit-process.md: sha256:18a7432580213e5c63d785f658fb2e1de687fffbf3315a4fffd4de2fca9c0ebb
-    .agents/skills/optimise-agent-config/references/migration-examples.md: sha256:e6e3d3e2f4d774191c191e8850f622605d731c6b1476e75150243f4a9efc59bd
+    .agents/skills/agents-md/SKILL.md: sha256:e113a6572da0fcc21c7c98b272668aeb9b2fce772870e47eaea7ae4307ea8486
+    .agents/skills/optimise-agent-config/SKILL.md: sha256:936771b506dacb741b8d8f9aff829dcff78972f0c7d9e15bd2ba7f6adca9f8ea
     .agents/skills/optimise-agent-config/scripts/validate-artefacts.sh: sha256:0eef0d85caf2f09391ff7a30b562eefdffe12d12f6eb6e9b9689d23c3292dc64
-    .claude/rules/keep-agent-mds-up-to-date.md: sha256:9fe654c2d62758f87f9c73a57cfc77fc465ef426d56a28b555be83cccff8d1d7
-    .claude/skills/agents-md/SKILL.md: sha256:65191e56101c3d8a6dedf892b5dd21c2054680722dc1751d8226eaff4f982813
-    .claude/skills/optimise-agent-config/SKILL.md: sha256:7b03e8f2f22e05b9840242c617bb5580e1947ba5078e07e80af88a4e202b6651
-    .claude/skills/optimise-agent-config/references/audit-commands.md: sha256:437580f713454fb2a8409ed1ed93e1c1f4e2eab20c2fe1ea12abd1112dfec154
-    .claude/skills/optimise-agent-config/references/audit-process.md: sha256:18a7432580213e5c63d785f658fb2e1de687fffbf3315a4fffd4de2fca9c0ebb
-    .claude/skills/optimise-agent-config/references/migration-examples.md: sha256:e6e3d3e2f4d774191c191e8850f622605d731c6b1476e75150243f4a9efc59bd
+    .claude/rules/keep-agent-mds-up-to-date.md: sha256:9895e1c12b1d1a03a534a77a34cc8d42168835169d5611227303ae0a691c3c53
+    .claude/skills/agents-md/SKILL.md: sha256:e113a6572da0fcc21c7c98b272668aeb9b2fce772870e47eaea7ae4307ea8486
+    .claude/skills/optimise-agent-config/SKILL.md: sha256:936771b506dacb741b8d8f9aff829dcff78972f0c7d9e15bd2ba7f6adca9f8ea
     .claude/skills/optimise-agent-config/scripts/validate-artefacts.sh: sha256:0eef0d85caf2f09391ff7a30b562eefdffe12d12f6eb6e9b9689d23c3292dc64
-    .cursor/rules/keep-agent-mds-up-to-date.mdc: sha256:0a30615e1644484bf65162e4fe00f28ab1d687de94abc2308f6c18a3526f86f1
-    .github/instructions/keep-agent-mds-up-to-date.instructions.md: sha256:6a90087b8ab4174c9f6c821127a2c4ee5b82af24b362fa1ca433a3fd6788895b
+    .cursor/rules/keep-agent-mds-up-to-date.mdc: sha256:78107bed93eaeb75371218ea9a4f643acdd2a8ae451250cd314402e753c0f7fa
+    .github/instructions/keep-agent-mds-up-to-date.instructions.md: sha256:e875c5cce1242025ad043fcb2f0048e72182f64374ccec33e13a985cab016d4b
   source: local
   local_path: ../repo-maintenance
   declared_license: MIT
@@ -68,16 +56,7 @@ deployments:
   owners:
   - ../repo-maintenance
   active_owner: ../repo-maintenance
-  content_hash: sha256:9fe654c2d62758f87f9c73a57cfc77fc465ef426d56a28b555be83cccff8d1d7
-- kind: project-relative
-  target: claude
-  value: .claude/rules/skill-text-checks.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:bb3b672f95b407b0783b74fbab158f7ea867b1eb06994f46930e732ad66584e9
+  content_hash: sha256:9895e1c12b1d1a03a534a77a34cc8d42168835169d5611227303ae0a691c3c53
 - kind: project-relative
   target: claude
   value: .claude/skills/agents-md
@@ -95,7 +74,7 @@ deployments:
   owners:
   - ../repo-maintenance
   active_owner: ../repo-maintenance
-  content_hash: sha256:65191e56101c3d8a6dedf892b5dd21c2054680722dc1751d8226eaff4f982813
+  content_hash: sha256:e113a6572da0fcc21c7c98b272668aeb9b2fce772870e47eaea7ae4307ea8486
 - kind: project-relative
   target: claude
   value: .claude/skills/deep-interview
@@ -113,7 +92,7 @@ deployments:
   owners:
   - ../deep-interview
   active_owner: ../deep-interview
-  content_hash: sha256:d104f377f7dd33d36d66741a9a826bc1c9bfda15617ec1062a749cc9877dd82e
+  content_hash: sha256:7c819f62749e6487e78ab71c824c1be68a2fb8c660445d6072b564e93b01a5f0
 - kind: project-relative
   target: claude
   value: .claude/skills/design-skill
@@ -131,7 +110,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:f5a5935061e66b08ea92e517b9424542a4b63f1d243329339ddbc457e11c93ec
+  content_hash: sha256:4c4f73f6716d069b07276aa7eec24906db10ab43969413c1549d55b56d33f478
 - kind: project-relative
   target: claude
   value: .claude/skills/optimise-agent-config
@@ -149,34 +128,7 @@ deployments:
   owners:
   - ../repo-maintenance
   active_owner: ../repo-maintenance
-  content_hash: sha256:7b03e8f2f22e05b9840242c617bb5580e1947ba5078e07e80af88a4e202b6651
-- kind: project-relative
-  target: claude
-  value: .claude/skills/optimise-agent-config/references/audit-commands.md
-  runtime: null
-  scope: project
-  owners:
-  - ../repo-maintenance
-  active_owner: ../repo-maintenance
-  content_hash: sha256:437580f713454fb2a8409ed1ed93e1c1f4e2eab20c2fe1ea12abd1112dfec154
-- kind: project-relative
-  target: claude
-  value: .claude/skills/optimise-agent-config/references/audit-process.md
-  runtime: null
-  scope: project
-  owners:
-  - ../repo-maintenance
-  active_owner: ../repo-maintenance
-  content_hash: sha256:18a7432580213e5c63d785f658fb2e1de687fffbf3315a4fffd4de2fca9c0ebb
-- kind: project-relative
-  target: claude
-  value: .claude/skills/optimise-agent-config/references/migration-examples.md
-  runtime: null
-  scope: project
-  owners:
-  - ../repo-maintenance
-  active_owner: ../repo-maintenance
-  content_hash: sha256:e6e3d3e2f4d774191c191e8850f622605d731c6b1476e75150243f4a9efc59bd
+  content_hash: sha256:936771b506dacb741b8d8f9aff829dcff78972f0c7d9e15bd2ba7f6adca9f8ea
 - kind: project-relative
   target: claude
   value: .claude/skills/optimise-agent-config/scripts/validate-artefacts.sh
@@ -203,7 +155,7 @@ deployments:
   owners:
   - ../repo-maintenance
   active_owner: ../repo-maintenance
-  content_hash: sha256:65191e56101c3d8a6dedf892b5dd21c2054680722dc1751d8226eaff4f982813
+  content_hash: sha256:e113a6572da0fcc21c7c98b272668aeb9b2fce772870e47eaea7ae4307ea8486
 - kind: project-relative
   target: copilot
   value: .agents/skills/deep-interview
@@ -221,7 +173,7 @@ deployments:
   owners:
   - ../deep-interview
   active_owner: ../deep-interview
-  content_hash: sha256:d104f377f7dd33d36d66741a9a826bc1c9bfda15617ec1062a749cc9877dd82e
+  content_hash: sha256:7c819f62749e6487e78ab71c824c1be68a2fb8c660445d6072b564e93b01a5f0
 - kind: project-relative
   target: copilot
   value: .agents/skills/optimise-agent-config
@@ -239,34 +191,7 @@ deployments:
   owners:
   - ../repo-maintenance
   active_owner: ../repo-maintenance
-  content_hash: sha256:7b03e8f2f22e05b9840242c617bb5580e1947ba5078e07e80af88a4e202b6651
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/optimise-agent-config/references/audit-commands.md
-  runtime: null
-  scope: project
-  owners:
-  - ../repo-maintenance
-  active_owner: ../repo-maintenance
-  content_hash: sha256:437580f713454fb2a8409ed1ed93e1c1f4e2eab20c2fe1ea12abd1112dfec154
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/optimise-agent-config/references/audit-process.md
-  runtime: null
-  scope: project
-  owners:
-  - ../repo-maintenance
-  active_owner: ../repo-maintenance
-  content_hash: sha256:18a7432580213e5c63d785f658fb2e1de687fffbf3315a4fffd4de2fca9c0ebb
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/optimise-agent-config/references/migration-examples.md
-  runtime: null
-  scope: project
-  owners:
-  - ../repo-maintenance
-  active_owner: ../repo-maintenance
-  content_hash: sha256:e6e3d3e2f4d774191c191e8850f622605d731c6b1476e75150243f4a9efc59bd
+  content_hash: sha256:936771b506dacb741b8d8f9aff829dcff78972f0c7d9e15bd2ba7f6adca9f8ea
 - kind: project-relative
   target: copilot
   value: .agents/skills/optimise-agent-config/scripts/validate-artefacts.sh
@@ -284,16 +209,7 @@ deployments:
   owners:
   - ../repo-maintenance
   active_owner: ../repo-maintenance
-  content_hash: sha256:6a90087b8ab4174c9f6c821127a2c4ee5b82af24b362fa1ca433a3fd6788895b
-- kind: project-relative
-  target: copilot
-  value: .github/instructions/skill-text-checks.instructions.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:a788a235d1aa28dc7269f3e9785f1459dc01003327403a615461031564be5b32
+  content_hash: sha256:e875c5cce1242025ad043fcb2f0048e72182f64374ccec33e13a985cab016d4b
 - kind: project-relative
   target: cursor
   value: .cursor/rules/keep-agent-mds-up-to-date.mdc
@@ -302,16 +218,7 @@ deployments:
   owners:
   - ../repo-maintenance
   active_owner: ../repo-maintenance
-  content_hash: sha256:0a30615e1644484bf65162e4fe00f28ab1d687de94abc2308f6c18a3526f86f1
-- kind: project-relative
-  target: cursor
-  value: .cursor/rules/skill-text-checks.mdc
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:f9dcb22a5fc2c0d8ed1eab719b8ece646e525fdf36412b4d8629d30e8950195c
+  content_hash: sha256:78107bed93eaeb75371218ea9a4f643acdd2a8ae451250cd314402e753c0f7fa
 - kind: project-relative
   target: legacy
   value: .agents/skills/design-skill
@@ -329,18 +236,12 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:f5a5935061e66b08ea92e517b9424542a4b63f1d243329339ddbc457e11c93ec
+  content_hash: sha256:4c4f73f6716d069b07276aa7eec24906db10ab43969413c1549d55b56d33f478
 local_deployed_files:
 - .agents/skills/design-skill
 - .agents/skills/design-skill/SKILL.md
-- .claude/rules/skill-text-checks.md
 - .claude/skills/design-skill
 - .claude/skills/design-skill/SKILL.md
-- .cursor/rules/skill-text-checks.mdc
-- .github/instructions/skill-text-checks.instructions.md
 local_deployed_file_hashes:
-  .agents/skills/design-skill/SKILL.md: sha256:f5a5935061e66b08ea92e517b9424542a4b63f1d243329339ddbc457e11c93ec
-  .claude/rules/skill-text-checks.md: sha256:bb3b672f95b407b0783b74fbab158f7ea867b1eb06994f46930e732ad66584e9
-  .claude/skills/design-skill/SKILL.md: sha256:f5a5935061e66b08ea92e517b9424542a4b63f1d243329339ddbc457e11c93ec
-  .cursor/rules/skill-text-checks.mdc: sha256:f9dcb22a5fc2c0d8ed1eab719b8ece646e525fdf36412b4d8629d30e8950195c
-  .github/instructions/skill-text-checks.instructions.md: sha256:a788a235d1aa28dc7269f3e9785f1459dc01003327403a615461031564be5b32
+  .agents/skills/design-skill/SKILL.md: sha256:4c4f73f6716d069b07276aa7eec24906db10ab43969413c1549d55b56d33f478
+  .claude/skills/design-skill/SKILL.md: sha256:4c4f73f6716d069b07276aa7eec24906db10ab43969413c1549d55b56d33f478

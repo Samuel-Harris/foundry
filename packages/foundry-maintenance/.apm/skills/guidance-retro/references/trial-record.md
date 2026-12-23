@@ -3,10 +3,10 @@
 A trial is a noticeable change that ships to `main`, runs in the developer's real
 work and is then kept, partly undone or reverted. Its record is
 `docs/trials/<YYYY-MM-DD>-<slug>.md` in Foundry, committed in the PR that makes the
-change. A record is open while its `status` is `open`.
+change.
 
 One batch runs at a time. A batch may hold several changes when each would show up
-in a different place, so that a problem points at one of them. A new-model cut is
+in a different place. A new-model cut is
 always its own batch. While a batch is open, other noticeable changes wait and
 trusted changes still merge.
 
@@ -46,6 +46,6 @@ Open.
 ```
 
 `kind` is `workflow` or `new-model`. `baseline` is the earlier window the verdict
-compares against, and `repos` are the repositories whose reviews it mines. `live_from` stays `null` until the developer has merged the PR and
-reinstalled Foundry. Whoever learns that it is live sets the date and makes the
+compares against, and `repos` are the repositories whose reviews it mines.
+`live_from` stays `null` until the developer has merged the PR and reinstalled Foundry. Whoever learns that it is live sets the date and makes the
 local settings. The date reaches `main` in the next PR that run opens.

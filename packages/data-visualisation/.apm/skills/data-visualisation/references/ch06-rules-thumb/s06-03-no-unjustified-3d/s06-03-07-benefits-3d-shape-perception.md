@@ -29,10 +29,3 @@ Most tasks with inherently 3D spatial data after abstraction fall into this cate
 ## Figures
 
 - ![Figure 6.6](../../../assets/figures/fig-06-06.png) **Figure 6.6** [p.150]. The use of 3D is well justiﬁed when the central task is shape understanding, as in this example of 3D streamline showing the patterns of ﬂuid ﬂow through a volume. From [Li and Shen 07, Figure 9].
-
-## Related
-
-- [8.5 Vector Fields: Multiple Values](../../ch08-arrange-spatial-data/s08-05-vector-fields-multiple-values/node.md): streamlines, discussed further there [p.150]
-- [11.5 Navigate: Changing Viewpoint](../../ch11-manipulate-view/s11-05-navigate-changing-viewpoint.md): geometric navigation, discussed further there [p.150]
-- [6.3.9 Empirical Evidence](s06-03-09-empirical-evidence.md): the studies on 3D for shape versus 2D for relative position [p.149]
-- [8 Arrange Spatial Data](../../ch08-arrange-spatial-data/node.md): idioms for the inherently spatial data where 3D is justified [p.150]

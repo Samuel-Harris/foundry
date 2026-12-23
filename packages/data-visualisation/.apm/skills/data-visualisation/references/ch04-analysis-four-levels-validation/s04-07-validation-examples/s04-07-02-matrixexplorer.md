@@ -29,10 +29,3 @@ Figure 4.9 shows the four methods: observe and interview target users, justify e
 
 - ![Figure 4.8](../../../assets/figures/fig-04-08.png) **Figure 4.8** [p.109]. MatrixExplorer features both node–link and matrix representations in an interface designed for sociolo-gists and historians to explore social networks. From [Henry and Fekete 06, Figure 1].
 - ![Figure 4.9](../../../assets/figures/fig-04-09.png) **Figure 4.9** [p.110]. MatrixExplorer [Henry and Fekete 06] validation methods.
-
-## Related
-
-- [9.4 Costs and Benefits: Connection versus Matrix](../../ch09-arrange-networks-trees/s09-04-costs-benefits-connection-matrix.md): strengths and weaknesses of matrix and node–link views [p.109]
-- [Adjacency Matrix View](../../idioms/adjacency-matrix-view.md): the matrix idiom MatrixExplorer uses for large, dense graphs [p.109]
-- [7.5 Separate, Order, and Align: Categorical Regions](../../ch07-arrange-tables/s07-05-separate-order-align-categorical/node.md): reordering, which MatrixExplorer supports interactively [p.109]
-- [4.6.1 Domain Validation](../s04-06-validation-approaches/s04-06-01-domain-validation.md): interviews and observation as domain validation [p.109]

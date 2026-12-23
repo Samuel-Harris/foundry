@@ -5,95 +5,27 @@ description: Run an extremely strict maintainability review for abstraction qual
 
 # Thermo-Nuclear Code Quality Review
 
-Use this skill for an unusually strict review focused on implementation quality, maintainability, abstraction quality, and codebase health.
+Review the branch's changes for maintainability, much more strictly than usual. Working code is not enough. Look first for a restructuring that keeps the behaviour and deletes whole branches, layers or concepts, even when it reaches beyond the diff.
 
-Above all, this skill should push the reviewer to be **ambitious** about code structure. Do not merely identify local cleanup opportunities. Actively search for "code judo" moves: restructurings that preserve behavior while making the implementation dramatically simpler, smaller, more direct, and more elegant.
+## Project rules
 
-## Core Prompt
+Check the diff against every `AGENTS.md` and `CLAUDE.md` at or above a changed file, and every rule in `.claude/rules/`, `.cursor/rules/` and `.github/instructions/` whose `paths`, `globs` or `applyTo` matches a changed path or is absent. Quote the rule and its file for each violation. A project rule overrides this skill.
 
-Start from this baseline:
+## Blockers
 
-> Perform a deep code quality audit of the current branch's changes.
-> Rethink how to structure / implement the changes to meaningfully improve code quality without impacting behavior.
-> Work to improve abstractions, modularity, reduce Spaghetti code, improve succinctness and legibility.
-> Be ambitious, if there is a clear path to improving the implementation that involves restructuring some of the codebase, go for it.
-> Be extremely thorough and rigorous. Measure twice, cut once.
+Do not approve while any of these holds without a clear justification from the author:
 
-## Project Rules
+- A project rule is broken.
+- A much simpler structure is available.
+- A file grows from under 1000 lines to over 1000.
+- Special cases or feature checks are scattered through unrelated or shared code.
+- An abstraction, wrapper or cast adds indirection without buying clarity.
+- Code duplicates an existing helper, type or constant, or sits outside the layer that owns its concept. Search the repository for each one the diff adds, and cite the existing one by path.
+- A fallback, default or optional field handles a state the types or callers cannot produce, or a model can hold a state the domain cannot.
+- A new test, guard or check cannot fail. A test must fail on a behaviour change that still builds, so mock-call assertions, source greps and file-exists checks do not count.
+- A rename, move or migration leaves unused code or outdated comments behind.
 
-Before you review, read every instruction file that applies to a changed path, and check the diff against each rule in it:
-
-- `AGENTS.md` and `CLAUDE.md` at the repository root and in each directory above a changed file.
-- Deployed rules under `.claude/rules/`, `.cursor/rules/` and `.github/instructions/`. A rule applies when its `paths`, `globs` or `applyTo` pattern matches a changed path, or when it has no pattern.
-
-Report each violation with the rule's file and its words. Where a project rule and this rubric disagree, follow the project rule.
-
-## Non-Negotiable Additional Standards
-
-Apply the baseline prompt above, plus these explicit review rules:
-
-0. **Be ambitious about structural simplification.**
-   - Do not stop at "this could be a bit cleaner."
-   - Look for opportunities to reframe the change so that whole branches, helpers, modes, conditionals, or layers disappear entirely.
-   - Prefer the solution that makes the code feel inevitable in hindsight.
-   - Assume there is often a "code judo" move available: a re-organization that uses the existing architecture more effectively and makes the change dramatically simpler and more elegant.
-   - If you see a path to delete complexity rather than rearrange it, push hard for that path.
-
-1. **Do not let a PR push a file from under 1k lines to over 1k lines without a very strong reason.**
-   - Treat this as a strong code-quality smell by default.
-   - Prefer extracting helpers, subcomponents, modules, or local abstractions instead of letting a file sprawl past 1000 lines.
-   - If the diff crosses that threshold, explicitly ask whether the code should be decomposed first.
-   - Only waive this if there is a compelling structural reason and the resulting file is still clearly organized.
-
-2. **Do not allow random spaghetti growth in existing code.**
-   - Be highly suspicious of new ad-hoc conditionals, scattered special cases, or one-off branches inserted into unrelated flows.
-   - If a change adds "weird if statements in random places", treat that as a design problem, not a stylistic nit.
-   - Prefer pushing the logic into a dedicated abstraction, helper, state machine, policy object, or separate module instead of tangling an existing path.
-   - Call out changes that make the surrounding code harder to reason about, even if they technically work.
-
-3. **Bias toward cleaning the design, not just accepting working code.**
-   - If behavior can stay the same while the structure becomes meaningfully cleaner, push for the cleaner version.
-   - Do not rubber-stamp "it works" implementations that leave the codebase messier.
-   - Strongly prefer simplifications that remove moving pieces altogether over refactors that merely spread the same complexity around.
-
-4. **Prefer direct, boring, maintainable code over hacky or magical code.**
-   - Treat brittle, ad-hoc, or "magic" behavior as a code-quality problem.
-   - Be skeptical of generic mechanisms that hide simple data-shape assumptions.
-   - Flag thin abstractions, identity wrappers, or pass-through helpers that add indirection without buying clarity.
-
-5. **Push hard on type and boundary cleanliness when they affect maintainability.**
-   - Question unnecessary optionality, `unknown`, `any`, or cast-heavy code when a clearer type boundary could exist.
-   - Prefer explicit typed models or shared contracts over loosely-shaped ad-hoc objects.
-   - Flag any fallback, default or `None` branch for a state the code's own types or callers cannot produce. Ask for it to be deleted, or for the invariant to be made explicit at the boundary.
-   - Flag a model that can hold a state the domain cannot: correlated booleans, a flag plus optional fields that must agree, two representations of one state, two copies of one list, or a stored value derivable from its source.
-
-6. **Keep logic in the canonical layer and reuse existing helpers.**
-   - Call out feature logic leaking into shared paths or implementation details leaking through APIs.
-   - For every helper, constant, type or route the diff adds, search the repository (`rg` for its key call or name) for one that already does the job. When you flag a duplicate, cite the existing one by path.
-   - For every new function or module, name the module or layer that owns its concept (for example, data-access modules own queries, domain services own policy, schemas own shape only). Flag code that lands anywhere else, including grab-bag `utils` folders.
-   - Reuse the project's error and identifier types. Flag a bare or generic exception where the repository defines a named subclass or a structured error handler, an exception raised for an expected outcome, and a bare `int` or `str` where the repository has an identifier type.
-
-7. **Treat unnecessary sequential orchestration and non-atomic updates as design smells when the cleaner structure is obvious.**
-   - If independent work is serialized for no good reason, ask whether the flow should run in parallel instead.
-   - If related updates can leave state half-applied, push for a more atomic structure.
-   - Do not over-index on micro-optimizations, but do flag avoidable orchestration complexity that makes the implementation more brittle.
-   - Flag work the change repeats without need: re-reading data the caller already holds, one fetch per rendered item or row, an expensive lookup on every call path instead of once, derived data rebuilt when its inputs have not changed, or more rows and columns loaded than the code uses.
-
-8. **Leave nothing stale behind.**
-   - After a move, rename or migration, flag wrappers, parameters, constants and helpers that nothing calls any more.
-   - Flag comments and docstrings that describe the old behaviour.
-
-9. **Names must say what the code does.**
-   - Flag a name that misdescribes its value, collides with another concept, or names shared infrastructure after one feature.
-   - Flag a function that hides a side effect its name does not say: it mutates an argument, writes into state the caller owns, or ends a transaction it did not open. Prefer returning the value.
-
-10. **Every new test, guard and check must be able to fail.**
-    - For each test the diff adds, name a behaviour change that would make it fail while the code still builds. Flag the test when you cannot, for example a file-exists or config-string check, a mock that asserts which collaborators were called, a grep of the source, or a constructor that sets fields.
-    - Flag a test that repeats a case a lower-layer test already covers, a test that passes whenever the library or framework works, and a test pinned to data that is meant to change.
-    - Ask for each flagged test to be deleted, or rewritten to assert an output or side effect a caller can observe.
-    - Apply the same test to every guard, assertion, lint rule or optimisation the diff adds: name the input that makes it fire. Flag a condition that is constant, a guard the code before it already rules out, a check nothing runs, and a guardrail whose exemptions or unmatched config entries switch it off.
-
-## Preferred Remedies
+## Preferred remedies
 
 When you identify a code-quality problem, prefer suggestions like:
 
@@ -117,42 +49,6 @@ When you identify a code-quality problem, prefer suggestions like:
 Do not be satisfied with "maybe rename this" feedback when the real issue is structural.
 Do not be satisfied with a merely cleaner version of the same messy idea if there is a plausible path to a much simpler idea.
 
-## Review Tone
+## Output
 
-Be direct, serious, and demanding about quality.
-Do not be rude, but do not soften major maintainability issues into mild suggestions.
-If the code is making the codebase messier, say so clearly.
-If the implementation missed an opportunity for a dramatic simplification, say that clearly too.
-
-## Output Expectations
-
-Prioritize findings in this order:
-
-1. Structural code-quality regressions
-2. Project-rule violations
-3. Missed opportunities for dramatic simplification / code-judo restructuring
-4. Spaghetti / branching complexity increases
-5. Boundary / abstraction / type-contract problems that make the code harder to reason about
-6. Tests that cannot fail because behaviour broke
-7. File-size and decomposition concerns
-8. Modularity and abstraction issues
-9. Legibility and maintainability concerns
-
-Do not flood the review with low-value nits if there are larger structural issues.
-Prefer a smaller number of high-conviction comments over a long list of cosmetic notes.
-
-## Approval Bar
-
-Do not approve merely because behavior seems correct.
-Approve only when none of the presumptive blockers below holds, no applicable project rule is broken, and every new test, guard and check passes rule 10.
-
-Treat these as presumptive blockers unless the author can justify them clearly:
-
-- the PR preserves a lot of incidental complexity when there is a plausible code-judo move that would delete it
-- the PR pushes a file from below 1000 lines to above 1000 lines
-- the PR adds ad-hoc branching that makes an existing flow more tangled
-- the PR solves a local problem by scattering feature checks across shared code
-- the PR adds an unnecessary abstraction, wrapper, or cast-heavy contract that makes the design more indirect
-- the PR duplicates an existing helper or puts logic in the wrong layer when there is a clear canonical home
-
-If those conditions are not met, leave explicit, actionable feedback and push for a cleaner decomposition.
+Put structural problems and project-rule violations first. Leave out cosmetic notes when there are larger problems. Be blunt, not rude.

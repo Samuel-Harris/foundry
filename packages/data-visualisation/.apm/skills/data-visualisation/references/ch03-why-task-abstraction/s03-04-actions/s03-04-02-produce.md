@@ -84,11 +84,3 @@ Datasets can be transformed into new ones of a different type, possibly in sever
 
 - ![Figure 3.4](../../../assets/figures/fig-03-04.png) **Figure 3.4** [p.75]. Graphical history recorded during an analysis session with Tableau. From [Heer et al. 08, Figure 1].
 - ![Figure 3.5](../../../assets/figures/fig-03-05.png) **Figure 3.5** [p.77]. Derived attributes can be directly visually encoded. (a) Two original data attributes are plotted, imports and exports. (b) The quantitative derived attribute of trade balance, the difference between the two originals, can be plotted directly.
-
-## Related
-
-- [3.4.1 Analyze](s03-04-01-analyze.md): the consume branch that produce contrasts with [p.74]
-- [3.7.2 Deriving One Attribute](../s03-07-analyzing-deriving-examples/s03-07-02-deriving-one-attribute.md): a worked example of a complex, global derived attribute [p.77]
-- [3.7.3 Deriving Many New Attributes](../s03-07-analyzing-deriving-examples/s03-07-03-deriving-many-new-attributes.md): a worked example of multistage derivation for spatial data [p.77]
-- [2.5 Attribute Types](../../ch02-what-data-abstraction/s02-05-attribute-types.md): the attribute types that annotations add and derivations convert between [p.74]
-- [2.4 Dataset Types](../../ch02-what-data-abstraction/s02-04-dataset-types/node.md): the dataset types that derivation converts between, such as table to network [p.77]

@@ -21,7 +21,7 @@
 | Identify, compare, summarize | [3.4.4 Query](ch03-why-task-abstraction/s03-04-actions/s03-04-04-query.md) | [pp.79-80] |
 | Trends, outliers, distribution, correlation, topology, shape | [3.5 Targets](ch03-why-task-abstraction/s03-05-targets.md) | [pp.80-82] |
 | Strahler number | [3.7.2](ch03-why-task-abstraction/s03-07-analyzing-deriving-examples/s03-07-02-deriving-one-attribute.md) | [pp.85-87] |
-| Nested model, four levels, cascading errors | [4.3](ch04-analysis-four-levels-validation/s04-03-four-levels-design/node.md) | [pp.92-98] |
+| Nested model, four levels, cascading errors | [4.3.1](ch04-analysis-four-levels-validation/s04-03-four-levels-design/s04-03-01-domain-situation.md) | [pp.92-98] |
 | Problem-driven versus technique-driven work | [4.4](ch04-analysis-four-levels-validation/s04-04-angles-attack.md) | [pp.98-99] |
 | Threats to validity | [4.5](ch04-analysis-four-levels-validation/s04-05-threats-validity.md) | [pp.99-100] |
 | Immediate versus downstream validation | [4.6.1](ch04-analysis-four-levels-validation/s04-06-validation-approaches/s04-06-01-domain-validation.md) | [pp.101-102] |
@@ -35,7 +35,7 @@
 | Popout, preattentive processing | [5.5.4](ch05-marks-channels/s05-05-channel-effectiveness/s05-05-04-popout.md) | [pp.134-136] |
 | Grouping: containment, connection, proximity, similarity | [5.5.5](ch05-marks-channels/s05-05-channel-effectiveness/s05-05-05-grouping.md) | [pp.136-137] |
 | Weber's Law, relative judgements, contextual colour | [5.6](ch05-marks-channels/s05-06-relative-absolute-judgements.md) | [pp.137-139] |
-| 3D, depth, occlusion, perspective distortion | [6.3](ch06-rules-thumb/s06-03-no-unjustified-3d/node.md) | [pp.142-155] |
+| 3D, depth, occlusion, perspective distortion | [6.3.1](ch06-rules-thumb/s06-03-no-unjustified-3d/s06-03-01-power-plane.md) | [pp.142-155] |
 | Animation versus side-by-side views | [6.5.2](ch06-rules-thumb/s06-05-eyes-beat-memory.md#s06.05.02) | [pp.157-158] |
 | Change blindness | [6.5.3](ch06-rules-thumb/s06-05-eyes-beat-memory.md#s06.05.03) | [pp.158-159] |
 | Overview first, zoom and filter, details on demand | [6.7](ch06-rules-thumb/s06-07-overview-first-zoom-filter.md) | [pp.160-162] |
@@ -56,7 +56,7 @@
 | Rainbow colormaps | [10.3.2](ch10-map-color-other-channels/s10-03-colormaps/s10-03-02-ordered-colormaps.md) | [pp.254-259] |
 | Colour deficiency, colourblind safety | [10.3.4](ch10-map-color-other-channels/s10-03-colormaps/s10-03-04-colorblind-safe-colormap-design.md) | [p.260] |
 | Geometric versus semantic zooming | [11.5](ch11-manipulate-view/s11-05-navigate-changing-viewpoint.md) | [pp.279-281] |
-| Selection, hover, highlighting | [11.4](ch11-manipulate-view/s11-04-select-elements/node.md) | [pp.274-279] |
+| Selection, hover, highlighting | [11.4.1](ch11-manipulate-view/s11-04-select-elements/s11-04-01-selection-design-choices.md) | [pp.274-279] |
 | Juxtapose versus superimpose | [12.2](ch12-facet-into-multiple-views/s12-02-why-facet.md) | [pp.290-292] |
 | Linked highlighting, brushing, multiform views | [12.3.1](ch12-facet-into-multiple-views/s12-03-juxtapose-coordinate-views/s12-03-01-share-encoding-same-different.md) | [pp.292-294] |
 | Overview–detail, small multiples | [12.3.2](ch12-facet-into-multiple-views/s12-03-juxtapose-coordinate-views/s12-03-02-share-data-all-subset.md) | [pp.294-301] |

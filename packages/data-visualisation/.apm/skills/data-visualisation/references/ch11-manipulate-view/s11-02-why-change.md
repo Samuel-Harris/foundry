@@ -32,13 +32,3 @@ The other four, per the margin note [p.269]:
 <!-- /verbatim -->
 
 All interactive idioms involve a view that changes over time [p.269].
-
-## Figures
-
-## Related
-
-- [11.3 Change View over Time](s11-03-change-view-over-time.md): what can change, with examples [p.269]
-- [3 Why: Task Abstraction](../ch03-why-task-abstraction/node.md): deriving new data [p.269]
-- [12 Facet into Multiple Views](../ch12-facet-into-multiple-views/node.md): juxtaposed views and superimposed layers [p.269]
-- [13 Reduce Items and Attributes](../ch13-reduce-items-attributes/node.md): reducing the data shown within a view [p.269]
-- [14 Embed: Focus+Context](../ch14-embed-focus-context/node.md): embedding focus and context in one view [p.269]

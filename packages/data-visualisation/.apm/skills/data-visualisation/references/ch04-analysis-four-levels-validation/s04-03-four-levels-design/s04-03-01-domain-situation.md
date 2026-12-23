@@ -43,9 +43,3 @@ The outcome is a detailed set of questions asked about, or actions carried out b
 ## Figures
 
 - ![Figure 4.2](../../../assets/figures/fig-04-02.png) **Figure 4.2** [p.93]. The four nested levels of vis design.
-
-## Related
-
-- [4.3.2 Task and Data Abstraction](s04-03-02-task-data-abstraction.md): the next level, which turns these domain questions into abstract tasks and data [p.95]
-- [4.6.1 Domain Validation](../s04-06-validation-approaches/s04-06-01-domain-validation.md): how to validate a domain characterisation against the wrong-problem threat [p.94]
-- [4.4 Angles of Attack](../s04-04-angles-attack.md): the pitfall of skipping the domain situation level entirely [p.94]

@@ -52,16 +52,3 @@ A study comparing the two for many low-level network tasks found node–link vie
 ## Figures
 
 - ![Figure 9.7](../../assets/figures/fig-09-07.png) **Figure 9.7** [p.237]. Characteristic patterns in matrix views and node–link views: both can show cliques and clusters clearly. From [McGufﬁn 12, Figure 6].
-
-## Related
-
-- [9.2 Connection: Link Marks](s09-02-connection-link-marks.md): the node–link examples this section weighs [p.234]
-- [9.3 Matrix Views](s09-03-matrix-views.md): how the adjacency matrix is derived and encoded [p.235]
-- [Force-Directed Placement](../idioms/force-directed-placement.md): the layout whose instability the matrix's stability is contrasted with [p.236]
-- [Adjacency Matrix View](../idioms/adjacency-matrix-view.md): the matrix idiom's box [p.235]
-- [7.5.2 Matrix Alignment: Two Keys](../ch07-arrange-tables/s07-05-separate-order-align-categorical/s07-05-02-matrix-alignment-two-keys.md): the scalability analysis behind the one-million-edge limit [p.236]
-- [13.4.1 Item Aggregation](../ch13-reduce-items-attributes/s13-04-aggregate/s13-04-01-item-aggregation.md): the scalability analysis behind aggregated multilevel matrices [p.236]
-- [7.5 Separate, Order, and Align: Categorical Regions](../ch07-arrange-tables/s07-05-separate-order-align-categorical/node.md): reordering, which matrix views support [p.236]
-- [Cerebral](../idioms/cerebral.md): a node–link gene interaction network example the book points to [p.235]
-- [DOITrees Revisited](../idioms/doitrees-revisited.md): a node–link tree view example the book points to [p.235]
-- [Hyperbolic Geometry](../idioms/hyperbolic-geometry.md): H3, a node–link file system tree example the book points to [p.235]

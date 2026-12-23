@@ -19,8 +19,3 @@ Figure 5.1 summarises the channel rankings, which Section 5.4.2 sets out in full
 ## Figures
 
 - ![Figure 5.1](../../assets/figures/fig-05-01.png) **Figure 5.1** [p.119]. The effectiveness of channels that modify the appearance of marks depends on matching the expressiveness of channels with the attributes being encoded.
-
-## Related
-
-- [5.4 Using Marks and Channels](s05-04-using-marks-channels.md): the full ranked lists and the expressiveness and effectiveness principles behind this summary [p.120]
-- [5.3 Defining Marks and Channels](s05-03-defining-marks-channels.md): definitions of marks, channels, and the identity and magnitude channel types [p.120]

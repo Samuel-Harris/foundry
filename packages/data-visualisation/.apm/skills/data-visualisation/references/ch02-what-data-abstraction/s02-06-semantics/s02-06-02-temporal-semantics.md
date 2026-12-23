@@ -53,13 +53,3 @@ fidelity: mixed
 ### Two meanings of "dynamic"
 
 The word dynamic is used ambiguously. Some mean time-varying semantics, where time is a key; others mean a stream, where items and attributes can be added or deleted and values change during a running session, as opposed to an unchanging file loaded all at once. The book keeps the two meanings distinct [p.65].
-
-## Figures
-
-## Related
-
-- [2.4.6 Dataset Availability](../s02-04-dataset-types/s02-04-06-dataset-availability.md): dynamic streams versus static files [p.65]
-- [3.4.2.3 Derive](../../ch03-why-task-abstraction/s03-04-actions/s03-04-02-produce.md#s03.04.02.03): the problem of data transformation [p.64]
-- [13.4 Aggregate](../../ch13-reduce-items-attributes/s13-04-aggregate/node.md): aggregation in detail [p.64]
-- [6.5 Eyes Beat Memory](../../ch06-rules-thumb/s06-05-eyes-beat-memory.md): vision versus memory, relevant to choosing animation for change over time [p.64]
-- [2.5 Attribute Types](../s02-05-attribute-types.md): cyclic and hierarchical time as attribute-type properties [p.63]

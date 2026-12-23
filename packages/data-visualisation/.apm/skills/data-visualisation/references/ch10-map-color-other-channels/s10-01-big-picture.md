@@ -35,9 +35,3 @@ The chapter also covers the magnitude channels of size, angle and curvature, and
 ## Figures
 
 - ![Figure 10.1](../../assets/figures/fig-10-01.png) **Figure 10.1** [p.243]. Design choices for mapping color and other visual encoding channels.
-
-## Related
-
-- [10.2 Color Theory](s10-02-color-theory/node.md): the three colour channels introduced here, in detail [p.244]
-- [10.3 Colormaps](s10-03-colormaps/node.md): the categorical, sequential, diverging and bivariate colormap choice [p.244]
-- [10.4 Other Channels](s10-04-other-channels.md): size, angle, curvature, shape and motion [p.244]

@@ -319,10 +319,10 @@ A gate may return WAIVED instead of running when its brief allows a waiver and t
 | Waivable | Never waivable |
 | --- | --- |
 | Generated files only | Any change to logic or control flow |
-| Formatting, import order or a linter's auto-fix | A change to a public interface or contract |
-| A complete rename of a local variable or private function | A dependency added or bumped by hand |
-| Comments, docstrings, log wording | Authentication, permissions, secrets, input handling or the commands the code runs |
-| A small, isolated change whose whole effect the agent can state from the diff | A test change that alters an expected result |
+| Formatting | A change to a public interface or contract |
+| A complete local rename | A dependency added or bumped by hand |
+| Comments | Authentication, permissions, secrets, input handling or the commands the code runs |
+| | A test change that alters an expected result |
 | | A change to a prompt, skill or handbook |
 
 A gate agent's waiver counts only when the gate's last verdict that was not a waiver passed. You may waive any gate for any change, and your waiver always counts. The next real Verify or Review covers everything since the last one that ran. The full rule is in [`references/status-and-messages.md`](.apm/skills/sam-mode/references/status-and-messages.md#status-files).
@@ -338,7 +338,7 @@ The orchestrator merges at most one phase per repository each tick, so a failing
 The PR creator turns the phase into pull requests that together hold exactly the verified diff, because you review the pull requests and not the phase branch.
 
 - Every pull request is a draft. s-stack never marks one ready for review and never merges one. You do both.
-- Each pull request is one atomic change within the repository's scope and size rules. In Foundry, section 11 of the `coding-style` package's software engineering rules caps a pull request at 2,500 hand-written changed lines against its base.
+- Each pull request is one atomic change within the repository's scope and size rules. In Foundry, the "Pull request scope and size" section of the `coding-style` package's software engineering rules caps a pull request at 2,500 hand-written changed lines against its base.
 - A pull request with one open dependency joins that pull request's `gh stack` when nothing else is stacked on it. One with several open dependencies targets the default branch and carries their changes until they merge.
 - A script proves that the pull requests equal the phase diff before anything is pushed. Nothing is pushed unless the proof prints `EQUAL`.
 - The PR creator never force-pushes, and pushes only pull request branches.
@@ -487,7 +487,7 @@ apm install Samuel-Harris/foundry/packages/s-stack#^0.1.0 --target cursor,claude
 
 The install brings in s-stack's dependencies: `p-stack`, `deep-interview`, `review`, `pr`, `planning` and `coding-style`. Only Claude Code can run the workflow, because it needs cross-session messaging.
 
-Then run `/setup-sstack` once in Claude Code. It sets a one-hour prompt cache for the main sessions and puts the PR creator and exploration subagents on a cheaper model, and lets you name the model each main session (spec writer, orchestrator, planner, phase) starts on, asking you before each change.
+Then run `/setup-sstack` once in Claude Code. It sets a one-hour prompt cache for the main sessions and lets you name the model for the PR creator and exploration subagents and the model each main session (spec writer, orchestrator, planner, phase) starts on, asking you before each change.
 
 ### Start a feature
 

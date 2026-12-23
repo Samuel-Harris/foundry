@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Verify the data-visualisation resource against the build rubric's gates.
 
+Retired: the gates describe an earlier layout with idiom cards, job nodes and chapter
+nodes. A run fails and overwrites the committed reports in provenance/.
+
 Every markdown file under the skill is parsed once into a `Doc` model
 (frontmatter, headings, units, verbatim blocks, links, anchors, citations).
 The gates in `GATES` read that model and the provenance JSON, and each returns

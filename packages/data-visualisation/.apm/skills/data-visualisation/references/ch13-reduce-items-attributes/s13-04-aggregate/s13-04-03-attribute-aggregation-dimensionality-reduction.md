@@ -68,13 +68,3 @@ With standard DR techniques, the user chooses the number of synthetic attributes
 
 - ![Figure 13.12](../../../assets/figures/fig-13-12.png) **Figure 13.12** [p.343]. Dimensionality reduction of a large document collection using Glimmer for multidimensional scaling. The results are laid out in a single 2D scatterplot, allowing the user to verify that the conjectured clustering shown with color coding is partially supported by the spatial layout. From [Ingram et al. 09, Figure 8].
 - ![Figure 13.13](../../../assets/figures/fig-13-13.png) **Figure 13.13** [p.343]. A chained sequence of what–why–how analysis instances for the scenario of dimensionality reduction of document collection data.
-
-## Related
-
-- [Dimensionality Reduction for Document Collections](../../idioms/dimensionality-reduction-for-document-collections.md): the idiom box and card [p.344]
-- [3.4.2 Produce](../../ch03-why-task-abstraction/s03-04-actions/s03-04-02-produce.md#s03.04.02.03): deriving new data, which both DR stages do [p.341]
-- [6.3 No Unjustified 3D](../../ch06-rules-thumb/s06-03-no-unjustified-3d/node.md): why 3D scatterplots and landscapes of DR data are problematic [p.345]
-- [Scatterplot Matrix (SPLOM)](../../idioms/scatterplot-matrix-splom.md): the choice for more than two synthetic attributes [p.344]
-- [Scatterplots](../../idioms/scatterplots.md): the usual encoding for two synthetic attributes [p.344]
-- [13.3.2 Attribute Filtering](../s13-03-filter/s13-03-02-attribute-filtering.md): eliminating attributes rather than synthesising them [p.340]
-- [11.6 Navigate: Reducing Attributes](../../ch11-manipulate-view/s11-06-navigate-reducing-attributes.md): slicing, cutting and projecting, the navigation-based way to reduce attributes [p.340]

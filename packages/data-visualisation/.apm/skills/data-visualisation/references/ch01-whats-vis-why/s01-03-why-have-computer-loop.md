@@ -29,9 +29,3 @@ A designer can ask which aspects of hand-drawn diagrams matter, so that automati
 ## Figures
 
 - ![Figure 1.2](../../assets/figures/fig-01-02.png) **Figure 1.2** [p.30]. The Cerebral vis tool captures the style of hand-drawn diagrams in biology textbooks with vertical layers that correspond to places within a cell where interactions between genes occur. (a) A small network of 57 nodes and 74 edges might be possible to lay out by hand with enough patience. (b) Automatic layout handles this large network of 760 nodes and 1269 edges and provides a substrate for interactive exploration: the user has moved the mouse over the MSK1 gene, so all of its immmediate neighbors in the network are highlighted in red. From [Barsky et al. 07, Figures 1 and 2].
-
-## Related
-
-- [Cerebral](../idioms/cerebral.md): the system shown in Figure 1.2 [p.30]
-- [1.2 Why Have a Human in the Loop?](s01-02-why-have-human-loop.md): why a person stays in the loop alongside the computer [p.29]
-- [1.13 Why Are There Resource Limitations?](s01-13-why-there-resource-limitations.md): the computational limits that come with enlisting the computer for large datasets [p.30]

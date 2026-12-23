@@ -43,11 +43,3 @@ Analysing the task also tells you whether and how to transform the user's origin
 <!-- verbatim p.69 -->
 > That is, the task abstraction can and should guide the data abstraction.
 <!-- /verbatim -->
-
-## Figures
-
-## Related
-
-- [3.4.2 Produce](s03-04-actions/s03-04-02-produce.md): the derive action that the task abstraction guides [p.69]
-- [3.7 Analyzing and Deriving: Examples](s03-07-analyzing-deriving-examples/node.md): chained sequences of tasks worked through for real systems [p.69]
-- [2 What: Data Abstraction](../ch02-what-data-abstraction/node.md): the data abstraction that the task abstraction should guide [p.69]

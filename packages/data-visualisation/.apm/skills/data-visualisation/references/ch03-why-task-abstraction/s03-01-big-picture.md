@@ -52,8 +52,3 @@ Figure 3.1 also lists features as a target for all data, which the summary parag
 ## Figures
 
 - ![Figure 3.1](../../assets/figures/fig-03-01.png) **Figure 3.1** [p.67]. Why people are using vis in terms of actions and targets.
-
-## Related
-
-- [3.4 Actions](s03-04-actions/node.md): definitions and examples of every action named here [p.68]
-- [3.5 Targets](s03-05-targets.md): definitions of every target named here [p.68]

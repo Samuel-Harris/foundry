@@ -5,17 +5,9 @@ applyTo: "**/*"
 
 # Plan Handoff Standard
 
-When writing a plan, assume a different agent will execute it later. The plan must be a self-contained handoff, not just a list of edits.
+A different agent will execute the plan, with nothing but the plan and the repository. It should make only local coding judgements, never product, API, migration, rollout or architectural decisions.
 
-## Before Finalising A Plan
-
-- If the intended behaviour, design, constraints, or success criteria are ambiguous, stop and use the `deep-interview` skill before finalising the plan.
-- Before presenting the plan, search it for `implementer should`, `verify`, `confirm`, `TBD`, `if needed`, `as appropriate`, `one option is` and open questions ending in `?`. For each hit, either resolve it now by reading the file, config or code that answers it, or ask the user. Do not hand a fact you can look up, or a design choice, to the implementing agent.
-- If the user intentionally leaves an area open, record the open question explicitly and explain the consequences of each option.
-- If multiple designs are possible, the plan must either:
-  - record the user’s chosen design and explain why it was chosen, or
-  - stop and ask the user to decide before finalising the plan.
-- The implementing agent should be able to execute the plan mechanically and make only local coding judgements, not product, API, migration, rollout, or architectural decisions.
+- Settle every fact you can look up before you present the plan. Ask the user about each design choice that is theirs, and use the `deep-interview` skill when the intended behaviour or success criteria are ambiguous. Record a question the user chooses to leave open, with the consequences of each option.
 
 ## Every Plan Must Include
 

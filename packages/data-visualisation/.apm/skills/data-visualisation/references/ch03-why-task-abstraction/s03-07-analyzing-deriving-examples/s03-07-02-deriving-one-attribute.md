@@ -41,10 +41,3 @@ As in 3.7.1, the tree is encoded as a node–link diagram, the most common choic
 
 - ![Figure 3.10](../../../assets/figures/fig-03-10.png) **Figure 3.10** [p.86]. The derived quantitative attribute of Strahler numbers is used to ﬁlter the tree in order to create a recognizable summary. (a) The important skeleton of a large tree is visible when only 5000 of the highest-ranked nodes are drawn. (b) The full tree has over a half million nodes. From [Auber 02, Figures 10 and 13].
 - ![Figure 3.11](../../../assets/figures/fig-03-11.png) **Figure 3.11** [p.87]. Analyzing a chained sequence of two instances where an attribute is derived in order to summarize a tree by ﬁltering away the unimportant parts.
-
-## Related
-
-- [3.4.2 Produce](../s03-04-actions/s03-04-02-produce.md): the derive action, including complex global computations [p.86]
-- [3.4.4 Query](../s03-04-actions/s03-04-04-query.md): summarize, the query action served here [p.86]
-- [13.3 Filter](../../ch13-reduce-items-attributes/s13-03-filter/node.md): the filter choice applied to the derived attribute [p.86]
-- [9.2 Connection: Link Marks](../../ch09-arrange-networks-trees/s09-02-connection-link-marks.md): node–link diagrams for trees and networks [p.86]

@@ -36,14 +36,3 @@ The book calls it useful to consider the trade-offs between the two explicitly w
 
 - **Filtering** is very straightforward for users to understand, and typically to compute [p.324]. But people tend to have an "out of sight, out of mind" mentality: they forget to take filtered-out elements into account, even when the filtering was quite recent [pp.324-325].
 - **Aggregation** can be somewhat safer cognitively, because the stand-in element is designed to convey information about the whole set it replaces [p.325]. By definition it cannot convey all the omitted information; the challenge is how and what to summarise so that it matches the dataset and task [p.325].
-
-## Figures
-
-## Related
-
-- [13.3 Filter](s13-03-filter/node.md): the filtering choice in detail [p.325]
-- [13.4 Aggregate](s13-04-aggregate/node.md): the aggregation choice in detail [p.325]
-- [3 Why: Task Abstraction](../ch03-why-task-abstraction/node.md): deriving new data, another of the five strategies [p.324]
-- [11 Manipulate View](../ch11-manipulate-view/node.md): changing a view over time, another of the five strategies [p.324]
-- [12 Facet into Multiple Views](../ch12-facet-into-multiple-views/node.md): faceting into multiple views, another of the five strategies [p.324]
-- [14 Embed: Focus+Context](../ch14-embed-focus-context/node.md): embedding focus and context, the fifth strategy [p.324]

@@ -54,11 +54,3 @@ Laidlaw et al. compared six idioms for 2D vector fields: three local glyph idiom
 
 - ![Figure 8.7](../../../assets/figures/fig-08-07.png) **Figure 8.7** [p.214]. The main types of critical points in a ﬂow ﬁeld: saddle, circulating sinks, circulating sources, noncirculating sinks, and noncirculating sources. From [Tricoche et al. 02, Figure 1].
 - ![Figure 8.8](../../../assets/figures/fig-08-08.png) **Figure 8.8** [p.215]. An empirical study compared human response to six different 2D ﬂow vis idioms. (a) arrow glyphs on a regular grid. (b) arrow glyphs on a jittered grid. (c) triangular wedge glyphs inspired by oil painting strokes. (d) dense texture-based Line Integral Convolution (LIC). (e) curved arrow glyphs with image-guided streamline seeding. (f) curved arrow glyphs with regular grid streamline seeding. From [Laidlaw et al. 05, Figure 1].
-
-## Related
-
-- [8.5.2 Geometric Flow](s08-05-02-geometric-flow.md): the family that traces trajectories from a sparse set of seeds [p.214]
-- [8.5.3 Texture Flow](s08-05-03-texture-flow.md): the dense idiom in the Laidlaw study [p.215]
-- [8.6 Tensor Fields: Many Values](../s08-06-tensor-fields-many-values.md): tensor glyphs, which share the all-cells-or-subset choice [p.216]
-- [8.4 Scalar Fields: One Value](../s08-04-scalar-fields-one-value/node.md): the scalar idioms available once a vector field is reduced to a scalar field [p.215]
-- [6.3.3 Occlusion Hides Information](../../ch06-rules-thumb/s06-03-no-unjustified-3d/s06-03-03-occlusion-hides-information.md): the occlusion problem that limits glyphs in 3D [p.216]

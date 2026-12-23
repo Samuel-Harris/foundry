@@ -34,9 +34,3 @@ Four methods are used [p.111]:
 
 - ![Figure 4.10](../../../assets/figures/fig-04-10.png) **Figure 4.10** [p.111]. Flow maps showing migration patterns from 1995 to 2000 US Census data. (a) Migration from California. (b) The top ten states that sent migrants to California shown in green, and to New York in blue. From [Phan et al. 05, Figures 1c and 10].
 - ![Figure 4.11](../../../assets/figures/fig-04-11.png) **Figure 4.11** [p.111]. Flow map [Phan et al. 05] validation methods.
-
-## Related
-
-- [8.3.1 Geographic Data](../../ch08-arrange-spatial-data/s08-03-geometry.md#s08.03.01): visual encoding of geographic data [p.110]
-- [4.6.4 Algorithm Validation](../s04-06-validation-approaches/s04-06-04-algorithm-validation.md): complexity, timings and implicit correctness validation through result images [p.111]
-- [4.7.5 LinLog](s04-07-05-linlog.md): another layout paper, whose contribution is at the idiom level instead [p.110]

@@ -31,11 +31,3 @@ The chapter's opening summary states its whole argument in compressed form [p.26
 The author discusses the rationale behind the definition as a way of scoping the book and visualization itself, through thirteen questions: why have a human in the decision-making loop; why have a computer in the loop; why use an external representation; why depend on vision; why show the data in detail; why use interactivity; why is the vis idiom design space huge; why focus on tasks; why are most designs ineffective; why care about effectiveness; why is validation difficult; why are there resource limitations; and why analyze vis [pp.26-27].
 
 The list's order differs slightly from the section order: the list puts "most designs ineffective" before "care about effectiveness", while Sections 1.10 and 1.11 run the other way [p.27].
-
-## Figures
-
-## Related
-
-- [1.2 Why Have a Human in the Loop?](s01-02-why-have-human-loop.md): the first question, on augmenting rather than replacing people [p.27]
-- [1.14 Why Analyze?](s01-14-why-analyze.md): the why, what and how analysis named in the definition's summary [p.26]
-- [1.13 Why Are There Resource Limitations?](s01-13-why-there-resource-limitations.md): the three kinds of resource limitation the summary names [p.26]

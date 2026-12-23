@@ -35,13 +35,3 @@ The rest of the book defines, describes and discusses these choices in depth [p.
 ## Figures
 
 - ![Figure 3.7](../../assets/figures/fig-03-07.png) **Figure 3.7** [p.83]. How to design vis idioms: encode, manipulate, facet, and reduce.
-
-## Related
-
-- [7 Arrange Tables](../ch07-arrange-tables/node.md): the express, separate, order and align arrangement choices [p.82]
-- [8 Arrange Spatial Data](../ch08-arrange-spatial-data/node.md): the use-given-spatial-data arrangement choice [p.82]
-- [10 Map Color and Other Channels](../ch10-map-color-other-channels/node.md): mapping data to colour and other nonspatial channels [p.82]
-- [11 Manipulate View](../ch11-manipulate-view/node.md): change, select and navigate [p.82]
-- [12 Facet into Multiple Views](../ch12-facet-into-multiple-views/node.md): juxtapose, partition and superimpose [p.82]
-- [13 Reduce Items and Attributes](../ch13-reduce-items-attributes/node.md): filter and aggregate [p.83]
-- [14 Embed: Focus+Context](../ch14-embed-focus-context/node.md): embedding focus and context in a single view [p.83]

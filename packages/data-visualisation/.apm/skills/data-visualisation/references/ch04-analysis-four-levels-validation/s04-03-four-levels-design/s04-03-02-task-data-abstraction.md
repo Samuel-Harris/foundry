@@ -31,13 +31,3 @@ Explicitly considering the abstraction choices is very useful; the unfortunate a
 <!-- verbatim p.96 -->
 > Thus, no matter how cleverly the information was visually encoded at the idiom design level, the resulting vis tools all incurred additional cognitive load for the user rather than reducing it.
 <!-- /verbatim -->
-
-## Figures
-
-## Related
-
-- [3 Why: Task Abstraction](../../ch03-why-task-abstraction/node.md): abstract tasks in detail [p.95]
-- [2 What: Data Abstraction](../../ch02-what-data-abstraction/node.md): the abstract data types a data block chooses among [p.96]
-- [3.4.2.3 Derive](../../ch03-why-task-abstraction/s03-04-actions/s03-04-02-produce.md#s03.04.02.03): transforming and deriving data, the design step at this level [p.96]
-- [4.6.2 Abstraction Validation](../s04-06-validation-approaches/s04-06-02-abstraction-validation.md): how to test that the chosen abstraction solves the users' problem [p.96]
-- [4.3.3 Visual Encoding and Interaction Idiom](s04-03-03-visual-encoding-interaction-idiom.md): the level that uses these task and data blocks to rule idioms in or out [p.96]

@@ -36,7 +36,7 @@ Synonyms are contour lines and isopleths [p.208]. Isolines are far apart where t
 
 ### Topographic terrain maps
 
-Topographic terrain maps are a familiar, widely used example of isolines: contours of equal elevation above sea level layered over the spatial substrate of a geographic map [p.208]. Figure 8.4 has contours every 10 metres, nearly 80 levels in total; small closed contours mark mountain peaks, and flat regions near sea level have no lines at all [pp.208-209]. See the [Topographic Terrain Map](../../idioms/topographic-terrain-map.md) card for the idiom box [p.208].
+Topographic terrain maps are a familiar, widely used example of isolines: contours of equal elevation above sea level layered over the spatial substrate of a geographic map [p.208]. Figure 8.4 has contours every 10 metres, nearly 80 levels in total; small closed contours mark mountain peaks, and flat regions near sea level have no lines at all [pp.208-209].
 
 ## Isosurfaces
 
@@ -51,7 +51,7 @@ Topographic terrain maps are a familiar, widely used example of isolines: contou
 
 ### Flexible isosurfaces
 
-There may be several disconnected isosurfaces for one value, and as the value changes, components can appear, join, split or disappear [p.210]. The flexible isosurfaces idiom adds one more level of derived data, the simplified contour tree, which tracks this evolution explicitly and shows how the connected components change their nesting structure [p.210]. The full tree for the head dataset has over 1.5 million edges (Figure 8.5); careful simplification gives under 100 edges (Figure 8.6) [p.210]. Using the simplified tree for filtering and colouring through multiple coordinated views supports interactive exploration, and seeing the identified structures in one 3D view shows both their shape and their relative positions [p.210]. See the [Flexible Isosurfaces](../../idioms/flexible-isosurfaces.md) card [p.210].
+There may be several disconnected isosurfaces for one value, and as the value changes, components can appear, join, split or disappear [p.210]. The flexible isosurfaces idiom adds one more level of derived data, the simplified contour tree, which tracks this evolution explicitly and shows how the connected components change their nesting structure [p.210]. The full tree for the head dataset has over 1.5 million edges (Figure 8.5); careful simplification gives under 100 edges (Figure 8.6) [p.210]. Using the simplified tree for filtering and colouring through multiple coordinated views supports interactive exploration, and seeing the identified structures in one 3D view shows both their shape and their relative positions [p.210].
 
 ## Figures
 
@@ -59,14 +59,3 @@ There may be several disconnected isosurfaces for one value, and as the value ch
 - ![Figure 8.4](../../../assets/figures/fig-08-04.png) **Figure 8.4** [p.209]. Topographic terrain map, with isolines in blue. From <https://data.linz.govt.nz/layer/768-nz-mainland> -contours-topo-150k.
 - ![Figure 8.5](../../../assets/figures/fig-08-05.png) **Figure 8.5** [p.210]. A full contour tree with over 1.5 million edges does not help the user explore isosurfaces. From [Carr et al. 04, Figure 1].
 - ![Figure 8.6](../../../assets/figures/fig-08-06.png) **Figure 8.6** [p.211]. The ﬂexible isosurfaces idiom uses the simpliﬁed contour tree of under 100 edges to help users identify meaningful structure. From [Carr et al. 04, Figure 1].
-
-## Related
-
-- [Topographic Terrain Map](../../idioms/topographic-terrain-map.md): the isoline idiom box [p.208]
-- [Flexible Isosurfaces](../../idioms/flexible-isosurfaces.md): the contour-tree idiom box [p.211]
-- [8.4.2 Direct Volume Rendering](s08-04-02-direct-volume-rendering.md): the alternative that renders the field without deriving surfaces [p.208]
-- [11.6.1 Slice](../../ch11-manipulate-view/s11-06-navigate-reducing-attributes.md#s11.06.01): slicing among other attribute-reduction idioms [p.208]
-- [11.5 Navigate: Changing Viewpoint](../../ch11-manipulate-view/s11-05-navigate-changing-viewpoint.md): geometric and spatial navigation for isosurfaces [pp.208-209]
-- [13.3.2 Attribute Filtering](../../ch13-reduce-items-attributes/s13-03-filter/s13-03-02-attribute-filtering.md): the filtering flexible isosurfaces use [p.210]
-- [12.3 Juxtapose and Coordinate Views](../../ch12-facet-into-multiple-views/s12-03-juxtapose-coordinate-views/node.md): the coordinated views that link the contour tree and the 3D view [p.210]
-- [6.3.9 Empirical Evidence](../../ch06-rules-thumb/s06-03-no-unjustified-3d/s06-03-09-empirical-evidence.md): Figure 6.9, whose panel (c) the book cites as a contour plot [p.208]

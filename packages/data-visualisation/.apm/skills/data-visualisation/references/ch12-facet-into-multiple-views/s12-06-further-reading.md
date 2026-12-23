@@ -41,12 +41,3 @@ fidelity: summary
 
 - A concise, readable blog post on layer design and luminance contrast [Stone 10] [p.321].
 - An article on the benefits of superimposed dot charts compared with grouped bar charts [Robbins 06] [pp.321-322].
-
-## Figures
-
-## Related
-
-- [12.3 Juxtapose and Coordinate Views](s12-03-juxtapose-coordinate-views/node.md): the coordination choices these sources expand [p.321]
-- [12.4 Partition into Views](s12-04-partition-into-views/node.md): partitioning and glyphs [p.321]
-- [12.5 Superimpose Layers](s12-05-superimpose-layers/node.md): layering and luminance contrast [p.321]
-- [14 Embed: Focus+Context](../ch14-embed-focus-context/node.md): embedding focus into context, covered by the same survey [p.320]

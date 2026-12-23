@@ -58,12 +58,3 @@ InterRing is a viable single view when tree exploration is the only task, and is
 ## Figures
 
 - ![Figure 15.13](../../assets/figures/fig-15-13.png) **Figure 15.13** [p.384]. The InterRing hierarchy vis idiom uses a space-ﬁlling radial visual encoding and distortion-based focus+context interaction. (a) The hierarchy before distortion. (b) The blue selected subtree is enlarged. (c) A second tan region is enlarged. From [Yang et al. 02, Figure 4].
-
-## Related
-
-- [14.5 Distort](../ch14-embed-focus-context/s14-05-distort.md): the multifocus distortion InterRing's interaction is built on [p.383]
-- [14.6 Costs and Benefits: Distortion](../ch14-embed-focus-context/s14-06-costs-benefits-distortion.md): the trade-offs of distortion-based focus+context [p.383]
-- [9.5 Containment: Hierarchy Marks](../ch09-arrange-networks-trees/s09-05-containment-hierarchy-marks.md): other space-filling tree encodings [p.383]
-- [7.6.3 Radial Layouts](../ch07-arrange-tables/s07-06-spatial-axis-orientation/s07-06-03-radial-layouts.md): radial spatial layouts [p.383]
-- [12.3.1 Share Encoding: Same/Different](../ch12-facet-into-multiple-views/s12-03-juxtapose-coordinate-views/s12-03-01-share-encoding-same-different.md): shared colour coding to coordinate views [p.383]
-- [9.2 Connection: Link Marks](../ch09-arrange-networks-trees/s09-02-connection-link-marks.md): the classical node–link tree layout InterRing's label capacity is compared with [p.384]

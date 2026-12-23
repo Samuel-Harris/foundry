@@ -18,9 +18,3 @@ The paper's lab studies are designed to validate, or invalidate, specific design
 
 - ![Figure 4.16](../../../assets/figures/fig-04-16.png) **Figure 4.16** [p.116]. Experiment 2 of Sizing the Horizon compared ﬁlled line charts, one-band horizon graphs, and two-band horizon graphs of different sizes to ﬁnd transition points where reducing chart height results in major drops in estimation accuracy across chart types. From [Heer et al. 09, Figure 7].
 - ![Figure 4.17](../../../assets/figures/fig-04-17.png) **Figure 4.17** [p.116]. Lab studies as a validation method.
-
-## Related
-
-- [9.2 Connection: Link Marks](../../ch09-arrange-networks-trees/s09-02-connection-link-marks.md): the book's margin note says line charts are discussed in Section 9.2 [p.115]
-- [Line Charts](../../idioms/line-charts.md): the line-chart idiom card, planned under Section 7.5.1 [p.115]
-- [4.6.3 Idiom Validation](../s04-06-validation-approaches/s04-06-03-idiom-validation.md): lab studies as idiom-level validation [p.116]

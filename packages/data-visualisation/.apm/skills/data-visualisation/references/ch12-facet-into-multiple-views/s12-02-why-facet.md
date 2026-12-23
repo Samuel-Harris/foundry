@@ -51,16 +51,3 @@ One limitation is that visually distinguishable layers impose serious constraint
 ## How many views or layers
 
 The number of layers that can be superimposed before clutter becomes overwhelming is strongly limited: two is very feasible, three is possible with care, and more would be difficult. Juxtaposition accommodates many more views: several is straightforward and up to a few dozen is viable with care [pp.291-292].
-
-## Figures
-
-## Related
-
-- [6.5 Eyes Beat Memory](../ch06-rules-thumb/s06-05-eyes-beat-memory.md): the slogan behind preferring side-by-side comparison to working memory [p.291]
-- [11.3 Change View over Time](../ch11-manipulate-view/s11-03-change-view-over-time.md): the changing-view alternative weighed against juxtaposition [p.290]
-- [12.3 Juxtapose and Coordinate Views](s12-03-juxtapose-coordinate-views/node.md): multiform views and linked highlighting in detail [p.291]
-- [12.4 Partition into Views](s12-04-partition-into-views/node.md): small multiples and the order of partitioning in detail [p.291]
-- [12.5 Superimpose Layers](s12-05-superimpose-layers/node.md): layer count and distinguishability in detail [p.291]
-- [Superimposed Line Charts](../idioms/superimposed-line-charts.md): the exception to two or three layers; the limit holds for layers of many area marks, and thin, mostly disjoint lines stay usable up to nearly a dozen [pp.314-315]
-- [13 Reduce Items and Attributes](../ch13-reduce-items-attributes/node.md): reducing data, another of the five approaches [p.290]
-- [14 Embed: Focus+Context](../ch14-embed-focus-context/node.md): embedding focus and context, another of the five approaches [p.290]

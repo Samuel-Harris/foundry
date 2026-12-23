@@ -5,192 +5,32 @@ description: Socratic deep interview with mathematical ambiguity gating before a
 
 # Deep Interview
 
-Socratic questioning with mathematical ambiguity scoring. Replaces vague ideas with crystal-clear specifications by asking targeted questions, measuring clarity across weighted dimensions, and refusing to proceed until ambiguity drops below a configurable threshold (default: 20%).
+Interview the user until ambiguity is at or below the threshold (default 20%), then write the spec. Do not start execution before then unless the user chooses to exit early; warn them if ambiguity is still above the threshold.
 
-## Execution Policy
+- Ask one question at a time, with suggested options and room for a free-text answer. Use the host's structured-question tool where there is one.
+- Aim each question at the dimension with the lowest clarity score. Expose assumptions rather than collecting features.
+- Before the first question, check read-only whether the idea changes existing code. If it does, map the relevant areas first, and cite what you found in the questions you ask. Never ask the user for a fact the code answers.
+- Before the gate passes, challenge the user's framing at least once: what if the opposite were true, what is the simplest version that would do, what is this thing really. When the score stalls, reframe the gap instead of asking about it again.
+- If the user says stop, cancel or abort, stop at once and save the interview as it stands.
 
-- Ask ONE question at a time — never batch multiple questions
-- Target the WEAKEST clarity dimension with each question
-- Gather codebase facts BEFORE asking the user about them, through a read-only exploration subagent (the host's built-in explore agent where one exists). Where the host has no subagents, equivalent direct read-only inspection is fine
-- Score ambiguity after every answer — display the score transparently
-- Do not proceed to execution until ambiguity ≤ threshold (default 0.2)
-- Allow early exit with a clear warning if ambiguity is still high
-- Challenge modes activate at specific round thresholds to shift perspective
+## Scoring
 
-## Phase 1: Initialise
-
-1. Parse the user's idea from the conversation
-2. **Detect brownfield vs greenfield**:
-   - Dispatch a read-only exploration subagent (the host's built-in explore agent where one exists) to check if cwd has existing source code, package files, or git history; without subagents, inspect it directly and read-only
-   - If source files exist AND the user's idea references modifying/extending something: **brownfield**
-   - Otherwise: **greenfield**
-3. **For brownfield**: Use the same read-only exploration to map relevant codebase areas, store as `codebase_context`
-4. **Announce the interview** to the user:
-
-> Starting deep interview. I'll ask targeted questions to understand your idea thoroughly before building anything. After each answer, I'll show your clarity score. We'll proceed to execution once ambiguity drops below 20%.
->
-> **Your idea:** "{initial_idea}"
-> **Project type:** {greenfield|brownfield}
-> **Current ambiguity:** 100% (we haven't started yet)
-
-## Phase 2: Interview Loop
-
-Repeat until `ambiguity ≤ threshold` OR user exits early:
-
-### Step 2a: Generate Next Question
-
-Build the question targeting the dimension with the LOWEST clarity score. Questions should expose ASSUMPTIONS, not gather feature lists.
-
-| Dimension                    | Question Style                  | Example                                                                           |
-| ---------------------------- | ------------------------------- | --------------------------------------------------------------------------------- |
-| Goal Clarity                 | "What exactly happens when...?" | "When you say 'manage tasks', what specific action does a user take first?"       |
-| Constraint Clarity           | "What are the boundaries?"      | "Should this work offline, or is internet connectivity assumed?"                  |
-| Success Criteria             | "How do we know it works?"      | "If I showed you the finished product, what would make you say 'yes, that's it'?" |
-| Context Clarity (brownfield) | "How does this fit?"            | "The existing auth uses JWT. Should we extend that or add a separate flow?"       |
-
-### Step 2b: Ask the Question
-
-Ask the user a single question with contextually relevant options plus a free-text option (use the host's structured-question capability if available, otherwise plain chat):
-
-```
-Round {n} | Targeting: {weakest_dimension} | Ambiguity: {score}%
-
-{question}
-```
-
-### Step 2c: Score Ambiguity
-
-After receiving the answer, score clarity across all dimensions (0.0–1.0 each):
-
-1. **Goal Clarity**: Is the primary objective unambiguous? Can you state it in one sentence without qualifiers?
-2. **Constraint Clarity**: Are the boundaries, limitations, and non-goals clear?
-3. **Success Criteria Clarity**: Could you write a test that verifies success? Are acceptance criteria concrete?
-4. **Context Clarity** (brownfield only): Do we understand the existing system well enough to modify it safely?
-
-For each dimension produce: `score`, one-sentence `justification`, and `gap` (what's still unclear if score < 0.9).
-
-**Calculate ambiguity:**
+After each answer, score each dimension's clarity from 0.0 to 1.0, then show the user the scores, the ambiguity and what is still unclear.
 
 - Greenfield: `ambiguity = 1 - (goal × 0.40 + constraints × 0.30 + criteria × 0.30)`
-- Brownfield: `ambiguity = 1 - (goal × 0.35 + constraints × 0.25 + criteria × 0.25 + context × 0.15)`
+- Brownfield (changing or extending existing code): `ambiguity = 1 - (goal × 0.35 + constraints × 0.25 + criteria × 0.25 + context × 0.15)`
 
-### Step 2d: Report Progress
+`criteria` is how testable the success criteria are. `context` is how well the existing system is understood.
 
-```
-Round {n} complete.
+## Spec
 
-| Dimension            | Score | Weight | Weighted     | Gap              |
-| -------------------- | ----- | ------ | ------------ | ---------------- |
-| Goal                 | {s}   | {w}    | {s*w}        | {gap or "Clear"} |
-| Constraints          | {s}   | {w}    | {s*w}        | {gap or "Clear"} |
-| Success Criteria     | {s}   | {w}    | {s*w}        | {gap or "Clear"} |
-| Context (brownfield) | {s}   | {w}    | {s*w}        | {gap or "Clear"} |
-| **Ambiguity**        |       |        | **{score}%** |                  |
+Write it to `.foundry/interviews/{timestamp}_{slug}_interview.md`, with the timestamp from `date '+%Y-%m-%d_%H-%M-%S'`. Title it `# Interview: {title}` and use these `##` sections:
 
-{score <= threshold ? "Clarity threshold met! Ready to proceed." : "Focusing next on: {weakest_dimension}"}
-```
-
-## Phase 3: Challenge Modes
-
-At specific round thresholds, shift the questioning perspective. Each mode is used ONCE then normal questioning resumes.
-
-| Mode       | Activates                     | Purpose               | Prompt Injection                  |
-| ---------- | ----------------------------- | --------------------- | --------------------------------- |
-| Contrarian | Round 4+                      | Challenge assumptions | "What if the opposite were true?" |
-| Simplifier | Round 6+                      | Remove complexity     | "What's the simplest version?"    |
-| Ontologist | Round 8+ (if ambiguity > 0.3) | Find essence          | "What IS this, really?"           |
-
-## Phase 4: Crystallise Spec
-
-When ambiguity ≤ threshold (or hard cap / early exit):
-
-1. Generate the specification from the full interview transcript
-2. Create the output directory with `mkdir -p .foundry/interviews`, then **run `date '+%Y-%m-%d_%H-%M-%S'` in the terminal** to get a sortable timestamp
-3. Write to `.foundry/interviews/{timestamp}_{slug}_interview.md` (e.g., `2026-03-04_14-22-10_auth-refactor_interview.md`)
-
-### Spec Structure
-
-```markdown
-# Interview: {title}
-
-## Metadata
-
-- Rounds: {count}
-- Final Ambiguity Score: {score}%
-- Type: greenfield | brownfield
-- Generated: {timestamp}
-- Threshold: {threshold}
-- Status: {PASSED | BELOW_THRESHOLD_EARLY_EXIT}
-
-## Clarity Breakdown
-
-| Dimension          | Score | Weight | Weighted      |
-| ------------------ | ----- | ------ | ------------- |
-| Goal Clarity       | {s}   | {w}    | {s\*w}        |
-| Constraint Clarity | {s}   | {w}    | {s\*w}        |
-| Success Criteria   | {s}   | {w}    | {s\*w}        |
-| Context Clarity    | {s}   | {w}    | {s\*w}        |
-| **Total Clarity**  |       |        | **{total}**   |
-| **Ambiguity**      |       |        | **{1-total}** |
-
-## Goal
-
-{crystal-clear goal statement derived from interview}
-
-## Constraints
-
-- {constraint 1}
-- {constraint 2}
-
-## Non-Goals
-
-- {explicitly excluded scope 1}
-- {explicitly excluded scope 2}
-
-## Acceptance Criteria
-
-- [ ] {testable criterion 1}
-- [ ] {testable criterion 2}
-- [ ] {testable criterion 3}
-
-## Assumptions Exposed & Resolved
-
-| Assumption   | Challenge               | Resolution         |
-| ------------ | ----------------------- | ------------------ |
-| {assumption} | {how it was questioned} | {what was decided} |
-
-## Technical Context
-
-{brownfield: relevant codebase findings from read-only exploration}
-{greenfield: technology choices and constraints}
-
-## Ontology (Key Entities)
-
-| Entity   | Fields           | Relationships   |
-| -------- | ---------------- | --------------- |
-| {entity} | {field1, field2} | {relates to...} |
-
-## Interview Transcript
-
-<details>
-<summary>Full Q&A ({n} rounds)</summary>
-
-### Round 1
-
-**Q:** {question}
-**A:** {answer}
-**Ambiguity:** {score}% (Goal: {g}, Constraints: {c}, Criteria: {cr})
-
-...
-
-</details>
-```
-
-## Escalation & Stop Conditions
-
-- **Hard cap at 20 rounds**: Proceed with whatever clarity exists, noting the risk
-- **Soft warning at 10 rounds**: Offer to continue or proceed
-- **Early exit (round 3+)**: Allow with warning if ambiguity > threshold
-- **User says "stop", "cancel", "abort"**: Stop immediately, save interview as-is
-- **Ambiguity stalls** (same score ±0.05 for 3 rounds): Activate Ontologist mode to reframe
-- **Codebase exploration fails**: Proceed as greenfield, note the limitation
+- **Metadata**: rounds, final ambiguity score, threshold, greenfield or brownfield, and status (`PASSED` or `BELOW_THRESHOLD_EARLY_EXIT`)
+- **Goal**
+- **Constraints**
+- **Non-Goals**
+- **Acceptance Criteria**: a checklist of testable criteria
+- **Assumptions Exposed & Resolved**
+- **Technical Context**
+- **Interview Transcript**: every question and answer, with the ambiguity after each

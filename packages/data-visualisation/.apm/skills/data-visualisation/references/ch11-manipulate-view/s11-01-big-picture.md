@@ -41,10 +41,3 @@ Figure 11.1 groups the choices as Change over Time, Select, Navigate (item reduc
 ## Figures
 
 - ![Figure 11.1](../../assets/figures/fig-11-01.png) **Figure 11.1** [p.267]. Design choices for idioms that change a view.
-
-## Related
-
-- [11.3 Change View over Time](s11-03-change-view-over-time.md): the change choices in detail [p.268]
-- [11.4 Select Elements](s11-04-select-elements/node.md): the selection choices in detail [p.268]
-- [11.5 Navigate: Changing Viewpoint](s11-05-navigate-changing-viewpoint.md): zooming, panning and constrained navigation [p.268]
-- [11.6 Navigate: Reducing Attributes](s11-06-navigate-reducing-attributes.md): slice, cut and project [pp.268-269]

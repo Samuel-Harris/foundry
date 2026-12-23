@@ -47,10 +47,3 @@ Vis design cannot easily be handled as simple optimization because trade-offs ab
 ## Figures
 
 - ![Figure 1.5](../../assets/figures/fig-01-05.png) **Figure 1.5** [p.38]. A search space metaphor for vis design.
-
-## Related
-
-- [4 Analysis: Four Levels for Validation](../ch04-analysis-four-levels-validation/node.md): a four-level model of the design process, intended to guide thinking through these trade-offs [p.38]
-- [1.8 Why Is the Vis Idiom Design Space Huge?](s01-08-why-vis-idiom-design.md): the size of the space being searched [p.37]
-- [1.12 Why Is Validation Difficult?](s01-12-why-validation-difficult.md): judging afterwards whether the selected design works [p.38]
-- [6 Rules of Thumb](../ch06-rules-thumb/node.md): the book's guidelines for ruling out parts of the space [p.38]

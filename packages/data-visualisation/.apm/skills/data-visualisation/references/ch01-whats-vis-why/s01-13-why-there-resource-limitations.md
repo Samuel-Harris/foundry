@@ -62,10 +62,3 @@ Figure 1.6 encodes one small tree three ways with nodes of equal size [p.41]:
 ## Figures
 
 - ![Figure 1.6](../../assets/figures/fig-01-06.png) **Figure 1.6** [p.41]. Low and high information density visual encodings of the same small tree dataset; nodes are the same size in each. (a) Low information density. (b) Higher information density, but depth in tree cannot be read from spatial position. (c) High information density, while maintaining property that depth is encoded with position. From [McGufﬁn and Robert 10, Figure 3].
-
-## Related
-
-- [6.5 Eyes Beat Memory](../ch06-rules-thumb/s06-05-eyes-beat-memory.md): more aspects of memory and attention [p.40]
-- [5 Marks and Channels](../ch05-marks-channels/node.md): the power and limits of low-level preattentive visual mechanisms [p.40]
-- [1.7 Why Use Interactivity?](s01-07-why-use-interactivity.md): interaction as the response when everything cannot be shown at once [p.41]
-- [9.5 Containment: Hierarchy Marks](../ch09-arrange-networks-trees/s09-05-containment-hierarchy-marks.md): Figure 9.9 shows one tree in seven idioms, comparing connection and containment encodings [p.239]

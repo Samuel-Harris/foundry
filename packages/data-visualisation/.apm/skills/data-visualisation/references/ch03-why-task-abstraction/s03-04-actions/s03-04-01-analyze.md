@@ -71,9 +71,3 @@ The user is driven not by a pressing need to verify or generate a hypothesis but
 
 - ![Figure 3.2](../../../assets/figures/fig-03-02.png) **Figure 3.2** [p.71]. Three levels of actions: analyze, search, and query.
 - ![Figure 3.3](../../../assets/figures/fig-03-03.png) **Figure 3.3** [p.74]. Name Voyager, a vis tool originally intended for parents focused deciding on what to name their expected baby, ended up being used by many nonparents to analyze historical trends for their own enjoyment. Left: Names starting with ‘O’ had a notable dip in popularity in the middle of the century. Right: Names starting with ‘LAT’ show a trend of the 1970s. After [Wattenberg 05, Figures 2 and 3], using <http://www.babynamewizard.com>.
-
-## Related
-
-- [3.4.2 Produce](s03-04-02-produce.md): the other branch of the analyze level [p.70]
-- [3.3 Who: Designer or User](../s03-03-who-designer-user.md): designer and user goals, which may diverge [p.73]
-- [2.4 Dataset Types](../../ch02-what-data-abstraction/s02-04-dataset-types/node.md): the dataset types the consumed data is stored as [p.70]

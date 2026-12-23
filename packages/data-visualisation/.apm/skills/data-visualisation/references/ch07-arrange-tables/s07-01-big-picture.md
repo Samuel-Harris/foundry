@@ -30,12 +30,3 @@ Figure 7.1 lays the choices out as four groups [p.169]:
 ## Figures
 
 - ![Figure 7.1](../../assets/figures/fig-07-01.png) **Figure 7.1** [p.169]. Design choices for arranging tables.
-
-## Related
-
-- [7.3 Arrange by Keys and Values](s07-03-arrange-keys-values.md): how the key and value distinction bears on these choices [p.170]
-- [7.4 Express: Quantitative Values](s07-04-express-quantitative-values.md): the express-values choice [p.170]
-- [7.5 Separate, Order, and Align: Categorical Regions](s07-05-separate-order-align-categorical/node.md): the regions choice and its list, matrix, volume and subdivision alignments [p.170]
-- [7.6 Spatial Axis Orientation](s07-06-spatial-axis-orientation/node.md): rectilinear, parallel and radial axes [p.170]
-- [7.7 Spatial Layout Density](s07-07-spatial-layout-density.md): dense and space-filling layouts [p.170]
-- [8 Arrange Spatial Data](../ch08-arrange-spatial-data/node.md): the fifth arrangement choice, using a given spatial layout [p.170]

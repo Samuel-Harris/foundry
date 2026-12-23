@@ -42,18 +42,7 @@ PivotGraph is highly scalable: it summarises an arbitrarily large number of orig
 - It is very well suited to comparisons across attributes at the aggregate level, a task that is difficult with previous approaches [p.383].
 - It is poorly suited to understanding topological features of networks, which is easy with node–link views when the network is not too large [p.383].
 
-The idiom box is on the [PivotGraph card](../idioms/pivotgraph.md) [p.383].
-
 ## Figures
 
 - ![Figure 15.11](../../assets/figures/fig-15-11.png) **Figure 15.11** [p.381]. The PivotGraph idiom. (a) Node–link view of small network with two attributes on nodes: gender (M/F) is encoded by node shape, and company division (1/2) is encoded by grayscale value. (b) The schematic PivotGraph roll-up of the same simple network where size of nodes and links of the derived graph shows the number of items in these aggregated groups. From [Wattenberg 06, Figure 4].
 - ![Figure 15.12](../../assets/figures/fig-15-12.png) **Figure 15.12** [p.382]. PivotGraph on graph rolled up by gender and location, showing most cross-gender communication occurs in location B. From [Wattenberg 06, Figure 5].
-
-## Related
-
-- [PivotGraph](../idioms/pivotgraph.md): the idiom box, use and avoid conditions, and code [p.383]
-- [9.4 Costs and Benefits: Connection versus Matrix](../ch09-arrange-networks-trees/s09-04-costs-benefits-connection-matrix.md): the standard network layouts PivotGraph complements [p.383]
-- [13.4.1 Item Aggregation](../ch13-reduce-items-attributes/s13-04-aggregate/s13-04-01-item-aggregation.md): the aggregation behind the roll-up [p.380]
-- [11.3 Change View over Time](../ch11-manipulate-view/s11-03-change-view-over-time.md): animated transitions between roll-ups [p.380]
-- [12.3.1 Share Encoding: Same/Different](../ch12-facet-into-multiple-views/s12-03-juxtapose-coordinate-views/s12-03-01-share-encoding-same-different.md): multiform views, the role PivotGraph could play beside node–link and matrix views [p.383]
-- [10.3.2 Ordered Colormaps](../ch10-map-color-other-channels/s10-03-colormaps/s10-03-02-ordered-colormaps.md): the diverging colormap for inward versus outward links [p.382]

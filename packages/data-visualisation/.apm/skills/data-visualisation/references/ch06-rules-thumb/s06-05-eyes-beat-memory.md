@@ -77,14 +77,3 @@ We feel we hold a detailed internal memory of the visual field, but we do not; o
 <!-- /verbatim -->
 
 In one experiment, a stranger asking directions was swapped for another person while a door carried between them blocked the view; most people did not notice, even when the new person was dressed completely differently or was of a different gender [p.159]. We are very sensitive to changes at the focus of attention and surprisingly blind elsewhere; the difficulty of tracking complex, widespread changes in multiframe animations is one implication for vis [p.159].
-
-## Figures
-
-## Related
-
-- [12.3.2 Share Data: All, Subset, None](../ch12-facet-into-multiple-views/s12-03-juxtapose-coordinate-views/s12-03-02-share-data-all-subset.md): small multiples, the side-by-side alternative to animation [p.158]
-- [11.3 Change View over Time](../ch11-manipulate-view/s11-03-change-view-over-time.md): animated transitions as a way to change a view [p.157]
-- [6.7 Overview First, Zoom and Filter, Details on Demand](s06-07-overview-first-zoom-filter.md): overviews, of which the viewport-rectangle window is one use [p.156]
-- [6.8 Responsiveness Is Required](s06-08-responsiveness-required.md): the one-second time constant for an animated transition [p.157]
-- [1.4 Why Use an External Representation?](../ch01-whats-vis-why/s01-04-why-use-external-representation.md): external representations that replace internal memory [p.156]
-- [6.3.3 Occlusion Hides Information](s06-03-no-unjustified-3d/s06-03-03-occlusion-hides-information.md): 3D navigation that forces remembering shape across viewpoints [p.156]

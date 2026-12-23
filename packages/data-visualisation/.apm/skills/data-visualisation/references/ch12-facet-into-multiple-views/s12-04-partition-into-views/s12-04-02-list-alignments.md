@@ -32,9 +32,3 @@ The two encodings can be read in a unified way, either both as glyphs or both as
 ## Figures
 
 - ![Figure 12.8](../../../assets/figures/fig-12-08.png) **Figure 12.8** [p.306]. Partitioning and bar charts. (a) Single bar chart with grouped bars: separated by state key into regions, using seven-mark glyphs within each region. (b) Four aligned small-multiple bar chart views: separated by group key into vertically aligned list of regions, with a full bar chart in each region. From <http://bl.ocks.org/mbostock/3887051>, after <http://bl.ocks.org/mbostock/4679202>.
-
-## Related
-
-- [12.4.1 Regions, Glyphs, and Views](s12-04-01-regions-glyphs-views.md): the glyph and view continuum this example applies [p.307]
-- [Bar Charts](../../idioms/bar-charts.md): the standard bar chart each small multiple uses [p.306]
-- [7.5.1 List Alignment: One Key](../../ch07-arrange-tables/s07-05-separate-order-align-categorical/s07-05-01-list-alignment-one-key.md): bar charts as list alignment on one key [p.306]

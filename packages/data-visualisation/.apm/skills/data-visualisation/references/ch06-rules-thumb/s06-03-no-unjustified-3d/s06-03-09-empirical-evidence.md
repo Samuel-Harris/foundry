@@ -39,10 +39,3 @@ An experiment comparing 3D cone trees with an equivalent 2D tree browser found t
 ## Figures
 
 - ![Figure 6.9](../../../assets/figures/fig-06-09.png) **Figure 6.9** [p.155]. Point-based displays were found to outperform information landscapes in an empirical study of visual encodings for dimensionally reduced data. (a) Colored points. (b) Grayscale points. (c) Colored 2D landscape. (d) Grayscale 2D landscape. (e) Colored 3D landscape. (f) Grayscale 3D landscape. (g) Height only. From [Tory et al. 07, Figure 1].
-
-## Related
-
-- [8.4.1 Isocontours](../../ch08-arrange-spatial-data/s08-04-scalar-fields-one-value/s08-04-01-isocontours.md): contour plots, discussed there [p.154]
-- [13.4.3 Attribute Aggregation: Dimensionality Reduction](../../ch13-reduce-items-attributes/s13-04-aggregate/s13-04-03-attribute-aggregation-dimensionality-reduction.md): dimensionality reduction, discussed there [p.155]
-- [6.3.7 Benefits of 3D: Shape Perception](s06-03-07-benefits-3d-shape-perception.md): the shape-understanding case where 3D does win [p.154]
-- [4 Analysis: Four Levels for Validation](../../ch04-analysis-four-levels-validation/node.md): validation methods, including controlled experiments [p.154]

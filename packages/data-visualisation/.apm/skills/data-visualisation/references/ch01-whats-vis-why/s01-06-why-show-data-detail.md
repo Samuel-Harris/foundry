@@ -34,9 +34,3 @@ Statistical characterization is very powerful but intrinsically loses informatio
 ## Figures
 
 - ![Figure 1.3](../../assets/figures/fig-01-03.png) **Figure 1.3** [p.33]. Anscombe’s Quartet is four datasets with identical simple statistical properties: mean, variance, correlation, and linear regression line. However, visual inspection immediately shows how their structures are quite different. After [Anscombe 73, Figures 1–4].
-
-## Related
-
-- [Scatterplots](../idioms/scatterplots.md): the idiom used to show each dataset in the quartet [p.34]
-- [1.15 Further Reading](s01-15-further-reading.md): Anscombe's paper and Cleveland and McGill on showing as much of the data as possible [p.34]
-- [1.7 Why Use Interactivity?](s01-07-why-use-interactivity.md): what to do when a dataset is too large to show in detail at once [p.34]

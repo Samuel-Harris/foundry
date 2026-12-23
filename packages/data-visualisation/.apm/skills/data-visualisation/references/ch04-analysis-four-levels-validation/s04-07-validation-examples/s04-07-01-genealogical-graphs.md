@@ -37,10 +37,3 @@ Three methods are used [p.108]:
 
 - ![Figure 4.6](../../../assets/figures/fig-04-06.png) **Figure 4.6** [p.107]. Genealogical graphs. (a) Three layouts for the dual-tree: classical node–link top-to-bottom at the top, classical left-to-right on the left, and the new indented outline algorithm on the right. (b) Widget for subtree collapsing and expanding with ballistic drags. From [McGufﬁn and Balakrishnan 05, Figures 13 and 14].
 - ![Figure 4.7](../../../assets/figures/fig-04-07.png) **Figure 4.7** [p.108]. Genealogical graphs [McGufﬁn and Balakrishnan 05] validation levels.
-
-## Related
-
-- [9 Arrange Networks and Trees](../../ch09-arrange-networks-trees/node.md): design choices for encoding network data [p.108]
-- [9.5 Containment: Hierarchy Marks](../../ch09-arrange-networks-trees/s09-05-containment-hierarchy-marks.md): containment and indented layouts among the encodings the paper weighs [p.108]
-- [4.6.2 Abstraction Validation](../s04-06-validation-approaches/s04-06-02-abstraction-validation.md): the anecdotal target-user testing this paper uses [p.108]
-- [4.6.3 Idiom Validation](../s04-06-validation-approaches/s04-06-03-idiom-validation.md): justification and result-image discussion [p.108]

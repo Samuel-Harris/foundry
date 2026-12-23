@@ -32,9 +32,3 @@ In the domain, abstraction and idiom boxes, some methods are printed above the n
 ## Figures
 
 - ![Figure 4.1](../../assets/figures/fig-04-01.png) **Figure 4.1** [p.91]. The four nested levels of vis design have different threats to validity at each level, and validation approaches should be chosen accordingly.
-
-## Related
-
-- [4.3 Four Levels of Design](s04-03-four-levels-design/node.md): what each level decides and how the levels nest [p.92]
-- [4.5 Threats to Validity](s04-05-threats-validity.md): the threat at each level that the figure's methods address [p.92]
-- [4.6 Validation Approaches](s04-06-validation-approaches/node.md): each method in the figure explained [p.92]

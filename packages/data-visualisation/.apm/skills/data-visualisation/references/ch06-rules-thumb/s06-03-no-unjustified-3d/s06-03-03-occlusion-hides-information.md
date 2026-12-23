@@ -37,10 +37,3 @@ Realistic environments rarely require inspecting every hidden surface, but in vi
 ## Figures
 
 - ![Figure 6.3](../../../assets/figures/fig-06-03.png) **Figure 6.3** [p.146]. Resolving the 3D structure of the occluded parts of the scene is possible with interactive navigation, but that takes time and imposes cognitive load, even when sophisticated interaction idioms are used, as in this example of a node–link graph laid out in 3D space. From [Carpendale et al. 96, Figure 21].
-
-## Related
-
-- [6.3.2 The Disparity of Depth](s06-03-02-disparity-depth.md): line-of-sight ambiguity, the reason occlusion arises [p.145]
-- [6.5 Eyes Beat Memory](../s06-05-eyes-beat-memory.md): why relying on memory of earlier viewpoints is costly [p.145]
-- [11.5 Navigate: Changing Viewpoint](../../ch11-manipulate-view/s11-05-navigate-changing-viewpoint.md): the navigation idioms that recover occluded structure [p.145]
-- [9.2 Connection: Link Marks](../../ch09-arrange-networks-trees/s09-02-connection-link-marks.md): node–link layouts, here shown in 3D [p.145]

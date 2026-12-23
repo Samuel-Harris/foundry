@@ -35,16 +35,8 @@ All of these have counterparts one dimension higher, seeded from a curve rather 
 
 ## Similarity-clustered streamlines
 
-McLoughlin et al. seed streamlines and pathlines by a derived similarity measure (Figure 8.9) [p.217]. Each line from the 3D vector field gets three derived attributes, curvature, torsion and tortuosity, which a complex algorithm combines into a fourth, the line's signature; signatures build a similarity matrix and then a cluster hierarchy [pp.217-218]. Users filter which lines are seeded by cluster membership, colour lines by cluster, control how many clusters show, and can emphasise one cluster as an opaque foreground layer over a translucent background; 3D navigation lets them rotate to any viewpoint [p.218]. See the [Similarity-Clustered Streamlines](../../idioms/similarity-clustered-streamlines.md) card for the box and details [p.218].
+McLoughlin et al. seed streamlines and pathlines by a derived similarity measure (Figure 8.9) [p.217]. Each line from the 3D vector field gets three derived attributes, curvature, torsion and tortuosity, which a complex algorithm combines into a fourth, the line's signature; signatures build a similarity matrix and then a cluster hierarchy [pp.217-218]. Users filter which lines are seeded by cluster membership, colour lines by cluster, control how many clusters show, and can emphasise one cluster as an opaque foreground layer over a translucent background; 3D navigation lets them rotate to any viewpoint [p.218].
 
 ## Figures
 
 - ![Figure 8.9](../../../assets/figures/fig-08-09.png) **Figure 8.9** [p.217]. Geometric ﬂow vis idioms showing a sparse set of particle trajectories, with seeding and coloring according to similarity. (a) Streamlines: all clusters equally opaque; purple cluster emphasized; red cluster emphasized. (b) Pathlines, colored by three clusters. From [McLoughlin et al. 13, Figures 7 and 11c].
-
-## Related
-
-- [Similarity-Clustered Streamlines](../../idioms/similarity-clustered-streamlines.md): a seeding strategy built on derived clusters [p.217]
-- [8.5.3 Texture Flow](s08-05-03-texture-flow.md): the dense-seed counterpart [p.218]
-- [11.5 Navigate: Changing Viewpoint](../../ch11-manipulate-view/s11-05-navigate-changing-viewpoint.md): the geometric navigation used for 3D flow [p.216]
-- [13.3 Filter](../../ch13-reduce-items-attributes/s13-03-filter/node.md): filtering lines by cluster membership [p.218]
-- [12.5 Superimpose Layers](../../ch12-facet-into-multiple-views/s12-05-superimpose-layers/node.md): the foreground and background layers for an emphasised cluster [p.218]

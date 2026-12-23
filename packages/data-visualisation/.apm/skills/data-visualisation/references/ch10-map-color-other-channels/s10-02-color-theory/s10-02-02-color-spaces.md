@@ -61,8 +61,3 @@ The book uses **luminance** for the black-and-white channel and **saturation** a
 - ![Figure 10.2](../../../assets/figures/fig-10-02.png) **Figure 10.2** [p.246]. A common HSL/HSV colorpicker design, as in this example from Mac OS X, is to show a color wheel with fully saturated color around the outside and white at the center of the circle, and a separate control for the darkness.
 - ![Figure 10.3](../../../assets/figures/fig-10-03.png) **Figure 10.3** [p.246]. Comparing HSL lightness, true luminance, and perceptually linear luminance L∗for six colors. The computed HSL lightness L is the same for all of these colors, showing the limitations of that color system. The true luminance values of these same six colors, as could be measured with an instrument. The computed perceptually linear luminance L∗of these colors is the best match with what we see. After [Stone 06].
 - ![Figure 10.4](../../../assets/figures/fig-10-04.png) **Figure 10.4** [p.247]. The spectral sensitivity of our eyes to luminance depends on the wavelength of the incoming light. After [Kaiser 96], <http://www.yorku.ca/eye/> photopik.htm.
-
-## Related
-
-- [5.5.1 Accuracy](../../ch05-marks-channels/s05-05-channel-effectiveness/s05-05-01-accuracy.md): the power-law exponents (Figure 5.7) behind compressed luminance perception [p.247]
-- [10.2.3 Luminance, Saturation, and Hue](s10-02-03-luminance-saturation-hue.md): how the three channels named here behave in encoding [p.248]

@@ -50,11 +50,3 @@ Links are drawn as curves carefully routed between existing elements of a vis [S
 ## Figures
 
 - ![Figure 11.6](../../../assets/figures/fig-11-06.png) **Figure 11.6** [p.278]. The context-preserving visual links idiom is an example of the design choice to coordinate betweeen views by explicitly drawing links as connection marks between items and regions of interest. From [Steinberger et al. 11, Figure 1].
-
-## Related
-
-- [Highlighting](../../idioms/highlighting.md): the highlight choices as a card, with code [p.277]
-- [Context-Preserving Visual Links](../../idioms/context-preserving-visual-links.md): the idiom box [p.278]
-- [6.8 Responsiveness Is Required](../../ch06-rules-thumb/s06-08-responsiveness-required.md): timing requirements for visual feedback [p.276]
-- [5.5.4 Popout](../../ch05-marks-channels/s05-05-channel-effectiveness/s05-05-04-popout.md): the popout a highlight colour must achieve [p.277]
-- [12.5.2 Static Layers](../../ch12-facet-into-multiple-views/s12-05-superimpose-layers/s12-05-02-static-layers.md): edge bundling, one of the link-routing criteria [p.278]

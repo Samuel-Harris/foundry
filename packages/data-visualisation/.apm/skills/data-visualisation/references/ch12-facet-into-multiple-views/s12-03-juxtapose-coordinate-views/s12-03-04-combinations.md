@@ -37,13 +37,3 @@ A census vis built with the Improvise toolkit uses many views (Figure 12.7). Eac
 
 - ![Figure 12.6](../../../assets/figures/fig-12-06.png) **Figure 12.6** [p.301]. Design choices for how to coordinate between views relating to sharing encoding and data.
 - ![Figure 12.7](../../../assets/figures/fig-12-07.png) **Figure 12.7** [p.302]. The Improvise toolkit [Weaver 04] was used to create this census vis that has many forms of coordination between views. It has many multiform views, some of which use small multiples, and some of which provide additional detail information. From <http://www.cs.ou.edu/∼weaver/improvise/examples/census>.
-
-## Related
-
-- [Improvise](../../idioms/improvise.md): the System box for this example [p.303]
-- [Cerebral](../../idioms/cerebral.md): another system combining small multiples, multiform views and linked navigation [p.299]
-- [10.3.3 Bivariate Colormaps](../../ch10-map-color-other-channels/s10-03-colormaps/s10-03-03-bivariate-colormaps.md): the shared colormap Improvise uses [p.302]
-- [12.3.1 Share Encoding: Same/Different](s12-03-01-share-encoding-same-different.md): the encoding axis of the table [p.301]
-- [12.3.2 Share Data: All, Subset, None](s12-03-02-share-data-all-subset.md): the data axis of the table [p.301]
-- [11.5 Navigate: Changing Viewpoint](../../ch11-manipulate-view/s11-05-navigate-changing-viewpoint.md): navigation covered further [p.301]
-- [Scatterplot Matrix (SPLOM)](../../idioms/scatterplot-matrix-splom.md): the small-multiple scatterplot matrix in Improvise [p.302]

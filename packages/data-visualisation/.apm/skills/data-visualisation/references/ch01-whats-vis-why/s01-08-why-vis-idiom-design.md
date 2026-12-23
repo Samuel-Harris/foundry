@@ -31,11 +31,3 @@ The book offers a framework for thinking about the space systematically through 
 ## Figures
 
 - ![Figure 1.4](../../assets/figures/fig-01-04.png) **Figure 1.4** [p.35]. The Grouse vis tool features a complex idiom that combines visual encoding and interaction, supporting incremental layout of a network through interactive navigation. From [Archambault et al. 07a, Figure 5].
-
-## Related
-
-- [9.5 Containment: Hierarchy Marks](../ch09-arrange-networks-trees/s09-05-containment-hierarchy-marks.md): compound networks like Grouse's are discussed further there [p.36]
-- [7 Arrange Tables](../ch07-arrange-tables/node.md): encoding information with spatial position [p.36]
-- [12 Facet into Multiple Views](../ch12-facet-into-multiple-views/node.md): faceting data between multiple views, including linked charts [p.36]
-- [13 Reduce Items and Attributes](../ch13-reduce-items-attributes/node.md): reducing the data shown by filtering and aggregation [p.36]
-- [1.11 Why Are Most Designs Ineffective?](s01-11-why-most-designs-ineffective.md): how to search this huge space [p.36]

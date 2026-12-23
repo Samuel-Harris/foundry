@@ -3,7 +3,7 @@ apm_version: 0.32.0
 dependencies:
 - repo_url: _local/deep-interview
   name: deep-interview
-  version: 0.1.3
+  version: 0.1.4
   package_type: apm_package
   deployed_files:
   - .agents/skills/deep-interview
@@ -11,8 +11,8 @@ dependencies:
   - .claude/skills/deep-interview
   - .claude/skills/deep-interview/SKILL.md
   deployed_file_hashes:
-    .agents/skills/deep-interview/SKILL.md: sha256:d104f377f7dd33d36d66741a9a826bc1c9bfda15617ec1062a749cc9877dd82e
-    .claude/skills/deep-interview/SKILL.md: sha256:d104f377f7dd33d36d66741a9a826bc1c9bfda15617ec1062a749cc9877dd82e
+    .agents/skills/deep-interview/SKILL.md: sha256:7c819f62749e6487e78ab71c824c1be68a2fb8c660445d6072b564e93b01a5f0
+    .claude/skills/deep-interview/SKILL.md: sha256:7c819f62749e6487e78ab71c824c1be68a2fb8c660445d6072b564e93b01a5f0
   source: local
   local_path: ../deep-interview
   declared_license: MIT
@@ -34,7 +34,7 @@ deployments:
   owners:
   - ../deep-interview
   active_owner: ../deep-interview
-  content_hash: sha256:d104f377f7dd33d36d66741a9a826bc1c9bfda15617ec1062a749cc9877dd82e
+  content_hash: sha256:7c819f62749e6487e78ab71c824c1be68a2fb8c660445d6072b564e93b01a5f0
 - kind: project-relative
   target: claude
   value: .claude/skills/monorepo-init
@@ -52,34 +52,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:3f8c94ab6cbd79b757802c082c7ce4121d4ec5088c77d4f2bc6448001c1b41ac
-- kind: project-relative
-  target: claude
-  value: .claude/skills/monorepo-init/references/agents-md.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:7542d8ff93cfaa11ca1caac188086b1266a52f1c4587a98022dea4b7ce4adec0
-- kind: project-relative
-  target: claude
-  value: .claude/skills/monorepo-init/references/archetypes.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:94ae8fada9b89afb398957ddc2cafa348b196ad3f0dc2a43ad83fda6c79f00f2
-- kind: project-relative
-  target: claude
-  value: .claude/skills/monorepo-init/references/decision-framework.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:72abcffd1c71b76eec4455d755d5c78282bb6a3914e010572bc5429ea9562312
+  content_hash: sha256:2ab347176b18076485a9f502e5e6983a0f9d74ef432ca173ac9d93b51f250929
 - kind: project-relative
   target: claude
   value: .claude/skills/monorepo-init/references/python-stack.md
@@ -88,25 +61,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:23f5b4b04546166e2cd23fbc1dd3b095ad001b103243449927b6b3c74cde38fc
-- kind: project-relative
-  target: claude
-  value: .claude/skills/monorepo-init/references/retrofit.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:6b176bf45d5e08d0fc750d56379b3103d02ebf2191676a2be242e15882b013e5
-- kind: project-relative
-  target: claude
-  value: .claude/skills/monorepo-init/references/scaffold-components.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:458145391eacfa251a68d65ce8d3ff4c5d1ee9479780dba668c3830a6e3ca3ae
+  content_hash: sha256:c6ac40370509935fab7202530e2be67e62586c9975f4dd3d4ad2d38b08b464be
 - kind: project-relative
   target: claude
   value: .claude/skills/monorepo-init/references/typescript-stack.md
@@ -115,7 +70,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:edcc65d5caad06aa5e0ef977e35275fc2444cfdbd71d19dc24e774e069cdf39d
+  content_hash: sha256:19422a1244d63139ddc674297402225d3d114cc9f5d976545ddbb418bc609996
 - kind: project-relative
   target: claude
   value: .claude/skills/terraform-monorepo-init
@@ -133,52 +88,16 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:3b8bfddfbac66f2b19691a162c72a1c0ad4e02d9e7d26e2759335e93344d1a53
+  content_hash: sha256:b81befa87cd93ae3c9f6c1fe63060211b045cf7892eaa3d794aa71e79f742f4b
 - kind: project-relative
   target: claude
-  value: .claude/skills/terraform-monorepo-init/references/architecture-and-contracts.md
+  value: .claude/skills/terraform-monorepo-init/references/contracts.md
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:ed189b20f88c5fb50eba1a1ba47d30e84c521720940bdeb5276b571a05ec665a
-- kind: project-relative
-  target: claude
-  value: .claude/skills/terraform-monorepo-init/references/discovery-and-planning.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:a15b1da7751c008e784ce2d1253851e1d4f32cb6449edce1797b447803bfbc5e
-- kind: project-relative
-  target: claude
-  value: .claude/skills/terraform-monorepo-init/references/implementation-and-acceptance.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:8a2448e16889640766893ff8f0e6674619c3b10ed8337204975f1e63a2f404b3
-- kind: project-relative
-  target: claude
-  value: .claude/skills/terraform-monorepo-init/references/sources.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:74a73e9c06da1dd06f9a29f455e3f590910538e932927e2c05f14dfcbe71b36f
-- kind: project-relative
-  target: claude
-  value: .claude/skills/terraform-monorepo-init/references/validation-and-github.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:68bb24522abc717c1fa8484ea242332a643b792a3f8b5bde23f4839088ee7ff1
+  content_hash: sha256:b7110b6371d854032163be25135cf3a8bd3873b457d03d16a7d68de42989af3b
 - kind: project-relative
   target: copilot
   value: .agents/skills/deep-interview
@@ -196,7 +115,7 @@ deployments:
   owners:
   - ../deep-interview
   active_owner: ../deep-interview
-  content_hash: sha256:d104f377f7dd33d36d66741a9a826bc1c9bfda15617ec1062a749cc9877dd82e
+  content_hash: sha256:7c819f62749e6487e78ab71c824c1be68a2fb8c660445d6072b564e93b01a5f0
 - kind: project-relative
   target: legacy
   value: .agents/skills/monorepo-init
@@ -214,7 +133,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:3f8c94ab6cbd79b757802c082c7ce4121d4ec5088c77d4f2bc6448001c1b41ac
+  content_hash: sha256:2ab347176b18076485a9f502e5e6983a0f9d74ef432ca173ac9d93b51f250929
 - kind: project-relative
   target: legacy
   value: .agents/skills/monorepo-init/references/agents-md.md
@@ -250,7 +169,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:23f5b4b04546166e2cd23fbc1dd3b095ad001b103243449927b6b3c74cde38fc
+  content_hash: sha256:c6ac40370509935fab7202530e2be67e62586c9975f4dd3d4ad2d38b08b464be
 - kind: project-relative
   target: legacy
   value: .agents/skills/monorepo-init/references/retrofit.md
@@ -277,7 +196,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:edcc65d5caad06aa5e0ef977e35275fc2444cfdbd71d19dc24e774e069cdf39d
+  content_hash: sha256:19422a1244d63139ddc674297402225d3d114cc9f5d976545ddbb418bc609996
 - kind: project-relative
   target: legacy
   value: .agents/skills/terraform-monorepo-init
@@ -295,7 +214,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:3b8bfddfbac66f2b19691a162c72a1c0ad4e02d9e7d26e2759335e93344d1a53
+  content_hash: sha256:b81befa87cd93ae3c9f6c1fe63060211b045cf7892eaa3d794aa71e79f742f4b
 - kind: project-relative
   target: legacy
   value: .agents/skills/terraform-monorepo-init/references/architecture-and-contracts.md
@@ -305,6 +224,15 @@ deployments:
   - .
   active_owner: .
   content_hash: sha256:ed189b20f88c5fb50eba1a1ba47d30e84c521720940bdeb5276b571a05ec665a
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/terraform-monorepo-init/references/contracts.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:b7110b6371d854032163be25135cf3a8bd3873b457d03d16a7d68de42989af3b
 - kind: project-relative
   target: legacy
   value: .agents/skills/terraform-monorepo-init/references/discovery-and-planning.md
@@ -354,52 +282,36 @@ local_deployed_files:
 - .agents/skills/terraform-monorepo-init
 - .agents/skills/terraform-monorepo-init/SKILL.md
 - .agents/skills/terraform-monorepo-init/references/architecture-and-contracts.md
+- .agents/skills/terraform-monorepo-init/references/contracts.md
 - .agents/skills/terraform-monorepo-init/references/discovery-and-planning.md
 - .agents/skills/terraform-monorepo-init/references/implementation-and-acceptance.md
 - .agents/skills/terraform-monorepo-init/references/sources.md
 - .agents/skills/terraform-monorepo-init/references/validation-and-github.md
 - .claude/skills/monorepo-init
 - .claude/skills/monorepo-init/SKILL.md
-- .claude/skills/monorepo-init/references/agents-md.md
-- .claude/skills/monorepo-init/references/archetypes.md
-- .claude/skills/monorepo-init/references/decision-framework.md
 - .claude/skills/monorepo-init/references/python-stack.md
-- .claude/skills/monorepo-init/references/retrofit.md
-- .claude/skills/monorepo-init/references/scaffold-components.md
 - .claude/skills/monorepo-init/references/typescript-stack.md
 - .claude/skills/terraform-monorepo-init
 - .claude/skills/terraform-monorepo-init/SKILL.md
-- .claude/skills/terraform-monorepo-init/references/architecture-and-contracts.md
-- .claude/skills/terraform-monorepo-init/references/discovery-and-planning.md
-- .claude/skills/terraform-monorepo-init/references/implementation-and-acceptance.md
-- .claude/skills/terraform-monorepo-init/references/sources.md
-- .claude/skills/terraform-monorepo-init/references/validation-and-github.md
+- .claude/skills/terraform-monorepo-init/references/contracts.md
 local_deployed_file_hashes:
-  .agents/skills/monorepo-init/SKILL.md: sha256:3f8c94ab6cbd79b757802c082c7ce4121d4ec5088c77d4f2bc6448001c1b41ac
+  .agents/skills/monorepo-init/SKILL.md: sha256:2ab347176b18076485a9f502e5e6983a0f9d74ef432ca173ac9d93b51f250929
   .agents/skills/monorepo-init/references/agents-md.md: sha256:7542d8ff93cfaa11ca1caac188086b1266a52f1c4587a98022dea4b7ce4adec0
   .agents/skills/monorepo-init/references/archetypes.md: sha256:94ae8fada9b89afb398957ddc2cafa348b196ad3f0dc2a43ad83fda6c79f00f2
   .agents/skills/monorepo-init/references/decision-framework.md: sha256:72abcffd1c71b76eec4455d755d5c78282bb6a3914e010572bc5429ea9562312
-  .agents/skills/monorepo-init/references/python-stack.md: sha256:23f5b4b04546166e2cd23fbc1dd3b095ad001b103243449927b6b3c74cde38fc
+  .agents/skills/monorepo-init/references/python-stack.md: sha256:c6ac40370509935fab7202530e2be67e62586c9975f4dd3d4ad2d38b08b464be
   .agents/skills/monorepo-init/references/retrofit.md: sha256:6b176bf45d5e08d0fc750d56379b3103d02ebf2191676a2be242e15882b013e5
   .agents/skills/monorepo-init/references/scaffold-components.md: sha256:458145391eacfa251a68d65ce8d3ff4c5d1ee9479780dba668c3830a6e3ca3ae
-  .agents/skills/monorepo-init/references/typescript-stack.md: sha256:edcc65d5caad06aa5e0ef977e35275fc2444cfdbd71d19dc24e774e069cdf39d
-  .agents/skills/terraform-monorepo-init/SKILL.md: sha256:3b8bfddfbac66f2b19691a162c72a1c0ad4e02d9e7d26e2759335e93344d1a53
+  .agents/skills/monorepo-init/references/typescript-stack.md: sha256:19422a1244d63139ddc674297402225d3d114cc9f5d976545ddbb418bc609996
+  .agents/skills/terraform-monorepo-init/SKILL.md: sha256:b81befa87cd93ae3c9f6c1fe63060211b045cf7892eaa3d794aa71e79f742f4b
   .agents/skills/terraform-monorepo-init/references/architecture-and-contracts.md: sha256:ed189b20f88c5fb50eba1a1ba47d30e84c521720940bdeb5276b571a05ec665a
+  .agents/skills/terraform-monorepo-init/references/contracts.md: sha256:b7110b6371d854032163be25135cf3a8bd3873b457d03d16a7d68de42989af3b
   .agents/skills/terraform-monorepo-init/references/discovery-and-planning.md: sha256:a15b1da7751c008e784ce2d1253851e1d4f32cb6449edce1797b447803bfbc5e
   .agents/skills/terraform-monorepo-init/references/implementation-and-acceptance.md: sha256:8a2448e16889640766893ff8f0e6674619c3b10ed8337204975f1e63a2f404b3
   .agents/skills/terraform-monorepo-init/references/sources.md: sha256:74a73e9c06da1dd06f9a29f455e3f590910538e932927e2c05f14dfcbe71b36f
   .agents/skills/terraform-monorepo-init/references/validation-and-github.md: sha256:68bb24522abc717c1fa8484ea242332a643b792a3f8b5bde23f4839088ee7ff1
-  .claude/skills/monorepo-init/SKILL.md: sha256:3f8c94ab6cbd79b757802c082c7ce4121d4ec5088c77d4f2bc6448001c1b41ac
-  .claude/skills/monorepo-init/references/agents-md.md: sha256:7542d8ff93cfaa11ca1caac188086b1266a52f1c4587a98022dea4b7ce4adec0
-  .claude/skills/monorepo-init/references/archetypes.md: sha256:94ae8fada9b89afb398957ddc2cafa348b196ad3f0dc2a43ad83fda6c79f00f2
-  .claude/skills/monorepo-init/references/decision-framework.md: sha256:72abcffd1c71b76eec4455d755d5c78282bb6a3914e010572bc5429ea9562312
-  .claude/skills/monorepo-init/references/python-stack.md: sha256:23f5b4b04546166e2cd23fbc1dd3b095ad001b103243449927b6b3c74cde38fc
-  .claude/skills/monorepo-init/references/retrofit.md: sha256:6b176bf45d5e08d0fc750d56379b3103d02ebf2191676a2be242e15882b013e5
-  .claude/skills/monorepo-init/references/scaffold-components.md: sha256:458145391eacfa251a68d65ce8d3ff4c5d1ee9479780dba668c3830a6e3ca3ae
-  .claude/skills/monorepo-init/references/typescript-stack.md: sha256:edcc65d5caad06aa5e0ef977e35275fc2444cfdbd71d19dc24e774e069cdf39d
-  .claude/skills/terraform-monorepo-init/SKILL.md: sha256:3b8bfddfbac66f2b19691a162c72a1c0ad4e02d9e7d26e2759335e93344d1a53
-  .claude/skills/terraform-monorepo-init/references/architecture-and-contracts.md: sha256:ed189b20f88c5fb50eba1a1ba47d30e84c521720940bdeb5276b571a05ec665a
-  .claude/skills/terraform-monorepo-init/references/discovery-and-planning.md: sha256:a15b1da7751c008e784ce2d1253851e1d4f32cb6449edce1797b447803bfbc5e
-  .claude/skills/terraform-monorepo-init/references/implementation-and-acceptance.md: sha256:8a2448e16889640766893ff8f0e6674619c3b10ed8337204975f1e63a2f404b3
-  .claude/skills/terraform-monorepo-init/references/sources.md: sha256:74a73e9c06da1dd06f9a29f455e3f590910538e932927e2c05f14dfcbe71b36f
-  .claude/skills/terraform-monorepo-init/references/validation-and-github.md: sha256:68bb24522abc717c1fa8484ea242332a643b792a3f8b5bde23f4839088ee7ff1
+  .claude/skills/monorepo-init/SKILL.md: sha256:2ab347176b18076485a9f502e5e6983a0f9d74ef432ca173ac9d93b51f250929
+  .claude/skills/monorepo-init/references/python-stack.md: sha256:c6ac40370509935fab7202530e2be67e62586c9975f4dd3d4ad2d38b08b464be
+  .claude/skills/monorepo-init/references/typescript-stack.md: sha256:19422a1244d63139ddc674297402225d3d114cc9f5d976545ddbb418bc609996
+  .claude/skills/terraform-monorepo-init/SKILL.md: sha256:b81befa87cd93ae3c9f6c1fe63060211b045cf7892eaa3d794aa71e79f742f4b
+  .claude/skills/terraform-monorepo-init/references/contracts.md: sha256:b7110b6371d854032163be25135cf3a8bd3873b457d03d16a7d68de42989af3b

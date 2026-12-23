@@ -28,9 +28,3 @@ fidelity: mixed
 ## Figures
 
 - ![Figure 5.9](../../../assets/figures/fig-05-09.png) **Figure 5.9** [p.132]. Linewidth has a limited number of discriminable bins.
-
-## Related
-
-- [5.5.1 Accuracy](s05-05-01-accuracy.md): how precisely magnitudes are judged, as opposed to how many levels can be told apart [p.131]
-- [10.4 Other Channels](../../ch10-map-color-other-channels/s10-04-other-channels.md): the size channels, including line width, in more detail [p.131]
-- [13.4 Aggregate](../../ch13-reduce-items-attributes/s13-04-aggregate/node.md): aggregation, one remedy when an attribute has more values than a channel has bins [p.131]

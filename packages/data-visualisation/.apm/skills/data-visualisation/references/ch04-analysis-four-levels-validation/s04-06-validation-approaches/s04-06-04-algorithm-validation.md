@@ -27,11 +27,3 @@ Another threat is that the implementation does not meet the specification from t
 <!-- /verbatim -->
 
 Presenting still images or videos from the implemented algorithm is one implicit validation, letting readers see that correctness objectives are met; explicit qualitative discussion of why the images show correctness is less common [p.106].
-
-## Figures
-
-## Related
-
-- [6.8 Responsiveness Is Required](../../ch06-rules-thumb/s06-08-responsiveness-required.md): matching system latency to user expectations [p.105]
-- [4.3.4 Algorithm](../s04-03-four-levels-design/s04-03-04-algorithm.md): what the algorithm level designs [p.105]
-- [4.7.3 Flow Maps](../s04-07-validation-examples/s04-07-03-flow-maps.md): complexity analysis, timings and result images used for correctness [p.105]

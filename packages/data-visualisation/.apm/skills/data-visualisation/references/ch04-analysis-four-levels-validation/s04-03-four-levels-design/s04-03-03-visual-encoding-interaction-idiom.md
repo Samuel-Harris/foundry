@@ -33,12 +33,3 @@ Many vis tools offer several idioms to choose between, but some are deliberately
 ## Figures
 
 - ![Figure 4.3](../../../assets/figures/fig-04-03.png) **Figure 4.3** [p.97]. Word Tree combines the visual encoding idiom of a hierarchical tree of keywords laid out horizontally and the interaction idiom of navigation based on keyword selection. From [Wattenberg and Viegas 08, Figure 3].
-
-## Related
-
-- [5 Marks and Channels](../../ch05-marks-channels/node.md): perception principles relevant to idiom choices [p.97]
-- [6 Rules of Thumb](../../ch06-rules-thumb/node.md): perception and memory principles relevant to idiom choices [p.97]
-- [7 Arrange Tables](../../ch07-arrange-tables/node.md): the first of Chapters 7 to 14, which survey the idiom design space [p.96]
-- [11 Manipulate View](../../ch11-manipulate-view/node.md): interaction idioms for changing what users see [p.96]
-- [4.6.3 Idiom Validation](../s04-06-validation-approaches/s04-06-03-idiom-validation.md): how to test whether an idiom communicates the abstraction [p.97]
-- [4.3.4 Algorithm](s04-03-04-algorithm.md): the computational level that instantiates the idiom [p.97]

@@ -33,14 +33,3 @@ fidelity: mixed
 | Many keys, many values | Scatterplot matrices, which recursively subdivide space into many regions | [p.171] |
 
 Datasets can have only value attributes, but visually encoding a dataset with only key attributes would be rare [p.171]. Keys are typically used to define a region of space for each item, in which one or more value attributes are shown [p.171].
-
-## Figures
-
-## Related
-
-- [2.6.1 Key versus Value Semantics](../ch02-what-data-abstraction/s02-06-semantics/s02-06-01-key-value-semantics.md): the book's fuller treatment of keys and values [p.170]
-- [Scatterplots](../idioms/scatterplots.md): the canonical value-only idiom [p.171]
-- [Bar Charts](../idioms/bar-charts.md): the canonical one-key, one-value idiom [p.171]
-- [Heatmaps](../idioms/heatmaps.md): the canonical two-key, one-value idiom [p.171]
-- [Scatterplot Matrix (SPLOM)](../idioms/scatterplot-matrix-splom.md): the many-keys, many-values example [p.171]
-- [7.5 Separate, Order, and Align: Categorical Regions](s07-05-separate-order-align-categorical/node.md): how keys define regions [p.171]

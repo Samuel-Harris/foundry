@@ -1,7 +1,7 @@
 # Verdict mode
 
-Close the open trial. The numbers rarely settle it, because the developer's work
-differs from week to week. Specific incidents and the developer's own judgement do.
+Close the open trial. Specific incidents and the developer's own judgement settle it.
+The numbers rarely do, because the work differs from week to week.
 
 ## Steps
 
@@ -13,19 +13,15 @@ differs from week to week. Specific incidents and the developer's own judgement 
    file's modification time is when they last installed. When a later install hides
    the date, ask the user. When it is not live, say what is left to do and stop.
 3. **Collect both windows** into separate run folders, with the retro's collectors.
-   Take the repositories from the record. For the trial, `--since` is the day after
-   `live_from`. For the baseline, use the record's window. Pass
-   `--started-in-window` to `collect_transcripts.py` for both: a session started
-   before the trial still holds the old guidance, and both windows must count the same
-   kind of session. It leaves out Cursor sessions, which record no times.
-4. **Find incidents.** Mine the trial window with
-   [`transcript-miner.md`](transcript-miner.md),
-   [`friction-miner.md`](friction-miner.md) and
-   [`review-miner.md`](review-miner.md). Then give one subagent the record and the
-   findings. For each change it lists the incidents that match its signs of harm or
-   its expected gain, with quotes. For each sign of harm it checks whether the same
-   thing already happened in the baseline digests, and it says when an incident could
-   come from another change in the batch.
+   Take the repositories and the baseline window from the record. For the trial,
+   `--since` is the day after `live_from`. Pass `--started-in-window` to
+   `collect_transcripts.py` for both, because a session started before the trial still
+   holds the old guidance. It leaves out Cursor sessions, which record no times.
+4. **Find incidents.** Mine the trial window as in the retro's Mine step. Then give one
+   subagent the record and the findings. For each change it lists the incidents that
+   match its signs of harm or its expected gain, with quotes, and says whether the same
+   thing already happened in the baseline digests and whether another change in the batch
+   could be the cause.
 5. **Compare numbers.** From each `transcripts/summary.json`, take each count in
    `signals` per 100 messages, where messages are `user` plus
    `user, while the agent worked`. From each `reviews/summary.json`, take comments

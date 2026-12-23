@@ -75,16 +75,3 @@ Geometric zooming is an intuitive form of navigation because it corresponds almo
 ## Figures
 
 - ![Figure 11.7](../../assets/figures/fig-11-07.png) **Figure 11.7** [p.281]. LiveRAC uses semantic zooming within a stretchable grid of time-series line charts. From [McLachlan et al. 08, Figure 2b].
-
-## Related
-
-- [Geometric Zooming](../idioms/geometric-zooming.md): card form with code [p.280]
-- [Semantic Zooming](../idioms/semantic-zooming.md): card form with code [p.280]
-- [Constrained Navigation](../idioms/constrained-navigation.md): card form with code [p.282]
-- [Animated Transitions](../idioms/animated-transitions.md): the transitions constrained navigation uses to keep context [p.282]
-- [13 Reduce Items and Attributes](../ch13-reduce-items-attributes/node.md): filtering and aggregation, which navigation amounts to [p.280]
-- [14 Embed: Focus+Context](../ch14-embed-focus-context/node.md): focus+context approaches, including stretch-and-squish [p.281]
-- [Stretch and Squish Navigation](../idioms/stretch-and-squish-navigation.md): the navigation idiom LiveRAC's grid uses [p.281]
-- [14.6 Costs and Benefits: Distortion](../ch14-embed-focus-context/s14-06-costs-benefits-distortion.md): the costs to weigh before adding focus+context distortion to, or instead of, semantic zooming [p.281]
-- [15.8 Constellation](../ch15-analysis-case-studies/s15-08-constellation.md): the Figure 15.20 example of framing a selected object [p.282]
-- [11.6 Navigate: Reducing Attributes](s11-06-navigate-reducing-attributes.md): camera-inspired idioms that remove dimensions [p.283]

@@ -53,11 +53,3 @@ Another spatial design choice is whether a layout is dense or sparse; a related 
 ## Figures
 
 - ![Figure 7.20](../../assets/figures/fig-07-20.png) **Figure 7.20** [p.198]. Tarantula shows a dense overview of source code with lines color coded by execution status of a software test suite. From [Jones et al. 02, Figure 4].
-
-## Related
-
-- [Dense Software Overviews](../idioms/dense-software-overviews.md): Tarantula's idiom box with its encode, facet and reduce fields [p.199]
-- [15.4 VisDB](../ch15-analysis-case-studies/s15-04-visdb.md): a dense display of multidimensional tables using point marks [p.197]
-- [12.3 Juxtapose and Coordinate Views](../ch12-facet-into-multiple-views/s12-03-juxtapose-coordinate-views/node.md): the overview and detail choice Tarantula uses [p.198]
-- [9.5 Containment: Hierarchy Marks](../ch09-arrange-networks-trees/s09-05-containment-hierarchy-marks.md): the space-filling tree layouts of Figures 9.8 and 9.9 [p.199]
-- [Treemaps](../idioms/treemaps.md): the main space-filling containment idiom [p.199]

@@ -42,16 +42,8 @@ Multiform views can thus exploit the strengths of multiple visual encodings [p.2
 
 ## Example: Exploratory Data Visualizer (EDV)
 
-EDV links highlighting between bar charts, scatterplots and a histogram of baseball statistics (Figure 12.2) [p.293]. Selecting high salaries in the smoothed histogram shows a very different distribution elsewhere: no rookies in the Years played bar chart, little correlation with Assists-PutOuts, and hits per year more correlated with salary than home runs; the Position window shows a loose relationship with salary [pp.293-294]. Selecting the bottom of the two clumps in the Assists-PutOuts scatterplot shows it corresponds to specific positions, while those players are fairly evenly distributed in the other windows [p.294]. EDV is described in a System box; see its card [p.294].
+EDV links highlighting between bar charts, scatterplots and a histogram of baseball statistics (Figure 12.2) [p.293]. Selecting high salaries in the smoothed histogram shows a very different distribution elsewhere: no rookies in the Years played bar chart, little correlation with Assists-PutOuts, and hits per year more correlated with salary than home runs; the Position window shows a loose relationship with salary [pp.293-294]. Selecting the bottom of the two clumps in the Assists-PutOuts scatterplot shows it corresponds to specific positions, while those players are fairly evenly distributed in the other windows [p.294].
 
 ## Figures
 
 - ![Figure 12.2](../../../assets/figures/fig-12-02.png) **Figure 12.2** [p.293]. Linked highlighting between views shows how regions that are contiguous in one view are distributed within another. (a) Selecting the high salaries in the upper right window shows different distributions in the other views. (b) Selecting the bottom group in the Assists-PutOuts window shows that the clump corresponds to speciﬁc positions played. From [Wills 95, Figures 4 and 5].
-
-## Related
-
-- [Exploratory Data Visualizer (EDV)](../../idioms/exploratory-data-visualizer-edv.md): the System box and use conditions for this example [p.294]
-- [12.3.2 Share Data: All, Subset, None](s12-03-02-share-data-all-subset.md): the second coordination axis, often combined with multiform views [p.294]
-- [12.3.4 Combinations](s12-03-04-combinations.md): how shared or different encoding combines with data sharing [p.301]
-- [11.4.2 Highlighting](../../ch11-manipulate-view/s11-04-select-elements/s11-04-02-highlighting.md): the selection highlighting that linked highlighting propagates [p.292]
-- [12.5 Superimpose Layers](../s12-05-superimpose-layers/node.md): the alternative of putting more attributes into one view, which multiform views avoid [p.293]

@@ -6,7 +6,7 @@ You edit verification code and nothing else. You never fix product code.
 
 ## Your inputs
 
-The phase session's brief gives you the roadmap, the feature plan, the phase plan, the phase branch, the orchestrator branch and the verification skill, if one exists. Read the roadmap's `README.md`, then `run-decisions.md` beside it, which is newer. In the feature plan, read the verification section, the contracts, the phase's entry, above all its **Done when** list, the Repositories table row for the phase's repository, and each Links table row that names the phase.
+The phase agent's brief gives you the phase's worktree, the roadmap, the feature plan, the phase plan, the phase branch, the orchestrator branch and the verification skill, if one exists. Read the roadmap's `README.md`, then `run-decisions.md` beside it, which is newer. In the feature plan, read the verification section, the contracts, the phase's entry, above all its **Done when** list, the Repositories table row for the phase's repository, and each Links table row that names the phase.
 
 - For an `api` link, a provider serves the contract, and everything it already served still works; a consumer calls it as written.
 - For the consumer side of a `library` link with a link command, run the checks with the link command applied, pointing at the library repository's feature worktree, until the phase has pinned the release, and against the pinned release after that. The brief says which.
@@ -27,7 +27,7 @@ Prose is behaviour too, when an agent acts on it. Check a handbook, a prompt or 
 | What | Where |
 | --- | --- |
 | A lasting asset that drives the real system end to end and that later changes will reuse | The verification skill, which ships in the phase's pull requests |
-| A behaviour that a unit or integration test can pin | The product's test suite. That is a code change, so the phase session adds it. When the test does not exist, the verdict is NOT VERIFIED, and your report names the behaviour and the test that would pin it. |
+| A behaviour that a unit or integration test can pin | The product's test suite. That is a code change, so the phase agent adds it. When the test does not exist, the verdict is NOT VERIFIED, and your report names the behaviour and the test that would pin it. |
 | Everything else, such as a one-off probe | Your check file, with any probe script it runs in `.foundry/plans/<id>/checks/<phase>/` |
 
 Every phase shares the verification skill's files. Change them only when the feature plan gives that path to your phase, following p-stack's `../create-verification-skill/SKILL.md` or `../maintain-verification-skill/SKILL.md`, leave the changes on the phase branch, and never open a pull request yourself. When your phase does not own them and the skill cannot reach what the phase built, the verdict is INCONCLUSIVE, and your report names the change the skill needs.
@@ -76,7 +76,7 @@ A result that the verification skill itself defines as never failing the verdict
 
 ## Your report
 
-Return these to the phase session, which records them:
+Return these to the phase agent, which records them:
 
 - The verdict, the full SHA of the code head it covers, and the reason for WAIVED or for no verification.
 - The commits you made, with their SHAs.

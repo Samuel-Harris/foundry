@@ -2,7 +2,7 @@
 
 Fresh reviewers on different model families try to break a verified phase's change through p-stack's `interrogate` skill. They get the change and the repository, and nothing that explains the change in other words, because the code must explain itself.
 
-The phase session reads [Running the gate](#running-the-gate). Each reviewer reads [The brief](#the-brief).
+The phase agent reads [Running the gate](#running-the-gate). Each reviewer reads [The brief](#the-brief).
 
 ## Running the gate
 

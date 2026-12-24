@@ -55,7 +55,7 @@ board/meta, one document:
                        an object {since, until, sessions, rounds, notify}:
                        since the time AFK mode began, until the time the
                        developer expects to be back or null, sessions the
-                       most phase sessions that run at once, rounds the failed
+                       most phase legs that run at once, rounds the failed
                        verdicts allowed per gate, and notify true when push
                        notifications are on. The header shows it as a notice.
 
@@ -70,12 +70,13 @@ phases/<phase id>, one document per phase:
   state         a state name. The page draws the seven states in order and
                 marks this one and those before it, so no other field is needed.
   scheduling    "queued", "blocked", "live" or "closed"
-                (it describes the session, not the phase's state)
+                (it describes the phase's legs, not its state): "live"
+                while a leg runs, "closed" when none does
   waits_for     string, a one-line description of anything the phase waits
                 for, such as a decision, a person or a resource, or null.
                 Other phases go in depends_on, not here.
-  session_live  boolean, true while the phase's session runs
-  pane          string naming the session's pane, or null
+  session_live  boolean, true while a leg of the phase runs
+  pane          null, because a phase has no pane
   changed_at    time of the phase's last state change
   depends_on    list of {phase, until} objects, one per other phase this
                 phase waits for, or an empty list. It lists only phases.
@@ -128,7 +129,8 @@ chosen by the orchestrator:
   prs      list of the ids of the pull requests the item concerns, such as
            those that carry an afk-decision, or an empty list
   door     "one-way", "two-way" or null
-  pane     string naming the pane that shows a waiting prompt, or null
+  pane     string naming the pane that shows a waiting prompt, or null,
+           as for a phase whose action the permission check refused
   since    time the item started waiting
 
 gates/<gate id>, one document per gate in the feature plan's "Gates outside

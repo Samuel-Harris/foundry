@@ -74,7 +74,7 @@ Each package has its own version and its own tags, named `<package>--v<version>`
 | `repo-maintenance` | skills: `agents-md`, `optimise-agent-config`; instructions: `keep-agent-mds-up-to-date` | Keep AGENTS.md files and agent configuration accurate and lean.                             |
 | `review`           | skills: `pr-context`, `quick-review`, `thermo-nuclear-code-quality-review`, `thermo-nuclear-review`; agents: `thermo-nuclear-code-quality-review-subagent`, `thermo-nuclear-review-subagent` | Branch-level correctness, security and maintainability audits, plus a pull-request context page. |
 | `skill-creation`   | skills: `design-skill`                                    | Design, draft, validate and iterate on agent skills.                                        |
-| `s-stack`          | skills: `sam-mode`                                                                                                                                                        | Run one large feature as cooperating Claude Code sessions, each in its own worktree and tmux pane. |
+| `s-stack`          | skills: `sam-mode`                                                                                                                                                        | Run one large feature as cooperating Claude Code agents, with each phase in its own worktree. |
 | `ui`               | skills: `uncodixify`; instructions: `ui-floor` | Remove machine-generated UI slop and restore visual quality.                                |
 
 Each package declares its sibling dependencies in `apm.yml`, so installing one package pulls in the primitives it references. See `[docs/DEPENDENCY-CONTRACTS.md](docs/DEPENDENCY-CONTRACTS.md)` for the dependency graph.
@@ -166,7 +166,7 @@ Each package declares its sibling dependencies in `apm.yml`, so installing one p
 | `thermo-nuclear-code-quality-review` | `review`           | Run an extremely strict maintainability review for abstraction quality, giant files, and spaghetti-condition growth. Use for a thermo-nuclear code quality re…    |
 | `thermo-nuclear-review`              | `review`           | Comprehensive security and correctness audit of a branch's changes. Use for thermo nuclear, thermonuclear, or deep review requests, or branch/PR diff audits…     |
 | `design-skill`                       | `skill-creation`   | Design, draft, validate, and iterate on agent skills. Use when the user asks to create, design, improve, or test a skill, especially when the skill's goal, b…    |
-| `sam-mode`                           | `s-stack`          | Run one large feature as a group of cooperating Claude Code sessions (a spec writer, an orchestrator, a planner and one session for each phase), each in its …    |
+| `sam-mode`                           | `s-stack`          | Run one large feature as a group of cooperating Claude Code agents: a spec writer, an orchestrator and a planner as main sessions in tmux panes, and phase agent…    |
 | `uncodixify`                         | `ui`               | Guides UI design away from generic AI aesthetic patterns ("Codex UI") toward human-designed, functional interfaces inspired by Linear, Raycast, Stripe, and G…    |
 
 The `Trigger` column is the `description` field of each `SKILL.md`, truncated to 160 characters. It is quoted, not paraphrased. The `git-diff-*` skills assume a base branch of `main`.

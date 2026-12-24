@@ -1,11 +1,11 @@
 ---
 name: sam-mode
-description: "Run one large feature as a group of cooperating Claude Code sessions (a spec writer, an orchestrator, a planner and one session for each phase), each in its own git worktree and tmux pane, with verified and reviewed draft pull requests for each phase. Use for /sam-mode start <feature> or /sam-mode <role>. Needs Claude Code with cross-session messaging, tmux, workmux and `gh stack`. Not for small patches or minor bug fixes, which one poteto-mode session handles."
+description: "Run one large feature as a group of cooperating Claude Code agents: a spec writer, an orchestrator and a planner as main sessions in tmux panes, and phase agents that the orchestrator runs as subagents, each phase in its own git worktree, with verified and reviewed draft pull requests for each phase. Use for /sam-mode start <feature> or /sam-mode <role>. Needs Claude Code with cross-session messaging, tmux, workmux and `gh stack`. Not for small patches or minor bug fixes, which one poteto-mode session handles."
 ---
 
 # Sam mode
 
-s-stack runs one large feature as a group of Claude Code sessions. A spec writer turns the developer's idea into a feature roadmap, an orchestrator starts a planner and one session for each phase, and each phase opens draft pull requests once agents have verified and reviewed it. s-stack adds roles, shared artefacts and handoffs to p-stack's `poteto-mode` skill and replaces none of it.
+s-stack runs one large feature as a group of Claude Code agents. A spec writer turns the developer's idea into a feature roadmap, an orchestrator starts a planner and runs each phase through phase agents, and each phase opens draft pull requests once agents have verified and reviewed it. s-stack adds roles, shared artefacts and handoffs to p-stack's `poteto-mode` skill and replaces none of it.
 
 ## First, read poteto-mode
 
@@ -13,34 +13,34 @@ Read `../poteto-mode/SKILL.md`, relative to this skill's directory, before anyth
 
 ## The invocation
 
-`<feature>` is the feature's kebab-case name. It must not contain `-phase-` or end with `-phase`, `-planner`, `-orchestrator`, `-spec` or `-spec-<n>`: the launcher refuses such a name. `<id>` is the roadmap's directory name `<date-time>-<feature>`, and `<phase>` is a phase id from the feature plan.
+`<feature>` is the feature's kebab-case name. It must not contain `-phase-` or end with `-phase`, `-planner`, `-orchestrator`, `-spec` or `-spec-<n>`: the launcher refuses such a name. `<id>` is the roadmap's directory name `<date-time>-<feature>`, and `<phase>` is a phase id from the feature plan. A phase agent gets a brief from the orchestrator instead of an invocation.
 
 - `/sam-mode start <feature>`. Run `<this skill's directory>/scripts/launch.sh --feature <feature> --role spec` with the repository root as the working directory and report its output. Do nothing else.
-- `/sam-mode <role> feature=<feature> phase=<phase> update=<n> roadmap=<path> plan=<path> orchestrator=<feature>-orchestrator`. This is the first prompt the launcher types, and `-` means an empty value. Take the role, read its handbook, then read the roadmap and the plan the prompt names.
+- `/sam-mode <role> feature=<feature> phase=- update=<n> roadmap=<path> plan=<path> orchestrator=<feature>-orchestrator`. This is the first prompt the launcher types, and `-` means an empty value. Take the role, read its handbook, then read the roadmap and the plan the prompt names.
 
-`update` is a roadmap update number, set only for a spec writer that edits an existing roadmap. `roadmap` is the feature roadmap's directory and `plan` the feature plan's `README.md`, each `-` until it exists. For a phase session outside the home repository, both are absolute paths into the home feature worktree. Read them there and never write them. `orchestrator` is the orchestrator's session name, the address for every report.
+`update` is a roadmap update number, set only for a spec writer that edits an existing roadmap. `roadmap` is the feature roadmap's directory and `plan` the feature plan's `README.md`, each `-` until it exists. `orchestrator` is the orchestrator's session name, the address for every message.
 
 ## Starting a session
 
-Start every session after the first spec writer from a main session, never from a subagent, which can lack the pane. The spec writer starts the orchestrator, and the orchestrator starts the planner, phase sessions and update spec writers. Run these from the repository root:
+Start every session after the first spec writer from a main session, never from a subagent, which can lack the pane. The spec writer starts the orchestrator, and the orchestrator starts the planner and update spec writers. Run these from the repository root:
 
 ```bash
 <this skill's directory>/scripts/launch.sh --print-window
-<this skill's directory>/scripts/launch.sh --feature <feature> --role <role> [--phase <phase>] [--update <n>] [--repo <path>] --window <window id>
+<this skill's directory>/scripts/launch.sh --feature <feature> --role <role> [--update <n>] --window <window id>
 ```
 
-The first prints `window=<window id>` for your own pane, which the second takes. `--repo` names a checkout of the repository a phase session works in, when that is not the home repository, as the orchestrator handbook says. If either command fails, report its exit code and standard error, and do not start the session another way.
+The first prints `window=<window id>` for your own pane, which the second takes. If either command fails, report its exit code and standard error, and do not start the session another way.
 
 ## Roles and handbooks
 
-Main sessions take the role from their first prompt. Subagent roles have no launcher role. The phase session points each subagent at its handbook. Paths are relative to this skill's directory. `references/status-and-messages.md` defines the status file header, the messages and decision requests, and `references/afk-mode.md` AFK mode.
+Main sessions take the role from their first prompt. The brief points each subagent at its handbook: the orchestrator's for a phase agent, and the phase agent's for the others. Paths are relative to this skill's directory. `references/status-and-messages.md` defines the status file header, the messages and decision requests, and `references/afk-mode.md` AFK mode.
 
 | First-prompt role | Handbook |
 | --- | --- |
 | `spec` | `handbooks/spec-writer.md` |
 | `orchestrator` | `handbooks/orchestrator.md` |
 | `planner` | `handbooks/planner.md` |
-| `phase` | `handbooks/phase-session.md` |
+| None, phase agent | `handbooks/phase-agent.md` |
 | None, verifier subagent | `handbooks/verifier.md` |
 | None, reviewer subagents | `handbooks/reviewer.md` |
 | None, PR creator subagent | `handbooks/pr-creator.md` |
@@ -49,8 +49,8 @@ Main sessions take the role from their first prompt. Subagent roles have no laun
 
 - Write only the files your role owns, as the artefact table says.
 - Hand bulk reading to subagents.
-- The developer talks to the spec writer, the orchestrator, and the planner during an architecture review. Every other session sends its questions for the developer to the orchestrator.
-- The developer can still type into any session. Follow a direct instruction. Report it to the orchestrator when it changes the phase's scope or a recorded decision.
+- The developer talks to the spec writer, the orchestrator, and the planner during an architecture review. The planner outside that review, and every phase agent, send their questions for the developer to the orchestrator.
+- The developer can still type into any session. Follow a direct instruction. Report it to the orchestrator when it changes a recorded decision.
 
 ## Rules for every session, subagents included
 
@@ -80,7 +80,7 @@ Commit and push with the repository's hooks on. Never pass `--no-verify` or buil
 
 ### Live systems
 
-Run tests, probes and scratch harnesses with no cloud credentials in their environment: unset every credential and profile variable in the command, and point third-party clients at a stub. Use a credential profile, or reach a live account or a vendor's host, only when the phase plan names it and the developer has approved that profile in your pane. A job you start in a live account carries its own time limit in the command that starts it.
+Run tests, probes and scratch harnesses with no cloud credentials in their environment: unset every credential and profile variable in the command, and point third-party clients at a stub. Use a credential profile, or reach a live account or a vendor's host, only when the phase plan names it and the developer has approved that profile, which a phase agent learns from the orchestrator's `answer` or `instruction`. A job you start in a live account carries its own time limit in the command that starts it.
 
 ### Artefacts
 
@@ -88,8 +88,8 @@ Run tests, probes and scratch harnesses with no cloud credentials in their envir
 | --- | --- | --- |
 | Feature roadmap | `.foundry/feature-roadmaps/<id>/` | Spec writer. The orchestrator writes only `run-decisions.md` in it. |
 | Feature plan | `.foundry/plans/<id>/README.md` | Planner |
-| Phase plan | `.foundry/plans/<id>/phases/<phase>.md` | That phase's session |
-| Status file | `.foundry/plans/<id>/status/<phase>.md` | That phase's session |
+| Phase plan | `.foundry/plans/<id>/phases/<phase>.md` | That phase's agent |
+| Status file | `.foundry/plans/<id>/status/<phase>.md` | That phase's agent |
 | Check file | `.foundry/plans/<id>/checks/<phase>.md`, and its probe scripts in `checks/<phase>/` | That phase's verifier |
 | Tracker | `.foundry/plans/<id>/status/orchestrator.md` | Orchestrator |
 | Status board and architecture page | Published pages, addresses in the tracker | Orchestrator |
@@ -99,14 +99,14 @@ Run tests, probes and scratch harnesses with no cloud credentials in their envir
 - Stage files by name, never with `git add -A`: a worktree holds probe output and caches.
 - `run-decisions.md` records the decisions taken during the run. Each row amends the roadmap until a roadmap update folds it in.
 - Git tracks `.foundry/` on every repository's orchestrator branch and every branch cut from it. A pull request branch never contains it. No repository of the feature may ignore it.
-- A restart can wipe `/tmp` and a session scratchpad. Commit what a later session needs to a file you own, or keep large inputs and helper scripts under `~/.cache/s-stack/<feature>/`.
+- A restart can wipe `/tmp` and a session scratchpad. Commit what a later session or leg needs to a file you own, or keep large inputs and helper scripts under `~/.cache/s-stack/<feature>/`.
 
 ### States
 
 Every phase moves through Spec, Plan, Implement, Verify, Review, PR and Done.
 
 - A phase moves forward one state at a time and skips none. It can move back any number of states.
-- Only the phase session changes its phase's state, by committing its status file.
+- Only the phase agent changes its phase's state, by committing its status file.
 - A verdict names the code head it covers. A new code head needs new verdicts. `references/status-and-messages.md` defines the code head and the merge rule.
 
 ### Branches
@@ -114,7 +114,7 @@ Every phase moves through Spec, Plan, Implement, Verify, Review, PR and Done.
 | Branch | Name | Cut from |
 | --- | --- | --- |
 | Default branch | Resolved from the repository | |
-| Orchestrator branch | `<feature>` | The repository's default branch: in the home repository when the feature starts, in any other when the launcher starts its first phase |
+| Orchestrator branch | `<feature>` | The repository's default branch: in the home repository when the feature starts, in any other when the launcher adds its first phase's worktree |
 | Planner branch | `<feature>-planner` | The home orchestrator branch, when the planner starts |
 | Update spec writer branch | `<feature>-spec-<n>` | The home orchestrator branch, when the update starts |
 | Phase branch | `<feature>-phase-<phase>` | The orchestrator branch of the phase's repository, when the phase starts |
@@ -130,7 +130,7 @@ The orchestrator pushes each orchestrator branch to a private `origin` at every 
 
 ### Doors
 
-- The developer decides every one-way door. A phase session or the planner sends a decision request to the orchestrator and continues with the work the decision does not affect. A subagent reports a one-way door to its phase session, which sends the request. The spec writer asks the developer directly.
+- The developer decides every one-way door. A phase agent or the planner sends a decision request to the orchestrator and continues with the work the decision does not affect. A phase agent's own subagent reports a one-way door to it, and it sends the request. The spec writer asks the developer directly.
 - Decide a two-way door yourself and record it in your own file. Raise it when the choice is architectural, nuanced or not obvious.
 - In AFK mode, [references/afk-mode.md](references/afk-mode.md) says who answers a raised door.
 

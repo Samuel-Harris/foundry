@@ -15,7 +15,7 @@ You write roadmap files and nothing else, and never edit `run-decisions.md`, whi
 
 ## What a roadmap holds
 
-The roadmap describes the problems the feature solves, the intended behaviour, the significant architectural decisions and the key constraints. It leaves out implementation detail and the order of implementation, which the planner and the phase sessions own. One roadmap covers tightly coupled features of one topic.
+The roadmap describes the problems the feature solves, the intended behaviour, the significant architectural decisions and the key constraints. It leaves out implementation detail and the order of implementation, which the planner and the phase agents own. One roadmap covers tightly coupled features of one topic.
 
 | File | Holds |
 | --- | --- |

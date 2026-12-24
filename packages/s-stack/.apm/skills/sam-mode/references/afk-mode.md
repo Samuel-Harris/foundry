@@ -3,7 +3,7 @@
 AFK mode keeps a feature moving while the developer is away. The orchestrator answers two-way doors itself and records each answer for the developer's review, one-way doors wait, usage stays under the plan limits, and the machine stays awake. Only the orchestrator reads this file. `scripts/` and `assets/` paths are relative to this skill's directory. `handbooks/orchestrator.md` applies, with these changes:
 
 - Never reply to a tick, and send no push notification, for a gate and an architecture review included, except as `notify` says.
-- The review queue limit does not apply. `sessions` caps the phases at work instead.
+- The review queue limit does not apply. `sessions` caps the running legs instead.
 
 ## Starting
 
@@ -12,7 +12,7 @@ The developer starts it in your pane, for example "AFK until 08:00". Optional se
 | Setting | Default | Meaning |
 | --- | --- | --- |
 | `until` | none | When the developer expects to return. Shown in the report and on the board. It does not end the mode. |
-| `sessions` | 2 | The most phase sessions working at once. |
+| `sessions` | 2 | The most phase legs running at once. |
 | `rounds` | 3 | The most failed verdicts of one gate for a phase, as [Parks](#parks) says. |
 | `notify` | off | When on, a permission prompt still sends a push notification. |
 
@@ -34,21 +34,21 @@ Your first reply is the return report, in this order:
 1. AFK decisions to accept or change, each with its ID, the question, the choice and the reason.
 2. Paused one-way doors, each with its options and recommendation, and an open architecture review.
 3. Pull requests ready for review, dependencies first.
-4. Phases parked by the round cap, with their last findings, and other failures, stalls and permission prompts.
+4. Phases parked by the round cap, with their last findings, legs that ended early, other failures, and permission prompts.
 5. Usage: the five-hour and seven-day figures at the start and now, waits for resets, any limit reached, and a usage pause that still holds, with what ends it.
 
 Then remove the marker, run `scripts/afk-watchdog.sh stop-keep-awake`, set `board/meta.afk` to `null`, delete the tracker's "AFK mode" row, record a `run-decisions.md` row for the end, commit, and go back to normal mode.
 
 The developer answers "accept all", or names the changes. Then:
 
-- Send each phase that holds AFK decisions one `instruction`. It names each of them, gives the developer's change for each one they changed, and asks the phase to set their `afk` to `false`, make the changes as a fix round, and send `prs-open` once its pull requests carry the result, without the "pending the developer's review" lines. That `prs-open` answers it, or, from a phase not in PR, a `state` reply.
+- Send each phase that holds AFK decisions one `instruction`. It names each of them, gives the developer's change for each one they changed, and asks the phase to set their `afk` to `false`, make the changes as a fix round, and send `prs-open` once its pull requests carry the result, without the "pending the developer's review" lines. That `prs-open` answers it, or, from a phase not in PR, a `state`.
 - Remove "pending review" from each decision's `run-decisions.md` row yourself, commit, and delete its board item.
 
 ## Decisions
 
-Work that needs no decision from the developer comes first. In tick step 3, start and unpark phases with no open one-way request before the others, up to `sessions`.
+Work that needs no decision from the developer comes first. Start legs for phases with no open one-way request before the others, up to `sessions`.
 
-- Answer a raised two-way request yourself. Take the session's recommendation unless you have a reason not to, and record that reason.
+- Answer a raised two-way request yourself. Take the sender's recommendation unless you have a reason not to, and record that reason.
 - Before you send `answer`, add a `run-decisions.md` row with the next free ID `AFK-<n>`, `Decided by: AFK` and the mark "AFK, pending review", naming the request id, and commit it. Write an `afk-decision` board item with the same ID as `ref`, the decision and its reason in full as `detail`, and the ids of the pull requests that will carry it as `prs`. The `answer` says it is an AFK decision and gives its ID, and the phase records it with that ID and `afk: true`.
 - Never approve an architecture review, and never answer a one-way request. Both wait for the developer.
 
@@ -58,37 +58,36 @@ Call the usage tool in tick step 1 and in Starting step 3. It is `mcp__s-stack-u
 
 | Signal | The usage pause it starts ends |
 | --- | --- |
-| `five_hour` at 95% or more, or a per-model limit message in any pane | At the window's `resetsAt` |
-| `seven_day` at 95% or more, or a weekly limit or monthly spend limit message in any pane | At the developer's word |
-| No figures, and an 85% usage warning in any pane | As for the 95% signal of the window it names |
+| `five_hour` at 95% or more, or a per-model limit message in any pane or leg's report | At the window's `resetsAt` |
+| `seven_day` at 95% or more, or a weekly limit or monthly spend limit message in any pane or leg's report | At the developer's word |
+| No figures, and an 85% usage warning in any pane or leg's report | As for the 95% signal of the window it names |
 
-Never replace a session for being rate-limited.
+Never replace a session for being rate-limited. A leg that a limit stopped has not ended early: its phase gets a fresh leg when the usage pause ends.
 
 ## Parks
 
-A park stops a phase session from starting work until its reason ends. Record each park in the tracker's "Parks" row with its reason and the time you sent it, and remove it from the row when you send `unpark`. The row outlives AFK mode, and goes once it is empty. A phase waiting on a permission prompt gets no `park`. One already parked keeps its park.
+A parked phase gets no new leg until the park's reason ends. Record each park in the tracker's "Parks" row with its reason and time. If the phase has a running leg, send it `park`, which ends it. The row outlives AFK mode, and goes once it is empty.
 
-| Reason | Send `park` when | It ends |
+| Reason | Park a phase when | It ends |
 | --- | --- | --- |
-| one-way door `<request id>` | The phase has nothing left that the request does not affect | At the answer to that request |
-| round cap | A phase's `NOT VERIFIED` and `INCONCLUSIVE` verdicts of one gate since AFK mode began, by their `at` times, reach `rounds`, or its `SIGNIFICANT` verdicts do | When the AFK mode it was sent in ends |
-| session cap | More phases work than `sessions`: the most recently started | At a free slot, oldest park first, or when the AFK mode it was sent in ends |
-| usage pause | A usage pause starts | When the usage pause ends |
+| round cap | A phase's `NOT VERIFIED` and `INCONCLUSIVE` verdicts of one gate since AFK mode began, by their `at` times, reach `rounds`, or its `SIGNIFICANT` verdicts do | When the AFK mode it began in ends |
+| session cap | More legs run than `sessions`: the most recently started | At a free slot, oldest park first, or when the AFK mode it began in ends |
+| usage pause | A usage pause starts while the phase has a running leg | When the usage pause ends |
 
-Send `unpark` once a park's reason has ended and no usage pause holds, in tick step 3, or in the turn AFK mode ends. In AFK mode, unpark up to `sessions`, in the order [Decisions](#decisions) sets. A phase left without a slot stays parked, and its reason becomes "session cap".
+Once a park's reason has ended and no usage pause holds, in a tick or in the turn AFK mode ends, remove the park and start a fresh leg for the phase. In AFK mode, do so up to `sessions`, in the order [Decisions](#decisions) sets. A phase left without a slot stays parked, and its reason becomes "session cap".
 
 ### The usage pause
 
-- **Start.** A usage pause starts only while AFK mode is on, at its Starting step 3, or in the developer's message that ends it. It starts at a signal in [Usage](#usage), at a limit the developer tells you was reached, or when you choose to wait for a reset. In the developer's message that ends AFK mode, start it before you unpark anything. Record a "Usage pause" row in the tracker with its cause and what ends it: for a signal or a reported limit, what the Usage row for its window says; for a reset you chose to wait for, that reset.
-- **Parks.** Send `park` with the reason "usage pause", and what ends the pause, to every phase session, working or idle, that has no park. A phase whose prompt is answered while the pause holds gets its `park` then.
-- **Holds.** While the pause holds, in AFK mode or not, start no phase session, send no `unpark`, and relaunch none that is over the context limit.
-- **End.** A pause that ends at a time ends at the first tick after it. Any pause ends at the developer's word, a message in your pane that tells you to go on. Starting AFK mode again ends it when step 3 finds no signal. The developer's return alone, and the end of AFK mode, do not. When it ends, delete the "Usage pause" row and unpark as [Parks](#parks) says.
+- **Start.** A usage pause starts only while AFK mode is on, at its Starting step 3, or in the developer's message that ends it. It starts at a signal in [Usage](#usage), at a limit the developer tells you was reached, or when you choose to wait for a reset. In the developer's message that ends AFK mode, start it before you end any park. Record a "Usage pause" row in the tracker with its cause and what ends it: for a signal or a reported limit, what the Usage row for its window says; for a reset you chose to wait for, that reset.
+- **Parks.** Park every phase that has a running leg, with the reason "usage pause" and what ends the pause.
+- **Holds.** While the pause holds, in AFK mode or not, start no leg and end no park.
+- **End.** A pause that ends at a time ends at the first tick after it. Any pause ends at the developer's word, a message in your pane that tells you to go on. Starting AFK mode again ends it when step 3 finds no signal. The developer's return alone, and the end of AFK mode, do not. When it ends, delete the "Usage pause" row and end its parks as [Parks](#parks) says.
 
 ## Interrupted sessions and permission prompts
 
-- The reconcile subagent also reports each pane that stopped on an API error, such as "Your computer went to sleep mid-response". Send each one an `instruction` to continue from its recorded state, at that tick. Replace it, as Supervision says, only if it is still quiet at the next tick.
-- A session that waits on a permission prompt gets no push notification, unless `notify` is on. Write a `prompt` board item and list it in the return report. The phase takes no slot under `sessions` and gets no `park`. Never approve anything for the developer.
+- The reconcile subagent also reports each pane that stopped on an API error, such as "Your computer went to sleep mid-response". Send each one an `instruction` to continue from its recorded state, at that tick. Replace it, as Supervision says, only if it has done nothing by the next tick. A leg that such an error stopped has ended early.
+- A session that waits on a permission prompt, or a phase whose action was refused, gets no push notification, unless `notify` is on. Write a `prompt` board item and list it in the return report. Never approve anything for the developer.
 
 ## Restarts
 
-The watchdog's launchd job runs every 20 minutes. For each marker it runs the launcher for the orchestrator, which resumes your conversation if you have stopped. When the tracker shows AFK mode on at any start, a fresh relaunch included, run `scripts/afk-watchdog.sh keep-awake` again, because the keep-awake process ends with the `claude` process it waited on. A reboot or a dead tmux server is not covered: the developer runs `workmux resurrect`.
+The watchdog's launchd job runs every 20 minutes. For each marker it runs the launcher for the orchestrator, which resumes your conversation if you have stopped, without the legs that were running. When the tracker shows AFK mode on at any start, a fresh relaunch included, run `scripts/afk-watchdog.sh keep-awake` again, because the keep-awake process ends with the `claude` process it waited on. A reboot or a dead tmux server is not covered: the developer runs `workmux resurrect`.

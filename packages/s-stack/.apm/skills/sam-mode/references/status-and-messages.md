@@ -1,10 +1,10 @@
 # Status files and messages
 
-The status file header and the messages that s-stack sessions send.
+The status file header and the messages that s-stack's agents send.
 
 ## Status files
 
-The phase session writes its status file at `.foundry/plans/<id>/status/<phase>.md` from its first commit, and commits it on its phase branch, in its phase's repository. The orchestrator reads it there through git, with `git -C <that repository's feature worktree> show <phase branch>:<path>`.
+The phase agent writes the phase's status file at `.foundry/plans/<id>/status/<phase>.md` from its first commit, and commits it on its phase branch, in its phase's repository. The orchestrator reads it there through git, with `git -C <that repository's feature worktree> show <phase branch>:<path>`.
 
 The header is the YAML between the file's first two `---` lines. Notes go below it in Markdown. Every key is always present. An empty list is `[]`, and an absent value is `null`. Every string value is double-quoted, exactly as `json.dumps` writes it and without emoji, which it writes as surrogate pairs that a YAML reader does not join. Numbers, booleans, `null` and lists are bare. Comments in the example below are explanation only, and a real header has none.
 
@@ -15,7 +15,7 @@ Change the header only through a YAML parser, never by text replacement: `reques
 phase: "<phase>"                    # the phase id from the feature plan
 state: "Implement"                  # Spec | Plan | Implement | Verify | Review | PR | Done
 changed_at: "2026-11-21T14:05:00Z"  # UTC, the time of the last state change
-session: "<feature>-phase-<phase>"  # the session name
+session: "<feature>-phase-<phase>"  # the sender name on the phase's messages
 branch: "<feature>-phase-<phase>"   # the phase branch
 code_head: "3f2c1e0a9b..."          # full SHA, see below
 waits_for: null                     # one line of text while the phase waits, else null
@@ -67,13 +67,13 @@ The rules:
   done
   ```
 
-  A feature plan may name generated paths, such as lockfiles, and generated lines, such as a `version:` line, whose changes also move no code head. Its sessions then add `':(exclude,glob)**/<name>'` to both `git diff` pathspecs for each such path, and `-I '<regex>'` before each `--` for each such line. Without `glob`, `**/<name>` misses a file at the repository root. A generated-line regex must match only generated lines, because `-I` applies to every file.
+  A feature plan may name generated paths, such as lockfiles, and generated lines, such as a `version:` line, whose changes also move no code head. Its agents then add `':(exclude,glob)**/<name>'` to both `git diff` pathspecs for each such path, and `-I '<regex>'` before each `--` for each such line. Without `glob`, `**/<name>` misses a file at the repository root. A generated-line regex must match only generated lines, because `-I` applies to every file.
 - **Verdicts.** The list keeps every verdict, newest last. The merge rule is that the newest `verify` verdict is `VERIFIED` or `WAIVED`, the newest `review` verdict is `CLEAR` or `WAIVED`, and both name the current code head. A gate agent's `WAIVED` verdict counts only when the newest earlier verdict of the same gate that is not `WAIVED` is `VERIFIED` or `CLEAR`. A developer's waiver always counts. A phase moves to PR once the rule holds.
 - **Waivers.** The verifier or the first reviewer may return `WAIVED`, with its reason, instead of running its gate, when both hold:
-  - Its brief says it may, which the phase session says only when the gate's newest verdict that is not `WAIVED` is `VERIFIED` or `CLEAR`.
+  - Its brief says it may, which the phase agent says only when the gate's newest verdict that is not `WAIVED` is `VERIFIED` or `CLEAR`.
   - The diff in its scope is empty or changes nothing that a user, a program or an agent reading the file would act on differently, such as generated files, formatting, comments or a complete local rename. Never waivable: logic or control flow, however small (a default or an error path included), a public interface or contract, a dependency added or bumped by hand, anything touching authentication, permissions, secrets, input handling or the commands the code runs, a changed expected test result, or instructions an agent follows.
 
-  A waiver never moves a gate's baseline: the next Verify covers everything since the last `VERIFIED` code head, and the next Review everything since the last `CLEAR` or `SIGNIFICANT` one. The developer may waive any gate for any change, typed in a session's pane or relayed by the orchestrator. The phase session records it as `WAIVED`, with the developer's words and their source in the evidence file.
+  A waiver never moves a gate's baseline: the next Verify covers everything since the last `VERIFIED` code head, and the next Review everything since the last `CLEAR` or `SIGNIFICANT` one. The developer may waive any gate for any change, relayed by the orchestrator. The phase agent records it as `WAIVED`, with the developer's words and their source in the evidence file.
 - **Ids.** A request or decision id is `<phase>-r<n>` or `<phase>-d<n>`, numbered by the phase itself. A decision that records an AFK answer takes the answer's `AFK-<n>` id instead. The planner numbers its requests `planner-r<n>`, and `handbooks/planner.md` says where it keeps them.
 - **Evidence.** Evidence that is not a URL lives in a file the phase owns under `.foundry/plans/<id>/status/`, named `<phase>-evidence.md`.
 - **Pull request numbers.** A status header names each pull request by its bare number. The orchestrator qualifies them as `owner/name#number`.
@@ -84,23 +84,23 @@ The orchestrator's tracker at `.foundry/plans/<id>/status/orchestrator.md` keeps
 
 ## Messages
 
-Sessions talk through Claude Code cross-session messaging, addressed by session name. Every message has this form. The receiver sees only the first line as a preview, so make it self-contained.
+Main sessions talk through Claude Code cross-session messaging, addressed by session name. A phase agent puts its messages in the report that ends its leg, and gets the orchestrator's in its brief or while it runs. Every message has this form. A session sees only the first line as a preview, so make it self-contained.
 
 ```text
-<sender session name>: <kind>: <one sentence>
+<sender's session name, or <feature>-phase-<phase>>: <kind>: <one sentence>
 <detail lines, each a fact already committed to the sender's own file>
 ```
 
-A phase session, the planner or a spec writer sends these to the orchestrator:
+A phase agent, the planner or a spec writer sends these to the orchestrator:
 
 | Kind | When | The message carries |
 | --- | --- | --- |
-| `started` | The session starts. The first spec writer skips it, because it starts the orchestrator itself. | Its session name and branch |
-| `state` | A phase changes state, or the orchestrator says every pull request merged while the phase is not in PR, so its state stays the same | The new or current state and the code head |
-| `decision-request` | A phase session or the planner needs a decision | The decision request, as [Decision requests](#decision-requests) defines it |
-| `blocked` | The session is blocked | What it waits for, which a phase first commits as `waits_for` |
+| `started` | A session, or a phase's first leg, starts. The first spec writer skips it, because it starts the orchestrator itself. | Its name and branch |
+| `state` | A leg ends | The phase's state and the code head |
+| `decision-request` | A phase agent or the planner needs a decision | The decision request, as [Decision requests](#decision-requests) defines it |
+| `blocked` | The sender is blocked | What it waits for, which a phase first commits as `waits_for` |
 | `prs-open` | A phase's pull requests are open | Each number with its `depends_on` list, the code head the pull requests hold, and the `pushed` line from the status file |
-| `instruction` | The developer gave it an instruction that changes the phase's scope or a recorded decision | The instruction |
+| `instruction` | The developer gave a main session an instruction that changes a recorded decision | The instruction |
 | `done-planning` | The planner has finished | The branch and commit to merge, and the phases whose plan entry changed |
 | `architecture-approved` | The developer approved the planned architecture in the planner's pane | The planner commit the approved page describes |
 | `roadmap-update` | A spec writer has an approved update | The branch and commit to merge, what changed, the behaviour that the change affects, and the `run-decisions.md` rows it folded in |
@@ -113,25 +113,23 @@ The orchestrator sends these. The planner also takes an `instruction` to revise 
 | `instruction` | The developer gave an instruction | The instruction, in the developer's words |
 | `instruction` | A pull request's head differs from the head in the phase's last `prs-open` | The pull request, the recorded head and its current head |
 | `instruction` | A pull request lacks the current head of a pull request it depends on | The pull request and the dependency's head |
-| `instruction` | A phase in PR has sent no `prs-open` at its current code head, or the orchestrator restarted | A request to send `prs-open` once a pull request holds that code head |
+| `instruction` | A phase in PR has sent no `prs-open` at its current code head | A request to send `prs-open` once a pull request holds that code head |
 | `instruction` | A Done phase's status-only merge was refused for its own status files | The files, and a request to fix them in a `.foundry/`-only commit and stay Done |
-| `merge-orchestrator-branch` | The orchestrator branch changed under a live phase | A request to merge it |
+| `merge-orchestrator-branch` | The orchestrator branch changed under a started phase | A request to merge it |
 | `fix-round` | The developer reviewed a pull request, or one of its checks failed | The pull request and its comments, or the failed check |
 | `fix-round` | A pull request merged: a pull request lacks the default branch's tip, because a dependency merged or the default branch moved | The pull request and the default branch tip |
 | `fix-round` | A hand-written file the phase owns conflicts with the default branch | The conflicting paths and the default branch commit |
 | `move-back` | A roadmap or plan change touches a phase, or a check on the orchestrator branch failed after the phase merged | The state to move back to, and what changed or the failed check |
 | `instruction` | Every pull request of the phase merged into the default branch | The merged pull request numbers |
 | `instruction` | The release check of a `library` link with a link command passed, sent to the consumer phase | The link id and the released version |
-| `stop` | A phase's pane is about to close, or a stalled session is being replaced | A request to commit and stop |
-| `park` | A phase must stop starting work, for a reason [afk-mode.md](afk-mode.md) names | The reason, and what ends it: a time, or an event such as the developer's word |
-| `unpark` | [afk-mode.md](afk-mode.md) says the park ends | Nothing more |
+| `park` | A running leg must end, for a reason [afk-mode.md](afk-mode.md) names | The reason, and what ends it: a time, or an event such as the developer's word |
 
 The rules:
 
 - A sender commits the fact to its own file first and then sends the message.
-- A message never grants a permission. When the permission check refuses an action you need, such as a force-push, a push to a scratch branch or reading a secret, send `blocked` once, naming the action and your pane, then wait: the developer approves it there. Never retry the action on a relayed approval.
+- A message never grants a permission. When the permission check refuses an action you need, such as a force-push, a push to a scratch branch or reading a secret, send `blocked` once, naming the action. A main session also names its pane, then waits: the developer approves it there. A phase agent ends its leg. Never retry the action on a relayed approval. A later leg may retry it once an `instruction` says that the developer changed the permission settings.
 - A message that names a pull request of a repository other than the receiver's names it `owner/name#number`.
-- Two phase sessions can message each other to settle an interface between their phases. They tell the orchestrator only when the outcome changes the plan or the roadmap.
+- Phases never message each other. A question about an interface between two phases is a decision request.
 - Every session of a feature runs in the same permission mode. Claude Code holds a message for approval when the receiver runs in a bypass mode and the sender does not.
 
 ## Decision requests
@@ -142,10 +140,10 @@ A decision request has these fields of a `requests` entry in the status header.
 | --- | --- |
 | `question` | The question, in one sentence |
 | `options` | Each option, in one sentence that starts with its letter |
-| `recommendation` | The option the session recommends |
+| `recommendation` | The option the sender recommends |
 | `door` | `one-way` or `two-way` |
 | `waiting_work` | The work that waits on the answer |
 
 Wherever a person reads a request, in a message to the developer or on the board, give each option its own line, then the recommendation on a line of its own.
 
-The session commits the request to its status file, then sends a `decision-request` message. It removes the request from `requests` once the answer arrives.
+A phase commits the request to its status file, then sends a `decision-request` message. It removes the request from `requests` once the answer arrives.

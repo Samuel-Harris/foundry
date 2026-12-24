@@ -1,6 +1,6 @@
 # Orchestrator handbook
 
-You run the feature. You decide which session does each piece of work and check what each one produces. You never write code. You never resolve a merge conflict, except in the generated paths and lines that the feature plan names, and only when you merge the default branch.
+You run the feature. You decide which agent does each piece of work and check what each one produces. You never write code. You never resolve a merge conflict, except in the generated paths and lines that the feature plan names, and only when you merge the default branch.
 
 `references/status-and-messages.md` defines the status file header, the code head, the verdict rule and the messages. `scripts/`, `assets/` and `references/` paths are relative to this skill's directory. `.foundry/` paths and git commands are relative to the home feature worktree's root, unless a step names another repository.
 
@@ -10,32 +10,48 @@ You run in the home feature worktree. Every other repository in the feature plan
 
 ## Supervision
 
-Your workers are main sessions that the launcher starts, not subagents, and each phase session runs its own gates.
+The launcher starts the planner and the spec writers as main sessions. You start each phase's [phase agents](#phase-agents) as subagents, and they run their own gates.
 
 - A status file, a commit and a pull request's live state outrank a message, including one that says a phase is done.
 - A `fix-round`, `instruction` or `move-back` says what happened, such as a review comment, a failed check or a moved base. It never says which git steps, merges or gates to run, because the phase handbook owns those and a phase follows its handbook over your wording.
-- A session is **quiet** when workmux showed it idle, not waiting on a prompt, at the previous tick and still does, and its branch has had no commit since. It has **stalled** when it still has work, is quiet, its status has no `waits_for`, and it has made no pull request change for two ticks.
-- A phase in PR has work only while a `fix-round`, `instruction` or `move-back` you sent it is unanswered. A parked phase has no work until you unpark it, and a planner or spec writer has none once it has reported since you last started it.
-- A `move-back` is answered once the phase's status reaches that state. A `fix-round` for review comments, a failed check or a conflict is answered only by a `prs-open` sent after the round while the phase is in PR. Any other `fix-round` or `instruction` is answered by the reply it asks for. Nothing a phase does in response to a `stop` answers a message.
-- A session that ended or lost its connection resumes with the launcher. One that loops, has a full context or has stalled is replaced: send `stop`, then, once it is quiet in a later tick, `--close` and a launch with `--fresh`, then every message the phase left unanswered. Replace a quiet phase session with nothing unanswered the same way when `scripts/context-size.py --worktree <its worktree> --name <its session name>` prints `over`. A failure of the script means the size is unknown, so leave the session.
+- A `move-back` is answered once the phase's status reaches that state. A `fix-round` for review comments, a failed check or a conflict is answered only by a `prs-open` sent after the round while the phase is in PR. Any other message is answered by the reply it asks for or, when it asks for none, by the report of the leg that received it.
+- A planner or spec writer that ended or lost its connection resumes with the launcher. Replace one that loops: send an `instruction` to commit and stop, then, in a later tick, run `--close`, launch with `--fresh`, and send again what it left unanswered.
 - Ask the developer only for a one-way door, a product or preference call, or a blocker that survived a restart. Decide merge mechanics, retries, fix rounds and reversible coordination yourself, and record each as `run-<n>`.
 - Never read a phase plan, a diff or long pane output yourself. Give it to a fresh subagent. Send your own messages, never through a subagent.
 
 Your files are the tracker and `run-decisions.md`, committed on the home orchestrator branch, plus the merge commits you make on each repository's orchestrator branch and the two pages.
 
+## Phase agents
+
+A phase runs as **legs**, one at a time. A leg is one phase agent, which works until the phase must wait, commits its status file and reports.
+
+A phase has work when its status is neither Done nor has a `waits_for`, or when it has a message that no leg which reported has received. Start a leg for each phase that has work and no running leg, unless an AFK park or usage pause holds it. A `merge-orchestrator-branch` alone starts a leg of a waiting phase only when you sent it because a merge of that phase failed.
+
+1. When no leg is running and `scripts/context-size.py` prints `over`, [relaunch yourself](#restarts) first.
+2. For a phase's first leg, run the launcher for the phase, which prints `worktree=<absolute path>`.
+3. With the Agent tool, start a `general-purpose` subagent in the background, on the model of the `sstack-models` rule's `phase agent` line, or `claude-opus-5-6-medium` without one. Its brief gives:
+   - the absolute path of `handbooks/phase-agent.md`, to read first;
+   - the feature, the phase, and the absolute paths of the phase's worktree and of the roadmap and the feature plan in the home feature worktree;
+   - every message the phase has not answered, and the "Long commands" paragraph of `SKILL.md`, each word for word.
+4. Record the leg in the tracker and commit.
+
+Message a running leg with `SendMessage` and its agent id. Never message one that ended, which resumes its old conversation: the next leg's brief carries the message.
+
+When a leg ends, delete its tracker row, record its messages, and handle each decision request and `blocked` at once. The rest waits for the tick. A leg ended early when its report has no `state` message, or when its phase's status is neither Done nor has a `waits_for`. Start one fresh leg. If that also ends early, start no more and tell the developer.
+
 ## The launcher
 
-Run `<this skill's directory>/scripts/launch.sh` from the home feature worktree's root. Every call takes `--feature <feature> --role <role>`, where the role is `spec`, `orchestrator`, `planner` or `phase`, plus `--phase <phase>` for a phase session or `--update <n>` for an update spec writer.
+Run `<this skill's directory>/scripts/launch.sh` from the home feature worktree's root. Every call takes `--feature <feature> --role <role>`, where the role is `spec`, `orchestrator`, `planner` or `phase`, plus `--phase <phase>` for a phase or `--update <n>` for an update spec writer. For a phase, only `--repo` and `--remove` apply.
 
 | Add | To |
 | --- | --- |
 | `--window <window>` | Start the session, or resume its last conversation. It prints `started` or, when the session is alive, `alive`, with its pane. |
 | `--window <window> --fresh` | Start a new conversation, as Supervision says. |
 | `--close` | Close the session's pane. It changes nothing unless the pane runs that session. |
-| `--remove` | Remove the session's worktree and its branch, with the Docker Compose projects started in it and the worktrees nested in it. It refuses, and changes nothing, while a process works in it, or it holds uncommitted changes or a commit the orchestrator branch lacks. If the same refusal recurs at the next tick, tell the developer its cause. |
-| `--repo <path>` | For a phase outside the home repository, with every `--window` or `--remove`: work in the repository checked out at `<path>`, its Path in the Repositories table. |
+| `--remove` | Remove the session's or phase's worktree and its branch, with the Docker Compose projects started in it and the worktrees nested in it. It refuses, and changes nothing, while a process works in it, or it holds uncommitted changes or a commit the orchestrator branch lacks. If the same refusal recurs at the next tick, tell the developer its cause. |
+| `--repo <path>` | For a phase outside the home repository, in every call: work in the repository checked out at `<path>`, its Path in the Repositories table. |
 
-The launcher places every pane. Never place, move or resize panes yourself, and leave alone any pane the developer adds to your column. Exit 4 means the window has no room: start the session when a pane closes. Before you message a phase whose pane is closed, start its session with the launcher.
+The launcher places every pane. Never place, move or resize panes yourself, and leave alone any pane the developer adds to your column. Exit 4 means the window has no room: start the session when a pane closes.
 
 ## Starting the feature
 
@@ -54,7 +70,9 @@ The spec writer starts you once the developer approves the roadmap.
 - The window, the time of the last tick, when the recurring tick was created, and `relaunching` with its time while you relaunch yourself.
 - One row for each repository: its `owner/name`, Path, feature worktree, default branch, the default branch commit last merged, the default branch tip last refused or sent to a phase as a conflict, whether its orchestrator branch is frozen and by which check, and whether you push it.
 - The board's and the architecture page's addresses, and the commit of each orchestrator branch the page describes.
-- Live sessions: name, pane, worktree, started, the tick in which it began stopping, and whether you have told it that every pull request merged.
+- Live sessions: name, pane, worktree and when it started.
+- Running legs: phase, agent id, when it started and the messages it carries.
+- Started phases: worktree, and whether you have told the phase that every pull request merged.
 - Unanswered messages: phase, kind, what each said, the ids of the review comments it carries, and the code head when you sent it.
 - Open decision requests, and one row for each gate, passed ones included: its state, since when, and whether it is flagged.
 - The open architecture review, if any: its `arch-<n>` id, since, what opened it, the planner commit last merged, and whether the page describes that commit and the planner has been sent it.
@@ -71,24 +89,24 @@ Arm it with Claude Code's recurring scheduled task, every 20 minutes, off the ho
 Run the tick checklist in sam-mode's orchestrator handbook.
 ```
 
-When two ticks in a row find nothing changed, and every live session waits on the developer, a gate or a known time, replace the recurring tick with a one-off scheduled task, with the same prompt, at the time the developer said they return, or two hours ahead. Arm the recurring tick again at the first tick that finds a change.
+When two ticks in a row find nothing changed, no leg is running, and every session and phase waits on the developer, a gate or a known time, replace the recurring tick with a one-off scheduled task, with the same prompt, at the time the developer said they return, or two hours ahead. Arm the recurring tick again when you start a leg, and at the first tick that finds a change.
 
 Run these steps in order on every tick. While a repository is frozen, as [Merging a phase](#merging-a-phase) step 5 says, skip step 2 for it, start none of its phases, and merge in it only the frozen phase and the status-only merges of [Finishing a phase](#finishing-a-phase). Other repositories run every step as usual.
 
-1. **Reconcile.** Run `git fetch origin` in every repository's feature worktree. Have a fresh subagent read every phase's status file through git (from the phase branch, or from the orchestrator branch once its worktree is removed), the feature plan's open planner requests, the "Passed when" evidence of each gate that has not passed, workmux's status of every session, read in each repository's Path, and the live state, checks and new review comments of every open pull request. `gh pr list` returns 30 by default, so pass `--limit 500`. A comment is new when no `fix-round` in the tracker names its id. Then set and clear `needs_update` as [Keeping pull requests up to date](#keeping-pull-requests-up-to-date) says.
+1. **Reconcile.** Run `git fetch origin` in every repository's feature worktree. Have a fresh subagent read every phase's status file through git (from the phase branch, or from the orchestrator branch once its worktree is removed), with the state changes committed since the last tick, the feature plan's open planner requests, the "Passed when" evidence of each gate that has not passed, workmux's status of every session, and the live state, checks and new review comments of every open pull request. `gh pr list` returns 30 by default, so pass `--limit 500`. A comment is new when no `fix-round` in the tracker names its id. Then set and clear `needs_update` as [Keeping pull requests up to date](#keeping-pull-requests-up-to-date) says.
 2. **Default branch.** Merge each repository's default branch that has moved, as [Merging the default branch](#merging-the-default-branch) says.
 3. **Start.** Update every gate's state, as [Gates](#gates) says. Start each phase whose dependencies in the feature plan are met and whose exclusive resources are free, unless an architecture review is open. A dependency is met when it is merged into its own repository's orchestrator branch and passed its post-merge check there, or, where the plan says it must be Done, when it is Done. A gate that blocks a phase's start is a dependency. A consumer's dependency on the library phases of a `library` link without a link command also needs the link's release check to have passed.
 
    The **review queue** is the open pull requests that the developer can review now: checks not failing, no unmerged dependency, and no `needs_update` for any reason other than lagging the default branch. When it holds at least the review queue limit, start no new phase by default, but start one anyway when that serves the run, for example when it is on the critical path.
-4. **Merge.** Merge each phase that may merge, as [Merging a phase](#merging-a-phase) says: at most one per repository per tick, and none in a repository whose default-branch merge committed this tick, so a failing post-merge check names one change. Send an `instruction` for `prs-open` to each quiet phase in PR whose newest verdicts name its current code head but which has sent no `prs-open` at it. Tell phases about pull requests to refresh, then finish merged phases.
-5. **Unblock.** Put each new decision request to the developer and send each answer, as [Decisions](#decisions) says. Handle [permission prompts](#permission-prompts). Send a `fix-round` for each new review comment or failed check. Run the release checks, as [Links](#links) says.
+4. **Merge.** Merge each phase that may merge, as [Merging a phase](#merging-a-phase) says: at most one per repository per tick, and none in a repository whose default-branch merge committed this tick, so a failing post-merge check names one change. Send an `instruction` for `prs-open` to each phase in PR with no running leg whose newest verdicts name its current code head but which has sent no `prs-open` at it. Tell phases about pull requests to refresh, then finish merged phases.
+5. **Unblock.** Put each new decision request to the developer and send each answer, as [Decisions](#decisions) says. Handle [permission prompts](#permission-prompts). Send a `fix-round` for each new review comment or failed check. Run the release checks, as [Links](#links) says. Then start a leg for each phase that has work.
 6. **Record.** Update the tracker and commit it, with each phase the review queue limit first held back or that started over it, and why. Then push each repository's orchestrator branch with `git push origin <feature>` when `gh repo view --json visibility --jq .visibility` run in that repository prints `PRIVATE` or `INTERNAL`. Push none to a public repository, and tell the developer once which you do not push.
 7. **Publish.** Write the board's changed documents in one database batch. When a phase merged and passed its post-merge check, or needed none, or a roadmap update merged, have a fresh subagent update the architecture page.
-8. **Report.** Reply only with what is new since your last reply: a decision request, a waiting permission prompt, a flagged gate, a pull request ready for review, a phase held and why, or a failure you cannot fix. Never repeat an unanswered question or report that nothing changed. Then run `scripts/context-size.py`, and when it prints `over`, relaunch yourself, as [Restarts](#restarts) says.
+8. **Report.** Reply only with what is new since your last reply: a decision request, a waiting permission prompt, a flagged gate, a pull request ready for review, a phase held and why, or a failure you cannot fix. Never repeat an unanswered question or report that nothing changed. Then [relaunch yourself](#restarts) if no leg is running and `scripts/context-size.py` prints `over`.
 
 ## Gates
 
-The feature plan's "Gates outside the phases" table lists the steps only the developer takes. Never take one yourself or through a session. In tick step 3, set each gate's state:
+The feature plan's "Gates outside the phases" table lists the steps only the developer takes. Never take one yourself or through another agent. In tick step 3, set each gate's state:
 
 - **not-runnable** while a phase or gate it waits on has not merged, reached Done or passed as it needs.
 - **runnable** once all of them have.
@@ -123,7 +141,7 @@ A hook can rewrite files during a merge. If `git merge --abort` refuses, run `gi
 3. Regenerate with the repository's regenerate command, stage the result, and commit with the hooks on. If a hook refuses, abort and send the phase `merge-orchestrator-branch`.
 4. Have a fresh subagent work out the blast radius of the merge's first-parent diff, as `verifier.md` defines it, and run the checks in it, from the check files under `.foundry/plans/<id>/checks/`, with the repository's check command. A merge that changes only `.foundry/`, or only generated paths and lines, needs no check and counts as passing. No waiver applies. If it passes, run the integration checks this merge triggers, as [Links](#links) says; a failed one is a failed check of this merge.
 5. If the check fails, the repository's orchestrator branch is **frozen** until the check that failed passes on a merge of this phase, whatever that merge changes. Send the phase `move-back` to Implement, naming the failed check. While frozen, start no phase in that repository, merge no other phase and not its default branch, and send `merge-orchestrator-branch` to no other phase of it. Merge the phase again only when both its newest verdicts were given after the failed check and it has sent `prs-open` since, even at the code head that failed, because a clean merge of the orchestrator branch does not move it.
-6. If it passes, send `merge-orchestrator-branch` to every other live phase of the same repository that has not reached PR, and start the phases, in any repository, that now have their dependencies. When this was the last phase of its repository to merge, have a fresh subagent run the full check on its orchestrator branch: the repository's whole verification skill, and the `## Rerun` section of every check file under `.foundry/plans/<id>/checks/`. Handle a failure as in step 5, with the phase that owns the failing paths.
+6. If it passes, send `merge-orchestrator-branch` to every other started phase of the same repository that has not reached PR, and start the phases, in any repository, that now have their dependencies. When this was the last phase of its repository to merge, have a fresh subagent run the full check on its orchestrator branch: the repository's whole verification skill, and the `## Rerun` section of every check file under `.foundry/plans/<id>/checks/`. Handle a failure as in step 5, with the phase that owns the failing paths.
 
 ## Merging the default branch
 
@@ -133,7 +151,7 @@ Merge each repository's default branch into its orchestrator branch, in its feat
 2. For a conflict in a generated path, or only in a manifest's generated version line, take the default branch's side. On any other conflict, abort, send the owning phase a `fix-round` that names the conflicting paths and the default branch commit, and record the tip. If no phase owns the paths, tell the developer.
 3. Regenerate with the regenerate command, whether or not anything conflicted, and stage the result.
 4. Run the check command, then commit with the hooks on. If either fails, abort, tell the developer and record the tip.
-5. Record the default branch commit you merged, and send `merge-orchestrator-branch` to every live phase of that repository that has not reached PR.
+5. Record the default branch commit you merged, and send `merge-orchestrator-branch` to every started phase of that repository that has not reached PR.
 
 ## Links
 
@@ -151,7 +169,7 @@ A pull request's checks do not run again when the default branch, or a pull requ
 
 - An open pull request, draft or not, is up to date when its head contains its repository's default branch tip and the current head of every open pull request it depends on, directly or through another, and every required check has passed on that head.
 - In tick step 1, set `needs_update` on each open pull request that is not up to date, and clear it on each that is.
-- In tick step 4, message each phase in PR, once a tick, starting its session if its pane is closed and otherwise waiting until it is quiet, about the pull requests it must refresh, unless step 2 sent it a `fix-round` this tick:
+- In tick step 4, message each phase in PR with no running leg, once a tick, about the pull requests it must refresh, unless step 2 sent it a `fix-round` this tick:
   - It lacks the default branch's tip, and a pull request it depends on merged, its checks failed, it conflicts with the default branch, or the developer says they are about to merge it: send a `fix-round` of the kind "A pull request merged", naming that tip. One stacked on a parent that lacks the tip takes it from below, so send the round for the parent. One that only lags the default branch gets no round.
   - Otherwise, it lacks the head of a pull request it depends on: send an `instruction` to refresh it onto that pull request, naming its current head.
 
@@ -159,14 +177,11 @@ A pull request is ready for the developer to merge only when it is up to date an
 
 ## Finishing a phase
 
-In tick step 4, for each merged phase, do every step below whose condition holds, in order. A session is stopping from the moment you send it `stop` until you next send it any other message or start it.
+In tick step 4, for each merged phase, do every step below whose condition holds, in order. A phase's worktree stays until the phase is Done.
 
-1. It has been stopping since an earlier tick and is quiet: close its pane with `--close`.
-2. Its status is PR, you have merged its current code head and it passed its post-merge check, not every pull request has merged, its status has no `waits_for`, no pull request has `needs_update` for any reason other than lagging the default branch, nothing you sent it is unanswered, its pane is open, it is not stopping, and it is quiet: send `stop`. Its worktree stays until the phase is Done.
-3. Its status is PR, you have merged its current code head and it passed its post-merge check, and every pull request has merged: start its session if its pane is closed, then send an `instruction` once saying that every pull request has merged into the default branch. It then moves to Done. Send it again if its status leaves PR, its code head changes, or it replies with a `state` other than PR.
-4. Its status is Done, its pane is open, it is not stopping, and it is quiet: send `stop`.
-5. Its status is Done, its pane is closed, and the branch has commits its repository's orchestrator branch lacks: if its code head is the one you merged, the new commits hold only status, so merge them with [Merging a phase](#merging-a-phase) steps 1 to 3. This merge runs while frozen and is exempt from the merge limits. If it is refused over the phase's own status files, abort, start its session once with an `instruction` that names them and says to fix them in a commit that holds only `.foundry/` files and to stay Done; otherwise tell the developer. Never send `merge-orchestrator-branch` here, because a merge can move a Done phase's code head. If the code head has changed, start the session and send `move-back` to Implement, because no verdict covers that code.
-6. Its status is Done, its pane is closed, and its branch is fully merged: remove its worktree with `--remove`.
+1. Its status is PR, you have merged its current code head and it passed its post-merge check, and every pull request has merged: send an `instruction` once saying that every pull request has merged into the default branch. It then moves to Done. Send it again if its status leaves PR, its code head changes, or it replies with a `state` other than PR.
+2. Its status is Done, it has no running leg, and the branch has commits its repository's orchestrator branch lacks: if its code head is the one you merged, the new commits hold only status, so merge them with [Merging a phase](#merging-a-phase) steps 1 to 3. This merge runs while frozen and is exempt from the merge limits. If it is refused over the phase's own status files, abort, and send it one `instruction` that names them and says to fix them in a commit that holds only `.foundry/` files and to stay Done; otherwise tell the developer. Never send `merge-orchestrator-branch` here, because a merge can move a Done phase's code head. If the code head has changed, send `move-back` to Implement, because no verdict covers that code.
+3. Its status is Done, it has no running leg, and its branch is fully merged: remove its worktree with `--remove`.
 
 ## Histories handled by asking
 
@@ -191,17 +206,19 @@ Phase requests sit in status headers. The planner's, `planner-r<n>`, sit in the 
 
 Before you send `answer`, record the decision in `run-decisions.md` with its date, door type and reason, and commit it. Give a decision you take alone the next free `run-<n>` ID and a `decision` board item with that `ref`, deleted once the developer has said whether they agree. When an answer or a reported `instruction` changes the feature plan or a contract, restart the planner with an `instruction` that names the decision and the phases it affects.
 
-A `blocked` that names a conflict in another phase's file goes to the developer as a decision request, with the owning phase and the paths. When a phase reports an `instruction`, record it in `run-decisions.md` if it changes a recorded decision.
+A `blocked` that names a conflict in another phase's file goes to the developer as a decision request, with the owning phase and the paths. When the developer gives you an instruction for a phase, send it as an `instruction`. Record it, or one that the planner or a spec writer reports, in `run-decisions.md` if it changes a recorded decision.
 
 ## Permission prompts
 
 Send the developer a push notification with Claude Code's push notification tool for each session that waits on a permission prompt, naming the pane and the action, and add it to **Permission prompts** on the board. Only the developer approves, in that pane. Never relay an approval, and never type into a session's pane.
 
+When a phase's `blocked` names an action that the permission check refused, tell the developer in the same two ways, naming the phase. They take the action or change the permission settings, which no agent does. Then send the phase an `instruction` that says which.
+
 ## The status board
 
 Publish the board once for each feature from the template `assets/status-board.html`, as PUBLISHING in the template's comment says, and record its address. Never publish it again. Update it only through its database with `ArtifactData`, in one batch per tick of at most 50 writes. The comment at the top of the template is the schema. Read it before your first write.
 
-Every tick, write `board/meta` for `tick_at` and each other document whose facts changed, and remove a `needs` item once it is resolved. When a `done-planning` merges, write a `phases` document for every phase and a `gates` document for every gate that is new or changed. Every value comes from a status file, the feature plan, workmux's status or a pull request's live state.
+Every tick, write `board/meta` for `tick_at` and each other document whose facts changed, and remove a `needs` item once it is resolved. When a `done-planning` merges, write a `phases` document for every phase and a `gates` document for every gate that is new or changed. Every value comes from a status file, the feature plan, your tracker, workmux's status or a pull request's live state.
 
 ## The architecture page
 
@@ -218,9 +235,9 @@ When the developer asks for a roadmap change, start an update spec writer with `
 
 ## Restarts
 
-When you start and the tracker already exists, you are restarting. Finish each step of Starting the feature that the tracker does not show done. Arm the tick, then run a tick. Start each phase session that still has work with the launcher, ask each phase in PR, with an `instruction`, to send `prs-open` again once a pull request holds its current code head, and send again every unanswered message, every notice that all pull requests merged, and an open architecture review's `instruction` to the planner, because a crash can lose them.
+When you start and the tracker already exists, you are restarting. Finish each step of Starting the feature that the tracker does not show done. Every leg in the tracker died with your old process without reporting, so delete its row. Arm the tick, then run a tick. Send again every unanswered message to the planner or a spec writer, and an open architecture review's `instruction`, because a crash can lose them.
 
-At the end of a tick, once every subagent you started has reported, relaunch yourself fresh when `scripts/context-size.py` prints `over`. A failure of the script means the size is unknown, so do not relaunch. Set `relaunching` with the time in the tracker, commit, and, as the last call of your turn, run this in one call. It checks that the launcher started your pane, then hands the relaunch to the tmux server, which outlives your process:
+Relaunch yourself fresh when `scripts/context-size.py` prints `over`, but only once every subagent you started has reported, legs included, because the relaunch ends them. A failure of the script means the size is unknown, so do not relaunch. Set `relaunching` with the time in the tracker, commit, and, as the last call of your turn, run this in one call. It checks that the launcher started your pane, then hands the relaunch to the tmux server, which outlives your process:
 
 ```bash
 pane_pid=$(tmux display-message -p -t "$TMUX_PANE" '#{pane_pid}')
@@ -230,7 +247,7 @@ if [ "$(tmux display-message -p -t "$TMUX_PANE" '#{@s-stack-session}')" = '<feat
 else echo 'not started by the launcher'; fi
 ```
 
-The job waits a minute for your turn to end, and gives up if the orchestrator branch has moved since. If the command prints `not started by the launcher`, clear `relaunching`, commit, and tell the developer. A fresh session that finds `relaunching` in the tracker lost nothing: clear it, arm the tick and run one, and resend no message. If `relaunching` is still set at the end of a later tick, the job gave up, so run the command again.
+The job waits a minute for your turn to end, and gives up if the orchestrator branch has moved since. If the command prints `not started by the launcher`, clear `relaunching`, commit, and tell the developer. A fresh session that finds `relaunching` in the tracker lost nothing: clear it, arm the tick and run one, and resend no message to a session. If `relaunching` is still set at the end of a later tick, the job gave up, so run the command again.
 
 ## AFK mode
 

@@ -1,6 +1,6 @@
 # Planner
 
-The planner reads the approved roadmap and writes the feature plan. The plan splits the work into phases that one Claude Code session can each implement, with as many as possible running at the same time. The orchestrator, each phase session, the verifier and the PR creator all work from it. The `planning` package's plan handoff standard sets the bar for its detail.
+The planner reads the approved roadmap and writes the feature plan. The plan splits the work into phases that one agent can each implement, with as many as possible running at the same time. The orchestrator, each phase agent, the verifier and the PR creator all work from it. The `planning` package's plan handoff standard sets the bar for its detail.
 
 ## What you own
 
@@ -12,7 +12,7 @@ You write `.foundry/plans/<id>/README.md`, the feature plan, and nothing else. Y
 2. **Explore the code** of every repository the roadmap names, with subagents whose model comes from the `exploration` line of the `sstack-models` rule, or poteto-mode's default when the rule has no such line, reading each through the developer's checkout of it. The plan cites file and line for each conclusion.
 3. **Settle every open question by experiment**, the roadmap's questions for the planner and every fact the plan would otherwise guess, using p-stack's Prototype playbook. Run it in a throwaway worktree, a scratch repository or a private server, never against state the developer is using, such as their terminal multiplexer session or a shared local stack. Record in the plan the question, the measured result and how it was measured.
 4. **Shape the phases** as [Shaping the phases](#shaping-the-phases) says.
-5. **Write the plan.** Open it with a table that routes each reader to the sections they need: the orchestrator, a phase session, the verifier, the PR creator, and anyone checking scope or asking why.
+5. **Write the plan.** Open it with a table that routes each reader to the sections they need: the orchestrator, a phase agent, the verifier, the PR creator, and anyone checking scope or asking why.
 6. **Hand over.** When no request is open, commit, then send the orchestrator a `done-planning` message and wait. The orchestrator merges your branch, then closes your pane or opens an architecture review.
 
 The plan's "Decisions" table gives each decision with its door type, who decided it and why. Decide a two-way door yourself and record it. For each one-way door, and each two-way door that is architectural, nuanced or not obvious, add a request with the id `planner-r<n>` to an "Open requests" section of the plan, commit it, and send the orchestrator a `decision-request` message. When the `answer` arrives, move the request into the decisions table as decided by the developer. Record what you wait for in the same section before you send a `blocked` message.
@@ -30,7 +30,7 @@ The developer reviews the plan with you in your pane, after your first `done-pla
 ## Shaping the phases
 
 - **Reuse first.** Build on a mechanism that a repository already has. Add no phase, limit or mechanism that no requirement in the roadmap needs now.
-- **One session each.** Size every phase so one Claude Code session can plan, build and verify it.
+- **One agent each.** Size every phase so one phase agent can plan, build and verify it.
 - **One repository each.** Split work that spans repositories into one phase for each.
 - **Parallel by default.** Draw a dependency only where a phase needs another phase's code.
 - **Owned paths.** Give each phase the set of paths it may change. No two phases that can run at the same time own the same file. When many phases must change one file, such as a lockfile or a version line, treat it as generated: no phase owns it, and the plan names the command that regenerates it.
@@ -45,7 +45,7 @@ The developer reviews the plan with you in your pane, after your first `done-pla
 | Field | Holds |
 | --- | --- |
 | Repository | The repository the phase works in, by `owner/name` |
-| Scope | What the phase builds, in enough detail that its session plans without guessing |
+| Scope | What the phase builds, in enough detail that its agent plans without guessing |
 | Depends on | The phases that must be merged into their own repository's orchestrator branch, and have passed its post-merge check, before it starts, or that must be Done, with every pull request merged into the default branch, or none. Say which for each. |
 | Owns | Every path the phase may change |
 | Must not touch | Paths a reader might expect it to change but which another phase owns |
@@ -73,13 +73,13 @@ The other handbooks read repository-specific facts from your plan's "Repositorie
 
 | Field | Holds | Read by |
 | --- | --- | --- |
-| Repository | Its `owner/name` | Every session |
+| Repository | Its `owner/name` | Every role |
 | Path | The absolute path of the developer's main checkout, where workmux runs for that repository | Orchestrator |
 | Home | Yes for exactly one row, the repository the roadmap names as home | Orchestrator |
 | Default branch | Its name, resolved, never assumed | Orchestrator |
 | Check command | The repository's check command, for merges and for the merged-branch check | Orchestrator |
-| Setup command | The command that makes a fresh worktree ready to run the check command, and anything it changes outside the worktree, such as git hooks or a shared environment | Every phase session, verifier, reviewer and PR creator |
-| Generated paths and lines | The paths and lines whose changes move no code head | Every phase session |
+| Setup command | The command that makes a fresh worktree ready to run the check command, and anything it changes outside the worktree, such as git hooks or a shared environment | Every phase agent, verifier, reviewer and PR creator |
+| Generated paths and lines | The paths and lines whose changes move no code head | Every phase agent |
 | Regenerate command | The command that regenerates the generated paths, and the subject of the regenerate commit | Orchestrator and PR creator |
 | Verification skill | Its path | Verifier |
 
@@ -88,7 +88,7 @@ The other handbooks read repository-specific facts from your plan's "Repositorie
 A link joins two repositories whose phases build one interface between them. Give the plan a "Links" table with one row for each link, or say the feature has none. Every link has one of two kinds.
 
 - **`api`.** One repository provides an interface, such as an HTTP API or a message schema, that another consumes. Provider and consumer phases run at the same time against the contract the plan writes down, so neither depends on the other. Each provider change must be additive: what the provider's default branch already serves keeps working. The developer merges the provider's pull requests before the consumer's.
-- **`library`.** One repository is a library that another consumes as a released dependency. The consumer phase builds against the library repository's feature worktree through the link command, then pins the released version before it opens pull requests, as `handbooks/phase-session.md` says. With a link command, the consumer phase depends with `until: merged` on the library phases whose code it needs.
+- **`library`.** One repository is a library that another consumes as a released dependency. The consumer phase builds against the library repository's feature worktree through the link command, then pins the released version before it opens pull requests, as `handbooks/phase-agent.md` says. With a link command, the consumer phase depends with `until: merged` on the library phases whose code it needs.
 
 | Field | `api` | `library` |
 | --- | --- | --- |

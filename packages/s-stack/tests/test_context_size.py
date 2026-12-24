@@ -67,17 +67,6 @@ class ContextSizeTests(unittest.TestCase):
         self.transcript([assistant("b", read=20)], session=other)
         self.assertEqual(self.run_script("--session-id", other).stdout, "21 ok\n")
 
-    def test_finds_another_session_through_its_launcher_marker(self) -> None:
-        worktree = self.tmp / "worktree"
-        subprocess.run(["git", "init", "-q", str(worktree)], check=True, env=self.env)
-        markers = worktree / ".git" / "s-stack-sessions"
-        markers.mkdir()
-        (markers / "feat-phase-one").write_text(f"{SESSION}\n")
-        self.transcript([assistant("a", read=77)])
-        env = {key: value for key, value in self.env.items() if key != "CLAUDE_CODE_SESSION_ID"}
-        result = self.run_script("--worktree", str(worktree), "--name", "feat-phase-one", env=env)
-        self.assertEqual((result.returncode, result.stdout), (0, "78 ok\n"))
-
     def test_failures_exit_2_with_no_stdout(self) -> None:
         no_id = {key: value for key, value in self.env.items() if key != "CLAUDE_CODE_SESSION_ID"}
         cases = {
@@ -86,7 +75,6 @@ class ContextSizeTests(unittest.TestCase):
         }
         self.transcript([{"type": "user", "message": {"content": "hi"}}])
         cases["no usage"] = self.run_script()
-        cases["half a marker pair"] = self.run_script("--name", "x")
         for label, result in cases.items():
             with self.subTest(label):
                 self.assertEqual((result.returncode, result.stdout), (2, ""))

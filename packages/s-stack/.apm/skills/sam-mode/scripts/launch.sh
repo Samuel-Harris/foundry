@@ -5,15 +5,20 @@ set -euo pipefail
 usage() {
   cat >&2 <<'EOF'
 Usage:
-  launch.sh --feature <f> --role <r> [--phase <p>] [--update <n>] [--repo <path>] [--window <window id>] [--model <model>] [--fresh]
-  launch.sh --feature <f> --role <r> [--phase <p>] [--update <n>] --close
+  launch.sh --feature <f> --role <r> [--update <n>] [--window <window id>] [--model <model>] [--fresh]
+  launch.sh --feature <f> --role <r> [--update <n>] --close
+  launch.sh --feature <f> --role phase --phase <p> [--repo <path>]
   launch.sh --feature <f> --role <r> [--phase <p>] [--update <n>] [--repo <path>] --remove
   launch.sh --print-window
 
-Roles: spec, orchestrator, planner, phase. --phase is required with --role phase
-and refused otherwise. --update is allowed only with --role spec. --window is
-required for every session except the first spec writer of a feature, or a
-restart of it in its own pane.
+Roles: spec, orchestrator, planner, phase. The first three are sessions. A
+phase has only a worktree and a branch, <f>-phase-<p>, cut from <f>: --role
+phase adds them when they are missing, needs no tmux, and refuses --window,
+--model, --fresh and --close.
+
+--phase is required with --role phase and refused otherwise. --update is
+allowed only with --role spec. --window is required for every session except
+the first spec writer of a feature, or a restart of it in its own pane.
 
 --model <model>[-<effort>] names the model a new conversation starts on, and
 the effort it runs at when the value ends in -low, -medium, -high, -xhigh or
@@ -24,16 +29,15 @@ A resumed conversation keeps the model of its last reply in its transcript, and
 takes the effort, and the model only when the transcript names none, as a new
 one would.
 
---repo is allowed only with --role phase, and not with --close. It names a
-checkout of the repository the phase works in, when that is not the working
-directory's. The launcher then adds, finds and removes the phase's worktree in
-that repository, first adding the repository's own <f> worktree from its
-origin default branch when it has none, and passes the roadmap and plan as
-absolute paths into the working directory's <f> worktree.
+--repo is allowed only with --role phase. It names a checkout of the repository
+the phase works in, when that is not the working directory's. The launcher then
+adds, finds and removes the phase's worktree in that repository, first adding
+the repository's own <f> worktree from its origin default branch when it has
+none.
 
 Features and phases are kebab-case. A feature name may not contain -phase- or
 end with -phase, -planner, -orchestrator, -spec or -spec-<n>, because another
-feature's session could have that name.
+feature's session or phase could have that name.
 
 Standard output is one line, except one closed line per pane for --close:
   started <name> pane=<pane id> worktree=<path>   started the session
@@ -41,7 +45,8 @@ Standard output is one line, except one closed line per pane for --close:
   closed <name> pane=<pane id>                    --close closed a pane running the session,
                                                   or tagged with its name and idle at a shell
   absent <name>                                   --close found neither
-  removed <name> worktree=<path>                  --remove removed the session's worktree as
+  worktree=<path>                                 --role phase added or found the worktree
+  removed <name> worktree=<path>                  --remove removed the worktree as
                                                   clean-worktree.sh does, whose lines go to
                                                   standard error
   window=<window id>                              --print-window
@@ -49,11 +54,12 @@ Standard output is one line, except one closed line per pane for --close:
 Exit codes:
   1  any other failure, named on standard error
   2  bad arguments
-  3  tmux, workmux, claude, or for --remove git or lsof, is not on PATH
+  3  a command the call needs is not on PATH: tmux, workmux or claude, only
+     workmux for --role phase, and also git and lsof for --remove
   4  tmux could not split a pane; tmux's error is on standard error
   5  --remove refused: no such worktree, a claude running in or under it or
-     under the session's name, or any refusal of clean-worktree.sh with the
-     feature as the ref its work must be merged into
+     under the session's or phase's name, or any refusal of clean-worktree.sh
+     with the feature as the ref its work must be merged into
 EOF
   exit 2
 }
@@ -127,6 +133,7 @@ else
   case "$role" in spec|orchestrator|planner|phase) ;; *) usage ;; esac
   if [ "$role" = phase ]; then
     [[ $phase =~ $kebab ]] || usage
+    [ "$mode" != close ] && [ -z "$window$model$fresh" ] || usage
   else
     [ -z "$phase" ] || usage
   fi
@@ -138,7 +145,7 @@ else
     [ -z "$fresh$window$model" ] || usage
   fi
   if [ -n "$repo" ]; then
-    [ "$role" = phase ] && [ "$mode" != close ] || usage
+    [ "$role" = phase ] || usage
   fi
 
   case "$role" in
@@ -168,7 +175,7 @@ in_repo() {
   (cd "$repo" && "$@")
 }
 
-# Sets repo to the directory every command about the session's worktree runs
+# Sets repo to the directory every command about the worktree runs
 # in, and other_repo when that is another repository than the working
 # directory's.
 choose_repo() {
@@ -390,8 +397,9 @@ release_worktrees() {
 }
 
 # Held until the launcher exits, so a concurrent launch of the same session
-# checks liveness only after ps shows this one's claude. The holder may be
-# waiting for the worktree lock, so the wait is as long.
+# checks liveness only after ps shows this one's claude, and a concurrent call
+# for the same phase looks for its worktree only once it is complete. The holder
+# may be waiting for the worktree lock, so the wait is as long.
 lock_session() {
   prepare_locks
   take_lock "$locks/$name" "$name" 300
@@ -408,10 +416,10 @@ prepare_locks() {
   trap 'release_worktrees; release_window; release_lock "$session_lock"' EXIT
 }
 
-# Held from reading the window's layout until the new pane is tagged, so a
-# concurrent launch of another session into the same window measures the
-# layout after this split, not before it. tmux reports a zoomed pane as the
-# whole window, so the window is unzoomed while it is measured and split, and
+# Held from reading the window's layout until the new pane is tagged, and while a
+# pane closes, so a concurrent launch of another session into the same window
+# measures the layout after this change, not before it. tmux reports a zoomed
+# pane as the whole window, so the window is unzoomed meanwhile, and
 # release_window zooms the same pane again.
 lock_window() {
   local zoomed
@@ -446,18 +454,15 @@ find_orchestrator_pane() {
   fi
 }
 
-# Two panes of at least 80 columns each, and the divider between them.
-side_by_side_width=161
-
 # Each placement policy reads the window's pane table from choose_split.
 top_of_first_column() {
-  awk '!(NF == 8 && $8 == "workmux") && (best == "" || $2 < left || ($2 == left && $4 < top)) { best = $1; left = $2; top = $4 }
+  awk '!(NF == 6 && $6 == "workmux") && (best == "" || $2 < left || ($2 == left && $4 < top)) { best = $1; left = $2; top = $4 }
     END { if (best != "") print best }'
 }
 
 bottom_of_column() {
   awk -v anchor="$1" -v feature="$feature" '
-    { n++; id[n] = $1; left[n] = $2; right[n] = $3; top[n] = $4; tag[n] = $7; if ($1 == anchor) a = n }
+    { n++; id[n] = $1; left[n] = $2; right[n] = $3; top[n] = $4; tag[n] = $5; if ($1 == anchor) a = n }
     END {
       if (!a) exit
       for (i = 1; i <= n; i++) {
@@ -469,68 +474,16 @@ bottom_of_column() {
     }'
 }
 
-right_of_column() {
-  awk -v anchor="$1" -v wide="$side_by_side_width" '
-    { n++; id[n] = $1; right[n] = $3; left[n] = $2; width[n] = $5; height[n] = $6; tag[n] = $7; if ($1 == anchor) a = n }
-    END {
-      if (!a) exit
-      for (i = 1; i <= n; i++) {
-        if (tag[i] == "-" || left[i] <= right[a]) continue
-        if (!best || width[i] * height[i] > width[best] * height[best]) best = i
-      }
-      # Each -l keeps the orchestrator at least as wide as the new pane: the
-      # divider takes one column of the orchestrator pane.
-      if (!best) print id[a] " -h " int((width[a] - 1) / 2) " -f"
-      else print id[best] " " (width[best] >= wide ? "-h" : "-v")
-    }'
-}
-
-# Prints "pane_id width" for every pane wholly left or right of the column of
-# <anchor>, and for <anchor> the width it keeps after giving up a <size> column
-# and its divider, from left to right. A pane spanning across that column, such
-# as a full-width pane above or below it, narrows with it. resize-pane -x moves a pane's right border, so setting
-# each width in that order returns every other column to its width, takes the
-# new column's width from the anchor's column alone, and leaves the new column,
-# the rightmost, at <size>.
-widths_after_full_span() {
-  awk -v anchor="$1" -v size="$2" '
-    { n++; id[n] = $1; left[n] = $2; right[n] = $3; width[n] = $5; if ($1 == anchor) a = n }
-    END {
-      for (i = 1; i <= n; i++) {
-        if (i == a) print left[i], id[i], width[i] - size - 1
-        else if (right[i] < left[a] || left[i] > right[a]) print left[i], id[i], width[i]
-      }
-    }' | sort -n | awk '{ print $2, $3 }'
-}
-
-# Prints "pane_id width" for <anchor>, at its width plus <gain>, and for every
-# pane wholly left or right of its column except <pane>, at its width, from left
-# to right. resize-pane -x moves a pane's right border and takes what it needs
-# from the panes to its right, so setting each width in that order after <pane>
-# is killed hands the freed <gain> to the anchor's column, wherever tmux put it.
-widths_beside_column() {
-  awk -v anchor="$1" -v skip="$2" -v gain="$3" '
-    { n++; id[n] = $1; left[n] = $2; right[n] = $3; width[n] = $5; if ($1 == anchor) a = n }
-    END {
-      for (i = 1; i <= n; i++) {
-        if (i == a) print left[i], id[i], width[i] + gain
-        else if (id[i] != skip && (right[i] < left[a] || left[i] > right[a])) print left[i], id[i], width[i]
-      }
-    }' | sort -n | awk '{ print $2, $3 }'
-}
-
-# Sets target_pane, direction, split_size, full_span and widths for a session
-# started by splitting a pane of $window. The orchestrator holds the first
-# column after the workmux sidebar, spec writers and the planner stack in its
-# column and phase sessions go to its right. A pane without the
+# Sets target_pane to the pane of $window that a new session splits. The
+# orchestrator holds the first column after the workmux sidebar, and spec
+# writers and the planner stack in its column. A pane without the
 # @s-stack-session tag belongs to the developer or to workmux and is never
 # split, except the orchestrator's pane, which a resurrect leaves untagged, and
 # the first column's top pane when the orchestrator starts with no spec writer.
 choose_split() {
   local panes anchor
   # Spaces separate the fields, as in pane_inventory, and the command goes last.
-  panes=$(tmux list-panes -t "$window" -F '#{pane_id} #{pane_left} #{pane_right} #{pane_top} #{pane_width} #{pane_height} #{?@s-stack-session,#{@s-stack-session},-} #{pane_current_command}') || die "tmux list-panes -t $window failed"
-  direction=-v split_size='' full_span='' widths=''
+  panes=$(tmux list-panes -t "$window" -F '#{pane_id} #{pane_left} #{pane_right} #{pane_top} #{?@s-stack-session,#{@s-stack-session},-} #{pane_current_command}') || die "tmux list-panes -t $window failed"
   case "$role" in
     orchestrator)
       anchor=$(pane_inventory "$feature-spec" '' | live_pane_of "$feature-spec" '')
@@ -550,21 +503,14 @@ choose_split() {
       target_pane=$(printf '%s\n' "$panes" | bottom_of_column "$orchestrator_pane")
       [ -n "$target_pane" ] || die "no $feature-orchestrator pane in $window"
       ;;
-    phase)
-      read -r target_pane direction split_size full_span <<EOF
-$(printf '%s\n' "$panes" | right_of_column "$orchestrator_pane")
-EOF
-      [ -n "$target_pane" ] || die "no $feature-orchestrator pane in $window"
-      [ -z "$full_span" ] || widths=$(printf '%s\n' "$panes" | widths_after_full_span "$target_pane" "$split_size")
-      ;;
   esac
 }
 
 default_branch() {
   local ref
-  if ref=$(in_repo git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null); then
+  if ref=$(git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null); then
     printf '%s\n' "${ref#origin/}"
-  elif ref=$(in_repo gh repo view --json defaultBranchRef --jq .defaultBranchRef.name 2>/dev/null) && [ -n "$ref" ]; then
+  elif ref=$(gh repo view --json defaultBranchRef --jq .defaultBranchRef.name 2>/dev/null) && [ -n "$ref" ]; then
     printf '%s\n' "$ref"
   else
     die 'cannot resolve the default branch: both "git symbolic-ref --short refs/remotes/origin/HEAD" and "gh repo view --json defaultBranchRef" failed'
@@ -628,46 +574,21 @@ cmd_print_window() {
 
 cmd_close() {
   require tmux
-  local inventory panes pane zoomed
+  local inventory panes pane
   inventory=$(pane_inventory "$name" '')
   panes=$(printf '%s\n' "$inventory" | live_pane_of "$name" '')
   # A tagged pane where another claude or a command now runs belongs to whoever started it there.
   panes="$panes $(printf '%s\n' "$inventory" | awk -v name="$name" '$3 == name && $4 == "none" && $6 == 1 { print $1 }')"
   [ -n "${panes// /}" ] || { printf 'absent %s\n' "$name"; return; }
+  prepare_locks
   for pane in $panes; do
     window=$(tmux display-message -p -t "$pane" '#{window_id}') || die "tmux display-message -t $pane failed"
-    # An orchestrator that cannot be told apart must not stop the close.
-    find_orchestrator_pane || orchestrator_pane=''
-    if [ -n "$orchestrator_pane" ] && [ "$orchestrator_pane" != "$pane" ]; then
-      close_beside_orchestrator "$pane"
-    else
-      # Closing a pane unzooms its window.
-      zoomed=$(tmux list-panes -t "$pane" -F '#{window_zoomed_flag} #{pane_active} #{pane_id}' | awk -v pane="$pane" '$1 == 1 && $2 == 1 && $3 != pane { print $3 }') || die "tmux list-panes -t $pane failed"
-      tmux kill-pane -t "$pane" || die "tmux kill-pane -t $pane failed"
-      if [ -n "$zoomed" ] && [ "$(tmux display-message -p -t "$zoomed" '#{window_zoomed_flag}')" = 0 ]; then
-        tmux resize-pane -Z -t "$zoomed" || die "tmux resize-pane -Z -t $zoomed failed"
-      fi
-    fi
+    lock_window
+    tmux kill-pane -t "$pane" || die "tmux kill-pane -t $pane failed"
+    if [ "$zoomed_pane" = "$pane" ]; then zoomed_pane=''; fi
+    release_window
     printf 'closed %s pane=%s\n' "$name" "$pane"
   done
-}
-
-# tmux hands a killed pane's width to a neighbour, often a developer's column
-# beside the orchestrator's, so each closed session would narrow the
-# orchestrator's column for good.
-close_beside_orchestrator() {
-  local pane=$1 panes gain widths='' other width
-  prepare_locks
-  lock_window
-  panes=$(tmux list-panes -t "$window" -F '#{pane_id} #{pane_left} #{pane_right} #{pane_top} #{pane_width} #{pane_height} #{window_height}') || die "tmux list-panes -t $window failed"
-  # Only a pane alone in its column frees a column; any other closes as tmux closes it.
-  gain=$(printf '%s\n' "$panes" | awk -v pane="$pane" '$1 == pane && $4 == 0 && $6 == $7 { print $5 + 1 }')
-  if [ -n "$gain" ]; then widths=$(printf '%s\n' "$panes" | widths_beside_column "$orchestrator_pane" "$pane" "$gain"); fi
-  tmux kill-pane -t "$pane" || die "tmux kill-pane -t $pane failed"
-  printf '%s\n' "$widths" | while read -r other width; do
-    [ -z "$other" ] || tmux resize-pane -t "$other" -x "$width" || die "tmux resize-pane -t $other -x $width failed"
-  done
-  release_window
 }
 
 cmd_remove() {
@@ -681,10 +602,28 @@ cmd_remove() {
   printf 'removed %s worktree=%s\n' "$name" "$worktree"
 }
 
+cmd_phase() {
+  require workmux
+  local branch
+  choose_repo
+  lock_session
+  if ! worktree=$(in_repo workmux path "$worktree_name" 2>/dev/null); then
+    lock_worktrees
+    if [ -n "$other_repo" ] && ! in_repo workmux path "$feature" >/dev/null 2>&1; then
+      branch=$(in_repo default_branch)
+      in_repo git fetch -q origin "$branch" || die "git fetch origin $branch in $repo failed"
+      in_repo workmux add "$feature" --headless --base "origin/$branch" >&2 || die "workmux add $feature in $repo failed"
+    fi
+    in_repo workmux add "$worktree_name" --headless --base "$feature" >&2 || die "workmux add $worktree_name failed"
+    release_worktrees
+    worktree=$(in_repo workmux path "$worktree_name") || die "workmux path $worktree_name failed after workmux add"
+  fi
+  printf 'worktree=%s\n' "$worktree"
+}
+
 cmd_start() {
   require tmux workmux claude
-  choose_repo
-  worktree=$(in_repo workmux path "$worktree_name" 2>/dev/null) || worktree=''
+  worktree=$(workmux path "$worktree_name" 2>/dev/null) || worktree=''
   if [ -z "$window" ]; then
     [ -n "$first_spec" ] || usage
   fi
@@ -726,15 +665,10 @@ EOF
       workmux add "$feature" --base "origin/$branch" -C >&2 || die "workmux add $feature failed"
     else
       lock_worktrees
-      if [ -n "$other_repo" ] && ! in_repo workmux path "$feature" >/dev/null 2>&1; then
-        branch=$(default_branch)
-        in_repo git fetch -q origin "$branch" || die "git fetch origin $branch in $repo failed"
-        in_repo workmux add "$feature" --headless --base "origin/$branch" >&2 || die "workmux add $feature in $repo failed"
-      fi
-      in_repo workmux add "$worktree_name" --headless --base "$feature" >&2 || die "workmux add $worktree_name failed"
+      workmux add "$worktree_name" --headless --base "$feature" >&2 || die "workmux add $worktree_name failed"
     fi
     release_worktrees
-    worktree=$(in_repo workmux path "$worktree_name") || die "workmux path $worktree_name failed after workmux add"
+    worktree=$(workmux path "$worktree_name") || die "workmux path $worktree_name failed after workmux add"
     if [ -n "$first_spec" ]; then
       resolved_worktree=$(resolve "$worktree")
       new_windows=$(tmux list-panes -a -F '#{window_id} #{pane_current_path}' | while read -r window_id path; do
@@ -755,19 +689,15 @@ EOF
   fi
 
   roadmap_pattern='^[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{2}-[0-9]{2}-[0-9]{2}-(.*)$'
-  roadmap=- plan=- foundry_root=$worktree foundry_prefix=''
-  if [ -n "$other_repo" ]; then
-    foundry_root=$(workmux path "$feature") || die "workmux path $feature failed"
-    foundry_prefix=$foundry_root/
-  fi
-  if [ -d "$foundry_root/.foundry/feature-roadmaps" ]; then
-    found=$(cd "$foundry_root/.foundry/feature-roadmaps" && for entry in *; do
+  roadmap=- plan=-
+  if [ -d "$worktree/.foundry/feature-roadmaps" ]; then
+    found=$(cd "$worktree/.foundry/feature-roadmaps" && for entry in *; do
       [ -d "$entry" ] && [[ $entry =~ $roadmap_pattern ]] && [ "${BASH_REMATCH[1]}" = "$feature" ] && printf '%s\n' "$entry"
     done || true)
     if [ -n "$found" ]; then
-      at_most_one "roadmap for $feature in $foundry_root/.foundry/feature-roadmaps" "$found"
-      roadmap=$foundry_prefix.foundry/feature-roadmaps/$found
-      plan=$foundry_prefix.foundry/plans/$found/README.md
+      at_most_one "roadmap for $feature in $worktree/.foundry/feature-roadmaps" "$found"
+      roadmap=.foundry/feature-roadmaps/$found
+      plan=.foundry/plans/$found/README.md
     fi
   fi
 
@@ -799,16 +729,12 @@ EOF
   [ -z "$model" ] || model_flag="--model $(printf %q "$model") "
   [ -z "$effort" ] || model_flag="$model_flag--effort $effort "
 
-  prompt="/sam-mode $role feature=$feature phase=${phase:--} update=${update:--} roadmap=$roadmap plan=$plan orchestrator=$feature-orchestrator"
+  prompt="/sam-mode $role feature=$feature phase=- update=${update:--} roadmap=$roadmap plan=$plan orchestrator=$feature-orchestrator"
   # The trailing shell keeps the pane open after claude exits, so its last output stays visible.
   pane_command="claude --name $(printf %q "$name") ${model_flag}$conversation_flag $(printf %q "$conversation_id") $plugin_flag$(printf %q "$prompt"); exec \"\${SHELL:-/bin/sh}\" -l"
 
   if [ -n "$split" ]; then
-    target_pane=$(tmux split-window -d -P -F '#{pane_id}' -t "$target_pane" -c "$worktree" "$direction" ${full_span:+-f} ${split_size:+-l "$split_size"} /bin/sh -c "$pane_command") || cannot_split
-    # A full-span split narrows every column in proportion.
-    printf '%s\n' "$widths" | while read -r pane width; do
-      [ -z "$pane" ] || tmux resize-pane -t "$pane" -x "$width" || die "tmux resize-pane -t $pane -x $width failed"
-    done
+    target_pane=$(tmux split-window -d -P -F '#{pane_id}' -t "$target_pane" -c "$worktree" -v /bin/sh -c "$pane_command") || cannot_split
   else
     tmux respawn-pane -k -t "$target_pane" -c "$worktree" /bin/sh -c "$pane_command" || die "tmux respawn-pane -t $target_pane failed"
   fi
@@ -824,7 +750,7 @@ EOF
 }
 
 case "$mode" in
-  start) cmd_start ;;
+  start) if [ "$role" = phase ]; then cmd_phase; else cmd_start; fi ;;
   close) cmd_close ;;
   remove) cmd_remove ;;
   print-window) cmd_print_window ;;

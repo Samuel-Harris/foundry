@@ -6,7 +6,7 @@ from pathlib import Path
 
 from launcher_case import LauncherTestCase, conversation
 
-PHASE = ("--feature", "f", "--role", "phase", "--phase", "p")
+PLANNER = ("--feature", "f", "--role", "planner")
 
 
 class ModelTests(LauncherTestCase):
@@ -30,80 +30,81 @@ class ModelTests(LauncherTestCase):
         entries.append({"type": "assistant", "isSidechain": True, "message": {"id": "side", "model": "claude-haiku-5-5"}})
         (project / f"{conversation_id}.jsonl").write_text("".join(json.dumps(entry) + "\n" for entry in entries))
 
-    def start_phase(self, *extra: str) -> str:
-        pane, _ = self.started(self.launch(*PHASE, "--window", self.window, *extra), name="f-phase-p")
+    def start_planner(self, *extra: str) -> str:
+        pane, _ = self.started(self.launch(*PLANNER, "--window", self.window, *extra), name="f-planner")
         return self.wait_for_claude(pane)
 
     def test_the_roles_line_gives_a_new_conversation_its_model_and_effort(self) -> None:
         self.write_rule(
             "- pr creator: claude-sonnet-5-5-medium (the PR creator subagent)",
-            "- phase session: claude-opus-5-5-high (phase sessions)",
-            "- planner session: claude-fable-5-2",
+            "- planner session: claude-opus-5-5-high (the planner's session)",
+            "- orchestrator session: claude-fable-5-2",
         )
+        self.kill_claude("f-orchestrator")
 
-        self.assertIn("--name f-phase-p --model claude-opus-5-5 --effort high --session-id ", self.start_phase())
-        planner, _ = self.started(self.launch("--feature", "f", "--role", "planner", "--window", self.window), name="f-planner")
-        planner_args = self.wait_for_claude(planner)
-        self.assertIn("--name f-planner --model claude-fable-5-2 --session-id ", planner_args)
-        self.assertNotIn("--effort", planner_args)
+        orchestrator, _ = self.started(self.launch("--feature", "f", "--role", "orchestrator", "--window", self.window), name="f-orchestrator")
+        orchestrator_args = self.wait_for_claude(orchestrator)
+        self.assertIn("--name f-orchestrator --model claude-fable-5-2 --session-id ", orchestrator_args)
+        self.assertNotIn("--effort", orchestrator_args)
+        self.assertIn("--name f-planner --model claude-opus-5-5 --effort high --session-id ", self.start_planner())
 
     def test_the_rule_is_read_from_claude_config_dir_when_set(self) -> None:
         elsewhere = self.tmp / "elsewhere"
-        self.write_rule("- phase session: claude-opus-5-5")
-        self.write_rule("- phase session: claude-fable-5-2", config=elsewhere)
+        self.write_rule("- planner session: claude-opus-5-5")
+        self.write_rule("- planner session: claude-fable-5-2", config=elsewhere)
         self.env["CLAUDE_CONFIG_DIR"] = str(elsewhere)
 
-        self.assertIn(" --model claude-fable-5-2 --session-id ", self.start_phase())
+        self.assertIn(" --model claude-fable-5-2 --session-id ", self.start_planner())
 
     def test_the_model_flag_replaces_the_roles_line(self) -> None:
-        self.write_rule("- phase session: claude-opus-5-5-high")
+        self.write_rule("- planner session: claude-opus-5-5-high")
 
-        args = self.start_phase("--model", "claude-sonnet-5-5")
+        args = self.start_planner("--model", "claude-sonnet-5-5")
 
-        self.assertIn("--name f-phase-p --model claude-sonnet-5-5 --session-id ", args)
+        self.assertIn("--name f-planner --model claude-sonnet-5-5 --session-id ", args)
         self.assertNotIn("--effort", args)
 
     def test_with_no_line_and_no_flag_claude_chooses(self) -> None:
-        self.write_rule("- planner session: claude-fable-5-2-medium")
+        self.write_rule("- orchestrator session: claude-fable-5-2-medium")
 
-        args = self.start_phase()
+        args = self.start_planner()
 
-        self.assertIn("--name f-phase-p --session-id ", args)
+        self.assertIn("--name f-planner --session-id ", args)
         self.assertNotIn("--model", args)
         self.assertNotIn("--effort", args)
 
     def test_a_resumed_conversation_keeps_the_model_of_its_last_reply(self) -> None:
-        self.write_rule("- phase session: claude-opus-5-5-medium")
-        first_id = conversation(args=self.start_phase(), flag="--session-id")
-        self.kill_claude("f-phase-p")
+        self.write_rule("- planner session: claude-opus-5-5-medium")
+        first_id = conversation(args=self.start_planner(), flag="--session-id")
+        self.kill_claude("f-planner")
         self.write_transcript(first_id, "claude-sonnet-5-5", "claude-haiku-5-5", "<synthetic>")
 
-        args = self.start_phase("--model", "claude-fable-5-2-high")
+        args = self.start_planner("--model", "claude-fable-5-2-high")
 
-        self.assertIn(f"--name f-phase-p --model claude-haiku-5-5 --effort high --resume {first_id} ", args)
+        self.assertIn(f"--name f-planner --model claude-haiku-5-5 --effort high --resume {first_id} ", args)
 
     def test_a_resumed_conversation_with_no_reply_falls_back_to_the_new_conversations_model(self) -> None:
-        self.write_rule("- phase session: claude-opus-5-5-medium")
-        first_id = conversation(args=self.start_phase(), flag="--session-id")
-        self.kill_claude("f-phase-p")
+        self.write_rule("- planner session: claude-opus-5-5-medium")
+        first_id = conversation(args=self.start_planner(), flag="--session-id")
+        self.kill_claude("f-planner")
         self.write_transcript(first_id)
 
-        self.assertIn(f"--name f-phase-p --model claude-opus-5-5 --effort medium --resume {first_id} ", self.start_phase())
+        self.assertIn(f"--name f-planner --model claude-opus-5-5 --effort medium --resume {first_id} ", self.start_planner())
 
     def test_fresh_ignores_the_old_conversations_model(self) -> None:
-        self.write_rule("- phase session: claude-opus-5-5")
-        first_id = conversation(args=self.start_phase(), flag="--session-id")
-        self.kill_claude("f-phase-p")
+        self.write_rule("- planner session: claude-opus-5-5")
+        first_id = conversation(args=self.start_planner(), flag="--session-id")
+        self.kill_claude("f-planner")
         self.write_transcript(first_id, "claude-haiku-5-5")
 
-        self.assertIn("--name f-phase-p --model claude-opus-5-5 --session-id ", self.start_phase("--fresh"))
+        self.assertIn("--name f-planner --model claude-opus-5-5 --session-id ", self.start_planner("--fresh"))
 
     def test_model_is_refused_outside_a_start(self) -> None:
         for args in (
-            [*PHASE, "--close", "--model", "m"],
-            [*PHASE, "--remove", "--model", "m"],
+            [*PLANNER, "--close", "--model", "m"],
+            [*PLANNER, "--remove", "--model", "m"],
             ["--print-window", "--model", "m"],
-            [*PHASE, "--window", self.window, "--model"],
+            [*PLANNER, "--window", self.window, "--model"],
         ):
             with self.subTest(args=args):
                 result = self.launch(*args)

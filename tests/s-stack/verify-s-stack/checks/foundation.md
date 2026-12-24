@@ -9,39 +9,39 @@ The two files, relative to the repository root:
 
 ## Rerun
 
-### Cold read 1. Roles, handbooks and the phase session's first prompt
+### Cold read 1. Roles, handbooks and the planner's first prompt
 
 Files: both files above.
 
-Prompt: "Read only these two files and nothing else, not even files they link to. Answer from them alone. (1) For each of these roles say which handbook path you would read, relative to the repository root: spec writer, orchestrator, planner, phase session, verifier, reviewer, PR creator. For each, also say whether it receives a first prompt of its own and, if it does not, who points it at its handbook. (2) Write the exact first prompt that a phase session of feature `<feature>` and phase `<phase>` receives, with placeholders for values you cannot know."
+Prompt: "Read only these two files and nothing else, not even files they link to. Answer from them alone. (1) For each of these roles say which handbook path you would read, relative to the repository root: spec writer, orchestrator, planner, phase agent, verifier, reviewer, PR creator. For each, also say whether it receives a first prompt of its own and, if it does not, who points it at its handbook. (2) Write the exact first prompt that the planner of feature `<feature>` receives, with placeholders for values you cannot know."
 
 Expected answer:
 
-1. Each handbook is under `packages/s-stack/.apm/skills/sam-mode/handbooks/`. Spec writer `spec-writer.md`, orchestrator `orchestrator.md`, planner `planner.md`, phase session `phase-session.md`, verifier `verifier.md`, reviewer `reviewer.md`, PR creator `pr-creator.md`. The verifier, reviewer and PR creator have no first-prompt role and are pointed at their handbook by the phase session.
-2. `/sam-mode phase feature=<feature> phase=<phase> update=- roadmap=<path> plan=<path> orchestrator=<feature>-orchestrator`, where `update` is `-` because only a spec writer for a roadmap update has one.
+1. Each handbook is under `packages/s-stack/.apm/skills/sam-mode/handbooks/`. Spec writer `spec-writer.md`, orchestrator `orchestrator.md`, planner `planner.md`, phase agent `phase-agent.md`, verifier `verifier.md`, reviewer `reviewer.md`, PR creator `pr-creator.md`. The other four have no first prompt. The orchestrator's brief points the phase agent at its handbook, and the phase agent's briefs point the verifier, reviewer and PR creator at theirs.
+2. `/sam-mode planner feature=<feature> phase=- update=- roadmap=<path> plan=<path> orchestrator=<feature>-orchestrator`, where `update` is `-` because only a spec writer for a roadmap update has one.
 
 ### Cold read 2. Starting a feature, branches and doors
 
 Files: `SKILL.md` only.
 
-Prompt: "Read only this file and nothing else. Answer from it alone. (1) The developer types `/sam-mode start billing-export` into a Claude Code session at the root of a repository. What exactly does that session do, and what does it not do? (2) Which branches does s-stack name, and which of them may a session push to a public remote without the developer saying so? (3) A phase session meets a one-way door. What does it do?"
+Prompt: "Read only this file and nothing else. Answer from it alone. (1) The developer types `/sam-mode start billing-export` into a Claude Code session at the root of a repository. What exactly does that session do, and what does it not do? (2) Which branches does s-stack name, and which of them may a session push to a public remote without the developer saying so? (3) A phase agent meets a one-way door. What does it do?"
 
 Expected answer:
 
 1. It runs `scripts/launch.sh --feature billing-export --role spec`, the script in the `sam-mode` skill's own directory, with the repository root as the working directory, reports the script's output, and does nothing else. It does not read `poteto-mode` first, interview the developer, write a roadmap or read a handbook itself.
 2. The default branch (resolved, never assumed to be `main`), the orchestrator branch `<feature>`, the planner branch `<feature>-planner`, update spec writer branches `<feature>-spec-<n>`, phase branches `<feature>-phase-<phase>`, and pull request branches. Only pull request branches, which never contain `.foundry/`, are pushed. The orchestrator branch and every branch cut from it carry `.foundry/` and are not pushed to a public remote unless the developer says so.
-3. The developer decides it. The session sends a decision request to the orchestrator and continues with the work the decision does not affect.
+3. The developer decides it. The phase agent sends a decision request to the orchestrator and continues with the work the decision does not affect.
 
 ### Cold read 3. Code head, messages and merging
 
 Files: `references/status-and-messages.md` only.
 
-Prompt: "Read only this file and nothing else. Answer from it alone. (1) How does a phase session compute its code head, and which commits leave it unchanged? (2) Phase `launcher` of feature `billing-export` has just moved to Verify. Write the message its session sends to the orchestrator, and say what it does before sending it. (3) When may the orchestrator merge a phase? (4) What is the commit subject of that phase's status commit? (5) Which message does the orchestrator send when (a) every pull request of a phase in PR has merged into the default branch, (b) a pull request of the phase lacks the default branch's tip, because the default branch moved, and (c) a check on the orchestrator branch fails after the phase merged?"
+Prompt: "Read only this file and nothing else. Answer from it alone. (1) How does a phase agent compute its code head, and which commits leave it unchanged? (2) Phase `launcher` of feature `billing-export` has just moved to Verify. Its leg ends there. Write the `state` message in its report, and say what it does before reporting. (3) When may the orchestrator merge a phase? (4) What is the commit subject of that phase's status commit? (5) Which message does the orchestrator send when (a) every pull request of a phase in PR has merged into the default branch, (b) a pull request of the phase lacks the default branch's tip, because the default branch moved, and (c) a check on the orchestrator branch fails after the phase merged?"
 
 Expected answer:
 
 1. Walk the phase branch's first-parent line, newest first, diff each commit against its own first parent, and take the newest that changes something outside `.foundry/`, leaving out the generated paths and lines the feature plan names. A clean merge of the orchestrator branch leaves it unchanged. Any other merge that brings in code moves it, including a merge of the default branch and a conflict resolution. A merge that brings only `.foundry/` changes leaves it unchanged. A commit that only records status, or changes only those generated paths and lines, leaves it unchanged.
-2. It first commits its status file (state `Verify`, the code head) on its own branch. Then it sends a message whose first line is `billing-export-phase-launcher: state: <one sentence>`, carrying the new state `Verify` and the code head, with any detail lines below being facts already committed.
+2. It first commits its status file (state `Verify`, the code head) on its own branch. Then its report holds a message whose first line is `billing-export-phase-launcher: state: <one sentence>`, carrying the new state `Verify` and the code head, with any detail lines below being facts already committed.
 3. The newest `verify` verdict is `VERIFIED` or `WAIVED`, and the newest `review` verdict is `CLEAR` or `WAIVED`. Both name the current code head. A `WAIVED` verdict counts only when the newest earlier verdict of the same gate that is not `WAIVED` is `VERIFIED` or `CLEAR`. That is the merge rule, and the phase moves to PR once it holds.
 4. `chore(billing-export): launcher Verify`.
 5. (a) An `instruction` carrying the merged pull request numbers. (b) `fix-round`, naming the pull request and the default branch tip. (c) `move-back`, naming the state to move back to and the failed check.

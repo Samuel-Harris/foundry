@@ -1,5 +1,5 @@
 name: s-stack
-version: "0.1.40"
+version: "0.1.41"
 description: "Run one large feature as cooperating Claude Code agents, with each phase in its own worktree."
 author: sam
 license: MIT

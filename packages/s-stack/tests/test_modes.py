@@ -41,171 +41,126 @@ class CloseTests(LauncherTestCase):
         self.make_orchestrator()
 
     def test_closes_the_sessions_own_pane(self) -> None:
-        pane, _ = self.started(self.launch("--feature", "f", "--role", "phase", "--phase", "p", "--window", self.window), name="f-phase-p")
+        pane, _ = self.started(self.launch("--feature", "f", "--role", "planner", "--window", self.window), name="f-planner")
         self.wait_for_claude(pane)
 
-        result = self.launch("--feature", "f", "--role", "phase", "--phase", "p", "--close")
+        result = self.launch("--feature", "f", "--role", "planner", "--close")
 
-        self.assertEqual((result.returncode, result.stdout), (0, f"closed f-phase-p pane={pane}\n"), result.stderr)
+        self.assertEqual((result.returncode, result.stdout), (0, f"closed f-planner pane={pane}\n"), result.stderr)
         self.assertNotIn(pane, self.pane_ids())
 
     def test_closes_the_sessions_pane_after_its_claude_exits(self) -> None:
-        pane, _ = self.started(self.launch("--feature", "f", "--role", "phase", "--phase", "p", "--window", self.window), name="f-phase-p")
+        pane, _ = self.started(self.launch("--feature", "f", "--role", "planner", "--window", self.window), name="f-planner")
         self.wait_for_claude(pane)
-        self.kill_claude("f-phase-p")
+        self.kill_claude("f-planner")
 
-        result = self.launch("--feature", "f", "--role", "phase", "--phase", "p", "--close")
+        result = self.launch("--feature", "f", "--role", "planner", "--close")
 
-        self.assertEqual((result.returncode, result.stdout), (0, f"closed f-phase-p pane={pane}\n"), result.stderr)
+        self.assertEqual((result.returncode, result.stdout), (0, f"closed f-planner pane={pane}\n"), result.stderr)
         self.assertNotIn(pane, self.pane_ids())
 
     def test_closes_both_the_sessions_left_pane_and_a_pane_running_it(self) -> None:
-        left, _ = self.started(self.launch("--feature", "f", "--role", "phase", "--phase", "p", "--window", self.window), name="f-phase-p")
+        left, _ = self.started(self.launch("--feature", "f", "--role", "planner", "--window", self.window), name="f-planner")
         self.wait_for_claude(left)
-        self.kill_claude("f-phase-p")
-        running = self.make_pane(self.tmp, command="claude --name f-phase-p")
+        self.kill_claude("f-planner")
+        running = self.make_pane(self.tmp, command="claude --name f-planner")
 
-        result = self.launch("--feature", "f", "--role", "phase", "--phase", "p", "--close")
+        result = self.launch("--feature", "f", "--role", "planner", "--close")
 
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(sorted(result.stdout.splitlines()), sorted([f"closed f-phase-p pane={left}", f"closed f-phase-p pane={running}"]))
+        self.assertEqual(sorted(result.stdout.splitlines()), sorted([f"closed f-planner pane={left}", f"closed f-planner pane={running}"]))
         self.assertFalse({left, running} & set(self.pane_ids()))
 
     def test_a_window_zoomed_on_another_pane_stays_zoomed_on_it(self) -> None:
-        pane, _ = self.started(self.launch("--feature", "f", "--role", "phase", "--phase", "p", "--window", self.window), name="f-phase-p")
+        pane, _ = self.started(self.launch("--feature", "f", "--role", "planner", "--window", self.window), name="f-planner")
         self.wait_for_claude(pane)
         orchestrator = self.named_claudes("f-orchestrator")[0].pane
         self.tmux("select-pane", "-t", orchestrator)
         self.tmux("resize-pane", "-Z", "-t", orchestrator)
 
-        result = self.launch("--feature", "f", "--role", "phase", "--phase", "p", "--close")
+        result = self.launch("--feature", "f", "--role", "planner", "--close")
 
-        self.assertEqual((result.returncode, result.stdout), (0, f"closed f-phase-p pane={pane}\n"), result.stderr)
+        self.assertEqual((result.returncode, result.stdout), (0, f"closed f-planner pane={pane}\n"), result.stderr)
         self.assertEqual(self.tmux("display-message", "-p", "-t", self.window, "#{window_zoomed_flag} #{pane_id}").strip(), f"1 {orchestrator}")
 
+    def test_closing_a_zoomed_pane_succeeds_silently(self) -> None:
+        pane, _ = self.started(self.launch("--feature", "f", "--role", "planner", "--window", self.window), name="f-planner")
+        self.wait_for_claude(pane)
+        self.tmux("resize-pane", "-Z", "-t", pane)
+
+        result = self.launch("--feature", "f", "--role", "planner", "--close")
+
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (0, f"closed f-planner pane={pane}\n", ""))
+        self.assertNotIn(pane, self.pane_ids())
+
     def test_a_pane_left_by_another_session_is_not_closed(self) -> None:
-        other, _ = self.started(self.launch("--feature", "f", "--role", "phase", "--phase", "q", "--window", self.window), name="f-phase-q")
+        other, _ = self.started(self.launch("--feature", "f", "--role", "spec", "--update", "1", "--window", self.window), name="f-spec-1")
         self.wait_for_claude(other)
-        self.kill_claude("f-phase-q")
+        self.kill_claude("f-spec-1")
 
-        result = self.launch("--feature", "f", "--role", "phase", "--phase", "p", "--close")
+        result = self.launch("--feature", "f", "--role", "planner", "--close")
 
-        self.assertEqual((result.returncode, result.stdout), (0, "absent f-phase-p\n"), result.stderr)
+        self.assertEqual((result.returncode, result.stdout), (0, "absent f-planner\n"), result.stderr)
         self.assertIn(other, self.pane_ids())
 
     def test_another_claude_started_in_the_sessions_left_pane_is_not_closed(self) -> None:
-        pane, _ = self.started(self.launch("--feature", "f", "--role", "phase", "--phase", "p", "--window", self.window), name="f-phase-p")
+        pane, _ = self.started(self.launch("--feature", "f", "--role", "planner", "--window", self.window), name="f-planner")
         self.wait_for_claude(pane)
-        self.kill_claude("f-phase-p")
+        self.kill_claude("f-planner")
         self.tmux("respawn-pane", "-k", "-t", pane, "claude --name someone-else")
         self.wait_for_claude(pane)
 
-        result = self.launch("--feature", "f", "--role", "phase", "--phase", "p", "--close")
+        result = self.launch("--feature", "f", "--role", "planner", "--close")
 
-        self.assertEqual((result.returncode, result.stdout), (0, "absent f-phase-p\n"), result.stderr)
+        self.assertEqual((result.returncode, result.stdout), (0, "absent f-planner\n"), result.stderr)
         self.assertIn(pane, self.pane_ids())
 
     def test_a_command_running_in_the_sessions_left_pane_is_not_closed(self) -> None:
-        pane, _ = self.started(self.launch("--feature", "f", "--role", "phase", "--phase", "p", "--window", self.window), name="f-phase-p")
+        pane, _ = self.started(self.launch("--feature", "f", "--role", "planner", "--window", self.window), name="f-planner")
         self.wait_for_claude(pane)
-        self.kill_claude("f-phase-p")
+        self.kill_claude("f-planner")
         self.tmux("send-keys", "-t", pane, "sleep 5432", "Enter")
         running = lambda: [row for row in self.processes() if row.args == "sleep 5432"]
         self.wait_for(running, message="the developer's command did not start")
 
-        result = self.launch("--feature", "f", "--role", "phase", "--phase", "p", "--close")
+        result = self.launch("--feature", "f", "--role", "planner", "--close")
 
-        self.assertEqual((result.returncode, result.stdout), (0, "absent f-phase-p\n"), result.stderr)
+        self.assertEqual((result.returncode, result.stdout), (0, "absent f-planner\n"), result.stderr)
         self.assertIn(pane, self.pane_ids())
         self.assertTrue(running(), "the developer's command was killed")
 
     def test_absent_when_no_tmux_server_runs(self) -> None:
         self.tmux("kill-server")
 
-        result = self.launch("--feature", "f", "--role", "phase", "--phase", "p", "--close")
+        result = self.launch("--feature", "f", "--role", "planner", "--close")
 
-        self.assertEqual((result.returncode, result.stdout), (0, "absent f-phase-p\n"), result.stderr)
+        self.assertEqual((result.returncode, result.stdout), (0, "absent f-planner\n"), result.stderr)
 
     def test_absent_when_tmux_has_never_run(self) -> None:
         never_ran = dict(self.env, TMUX_TMPDIR=tempfile.mkdtemp(dir=self.tmp))
 
-        result = self.launch("--feature", "f", "--role", "phase", "--phase", "p", "--close", env=never_ran)
+        result = self.launch("--feature", "f", "--role", "planner", "--close", env=never_ran)
 
-        self.assertEqual((result.returncode, result.stdout), (0, "absent f-phase-p\n"), result.stderr)
+        self.assertEqual((result.returncode, result.stdout), (0, "absent f-planner\n"), result.stderr)
 
     def test_absent_when_only_another_session_runs(self) -> None:
-        other, _ = self.started(self.launch("--feature", "f", "--role", "phase", "--phase", "q", "--window", self.window), name="f-phase-q")
+        other, _ = self.started(self.launch("--feature", "f", "--role", "spec", "--update", "1", "--window", self.window), name="f-spec-1")
         self.wait_for_claude(other)
 
-        result = self.launch("--feature", "f", "--role", "phase", "--phase", "p", "--close")
+        result = self.launch("--feature", "f", "--role", "planner", "--close")
 
-        self.assertEqual((result.returncode, result.stdout), (0, "absent f-phase-p\n"), result.stderr)
+        self.assertEqual((result.returncode, result.stdout), (0, "absent f-planner\n"), result.stderr)
         self.assertIn(other, self.pane_ids())
 
     def test_a_resumed_nameless_claude_is_not_closed(self) -> None:
-        worktree = self.make_worktree(name="f-phase-p", base="f")
+        worktree = self.make_worktree(name="f-planner", base="f")
         resumed = self.make_pane(worktree, command="claude --continue")
 
-        result = self.launch("--feature", "f", "--role", "phase", "--phase", "p", "--close")
+        result = self.launch("--feature", "f", "--role", "planner", "--close")
 
-        self.assertEqual((result.returncode, result.stdout), (0, "absent f-phase-p\n"), result.stderr)
+        self.assertEqual((result.returncode, result.stdout), (0, "absent f-planner\n"), result.stderr)
         self.assertIn(resumed, self.pane_ids())
 
-
-class CloseWidthTests(LauncherTestCase):
-    def test_closed_phases_give_their_width_back_to_the_orchestrator(self) -> None:
-        self.make_feature_worktree()
-        first = self.pane_ids()[0]
-        self.add_sidebar()
-        orchestrator, _ = self.started(self.launch("--feature", "f", "--role", "orchestrator", "--window", self.window), name="f-orchestrator")
-        self.tmux("kill-pane", "-t", first)
-        developer = self.split(target=orchestrator, flags=["-h"])
-        before = self.geometry()
-
-        for cycle in range(1, 5):
-            phase = ("--feature", "f", "--role", "phase", "--phase", f"p{cycle}")
-            pane, _ = self.started(self.launch(*phase, "--window", self.window), name=f"f-phase-p{cycle}")
-            self.assertGreaterEqual(self.geometry()[pane].width, 40, f"cycle {cycle}")
-            closed = self.launch(*phase, "--close")
-            self.assertEqual((closed.returncode, closed.stdout), (0, f"closed f-phase-p{cycle} pane={pane}\n"), closed.stderr)
-
-        after = self.geometry()
-        self.assertLessEqual(abs(after[orchestrator].width - before[orchestrator].width), 1, (before, after))
-        self.assertLessEqual(abs(after[developer].width - before[developer].width), 1, (before, after))
-
-
-    def test_closed_phases_give_their_width_back_past_two_developer_columns(self) -> None:
-        self.make_feature_worktree()
-        first = self.pane_ids()[0]
-        self.add_sidebar()
-        orchestrator, _ = self.started(self.launch("--feature", "f", "--role", "orchestrator", "--window", self.window), name="f-orchestrator")
-        self.tmux("kill-pane", "-t", first)
-        left = self.split(target=orchestrator, flags=["-h"])
-        right = self.split(target=left, flags=["-h"])
-        before = self.geometry()
-
-        for cycle in range(1, 4):
-            phase = ("--feature", "f", "--role", "phase", "--phase", f"p{cycle}")
-            pane, _ = self.started(self.launch(*phase, "--window", self.window), name=f"f-phase-p{cycle}")
-            self.assertEqual(self.launch(*phase, "--close").returncode, 0)
-
-        after = self.geometry()
-        for kept in (orchestrator, left, right):
-            self.assertLessEqual(abs(after[kept].width - before[kept].width), 1, (kept, before, after))
-
-    def test_closing_a_session_beside_a_developer_split_leaves_its_column_alone(self) -> None:
-        self.make_feature_worktree()
-        orchestrator = self.make_orchestrator()
-        phase_a, _ = self.started(self.launch("--feature", "f", "--role", "phase", "--phase", "a", "--window", self.window), name="f-phase-a")
-        phase_b, _ = self.started(self.launch("--feature", "f", "--role", "phase", "--phase", "b", "--window", self.window), name="f-phase-b")
-        self.split(target=phase_a, flags=["-h"])
-        before = self.geometry()
-
-        self.assertEqual(self.launch("--feature", "f", "--role", "phase", "--phase", "a", "--close").returncode, 0)
-
-        after = self.geometry()
-        self.assertEqual(after[phase_b].width, before[phase_b].width)
-        self.assertEqual(after[orchestrator].width, before[orchestrator].width)
 
 class RemoveTests(LauncherTestCase):
     args = ("--feature", "f", "--role", "phase", "--phase", "p")
@@ -250,11 +205,11 @@ class RemoveTests(LauncherTestCase):
         self.assertTrue(worktree.exists())
 
     def test_live_session_is_refused(self) -> None:
-        pane, worktree = self.started(self.launch(*self.args, "--window", self.window), name="f-phase-p")
-        self.wait_for_claude(pane)
+        worktree = self.make_worktree(name="f-phase-p", base="f")
+        pane = self.make_pane(self.tmp, command="claude --name f-phase-p")
 
         self.assert_refused(pane)
-        self.assertTrue(Path(worktree).exists())
+        self.assertTrue(worktree.exists())
 
     def test_resumed_nameless_session_is_refused(self) -> None:
         worktree = self.make_worktree(name="f-phase-p", base="f")
@@ -300,25 +255,25 @@ class RemoveTests(LauncherTestCase):
 class LocaleTests(LauncherTestCase):
     """A tmux client without a UTF-8 locale prints control characters in formats as underscores."""
 
-    args = ("--feature", "f", "--role", "phase", "--phase", "p")
+    args = ("--feature", "f", "--role", "planner")
 
     def setUp(self) -> None:
         super().setUp()
         self.make_feature_worktree()
         self.make_orchestrator()
-        self.pane, self.session_worktree = self.started(self.launch(*self.args, "--window", self.window), name="f-phase-p")
+        self.pane, self.session_worktree = self.started(self.launch(*self.args, "--window", self.window), name="f-planner")
         self.wait_for_claude(self.pane)
 
     def test_a_live_session_is_alive(self) -> None:
         result = self.launch(*self.args, "--window", self.window, env=self.c_locale())
 
-        self.assertEqual((result.returncode, result.stdout), (0, f"alive f-phase-p pane={self.pane}\n"), result.stderr)
-        self.assertEqual(len(self.named_claudes("f-phase-p")), 1)
+        self.assertEqual((result.returncode, result.stdout), (0, f"alive f-planner pane={self.pane}\n"), result.stderr)
+        self.assertEqual(len(self.named_claudes("f-planner")), 1)
 
     def test_close_closes_the_live_session(self) -> None:
         result = self.launch(*self.args, "--close", env=self.c_locale())
 
-        self.assertEqual((result.returncode, result.stdout), (0, f"closed f-phase-p pane={self.pane}\n"), result.stderr)
+        self.assertEqual((result.returncode, result.stdout), (0, f"closed f-planner pane={self.pane}\n"), result.stderr)
 
     def test_remove_refuses_a_live_session(self) -> None:
         result = self.launch(*self.args, "--remove", env=self.c_locale())

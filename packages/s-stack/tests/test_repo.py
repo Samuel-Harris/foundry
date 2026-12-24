@@ -4,7 +4,7 @@ import subprocess
 import unittest
 from pathlib import Path
 
-from launcher_case import ROADMAP_ID, LauncherTestCase
+from launcher_case import LauncherTestCase
 
 
 class RepoTests(LauncherTestCase):
@@ -13,8 +13,6 @@ class RepoTests(LauncherTestCase):
     def setUp(self) -> None:
         super().setUp()
         self.feature = self.make_feature_worktree()
-        self.commit_in(self.feature, relative=f".foundry/feature-roadmaps/{ROADMAP_ID}/README.md")
-        self.make_orchestrator()
 
         other_seed = self.tmp / "other-seed"
         self.other_origin = self.tmp / "other-origin.git"
@@ -30,6 +28,11 @@ class RepoTests(LauncherTestCase):
     def other_worktree(self, name: str) -> Path:
         return Path(f"{self.other}__wt/{name}")
 
+    def phase_worktree(self, phase: str) -> Path:
+        result = self.launch_phase("--phase", phase)
+        self.assertEqual((result.returncode, result.stdout), (0, f"worktree={self.other_worktree(f'f-phase-{phase}')}\n"), result.stderr)
+        return self.other_worktree(f"f-phase-{phase}")
+
     def launch_phase(self, *args: str) -> subprocess.CompletedProcess:
         return self.launch("--feature", "f", "--role", "phase", "--repo", str(self.other), *args, cwd=self.feature)
 
@@ -38,32 +41,21 @@ class RepoTests(LauncherTestCase):
         self.git("-C", str(self.other_seed), "push", "-q", str(self.other_origin), "trunk")
         latest = self.git("-C", str(self.other_seed), "rev-parse", "HEAD").strip()
 
-        pane, worktree = self.started(self.launch_phase("--phase", "p", "--window", self.window), name="f-phase-p")
+        worktree = str(self.phase_worktree("p"))
 
-        self.assertEqual(Path(worktree), self.other_worktree("f-phase-p"))
         self.assertEqual(self.git("-C", str(self.other_worktree("f")), "rev-parse", "HEAD").strip(), latest)
         self.assertEqual(self.git("-C", worktree, "rev-parse", "HEAD").strip(), latest)
         self.assertEqual(self.git("-C", worktree, "branch", "--show-current").strip(), "f-phase-p")
-        self.assertEqual(self.window_of(pane), self.window)
-        self.assertEqual(self.tmux("display-message", "-p", "-t", pane, "#{pane_current_path}").strip(), worktree)
         self.assertEqual(self.git("-C", str(self.root), "branch", "--list", "f-phase-p").strip(), "")
 
-    def test_the_prompt_names_the_feature_worktrees_roadmap_and_plan_by_absolute_path(self) -> None:
-        self.started(self.launch_phase("--phase", "p", "--window", self.window), name="f-phase-p")
-
-        self.assertEqual(
-            self.prompt_of("f-phase-p"),
-            f"/sam-mode phase feature=f phase=p update=- roadmap={self.feature}/.foundry/feature-roadmaps/{ROADMAP_ID} plan={self.feature}/.foundry/plans/{ROADMAP_ID}/README.md orchestrator=f-orchestrator",
-        )
-
     def test_a_second_phase_is_cut_from_the_existing_feature_branch(self) -> None:
-        self.started(self.launch_phase("--phase", "p", "--window", self.window), name="f-phase-p")
+        self.phase_worktree("p")
         self.commit_in(self.other_worktree("f"), relative="merged.txt")
         merged = self.git("-C", str(self.other_worktree("f")), "rev-parse", "HEAD").strip()
 
-        _, worktree = self.started(self.launch_phase("--phase", "q", "--window", self.window), name="f-phase-q")
+        worktree = self.phase_worktree("q")
 
-        self.assertEqual(self.git("-C", worktree, "rev-parse", "HEAD").strip(), merged)
+        self.assertEqual(self.git("-C", str(worktree), "rev-parse", "HEAD").strip(), merged)
 
     def test_remove_removes_the_worktree_and_branch_in_the_other_repository(self) -> None:
         self.make_other_phase_worktree()
@@ -85,11 +77,10 @@ class RepoTests(LauncherTestCase):
         self.assertTrue(worktree.exists())
 
     def test_a_repo_naming_the_feature_worktrees_own_repository_changes_nothing(self) -> None:
-        _, worktree = self.started(self.launch("--feature", "f", "--role", "phase", "--phase", "p", "--repo", str(self.root), "--window", self.window, cwd=self.feature), name="f-phase-p")
+        result = self.launch("--feature", "f", "--role", "phase", "--phase", "p", "--repo", str(self.root), cwd=self.feature)
 
-        self.assertEqual(Path(worktree), self.worktree("f-phase-p"))
+        self.assertEqual((result.returncode, result.stdout), (0, f"worktree={self.worktree('f-phase-p')}\n"), result.stderr)
         self.assertFalse(self.other_worktree("f").exists())
-        self.assertIn(f" roadmap=.foundry/feature-roadmaps/{ROADMAP_ID} plan=.foundry/plans/{ROADMAP_ID}/README.md ", self.prompt_of("f-phase-p"))
 
     def make_other_phase_worktree(self) -> Path:
         for name, base in (("f", "origin/trunk"), ("f-phase-p", "f")):

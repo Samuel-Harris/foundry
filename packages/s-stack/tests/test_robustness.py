@@ -56,20 +56,16 @@ done
 
     def test_concurrent_launches_wait_for_a_slow_workmux_add(self) -> None:
         self.make_feature_worktree()
-        self.make_orchestrator()
         self.replace_stub("workmux", body=f'#!/bin/sh\n[ "$1" = add ] && sleep 12\nexec {STUBS / "workmux"} "$@"\n')
         phases = ("a", "b")
         launches = [
-            subprocess.Popen([str(LAUNCH), "--feature", "f", "--role", "phase", "--phase", phase, "--window", self.window], env=self.env, cwd=self.root, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+            subprocess.Popen([str(LAUNCH), "--feature", "f", "--role", "phase", "--phase", phase], env=self.env, cwd=self.root, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
             for phase in phases
         ]
-        results = []
-        for launch in launches:
-            stdout, stderr = launch.communicate(timeout=90)
-            results.append(subprocess.CompletedProcess(launch.args, launch.returncode, stdout, stderr))
+        outputs = [launch.communicate(timeout=90) for launch in launches]
 
-        for result, phase in zip(results, phases, strict=True):
-            self.started(result, name=f"f-phase-{phase}")
+        self.assertEqual([launch.returncode for launch in launches], [0, 0], outputs)
+        self.assertEqual([stdout for stdout, _ in outputs], [f"worktree={self.worktree(f'f-phase-{phase}')}\n" for phase in phases])
 
     def test_a_claude_that_never_appears_fails_and_records_no_conversation(self) -> None:
         self.make_feature_worktree()
@@ -167,34 +163,35 @@ class StaleLockTests(LauncherTestCase):
     def test_concurrent_launches_past_a_stale_session_lock_start_one_copy(self) -> None:
         self.make_feature_worktree()
         self.make_orchestrator()
-        for phase in ("a", "b", "c", "d"):
-            name = f"f-phase-{phase}"
+        self.tmux("resize-window", "-t", self.window, "-y", "400")
+        for update in ("1", "2", "3", "4"):
+            name = f"f-spec-{update}"
             self.make_worktree(name=name, base="f")
             self.write_lock(name, record=STALE_RECORD)
 
-            results = self.launch_all([("--role", "phase", "--phase", phase)] * 8)
+            results = self.launch_all([("--role", "spec", "--update", update)] * 8)
 
             self.assertEqual([result.returncode for result in results], [0] * 8, [result.stderr for result in results])
             self.assertEqual(sorted(result.stdout.split()[0] for result in results), ["alive"] * 7 + ["started"], name)
             self.assertEqual(len(self.named_claudes(name)), 1, name)
 
-    def test_concurrent_launches_past_a_stale_window_lock_share_one_full_height_column(self) -> None:
+    def test_concurrent_launches_past_a_stale_window_lock_share_the_orchestrators_column_and_its_zoom(self) -> None:
         self.make_feature_worktree()
         orchestrator = self.make_orchestrator()
-        phases = [f"p{index}" for index in range(6)]
-        for phase in phases:
-            self.make_worktree(name=f"f-phase-{phase}", base="f")
+        self.tmux("resize-window", "-t", self.window, "-y", "400")
+        updates = [str(index) for index in range(1, 7)]
+        for update in updates:
+            self.make_worktree(name=f"f-spec-{update}", base="f")
         self.write_lock(f"window-{self.window.lstrip('@')}", record=STALE_RECORD)
+        self.tmux("resize-pane", "-Z", "-t", orchestrator)
 
-        results = self.launch_all([("--role", "phase", "--phase", phase) for phase in phases])
+        results = self.launch_all([("--role", "spec", "--update", update) for update in updates])
 
-        new = [self.started(result, name=f"f-phase-{phase}").pane for result, phase in zip(results, phases, strict=True)]
+        new = [self.started(result, name=f"f-spec-{update}").pane for result, update in zip(results, updates, strict=True)]
+        self.assertEqual(self.zoomed(), "1")
+        self.tmux("resize-pane", "-Z", "-t", orchestrator)
         after = self.geometry()
-        self.assertEqual(len({(after[pane].left, after[pane].width) for pane in new}), 1, after)
-        self.assertGreater(after[new[0]].left, after[orchestrator].left + after[orchestrator].width)
-        height = int(self.tmux("display-message", "-p", "-t", self.window, "#{window_height}"))
-        self.assertEqual(min(after[pane].top for pane in new), 0, after)
-        self.assertEqual(max(after[pane].top + after[pane].height for pane in new), height, after)
+        self.assertEqual({(after[pane].left, after[pane].width) for pane in new}, {(after[orchestrator].left, after[orchestrator].width)}, after)
 
 
 class StartTimeTests(LauncherTestCase):
@@ -249,10 +246,10 @@ class IdlePaneTests(LauncherTestCase):
         self.make_feature_worktree()
         self.make_orchestrator()
         (self.tmp / ".zshrc").write_text("")
-        args = ("--feature", "f", "--role", "phase", "--phase", "p", "--window", self.window)
-        pane, _ = self.started(self.launch(*args), name="f-phase-p")
+        args = ("--feature", "f", "--role", "planner", "--window", self.window)
+        pane, _ = self.started(self.launch(*args), name="f-planner")
         self.wait_for_claude(pane)
-        self.kill_claude("f-phase-p")
+        self.kill_claude("f-planner")
         self.tmux("respawn-pane", "-k", "-t", pane, *command)
         foreground = lambda: any(row.args == ready for row in self.processes())
         self.wait_for(foreground, message=f"{ready!r} did not start in {pane}")
@@ -261,7 +258,7 @@ class IdlePaneTests(LauncherTestCase):
     def assert_busy(self, *, command: list[str], ready: str) -> None:
         args, pane = self.left_over_pane(command=command, ready=ready)
 
-        restarted, _ = self.started(self.launch(*args), name="f-phase-p")
+        restarted, _ = self.started(self.launch(*args), name="f-planner")
 
         self.assertNotEqual(restarted, pane, f"{ready!r} counted as idle")
         self.assertTrue(any(row.args == ready for row in self.processes()), f"{ready!r} was killed")
@@ -269,7 +266,7 @@ class IdlePaneTests(LauncherTestCase):
     def assert_idle(self, *, command: list[str], ready: str) -> None:
         args, pane = self.left_over_pane(command=command, ready=ready)
 
-        restarted, _ = self.started(self.launch(*args), name="f-phase-p")
+        restarted, _ = self.started(self.launch(*args), name="f-planner")
 
         self.assertEqual(restarted, pane, f"{ready!r} counted as busy")
 
@@ -304,16 +301,16 @@ class IdlePaneTests(LauncherTestCase):
 class NarrowColumnsTests(LauncherTestCase):
     def test_an_exported_columns_does_not_hide_a_live_session(self) -> None:
         # procps cuts ps output to $COLUMNS even into a pipe; macOS's ps does not.
-        self.make_feature_worktree()
+        feature = "migrate-the-invoice-tables-to-the-new-schema"
+        self.make_worktree(name=feature, base="origin/main")
         narrow = dict(self.env, COLUMNS="40")
-        args = ("--feature", "f", "--role", "phase", "--phase", "migrate-the-invoice-tables-to-the-new-schema", "--window", self.window)
-        self.launch("--feature", "f", "--role", "orchestrator", "--window", self.window, env=narrow)
-        first, _ = self.started(self.launch(*args, env=narrow), name="f-phase-migrate-the-invoice-tables-to-the-new-schema")
+        args = ("--feature", feature, "--role", "orchestrator", "--window", self.window)
+        first, _ = self.started(self.launch(*args, env=narrow), name=f"{feature}-orchestrator")
 
         second = self.launch(*args, env=narrow)
 
-        self.assertEqual((second.returncode, second.stdout), (0, f"alive f-phase-migrate-the-invoice-tables-to-the-new-schema pane={first}\n"), second.stderr)
-        self.assertEqual(len(self.named_claudes("f-phase-migrate-the-invoice-tables-to-the-new-schema")), 1)
+        self.assertEqual((second.returncode, second.stdout), (0, f"alive {feature}-orchestrator pane={first}\n"), second.stderr)
+        self.assertEqual(len(self.named_claudes(f"{feature}-orchestrator")), 1)
 
 
 class DevelopersClaudeTests(LauncherTestCase):

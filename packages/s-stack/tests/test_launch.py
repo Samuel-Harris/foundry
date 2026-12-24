@@ -36,24 +36,6 @@ class StartTests(LauncherTestCase):
         self.assertEqual([self.window_of(pane)], new_windows)
         self.assertIn("--name f-spec ", self.wait_for_claude(pane))
 
-    def test_phase_session_gets_a_pane_in_the_window_and_its_prompt(self) -> None:
-        feature = self.make_feature_worktree()
-        self.commit_in(feature, relative=f".foundry/feature-roadmaps/{ROADMAP_ID}/README.md")
-        self.make_orchestrator()
-        windows = self.windows()
-
-        pane, worktree = self.started(self.launch("--feature", "f", "--role", "phase", "--phase", "p", "--window", self.window), name="f-phase-p")
-
-        self.assertEqual(self.window_of(pane), self.window)
-        self.assertEqual(Path(worktree), self.worktree("f-phase-p"))
-        self.assertEqual(self.windows(), windows)
-        self.assertEqual(self.git("-C", worktree, "rev-parse", "HEAD"), self.git("-C", str(feature), "rev-parse", "HEAD"))
-        self.assertIn("--name f-phase-p ", self.wait_for_claude(pane))
-        self.assertEqual(
-            self.prompt_of("f-phase-p"),
-            f"/sam-mode phase feature=f phase=p update=- roadmap=.foundry/feature-roadmaps/{ROADMAP_ID} plan=.foundry/plans/{ROADMAP_ID}/README.md orchestrator=f-orchestrator",
-        )
-
     def test_planner_and_update_spec_writer_names(self) -> None:
         self.make_feature_worktree()
         self.make_orchestrator()
@@ -70,16 +52,16 @@ class StartTests(LauncherTestCase):
     def test_second_launch_reports_alive_and_changes_nothing(self) -> None:
         self.make_feature_worktree()
         self.make_orchestrator()
-        args = ("--feature", "f", "--role", "phase", "--phase", "p", "--window", self.window)
-        pane, _ = self.started(self.launch(*args), name="f-phase-p")
+        args = ("--feature", "f", "--role", "planner", "--window", self.window)
+        pane, _ = self.started(self.launch(*args), name="f-planner")
         self.wait_for_claude(pane)
         panes, windows = len(self.panes()), self.windows()
 
         result = self.launch(*args)
 
-        self.assertEqual((result.returncode, result.stdout), (0, f"alive f-phase-p pane={pane}\n"), result.stderr)
+        self.assertEqual((result.returncode, result.stdout), (0, f"alive f-planner pane={pane}\n"), result.stderr)
         self.assertEqual((len(self.panes()), self.windows()), (panes, windows))
-        self.assertEqual(len(self.named_claudes("f-phase-p")), 1)
+        self.assertEqual(len(self.named_claudes("f-planner")), 1)
 
     def test_a_resumed_claude_in_the_feature_worktree_is_the_orchestrator_not_the_spec_writer(self) -> None:
         feature = self.make_feature_worktree()
@@ -99,11 +81,11 @@ class StartTests(LauncherTestCase):
     def test_only_the_orchestrator_loads_the_usage_mod(self) -> None:
         self.make_feature_worktree()
         orchestrator, _ = self.started(self.launch("--feature", "f", "--role", "orchestrator", "--window", self.window), name="f-orchestrator")
-        phase, _ = self.started(self.launch("--feature", "f", "--role", "phase", "--phase", "p", "--window", self.window), name="f-phase-p")
+        planner, _ = self.started(self.launch("--feature", "f", "--role", "planner", "--window", self.window), name="f-planner")
 
         usage_mod = LAUNCH.parents[1] / "assets/usage-mod"
         self.assertIn(f" --plugin-dir {usage_mod} /sam-mode orchestrator ", self.wait_for_claude(orchestrator))
-        self.assertNotIn("--plugin-dir", self.wait_for_claude(phase))
+        self.assertNotIn("--plugin-dir", self.wait_for_claude(planner))
 
     def test_a_plain_claude_in_the_feature_worktree_is_not_an_orchestrator_never_launched(self) -> None:
         feature = self.make_feature_worktree()
@@ -117,29 +99,29 @@ class StartTests(LauncherTestCase):
     def test_a_name_later_in_the_arguments_is_not_the_session(self) -> None:
         self.make_feature_worktree()
         self.make_orchestrator()
-        decoy = self.make_pane(self.tmp, command="claude --model m --continue say --name f-phase-p")
-        args = ("--feature", "f", "--role", "phase", "--phase", "p")
+        decoy = self.make_pane(self.tmp, command="claude --model m --continue say --name f-planner")
+        args = ("--feature", "f", "--role", "planner")
 
         closed = self.launch(*args, "--close")
 
-        self.assertEqual((closed.returncode, closed.stdout), (0, "absent f-phase-p\n"), closed.stderr)
+        self.assertEqual((closed.returncode, closed.stdout), (0, "absent f-planner\n"), closed.stderr)
         self.assertIn(decoy, self.pane_ids())
-        pane, _ = self.started(self.launch(*args, "--window", self.window), name="f-phase-p")
-        self.assertIn("--name f-phase-p ", self.wait_for_claude(pane))
+        pane, _ = self.started(self.launch(*args, "--window", self.window), name="f-planner")
+        self.assertIn("--name f-planner ", self.wait_for_claude(pane))
 
     def test_a_session_restarted_with_options_before_its_name_is_alive_and_closes(self) -> None:
         self.make_feature_worktree()
-        worktree = self.make_worktree(name="f-phase-a", base="f")
-        args = ("--feature", "f", "--role", "phase", "--phase", "a")
-        for command in ("claude --continue --name f-phase-a", "claude --model m --name f-phase-a"):
+        worktree = self.make_worktree(name="f-planner", base="f")
+        args = ("--feature", "f", "--role", "planner")
+        for command in ("claude --continue --name f-planner", "claude --model m --name f-planner"):
             with self.subTest(command=command):
                 pane = self.make_pane(worktree, command=command)
 
                 alive = self.launch(*args, "--window", self.window)
                 closed = self.launch(*args, "--close")
 
-                self.assertEqual((alive.returncode, alive.stdout), (0, f"alive f-phase-a pane={pane}\n"), alive.stderr)
-                self.assertEqual((closed.returncode, closed.stdout), (0, f"closed f-phase-a pane={pane}\n"), closed.stderr)
+                self.assertEqual((alive.returncode, alive.stdout), (0, f"alive f-planner pane={pane}\n"), alive.stderr)
+                self.assertEqual((closed.returncode, closed.stdout), (0, f"closed f-planner pane={pane}\n"), closed.stderr)
                 self.assertNotIn(pane, self.pane_ids())
 
     def test_the_session_starts_whatever_the_default_shell(self) -> None:
@@ -191,18 +173,18 @@ class StartTests(LauncherTestCase):
     def test_restart_resumes_its_own_conversation_unless_fresh(self) -> None:
         self.make_feature_worktree()
         self.make_orchestrator()
-        args = ("--feature", "f", "--role", "phase", "--phase", "p", "--window", self.window)
-        first, _ = self.started(self.launch(*args), name="f-phase-p")
+        args = ("--feature", "f", "--role", "planner", "--window", self.window)
+        first, _ = self.started(self.launch(*args), name="f-planner")
         first_id = conversation(args=self.wait_for_claude(first), flag="--session-id")
-        self.kill_claude("f-phase-p")
+        self.kill_claude("f-planner")
 
-        resumed, _ = self.started(self.launch(*args), name="f-phase-p")
+        resumed, _ = self.started(self.launch(*args), name="f-planner")
         resumed_args = self.wait_for_claude(resumed)
         self.assertEqual(conversation(args=resumed_args, flag="--resume"), first_id)
-        self.assertIn(f"--name f-phase-p --resume {first_id} /sam-mode phase ", resumed_args)
-        self.kill_claude("f-phase-p")
+        self.assertIn(f"--name f-planner --resume {first_id} /sam-mode planner ", resumed_args)
+        self.kill_claude("f-planner")
 
-        fresh, _ = self.started(self.launch(*args, "--fresh"), name="f-phase-p")
+        fresh, _ = self.started(self.launch(*args, "--fresh"), name="f-planner")
         self.assertNotIn(conversation(args=self.wait_for_claude(fresh), flag="--session-id"), {first_id, None})
 
     def test_two_sessions_in_the_feature_worktree_keep_their_own_conversations(self) -> None:
@@ -230,54 +212,54 @@ class StartTests(LauncherTestCase):
     def test_a_restart_reuses_the_sessions_own_pane(self) -> None:
         self.make_feature_worktree()
         self.make_orchestrator()
-        args = ("--feature", "f", "--role", "phase", "--phase", "p", "--window", self.window)
-        first, _ = self.started(self.launch(*args), name="f-phase-p")
+        args = ("--feature", "f", "--role", "planner", "--window", self.window)
+        first, _ = self.started(self.launch(*args), name="f-planner")
         first_id = conversation(args=self.wait_for_claude(first), flag="--session-id")
-        self.kill_claude("f-phase-p")
+        self.kill_claude("f-planner")
         panes = len(self.panes())
 
-        restarted, _ = self.started(self.launch(*args), name="f-phase-p")
+        restarted, _ = self.started(self.launch(*args), name="f-planner")
 
         self.assertEqual(restarted, first)
         self.assertEqual(len(self.panes()), panes)
-        self.assertEqual(self.tag_of(restarted), "f-phase-p")
+        self.assertEqual(self.tag_of(restarted), "f-planner")
         self.assertEqual(conversation(args=self.wait_for_claude(restarted), flag="--resume"), first_id)
-        (running,) = self.named_claudes("f-phase-p")
+        (running,) = self.named_claudes("f-planner")
 
         again = self.launch(*args)
 
-        self.assertEqual((again.returncode, again.stdout), (0, f"alive f-phase-p pane={first}\n"), again.stderr)
-        self.assertEqual(self.named_claudes("f-phase-p"), [running])
+        self.assertEqual((again.returncode, again.stdout), (0, f"alive f-planner pane={first}\n"), again.stderr)
+        self.assertEqual(self.named_claudes("f-planner"), [running])
 
     def test_a_command_running_in_the_sessions_own_pane_is_never_killed(self) -> None:
         self.make_feature_worktree()
         self.make_orchestrator()
-        args = ("--feature", "f", "--role", "phase", "--phase", "p", "--window", self.window)
-        first, _ = self.started(self.launch(*args), name="f-phase-p")
+        args = ("--feature", "f", "--role", "planner", "--window", self.window)
+        first, _ = self.started(self.launch(*args), name="f-planner")
         self.wait_for_claude(first)
-        self.kill_claude("f-phase-p")
+        self.kill_claude("f-planner")
         self.tmux("send-keys", "-t", first, "sleep 98765", "Enter")
         busy = lambda: [row for row in self.processes() if row.args == "sleep 98765"]
         self.wait_for(busy, message="the developer's command did not start")
 
-        restarted, _ = self.started(self.launch(*args), name="f-phase-p")
+        restarted, _ = self.started(self.launch(*args), name="f-planner")
 
         self.assertNotEqual(restarted, first)
-        self.assertIn("--name f-phase-p ", self.wait_for_claude(restarted))
+        self.assertIn("--name f-planner ", self.wait_for_claude(restarted))
         self.assertTrue(busy(), "the developer's command was killed")
 
     def test_a_command_the_developer_execs_in_the_sessions_own_pane_is_never_killed(self) -> None:
         self.make_feature_worktree()
         self.make_orchestrator()
-        args = ("--feature", "f", "--role", "phase", "--phase", "p", "--window", self.window)
-        first, _ = self.started(self.launch(*args), name="f-phase-p")
+        args = ("--feature", "f", "--role", "planner", "--window", self.window)
+        first, _ = self.started(self.launch(*args), name="f-planner")
         self.wait_for_claude(first)
-        self.kill_claude("f-phase-p")
+        self.kill_claude("f-planner")
         self.tmux("send-keys", "-t", first, "exec sleep 4321", "Enter")
         running = lambda: [row for row in self.processes() if row.args == "sleep 4321"]
         self.wait_for(running, message="the developer's command did not start")
 
-        restarted, _ = self.started(self.launch(*args), name="f-phase-p")
+        restarted, _ = self.started(self.launch(*args), name="f-planner")
 
         self.assertNotEqual(restarted, first)
         self.assertTrue(running(), "the developer's command was killed")
@@ -301,15 +283,15 @@ class StartTests(LauncherTestCase):
         self.make_feature_worktree()
         self.make_orchestrator()
         self.tmux("set-option", "-g", "default-shell", zsh)
-        args = ("--feature", "f", "--role", "phase", "--phase", "p", "--window", self.window)
-        first, _ = self.started(self.launch(*args), name="f-phase-p")
+        args = ("--feature", "f", "--role", "planner", "--window", self.window)
+        first, _ = self.started(self.launch(*args), name="f-planner")
         self.wait_for_claude(first)
-        self.kill_claude("f-phase-p")
+        self.kill_claude("f-planner")
         at_prompt = lambda: helpers.exists() and self.tmux("display-message", "-p", "-t", first, "#{pane_current_command}").strip() == "zsh"
         self.wait_for(at_prompt, message="the login zsh did not reach its prompt")
         panes = len(self.panes())
 
-        restarted, _ = self.started(self.launch(*args), name="f-phase-p")
+        restarted, _ = self.started(self.launch(*args), name="f-planner")
 
         self.assertEqual(restarted, first)
         self.assertEqual(len(self.panes()), panes)
@@ -332,28 +314,28 @@ class StartTests(LauncherTestCase):
     def test_a_pane_left_by_another_session_is_never_reused(self) -> None:
         self.make_feature_worktree()
         self.make_orchestrator()
-        other, _ = self.started(self.launch("--feature", "f", "--role", "phase", "--phase", "q", "--window", self.window), name="f-phase-q")
+        other, _ = self.started(self.launch("--feature", "f", "--role", "spec", "--update", "1", "--window", self.window), name="f-spec-1")
         self.wait_for_claude(other)
-        self.kill_claude("f-phase-q")
+        self.kill_claude("f-spec-1")
 
-        pane, _ = self.started(self.launch("--feature", "f", "--role", "phase", "--phase", "p", "--window", self.window), name="f-phase-p")
+        pane, _ = self.started(self.launch("--feature", "f", "--role", "planner", "--window", self.window), name="f-planner")
 
         self.assertNotEqual(pane, other)
-        self.assertIn("--name f-phase-p ", self.wait_for_claude(pane))
+        self.assertIn("--name f-planner ", self.wait_for_claude(pane))
         self.assertIn(other, self.pane_ids())
         self.assertIsNone(self.claude_in_pane(other))
 
     def test_a_tagged_pane_with_a_claude_running_is_never_reused(self) -> None:
         self.make_feature_worktree()
         self.make_orchestrator()
-        args = ("--feature", "f", "--role", "phase", "--phase", "p", "--window", self.window)
-        occupied, _ = self.started(self.launch(*args), name="f-phase-p")
+        args = ("--feature", "f", "--role", "planner", "--window", self.window)
+        occupied, _ = self.started(self.launch(*args), name="f-planner")
         self.wait_for_claude(occupied)
-        self.kill_claude("f-phase-p")
+        self.kill_claude("f-planner")
         self.tmux("respawn-pane", "-k", "-t", occupied, "claude --name someone-else")
         self.wait_for_claude(occupied)
 
-        pane, _ = self.started(self.launch(*args), name="f-phase-p")
+        pane, _ = self.started(self.launch(*args), name="f-planner")
 
         self.assertNotEqual(pane, occupied)
         self.assertIn("--name someone-else", self.claude_in_pane(occupied) or "")
@@ -431,6 +413,18 @@ class RoadmapTests(LauncherTestCase):
         self.started(self.launch_planner(), name="f-planner")
 
         self.assertIn(" roadmap=- plan=- ", self.prompt_of("f-planner"))
+
+    def test_the_prompt_names_the_features_roadmap_and_plan(self) -> None:
+        feature = self.make_feature_worktree()
+        self.commit_in(feature, relative=f".foundry/feature-roadmaps/{ROADMAP_ID}/README.md")
+        self.make_orchestrator()
+
+        self.started(self.launch_planner(), name="f-planner")
+
+        self.assertEqual(
+            self.prompt_of("f-planner"),
+            f"/sam-mode planner feature=f phase=- update=- roadmap=.foundry/feature-roadmaps/{ROADMAP_ID} plan=.foundry/plans/{ROADMAP_ID}/README.md orchestrator=f-orchestrator",
+        )
 
     def test_two_matching_roadmaps_fail(self) -> None:
         feature = self.make_feature_worktree()
@@ -523,7 +517,10 @@ class ArgumentTests(LauncherTestCase):
             ["--feature", "f", "--role", "orchestrator", "--remove"],
             ["--feature", "f", "--role", "planner", "--repo", "/r", "--window", "@0"],
             ["--feature", "f", "--role", "spec", "--repo", "/r"],
-            ["--feature", "f", "--role", "phase", "--phase", "p", "--repo", "/r", "--close"],
+            ["--feature", "f", "--role", "phase", "--phase", "p", "--window", "@0"],
+            ["--feature", "f", "--role", "phase", "--phase", "p", "--model", "m"],
+            ["--feature", "f", "--role", "phase", "--phase", "p", "--fresh"],
+            ["--feature", "f", "--role", "phase", "--phase", "p", "--close"],
             ["--feature", "f", "--role", "phase", "--phase", "p", "--repo"],
             ["--print-window", "--repo", "/r"],
             ["--print-window", "--feature", "f"],
@@ -545,16 +542,11 @@ class ArgumentTests(LauncherTestCase):
 
     def test_a_feature_name_that_another_features_session_could_have_is_refused(self) -> None:
         self.make_feature_worktree()
-        for feature, role, taken in (("a-phase", "planner", ("a", "phase", "planner")), ("query-planner", "spec", ("query", "planner", None))):
+        for feature, role in (("a-phase", "planner"), ("query-planner", "spec")):
             with self.subTest(feature=feature):
                 result = self.launch("--feature", feature, "--role", role, "--window", self.window)
                 self.assertEqual(result.returncode, 2, result.stderr)
                 self.assertIn("Usage:", result.stderr)
-                taken_feature, taken_role, taken_phase = taken
-                self.run_tool(["workmux", "add", taken_feature, "--headless", "--base", "origin/main"], check=True)
-                self.make_orchestrator(taken_feature)
-                phase = ("--phase", taken_phase) if taken_phase else ()
-                self.started(self.launch("--feature", taken_feature, "--role", taken_role, *phase, "--window", self.window), name=f"{taken_feature}-{taken_role}" + (f"-{taken_phase}" if taken_phase else ""))
 
 
 if __name__ == "__main__":

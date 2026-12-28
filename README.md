@@ -75,6 +75,7 @@ Each package has its own version and its own tags, named `<package>--v<version>`
 | `review`           | skills: `pr-context`, `quick-review`, `thermo-nuclear-code-quality-review`, `thermo-nuclear-review`; agents: `thermo-nuclear-code-quality-review-subagent`, `thermo-nuclear-review-subagent` | Branch-level correctness, security and maintainability audits, plus a pull-request context page. |
 | `skill-creation`   | skills: `design-skill`                                    | Design, draft, validate and iterate on agent skills.                                        |
 | `s-stack`          | skills: `sam-mode`                                                                                                                                                        | Run one large feature as cooperating Claude Code agents, with each phase in its own worktree. |
+| `theo-3g-repo-audit` | skills: `audit-repo` | Theo's Codebase Speed Playbook as a nine-phase repository audit that reports ranked wins and builds the ones you agree. |
 | `ui`               | skills: `uncodixify`; instructions: `ui-floor` | Remove machine-generated UI slop and restore visual quality.                                |
 
 Each package declares its sibling dependencies in `apm.yml`, so installing one package pulls in the primitives it references. See `[docs/DEPENDENCY-CONTRACTS.md](docs/DEPENDENCY-CONTRACTS.md)` for the dependency graph.
@@ -167,6 +168,7 @@ Each package declares its sibling dependencies in `apm.yml`, so installing one p
 | `thermo-nuclear-review`              | `review`           | Comprehensive security and correctness audit of a branch's changes. Use for thermo nuclear, thermonuclear, or deep review requests, or branch/PR diff audits…     |
 | `design-skill`                       | `skill-creation`   | Design, draft, validate, and iterate on agent skills. Use when the user asks to create, design, improve, or test a skill, especially when the skill's goal, b…    |
 | `sam-mode`                           | `s-stack`          | Run one large feature as a group of cooperating Claude Code agents: a spec writer, an orchestrator and a planner as main sessions in tmux panes, and phase agent…    |
+| `audit-repo` | `theo-3g-repo-audit` | Audit a repository with Theo's Codebase Speed Playbook: list nine numbered phases, ask which to run, report ranked and measured findings, then build the wins the user agrees as draft PRs. |
 | `uncodixify`                         | `ui`               | Guides UI design away from generic AI aesthetic patterns ("Codex UI") toward human-designed, functional interfaces inspired by Linear, Raycast, Stripe, and G…    |
 
 The `Trigger` column is the `description` field of each `SKILL.md`, truncated to 160 characters. It is quoted, not paraphrased. The `git-diff-*` skills assume a base branch of `main`.

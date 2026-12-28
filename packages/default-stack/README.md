@@ -16,6 +16,7 @@ This package ships no primitives of its own; it exists so a consumer can install
 - `review`
 - `s-stack`
 - `skill-creation`
+- `theo-3g-repo-audit`
 
 ## Install
 

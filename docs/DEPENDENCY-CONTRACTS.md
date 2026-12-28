@@ -103,9 +103,9 @@ APM resolves the range against the `planning--v<version>` tags that CI creates o
 
 ## The meta-package
 
-`packages/default-stack/apm.yml` lists ten sibling packages as `- path: ../<name>` entries and therefore omits `dependencies: {}`, which is non-empty. Installing `packages/default-stack` is the one-command route to the default stack.
+`packages/default-stack/apm.yml` lists eleven sibling packages as `- path: ../<name>` entries and therefore omits `dependencies: {}`, which is non-empty. Installing `packages/default-stack` is the one-command route to the default stack.
 
-Those ten direct dependencies pull in two more transitively, so a single meta-package install resolves twelve packages:
+Those eleven direct dependencies pull in two more transitively, so a single meta-package install resolves thirteen packages:
 
 ```text
 default-stack
@@ -118,7 +118,8 @@ default-stack
 ├── repo-maintenance
 ├── review
 ├── s-stack          -> coding-style, deep-interview, p-stack, planning, pr, review
-└── skill-creation   -> deep-interview, repo-maintenance
+├── skill-creation   -> deep-interview, repo-maintenance
+└── theo-3g-repo-audit
 
 transitively added: planning, deep-interview
 planning             -> deep-interview, review
@@ -267,7 +268,7 @@ Two levels are not enough: `meta → {base, mid → base}` alone audits clean. T
 
 **Scope.** Only the meta-package's own lockfile would be affected. Consumer-side installs of the same manifest audit cleanly, and `apm install --frozen` still succeeds in place.
 
-**Handling.** The manifest keeps its ten declared requirements rather than dropping the direct edges that duplicate a transitive path (`coding-style`, `p-stack`, `pr`, `repo-maintenance` and `review`). Dropping those direct edges would state the default stack's contents only indirectly, so its contract would silently change whenever a sibling's dependencies change. The cost is that giving any of those five a sibling dependency would break `default-stack`'s own `apm audit --ci`, which `tests/structural/run-tier1.sh` now expects to pass.
+**Handling.** The manifest keeps its eleven declared requirements rather than dropping the direct edges that duplicate a transitive path (`coding-style`, `p-stack`, `pr`, `repo-maintenance` and `review`). Dropping those direct edges would state the default stack's contents only indirectly, so its contract would silently change whenever a sibling's dependencies change. The cost is that giving any of those five a sibling dependency would break `default-stack`'s own `apm audit --ci`, which `tests/structural/run-tier1.sh` now expects to pass.
 
 ### `apm audit --ci` reports drift on `default-stack`'s relativised lockfile
 

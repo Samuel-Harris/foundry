@@ -1,4 +1,4 @@
-### 9. Faster CI
+### 7. Faster CI
 
 **Make CI at least 2x faster. Aim for 4x.**
 

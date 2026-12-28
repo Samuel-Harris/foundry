@@ -87,7 +87,7 @@ The object that replaces `__REPORT_JSON__` in a template, built from the phase f
 ```
 
 - `commit` is the default-branch commit that was audited.
-- `phases` holds the nine phases in order, each with the `number`, `name`, `status`,
+- `phases` holds the seven phases in order, each with the `number`, `name`, `status`,
   `summary` and `baseline` of its phase file. A phase the user left out has the
   status `not chosen`.
 - `findings` is every surviving finding after merging, ordered by `win` from high to

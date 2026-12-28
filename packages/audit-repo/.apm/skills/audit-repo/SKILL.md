@@ -1,6 +1,6 @@
 ---
 name: audit-repo
-description: "Audit a repository with Theo's Codebase Speed Playbook: nine numbered phases covering agent-history retention, compute bottlenecks, slow tool calls, a hidden 10x win hunt, evals from history, a slop audit, cost and wait time, a useless-test purge and faster CI. Lists the phases, asks which to run, reports ranked and measured findings, then builds only the wins the user agrees as draft PRs. Use for /audit-repo, 'audit this repo', 'run Theo's playbook', or a request to make a codebase, its tests or its CI faster or cheaper for people and agents."
+description: "Audit a repository with Theo's Codebase Speed Playbook: seven numbered phases covering agent-history retention, compute bottlenecks, slow tool calls, a slop audit, cost and wait time, a useless-test purge and faster CI. Lists the phases, asks which to run, reports ranked and measured findings, then builds only the wins the user agrees as draft PRs. Use for /audit-repo, 'audit this repo', 'run Theo's playbook', or a request to make a codebase, its tests or its CI faster or cheaper for people and agents."
 ---
 
 # Audit repo
@@ -10,26 +10,24 @@ description: "Audit a repository with Theo's Codebase Speed Playbook: nine numbe
 ## 1. Choose phases
 
 Show this table, then ask which phases to run. The user may answer with numbers, a
-list, a range such as `6-9`, or "all of them". Do nothing else until they answer.
+list, a range such as `4-7`, or "all of them". Do nothing else until they answer.
 
 | # | Phase | Finds | Cost | PR label |
 | --- | --- | --- | --- | --- |
 | 1 | [Keep agent history](playbooks/keep-agent-history.md) | Harnesses that keep less than six months of history | Light | |
 | 2 | [Compute bottlenecks](playbooks/compute-bottlenecks.md) | Where agents ran short of CPU, RAM or machines | Light | `COMPUTE WINS` |
 | 3 | [Slow tool calls](playbooks/slow-tool-calls.md) | Tool calls agents waited on, and what could be 10x faster | Light | `TOOL CALL WINS` |
-| 4 | [Hidden 10x win hunt](playbooks/hidden-10x-win-hunt.md) | A 10x performance win in the runtime | Heavy | `10WH (10x Win Hunt)` |
-| 5 | [History into evals](playbooks/history-into-evals.md) | Recurring agent failures worth an eval | Heavy | |
-| 6 | [Slop audit](playbooks/slop-audit.md) | Junk code LLMs added, read file by file | Heavy | |
-| 7 | [Cost and wait time](playbooks/cost-and-wait-time.md) | What costs money or makes users wait | Heavy | |
-| 8 | [Useless test purge](playbooks/useless-test-purge.md) | Slow, flaky and junk tests | Heavy | |
-| 9 | [Faster CI](playbooks/faster-ci.md) | CI at least 2x faster, aiming for 4x | Light | `CI Win` |
+| 4 | [Slop audit](playbooks/slop-audit.md) | Junk code LLMs added, read file by file | Heavy | |
+| 5 | [Cost and wait time](playbooks/cost-and-wait-time.md) | What costs money or makes users wait | Heavy | |
+| 6 | [Useless test purge](playbooks/useless-test-purge.md) | Slow, flaky and junk tests | Heavy | |
+| 7 | [Faster CI](playbooks/faster-ci.md) | CI at least 2x faster, aiming for 4x | Light | `CI Win` |
 
 A light phase is scripts and API calls, and takes minutes. A heavy phase fans out
 many subagents or runs the test suite repeatedly. Before starting one, say what it
 will cost.
 
-Run the chosen phases in number order. Phases 2, 3 and 5 read agent history, so they
-see only what phase 1 finds still on disk.
+Run the chosen phases in number order. Phases 2 and 3 read agent history, so they see
+only what phase 1 finds still on disk.
 
 ## Ground rules
 
@@ -76,7 +74,7 @@ where the host supports that. Keep transcripts and file dumps out of your own
 context. Each phase writes `$RUN/findings/<number>.json`, such as `3.json`, in the
 shape [`references/report-data.md`](references/report-data.md) defines.
 
-Phases 2, 3 and 5 read the same sessions. Extract the tool calls once, as
+Phases 2 and 3 read the same sessions. Extract the tool calls once, as
 [`references/agent-history.md`](references/agent-history.md) describes, and share the
 result.
 

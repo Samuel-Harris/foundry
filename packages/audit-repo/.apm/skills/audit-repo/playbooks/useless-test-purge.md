@@ -1,4 +1,4 @@
-### 8. Useless test purge
+### 6. Useless test purge
 
 **Sort every test into keep, trim or delete, with numbers before and after.**
 

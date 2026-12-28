@@ -18,7 +18,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:80c8727610187d04c737fd5d870264b639464214e43a5682904fc824904ecf38
+  content_hash: sha256:45e1936dc58154a904dbfaf6b129229eada160f27eb7f71e1e424ee103a4ea55
 - kind: project-relative
   target: claude
   value: .claude/skills/audit-repo/playbooks/compute-bottlenecks.md
@@ -36,7 +36,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:de7e8fef2131a95e4d9a3cc4efea8d2d877f6c8bff798cc932d0e66cd245a0ed
+  content_hash: sha256:3e5b7cb115add8b623db2f95b133e1f9c629f3756c4b4041b603ff7bcf092dd4
 - kind: project-relative
   target: claude
   value: .claude/skills/audit-repo/playbooks/faster-ci.md
@@ -45,25 +45,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:122c31fc8419c6fb76bbe7d62fe70405607daa370ee485f9fddb8f0b62b6c623
-- kind: project-relative
-  target: claude
-  value: .claude/skills/audit-repo/playbooks/hidden-10x-win-hunt.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:e83ecc52607de870e173a0d05977f1e95f733f79a968d726c73a129729585938
-- kind: project-relative
-  target: claude
-  value: .claude/skills/audit-repo/playbooks/history-into-evals.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:486a0460e5d78d87654460cea6ced24c3c52ba1daaac0cd935bc7864fdf10157
+  content_hash: sha256:710a1c6b1d29d3a433559c1b687e4c3a7db93f275e13c7a2f529ceb052993076
 - kind: project-relative
   target: claude
   value: .claude/skills/audit-repo/playbooks/keep-agent-history.md
@@ -81,7 +63,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:ce5697672823735acd418d00752cf47fa724950b7014cdb0b30d78f0b23e44bc
+  content_hash: sha256:051e665c3a17cc181c15110c2713b33b0b31853048ba6387b4cf90e998b9edb0
 - kind: project-relative
   target: claude
   value: .claude/skills/audit-repo/playbooks/slow-tool-calls.md
@@ -99,7 +81,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:f73db997ebcdfe341f36602bfff91a2b00159b72648482e93b15fc91612ea12f
+  content_hash: sha256:bc6c3afa7eed83c93bcdf35b7f376d32dda2af54d3b352d204aa61af92bd19cf
 - kind: project-relative
   target: claude
   value: .claude/skills/audit-repo/references/agent-history.md
@@ -117,7 +99,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:de0dd2b0c92b4067f786476fff821ed59e45c96a3f1adebbe5aa7018de234a6d
+  content_hash: sha256:5a39da6955319ab33ab53d5239f6a9ec761221097a0b25d16ce6484d9d985ba1
 - kind: project-relative
   target: claude
   value: .claude/skills/audit-repo/references/report.canvas.tsx
@@ -153,7 +135,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:80c8727610187d04c737fd5d870264b639464214e43a5682904fc824904ecf38
+  content_hash: sha256:45e1936dc58154a904dbfaf6b129229eada160f27eb7f71e1e424ee103a4ea55
 - kind: project-relative
   target: legacy
   value: .agents/skills/audit-repo/playbooks/compute-bottlenecks.md
@@ -171,7 +153,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:de7e8fef2131a95e4d9a3cc4efea8d2d877f6c8bff798cc932d0e66cd245a0ed
+  content_hash: sha256:3e5b7cb115add8b623db2f95b133e1f9c629f3756c4b4041b603ff7bcf092dd4
 - kind: project-relative
   target: legacy
   value: .agents/skills/audit-repo/playbooks/faster-ci.md
@@ -180,7 +162,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:122c31fc8419c6fb76bbe7d62fe70405607daa370ee485f9fddb8f0b62b6c623
+  content_hash: sha256:710a1c6b1d29d3a433559c1b687e4c3a7db93f275e13c7a2f529ceb052993076
 - kind: project-relative
   target: legacy
   value: .agents/skills/audit-repo/playbooks/hidden-10x-win-hunt.md
@@ -216,7 +198,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:ce5697672823735acd418d00752cf47fa724950b7014cdb0b30d78f0b23e44bc
+  content_hash: sha256:051e665c3a17cc181c15110c2713b33b0b31853048ba6387b4cf90e998b9edb0
 - kind: project-relative
   target: legacy
   value: .agents/skills/audit-repo/playbooks/slow-tool-calls.md
@@ -234,7 +216,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:f73db997ebcdfe341f36602bfff91a2b00159b72648482e93b15fc91612ea12f
+  content_hash: sha256:bc6c3afa7eed83c93bcdf35b7f376d32dda2af54d3b352d204aa61af92bd19cf
 - kind: project-relative
   target: legacy
   value: .agents/skills/audit-repo/references/agent-history.md
@@ -252,7 +234,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:de0dd2b0c92b4067f786476fff821ed59e45c96a3f1adebbe5aa7018de234a6d
+  content_hash: sha256:5a39da6955319ab33ab53d5239f6a9ec761221097a0b25d16ce6484d9d985ba1
 - kind: project-relative
   target: legacy
   value: .agents/skills/audit-repo/references/report.canvas.tsx
@@ -292,8 +274,6 @@ local_deployed_files:
 - .claude/skills/audit-repo/playbooks/compute-bottlenecks.md
 - .claude/skills/audit-repo/playbooks/cost-and-wait-time.md
 - .claude/skills/audit-repo/playbooks/faster-ci.md
-- .claude/skills/audit-repo/playbooks/hidden-10x-win-hunt.md
-- .claude/skills/audit-repo/playbooks/history-into-evals.md
 - .claude/skills/audit-repo/playbooks/keep-agent-history.md
 - .claude/skills/audit-repo/playbooks/slop-audit.md
 - .claude/skills/audit-repo/playbooks/slow-tool-calls.md
@@ -303,31 +283,29 @@ local_deployed_files:
 - .claude/skills/audit-repo/references/report.canvas.tsx
 - .claude/skills/audit-repo/references/report.html
 local_deployed_file_hashes:
-  .agents/skills/audit-repo/SKILL.md: sha256:80c8727610187d04c737fd5d870264b639464214e43a5682904fc824904ecf38
+  .agents/skills/audit-repo/SKILL.md: sha256:45e1936dc58154a904dbfaf6b129229eada160f27eb7f71e1e424ee103a4ea55
   .agents/skills/audit-repo/playbooks/compute-bottlenecks.md: sha256:757a25d2b4a9b1132e366b4775784f1051f40547f179597aced30303006d22fa
-  .agents/skills/audit-repo/playbooks/cost-and-wait-time.md: sha256:de7e8fef2131a95e4d9a3cc4efea8d2d877f6c8bff798cc932d0e66cd245a0ed
-  .agents/skills/audit-repo/playbooks/faster-ci.md: sha256:122c31fc8419c6fb76bbe7d62fe70405607daa370ee485f9fddb8f0b62b6c623
+  .agents/skills/audit-repo/playbooks/cost-and-wait-time.md: sha256:3e5b7cb115add8b623db2f95b133e1f9c629f3756c4b4041b603ff7bcf092dd4
+  .agents/skills/audit-repo/playbooks/faster-ci.md: sha256:710a1c6b1d29d3a433559c1b687e4c3a7db93f275e13c7a2f529ceb052993076
   .agents/skills/audit-repo/playbooks/hidden-10x-win-hunt.md: sha256:e83ecc52607de870e173a0d05977f1e95f733f79a968d726c73a129729585938
   .agents/skills/audit-repo/playbooks/history-into-evals.md: sha256:486a0460e5d78d87654460cea6ced24c3c52ba1daaac0cd935bc7864fdf10157
   .agents/skills/audit-repo/playbooks/keep-agent-history.md: sha256:6ecd7d3d627c0d8a122ba5c48c3e9d96d06ce72f51620f77c2e9e3cdc45441ed
-  .agents/skills/audit-repo/playbooks/slop-audit.md: sha256:ce5697672823735acd418d00752cf47fa724950b7014cdb0b30d78f0b23e44bc
+  .agents/skills/audit-repo/playbooks/slop-audit.md: sha256:051e665c3a17cc181c15110c2713b33b0b31853048ba6387b4cf90e998b9edb0
   .agents/skills/audit-repo/playbooks/slow-tool-calls.md: sha256:9340c7161483510d484896ece2f321d947b20421255b3f49101485ddb1d96c31
-  .agents/skills/audit-repo/playbooks/useless-test-purge.md: sha256:f73db997ebcdfe341f36602bfff91a2b00159b72648482e93b15fc91612ea12f
+  .agents/skills/audit-repo/playbooks/useless-test-purge.md: sha256:bc6c3afa7eed83c93bcdf35b7f376d32dda2af54d3b352d204aa61af92bd19cf
   .agents/skills/audit-repo/references/agent-history.md: sha256:c4ff62506784dd1b20d14d287636282eaea2b085ff34cf9c0516ac266a1adbcf
-  .agents/skills/audit-repo/references/report-data.md: sha256:de0dd2b0c92b4067f786476fff821ed59e45c96a3f1adebbe5aa7018de234a6d
+  .agents/skills/audit-repo/references/report-data.md: sha256:5a39da6955319ab33ab53d5239f6a9ec761221097a0b25d16ce6484d9d985ba1
   .agents/skills/audit-repo/references/report.canvas.tsx: sha256:13e642d5fef3ee680ab7e3f2a0edd40613d02e22cdb0b5eb46b3ce1592db8a74
   .agents/skills/audit-repo/references/report.html: sha256:c911db4533f72aba3767b7c8e2fa14007f9f933e25269ad4a4218afe02d18565
-  .claude/skills/audit-repo/SKILL.md: sha256:80c8727610187d04c737fd5d870264b639464214e43a5682904fc824904ecf38
+  .claude/skills/audit-repo/SKILL.md: sha256:45e1936dc58154a904dbfaf6b129229eada160f27eb7f71e1e424ee103a4ea55
   .claude/skills/audit-repo/playbooks/compute-bottlenecks.md: sha256:757a25d2b4a9b1132e366b4775784f1051f40547f179597aced30303006d22fa
-  .claude/skills/audit-repo/playbooks/cost-and-wait-time.md: sha256:de7e8fef2131a95e4d9a3cc4efea8d2d877f6c8bff798cc932d0e66cd245a0ed
-  .claude/skills/audit-repo/playbooks/faster-ci.md: sha256:122c31fc8419c6fb76bbe7d62fe70405607daa370ee485f9fddb8f0b62b6c623
-  .claude/skills/audit-repo/playbooks/hidden-10x-win-hunt.md: sha256:e83ecc52607de870e173a0d05977f1e95f733f79a968d726c73a129729585938
-  .claude/skills/audit-repo/playbooks/history-into-evals.md: sha256:486a0460e5d78d87654460cea6ced24c3c52ba1daaac0cd935bc7864fdf10157
+  .claude/skills/audit-repo/playbooks/cost-and-wait-time.md: sha256:3e5b7cb115add8b623db2f95b133e1f9c629f3756c4b4041b603ff7bcf092dd4
+  .claude/skills/audit-repo/playbooks/faster-ci.md: sha256:710a1c6b1d29d3a433559c1b687e4c3a7db93f275e13c7a2f529ceb052993076
   .claude/skills/audit-repo/playbooks/keep-agent-history.md: sha256:6ecd7d3d627c0d8a122ba5c48c3e9d96d06ce72f51620f77c2e9e3cdc45441ed
-  .claude/skills/audit-repo/playbooks/slop-audit.md: sha256:ce5697672823735acd418d00752cf47fa724950b7014cdb0b30d78f0b23e44bc
+  .claude/skills/audit-repo/playbooks/slop-audit.md: sha256:051e665c3a17cc181c15110c2713b33b0b31853048ba6387b4cf90e998b9edb0
   .claude/skills/audit-repo/playbooks/slow-tool-calls.md: sha256:9340c7161483510d484896ece2f321d947b20421255b3f49101485ddb1d96c31
-  .claude/skills/audit-repo/playbooks/useless-test-purge.md: sha256:f73db997ebcdfe341f36602bfff91a2b00159b72648482e93b15fc91612ea12f
+  .claude/skills/audit-repo/playbooks/useless-test-purge.md: sha256:bc6c3afa7eed83c93bcdf35b7f376d32dda2af54d3b352d204aa61af92bd19cf
   .claude/skills/audit-repo/references/agent-history.md: sha256:c4ff62506784dd1b20d14d287636282eaea2b085ff34cf9c0516ac266a1adbcf
-  .claude/skills/audit-repo/references/report-data.md: sha256:de0dd2b0c92b4067f786476fff821ed59e45c96a3f1adebbe5aa7018de234a6d
+  .claude/skills/audit-repo/references/report-data.md: sha256:5a39da6955319ab33ab53d5239f6a9ec761221097a0b25d16ce6484d9d985ba1
   .claude/skills/audit-repo/references/report.canvas.tsx: sha256:13e642d5fef3ee680ab7e3f2a0edd40613d02e22cdb0b5eb46b3ce1592db8a74
   .claude/skills/audit-repo/references/report.html: sha256:c911db4533f72aba3767b7c8e2fa14007f9f933e25269ad4a4218afe02d18565

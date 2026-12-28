@@ -1,4 +1,4 @@
-### 6. Slop audit
+### 4. Slop audit
 
 **Read every file, and make a second agent prove the code is needed.** Leave no
 stone unturned.

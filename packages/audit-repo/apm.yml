@@ -1,6 +1,6 @@
-name: theo-3g-repo-audit
+name: audit-repo
 version: "0.1.0"
-description: "Theo's Codebase Speed Playbook as a nine-phase repository audit that reports ranked wins and builds the ones you agree."
+description: "Theo's Codebase Speed Playbook as a seven-phase repository audit that reports ranked wins and builds the ones you agree."
 author: sam
 license: MIT
 repository: https://github.com/Samuel-Harris/foundry

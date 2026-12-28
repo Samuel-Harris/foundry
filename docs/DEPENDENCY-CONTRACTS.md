@@ -109,6 +109,7 @@ Those eleven direct dependencies pull in two more transitively, so a single meta
 
 ```text
 default-stack
+├── audit-repo
 ├── coding-style
 ├── execution        -> pr, review
 ├── git-diff
@@ -118,8 +119,7 @@ default-stack
 ├── repo-maintenance
 ├── review
 ├── s-stack          -> coding-style, deep-interview, p-stack, planning, pr, review
-├── skill-creation   -> deep-interview, repo-maintenance
-└── theo-3g-repo-audit
+└── skill-creation   -> deep-interview, repo-maintenance
 
 transitively added: planning, deep-interview
 planning             -> deep-interview, review

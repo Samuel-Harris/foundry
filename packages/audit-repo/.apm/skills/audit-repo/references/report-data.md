@@ -6,7 +6,7 @@ Each phase writes `$RUN/findings/<number>.json`:
 
 ```json
 {
-  "number": 3,
+  "number": 2,
   "name": "Slow tool calls",
   "status": "run",
   "summary": "Agents waited 9h40m on tool calls in 30 days; three commands account for 70%.",
@@ -27,8 +27,8 @@ Each phase writes `$RUN/findings/<number>.json`:
 
 ```json
 {
-  "id": "3.2",
-  "phase": 3,
+  "id": "2.2",
+  "phase": 2,
   "title": "Run only the affected package's tests",
   "today": "Agents run the whole suite after every edit.",
   "proposed": "Add a script that runs the tests for the changed package.",
@@ -73,7 +73,7 @@ The object that replaces `__REPORT_JSON__` in a template, built from the phase f
   "date": "2026-12-28",
   "phases": [
     {
-      "number": 3,
+      "number": 2,
       "name": "Slow tool calls",
       "status": "run",
       "summary": "Agents waited 9h40m on tool calls in 30 days; three commands account for 70%.",
@@ -81,13 +81,13 @@ The object that replaces `__REPORT_JSON__` in a template, built from the phase f
     }
   ],
   "findings": [],
-  "dropped": [{ "phase": 3, "title": "Cache the lint step", "reason": "Already cached; the slow runs were cold starts." }],
+  "dropped": [{ "phase": 2, "title": "Cache the lint step", "reason": "Already cached; the slow runs were cold starts." }],
   "coverage": ["Cursor transcripts carry no timestamps, so waiting time is from Claude Code only."]
 }
 ```
 
 - `commit` is the default-branch commit that was audited.
-- `phases` holds the seven phases in order, each with the `number`, `name`, `status`,
+- `phases` holds the six phases in order, each with the `number`, `name`, `status`,
   `summary` and `baseline` of its phase file. A phase the user left out has the
   status `not chosen`.
 - `findings` is every surviving finding after merging, ordered by `win` from high to

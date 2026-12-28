@@ -1,8 +1,7 @@
 # Agent history
 
-Where Claude Code and Cursor keep session transcripts on this machine, and how long
-they keep them. Both tools change, so confirm a setting against the documentation for
-the installed version before proposing a change to it.
+Where Claude Code and Cursor keep session transcripts on this machine, and how to
+read them.
 
 ## Claude Code
 
@@ -27,16 +26,6 @@ the installed version before proposing a change to it.
   - Count each tool-call id once, since a resumed session repeats lines.
   - Give both the sum and the time with overlapping calls merged.
   - Leave out the session that is running the audit.
-- **Retention.** `cleanupPeriodDays`, a whole number of days. Without it Claude Code
-  keeps 30 days. It may be set in `~/.claude/settings.json`, in the project's
-  `.claude/settings.json` or `.claude/settings.local.json`, or in managed settings,
-  so read all of them and report which one wins. Six months is `183`; `0` is not
-  valid. Subagent transcripts go when their session does.
-- **Evidence of loss.** Report the oldest transcript by file modification time and
-  by first event; a resumed session makes the two differ. Count the session ids in
-  the prompt history, `~/.claude/history.jsonl`, that have no transcript left.
-- **Proposed change.** Set `cleanupPeriodDays` in `~/.claude/settings.json` so that
-  it applies to every project.
 
 ## Cursor
 
@@ -50,19 +39,6 @@ the installed version before proposing a change to it.
 - **Timing.** Lines hold tool calls but no timestamps, and recent transcripts hold no
   tool results either. A transcript shows what was run, not whether it failed or how
   long it took. The file's modification time dates the session.
-- **Retention.** Cursor documents no setting that controls how long these files are
-  kept. Measure it: report the date of the oldest transcript, and whether transcripts
-  are being written at all. Only when the oldest is younger than six months and the
-  machine has used Cursor for longer, report that history is being lost and that no
-  setting was found to stop it, and propose copying the folder somewhere durable on a
-  schedule.
-
-## Other harnesses
-
-Look for other code agents' folders in the home directory, such as `~/.codex`,
-`~/.gemini`, `~/.grok`, `~/.config/opencode` and `~/.aider`. Test each path on its
-own, since an unmatched glob stops the whole command in zsh. Name each one found as
-`not checked`. This skill does not read them.
 
 ## Reading history
 
@@ -73,3 +49,5 @@ own, since an unmatched glob stops the whole command in zsh. Name each one found
 - Count a hit only when it is the command's own output or failure. A command that
   reads a file containing `Killed` or `ENOMEM` is not a kill.
 - Transcripts hold secrets and private text. Keep derived files under `$RUN`.
+- Say in the coverage notes how far back the surviving history goes, and that other
+  harnesses and other machines were not read.

@@ -1,8 +1,8 @@
-### 2. Compute bottlenecks
+### 1. Compute bottlenecks
 
 **Find where agents ran short of CPU, RAM or machines, so more of them can run in
 parallel.** This phase owns contention, kills and stalls. How long a healthy command
-takes belongs to phase 3.
+takes belongs to phase 2.
 
 1. Extract this repository's tool calls as
    [`../references/agent-history.md`](../references/agent-history.md) describes. Record

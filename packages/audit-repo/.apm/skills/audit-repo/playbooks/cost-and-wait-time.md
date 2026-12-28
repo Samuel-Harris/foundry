@@ -1,4 +1,4 @@
-### 5. Cost and wait time
+### 4. Cost and wait time
 
 **Find everything that costs money or makes users wait, and let only the ideas that
 survive a challenge through.**

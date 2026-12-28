@@ -1,4 +1,4 @@
-### 3. Slow tool calls
+### 2. Slow tool calls
 
 **Answer three questions: where were tool calls slow, how much time went on waiting,
 and what can be 10x faster?**

@@ -1,0 +1,14 @@
+name: deep-research
+version: "0.1.0"
+description: "Investigate questions that need external evidence."
+author: sam
+license: MIT
+repository: https://github.com/Samuel-Harris/foundry
+targets:
+  - cursor
+  - claude
+  - copilot
+includes: auto
+dependencies: {}
+scripts:
+  check: apm audit --ci

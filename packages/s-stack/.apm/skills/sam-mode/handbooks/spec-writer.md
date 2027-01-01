@@ -27,14 +27,15 @@ The directory is `.foundry/feature-roadmaps/<id>/`, where `<id>` is `<date-time>
 
 ## Writing a new roadmap
 
-1. **Gather context.** Use read-only subagents, with their model set from the `exploration` line of the `sstack-models` rule, or poteto-mode's default when the rule has no such line, to map the code, the docs and any earlier transcripts the developer points you to.
-2. **Interview** the developer with `deep-interview`. The roadmap takes the place of that skill's crystallised spec: write the roadmap's files in the layout above instead of its spec template and its `.foundry/interviews/` file.
-3. **Ask about every one-way door and every ambiguity**, even when the skill's ambiguity score is already below its threshold. Decide a two-way door yourself only when the specification is clear. Record every answer and every decision in `decisions.md` as you go.
-4. **Check the home repository's visibility** before your first commit. In a public repository, keep the names of private repositories, their features and their pages out of every file.
-5. **Write the roadmap.** Commit it on the orchestrator branch as each part is written.
-6. **Review.** Tell the developer the roadmap is ready, with the path to its `README.md`, and make the changes they ask for.
-7. **Start the orchestrator** only when the developer explicitly approves the roadmap. Commit first, then start it with role `orchestrator` as `SKILL.md`'s "Starting a session" says, and report any failure to the developer.
-8. **Stop.** Report the launcher's output line to the developer and do no further work. The developer can then close your pane.
+1. **Check the machine** once, with `<this skill's directory>/scripts/launch.sh --doctor`. Tell the developer each `WARN` and `FAIL` line. On a `FAIL`, stop until the developer says to go on.
+2. **Gather context.** Use read-only subagents, with their model set from the `exploration` line of the `sstack-models` rule, or poteto-mode's default when the rule has no such line, to map the code, the docs and any earlier transcripts the developer points you to.
+3. **Interview** the developer with `deep-interview`. The roadmap takes the place of that skill's crystallised spec: write the roadmap's files in the layout above instead of its spec template and its `.foundry/interviews/` file.
+4. **Ask about every one-way door and every ambiguity**, even when the skill's ambiguity score is already below its threshold. Decide a two-way door yourself only when the specification is clear. Record every answer and every decision in `decisions.md` as you go.
+5. **Check the home repository's visibility** before your first commit. In a public repository, keep the names of private repositories, their features and their pages out of every file.
+6. **Write the roadmap.** Commit it on the orchestrator branch as each part is written.
+7. **Review.** Tell the developer the roadmap is ready, with the path to its `README.md`, and make the changes they ask for.
+8. **Start the orchestrator** only when the developer explicitly approves the roadmap. Commit first, then start it with role `orchestrator` as `SKILL.md`'s "Starting a session" says, and report any failure to the developer.
+9. **Stop.** Report the launcher's output line to the developer and do no further work. The developer can then close your pane.
 
 ## Updating a roadmap
 

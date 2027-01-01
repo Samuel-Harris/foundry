@@ -1,0 +1,176 @@
+<title>__TITLE__</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  /* One reading column: phase summary, then a card per finding, then what was dropped. */
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --fg: #1b1f27;
+    --muted: #5d6573;
+    --line: #dde1e8;
+    --accent: #3b5bdb;
+    --good: #1f7a4d;
+    --good-bg: #e3f4ea;
+    --warn: #9a6200;
+    --warn-bg: #fbf0d9;
+    --bad: #b42318;
+    --bad-bg: #fbe5e3;
+    --quote-bg: #eef1f5;
+    --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #12151b; --surface: #1a1e26; --fg: #e6e9ef; --muted: #9aa3b2; --line: #2c323d;
+      --accent: #8ea8ff; --good: #6fd39f; --good-bg: #173326; --warn: #f0c060; --warn-bg: #3a2e14;
+      --bad: #ff8a80; --bad-bg: #3d1c1a; --quote-bg: #222834; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #12151b; --surface: #1a1e26; --fg: #e6e9ef; --muted: #9aa3b2; --line: #2c323d;
+    --accent: #8ea8ff; --good: #6fd39f; --good-bg: #173326; --warn: #f0c060; --warn-bg: #3a2e14;
+    --bad: #ff8a80; --bad-bg: #3d1c1a; --quote-bg: #222834; color-scheme: dark;
+  }
+  body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
+  main {
+    max-width: 960px; margin: 0 auto; display: grid; gap: 32px;
+    padding-block: 32px 64px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  h1, h2, h3 { text-wrap: balance; margin: 0; line-height: 1.25; }
+  h1 { font-size: 28px; font-weight: 600; }
+  h2 { font-size: 20px; font-weight: 600; }
+  h3 { font-size: 16px; font-weight: 600; }
+  p { margin: 0; }
+  code, .mono { font-family: var(--font-mono); font-size: 13px; }
+  a { color: var(--accent); }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .meta { color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .stat b { display: block; font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); font-size: 13px; }
+  .notes { margin: 0; padding-left: 20px; color: var(--muted); }
+  section { display: grid; gap: 16px; min-width: 0; }
+  .phase { border-top: 1px solid var(--line); padding-block: 10px; display: grid; gap: 6px; min-width: 0; }
+  .phase-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+  .phase-head h3 { flex: 1 1 240px; min-width: 0; }
+  .phase.idle { color: var(--muted); }
+  .baseline { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 13px; color: var(--muted); }
+  .baseline b { color: var(--fg); font-variant-numeric: tabular-nums; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 10px; min-width: 0; }
+  .card-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .card-head h3 { flex: 1 1 240px; min-width: 0; }
+  .pill { font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); letter-spacing: 0.02em; white-space: nowrap; }
+  .pill.good { color: var(--good); background: var(--good-bg); border-color: transparent; }
+  .pill.warn { color: var(--warn); background: var(--warn-bg); border-color: transparent; }
+  .pill.bad { color: var(--bad); background: var(--bad-bg); border-color: transparent; }
+  .shift { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px; }
+  .shift p { margin-top: 4px; }
+  .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .number { font-family: var(--font-mono); font-size: 13px; background: var(--quote-bg); border-radius: 6px; padding: 8px 12px; overflow-wrap: anywhere; }
+  .rationale { max-width: 70ch; }
+  details > summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+  .evidence { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+  .evidence li { border-left: 2px solid var(--line); padding-left: 10px; font-size: 13px; overflow-wrap: anywhere; }
+  .evidence q { color: var(--muted); }
+  .empty { color: var(--muted); }
+  .fold > summary { font-size: 20px; font-weight: 600; color: var(--fg); }
+  .fold[open] > summary { margin-bottom: 16px; }
+</style>
+
+<main id="report"></main>
+
+<script>
+  const REPORT = __REPORT_JSON__;
+
+  function h(tag, props, ...children) {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(props || {})) {
+      if (key === "class") node.className = value;
+      else node.setAttribute(key, value);
+    }
+    for (const child of children.flat(2)) {
+      if (child === null || child === undefined || child === false) continue;
+      node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+    }
+    return node;
+  }
+
+  const plural = (count, noun) => `${count} ${noun}${count === 1 ? "" : "s"}`;
+  const WIN_TONE = { high: "good", medium: "warn", low: "" };
+  const RISK_TONE = { high: "bad", medium: "warn", low: "good" };
+  const phaseName = (number) => (REPORT.phases.find((phase) => phase.number === number) || {}).name || `Phase ${number}`;
+
+  function phaseRow(phase) {
+    const found = REPORT.findings.filter((item) => item.phase === phase.number).length;
+    return h("div", { class: phase.status === "run" ? "phase" : "phase idle" },
+      h("div", { class: "phase-head" },
+        h("h3", {}, `${phase.number}. ${phase.name}`),
+        h("span", { class: "pill" }, phase.status === "run" ? plural(found, "finding") : phase.status)),
+      phase.summary ? h("p", { class: "rationale" }, phase.summary) : null,
+      phase.baseline && phase.baseline.length
+        ? h("div", { class: "baseline" }, phase.baseline.map((entry) => h("span", {}, `${entry.label} `, h("b", {}, entry.value))))
+        : null);
+  }
+
+  function finding(item) {
+    const answer = item.answer;
+    return h("article", { class: "card" },
+      h("div", { class: "card-head" },
+        h("h3", {}, `${item.id} ${item.title}`),
+        h("span", { class: `pill ${WIN_TONE[item.win]}` }, `${item.win} win`),
+        h("span", { class: `pill ${RISK_TONE[item.risk]}` }, `${item.risk} risk`),
+        item.gated ? h("span", { class: "pill bad" }, "needs approval") : null,
+        h("span", { class: "pill" }, answer ? answer.verdict : "to discuss")),
+      h("p", { class: "label" }, phaseName(item.phase)),
+      h("div", { class: "shift" },
+        h("div", {}, h("p", { class: "label" }, "Today"), h("p", {}, item.today)),
+        h("div", {}, h("p", { class: "label" }, "Proposed"), h("p", {}, item.proposed))),
+      h("p", { class: "number" },
+        `Before: ${item.before}`, h("br"),
+        item.after ? `After: ${item.after}` : `Expected: ${item.expected}`, h("br"),
+        `Measured by: ${item.measured_by}`),
+      h("p", { class: "rationale" }, `Could make worse: ${item.worse}`),
+      h("p", { class: "rationale" }, item.recommendation),
+      answer && answer.note ? h("p", { class: "rationale" }, `Your answer: ${answer.note}`) : null,
+      item.pr ? h("p", {}, h("a", { href: item.pr }, item.pr)) : null,
+      item.evidence.length
+        ? h("details", {},
+            h("summary", {}, plural(item.evidence.length, "piece") + " of evidence"),
+            h("ul", { class: "evidence" }, item.evidence.map((entry) =>
+              h("li", {}, h("span", { class: "mono" }, entry.ref), " ", h("q", {}, entry.quote)))))
+        : null);
+  }
+
+  function render() {
+    const run = REPORT.phases.filter((phase) => phase.status === "run").length;
+    const count = (key, value) => REPORT.findings.filter((item) => item[key] === value).length;
+    document.getElementById("report").append(
+      h("header", {},
+        h("h1", {}, document.title),
+        h("div", { class: "meta" },
+          h("span", {}, REPORT.repo),
+          h("span", {}, REPORT.date),
+          h("span", {}, "at ", h("code", {}, REPORT.commit)))),
+      h("div", { class: "stats" },
+        [[run, "phases run"], [REPORT.findings.length, "findings"], [count("win", "high"), "high wins"],
+         [count("gated", true), "need approval"], [REPORT.dropped.length, "dropped on challenge"]].map(([value, label]) =>
+          h("div", { class: "stat" }, h("b", {}, value), h("span", {}, label)))),
+      REPORT.coverage.length ? h("ul", { class: "notes" }, REPORT.coverage.map((note) => h("li", {}, note))) : null,
+      h("section", {}, h("h2", {}, "Phases"), h("div", {}, REPORT.phases.map(phaseRow))),
+      h("section", {}, h("h2", {}, "Findings"),
+        REPORT.findings.length ? REPORT.findings.map(finding) : h("p", { class: "empty" }, "No finding survived its challenge.")),
+      h("details", { class: "fold" },
+        h("summary", {}, `Dropped on challenge (${REPORT.dropped.length})`),
+        h("section", {},
+          REPORT.dropped.length
+            ? h("ul", { class: "notes" }, REPORT.dropped.map((item) =>
+                h("li", {}, `${phaseName(item.phase)}: ${item.title}. ${item.reason}`)))
+            : h("p", { class: "empty" }, "Nothing was dropped."))));
+  }
+
+  render();
+</script>

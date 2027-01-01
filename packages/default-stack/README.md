@@ -6,6 +6,7 @@ This package ships no primitives of its own; it exists so a consumer can install
 
 ## Depends on
 
+- `audit-repo`
 - `coding-style`
 - `execution`
 - `git-diff`

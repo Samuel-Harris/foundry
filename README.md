@@ -4,11 +4,11 @@
 
 ![Foundry](assets/foundry-logo.png)
 
-Foundry is a collection of 87 agent skills, 4 subagents and 8 instructions distributed as [APM](https://microsoft.github.io/apm/) packages for Cursor, Claude Code and GitHub Copilot. Install the whole stack in one command, or pick the individual packages you need.
+Foundry is a collection of 88 agent skills, 4 subagents and 8 instructions distributed as [APM](https://microsoft.github.io/apm/) packages for Cursor, Claude Code and GitHub Copilot. Install the whole stack in one command, or pick the individual packages you need.
 
 ## What this is
 
-This repository was previously a Cursor plugin marketplace. It is now an APM monorepo of 21 independently installable packages. Every primitive has a single target-neutral source, and APM handles the per-target directory and frontmatter translation at install time — there are no per-target variants to keep in sync.
+This repository was previously a Cursor plugin marketplace. It is now an APM monorepo of 22 independently installable packages. Every primitive has a single target-neutral source, and APM handles the per-target directory and frontmatter translation at install time — there are no per-target variants to keep in sync.
 
 ## Prerequisites
 
@@ -56,6 +56,7 @@ Each package has its own version and its own tags, named `<package>--v<version>`
 
 | Package            | Contents                                                                                                                                                                  | Purpose                                                                                     |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `audit-repo` | skills: `audit-repo` | Theo's Codebase Speed Playbook as a six-phase repository audit that reports ranked wins and builds the ones you agree. |
 | `claude-code-usage` | skills: `claude-code-cost-review` | Analyse Claude Code spend from local session files, and rank ways to reduce it. |
 | `coding-style`     | instructions: `agent-context`, `compatibility-surface-gate`, `python-rules`, `shell-commands`, `software-engineering-rules` | Core engineering rules, compatibility guardrails and Python style for agent-written code.   |
 | `cursor-usage`     | skills: `cursor-cost-review`                                                                                                                                              | Analyse Cursor spend from a usage export and local transcripts, and rank ways to reduce it. |
@@ -84,6 +85,7 @@ Each package declares its sibling dependencies in `apm.yml`, so installing one p
 
 | Skill                                | Package            | Trigger                                                                                                                                                           |
 | ------------------------------------ | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `audit-repo` | `audit-repo` | Audit a repository with Theo's Codebase Speed Playbook: list six numbered phases, ask which to run, report ranked and measured findings, then build the wins the user agrees as draft PRs. |
 | `claude-code-cost-review` | `claude-code-usage` | Analyse local Claude Code session files to find where Claude Code spend goes and which changes would cut it without lowering engineering quality. Use when the u… |
 | `cursor-cost-review`                 | `cursor-usage`     | Analyse an exported Cursor usage-events CSV together with local agent transcripts to find where Cursor spend goes and which changes would cut it without lo…      |
 | `data-visualisation` | `data-visualisation` | Munzner's Visualization Analysis and Design as a page-cited reference, with the book's figures. Use when choosing, designing, critiquing or improving a cha… |

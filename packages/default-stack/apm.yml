@@ -1,5 +1,5 @@
 name: default-stack
-version: "0.1.42"
+version: "0.1.43"
 description: "Meta-package that installs the default Foundry stack."
 author: sam
 license: MIT
@@ -11,6 +11,7 @@ targets:
 includes: auto
 dependencies:
   apm:
+    - path: ../audit-repo
     - path: ../coding-style
     - path: ../execution
     - path: ../git-diff

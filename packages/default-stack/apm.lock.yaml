@@ -1,6 +1,61 @@
 lockfile_version: '1'
 apm_version: 0.32.0
 dependencies:
+- repo_url: _local/audit-repo
+  name: audit-repo
+  version: 0.1.0
+  package_type: apm_package
+  deployed_files:
+  - .agents/skills/audit-repo
+  - .agents/skills/audit-repo/SKILL.md
+  - .agents/skills/audit-repo/playbooks/compute-bottlenecks.md
+  - .agents/skills/audit-repo/playbooks/cost-and-wait-time.md
+  - .agents/skills/audit-repo/playbooks/faster-ci.md
+  - .agents/skills/audit-repo/playbooks/slop-audit.md
+  - .agents/skills/audit-repo/playbooks/slow-tool-calls.md
+  - .agents/skills/audit-repo/playbooks/useless-test-purge.md
+  - .agents/skills/audit-repo/references/agent-history.md
+  - .agents/skills/audit-repo/references/report-data.md
+  - .agents/skills/audit-repo/references/report.canvas.tsx
+  - .agents/skills/audit-repo/references/report.html
+  - .claude/skills/audit-repo
+  - .claude/skills/audit-repo/SKILL.md
+  - .claude/skills/audit-repo/playbooks/compute-bottlenecks.md
+  - .claude/skills/audit-repo/playbooks/cost-and-wait-time.md
+  - .claude/skills/audit-repo/playbooks/faster-ci.md
+  - .claude/skills/audit-repo/playbooks/slop-audit.md
+  - .claude/skills/audit-repo/playbooks/slow-tool-calls.md
+  - .claude/skills/audit-repo/playbooks/useless-test-purge.md
+  - .claude/skills/audit-repo/references/agent-history.md
+  - .claude/skills/audit-repo/references/report-data.md
+  - .claude/skills/audit-repo/references/report.canvas.tsx
+  - .claude/skills/audit-repo/references/report.html
+  deployed_file_hashes:
+    .agents/skills/audit-repo/SKILL.md: sha256:b85fe99017cbd2bfed275f2e57541b72cfc7ea024df41034b464617e74b7937c
+    .agents/skills/audit-repo/playbooks/compute-bottlenecks.md: sha256:bc2c73152f1e557d3d305d7b584b554d9e8179e6e1e10ed8a06b3d2e60c7c57d
+    .agents/skills/audit-repo/playbooks/cost-and-wait-time.md: sha256:8538565664b1365c71a036f6aaf1f33818dfc2dc9fa88a2acc4d0ac2b7682fc6
+    .agents/skills/audit-repo/playbooks/faster-ci.md: sha256:ba2b391ed61ada2ab09b7ed3347fb6003dd0300bdf2bece749984b11f50d5fa0
+    .agents/skills/audit-repo/playbooks/slop-audit.md: sha256:15b4124cdcf2a47515f904406b958795d9f2874b670361cfe1de65e95ad774f0
+    .agents/skills/audit-repo/playbooks/slow-tool-calls.md: sha256:655dfcdfc266eea24f8ca3df00508f9b4148909f2cc94eb6c485f2218d7901d4
+    .agents/skills/audit-repo/playbooks/useless-test-purge.md: sha256:5319b1f2bd7989eec1a09591ecff075523b7b7d8c16918aec76237a893bbec0a
+    .agents/skills/audit-repo/references/agent-history.md: sha256:4b24c22305423d05d2b584c9238c608bf054403e60e0d7896e9e70a374f41565
+    .agents/skills/audit-repo/references/report-data.md: sha256:368e07772a9ba751fedabfac9e8cae4f14f2175f53c418c8d495af8ae7f14ee8
+    .agents/skills/audit-repo/references/report.canvas.tsx: sha256:13e642d5fef3ee680ab7e3f2a0edd40613d02e22cdb0b5eb46b3ce1592db8a74
+    .agents/skills/audit-repo/references/report.html: sha256:c911db4533f72aba3767b7c8e2fa14007f9f933e25269ad4a4218afe02d18565
+    .claude/skills/audit-repo/SKILL.md: sha256:b85fe99017cbd2bfed275f2e57541b72cfc7ea024df41034b464617e74b7937c
+    .claude/skills/audit-repo/playbooks/compute-bottlenecks.md: sha256:bc2c73152f1e557d3d305d7b584b554d9e8179e6e1e10ed8a06b3d2e60c7c57d
+    .claude/skills/audit-repo/playbooks/cost-and-wait-time.md: sha256:8538565664b1365c71a036f6aaf1f33818dfc2dc9fa88a2acc4d0ac2b7682fc6
+    .claude/skills/audit-repo/playbooks/faster-ci.md: sha256:ba2b391ed61ada2ab09b7ed3347fb6003dd0300bdf2bece749984b11f50d5fa0
+    .claude/skills/audit-repo/playbooks/slop-audit.md: sha256:15b4124cdcf2a47515f904406b958795d9f2874b670361cfe1de65e95ad774f0
+    .claude/skills/audit-repo/playbooks/slow-tool-calls.md: sha256:655dfcdfc266eea24f8ca3df00508f9b4148909f2cc94eb6c485f2218d7901d4
+    .claude/skills/audit-repo/playbooks/useless-test-purge.md: sha256:5319b1f2bd7989eec1a09591ecff075523b7b7d8c16918aec76237a893bbec0a
+    .claude/skills/audit-repo/references/agent-history.md: sha256:4b24c22305423d05d2b584c9238c608bf054403e60e0d7896e9e70a374f41565
+    .claude/skills/audit-repo/references/report-data.md: sha256:368e07772a9ba751fedabfac9e8cae4f14f2175f53c418c8d495af8ae7f14ee8
+    .claude/skills/audit-repo/references/report.canvas.tsx: sha256:13e642d5fef3ee680ab7e3f2a0edd40613d02e22cdb0b5eb46b3ce1592db8a74
+    .claude/skills/audit-repo/references/report.html: sha256:c911db4533f72aba3767b7c8e2fa14007f9f933e25269ad4a4218afe02d18565
+  source: local
+  local_path: ../audit-repo
+  declared_license: MIT
 - repo_url: _local/coding-style
   name: coding-style
   version: 0.1.7
@@ -1396,6 +1451,114 @@ deployments:
   - local:../p-stack
   active_owner: local:../p-stack
   content_hash: sha256:b1c862e7de6de4348e18977c3ef72fba071c3ba5a8e92c9282b6e6dd5360d8ae
+- kind: project-relative
+  target: claude
+  value: .claude/skills/audit-repo
+  runtime: null
+  scope: project
+  owners:
+  - ../audit-repo
+  active_owner: ../audit-repo
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/audit-repo/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ../audit-repo
+  active_owner: ../audit-repo
+  content_hash: sha256:b85fe99017cbd2bfed275f2e57541b72cfc7ea024df41034b464617e74b7937c
+- kind: project-relative
+  target: claude
+  value: .claude/skills/audit-repo/playbooks/compute-bottlenecks.md
+  runtime: null
+  scope: project
+  owners:
+  - ../audit-repo
+  active_owner: ../audit-repo
+  content_hash: sha256:bc2c73152f1e557d3d305d7b584b554d9e8179e6e1e10ed8a06b3d2e60c7c57d
+- kind: project-relative
+  target: claude
+  value: .claude/skills/audit-repo/playbooks/cost-and-wait-time.md
+  runtime: null
+  scope: project
+  owners:
+  - ../audit-repo
+  active_owner: ../audit-repo
+  content_hash: sha256:8538565664b1365c71a036f6aaf1f33818dfc2dc9fa88a2acc4d0ac2b7682fc6
+- kind: project-relative
+  target: claude
+  value: .claude/skills/audit-repo/playbooks/faster-ci.md
+  runtime: null
+  scope: project
+  owners:
+  - ../audit-repo
+  active_owner: ../audit-repo
+  content_hash: sha256:ba2b391ed61ada2ab09b7ed3347fb6003dd0300bdf2bece749984b11f50d5fa0
+- kind: project-relative
+  target: claude
+  value: .claude/skills/audit-repo/playbooks/slop-audit.md
+  runtime: null
+  scope: project
+  owners:
+  - ../audit-repo
+  active_owner: ../audit-repo
+  content_hash: sha256:15b4124cdcf2a47515f904406b958795d9f2874b670361cfe1de65e95ad774f0
+- kind: project-relative
+  target: claude
+  value: .claude/skills/audit-repo/playbooks/slow-tool-calls.md
+  runtime: null
+  scope: project
+  owners:
+  - ../audit-repo
+  active_owner: ../audit-repo
+  content_hash: sha256:655dfcdfc266eea24f8ca3df00508f9b4148909f2cc94eb6c485f2218d7901d4
+- kind: project-relative
+  target: claude
+  value: .claude/skills/audit-repo/playbooks/useless-test-purge.md
+  runtime: null
+  scope: project
+  owners:
+  - ../audit-repo
+  active_owner: ../audit-repo
+  content_hash: sha256:5319b1f2bd7989eec1a09591ecff075523b7b7d8c16918aec76237a893bbec0a
+- kind: project-relative
+  target: claude
+  value: .claude/skills/audit-repo/references/agent-history.md
+  runtime: null
+  scope: project
+  owners:
+  - ../audit-repo
+  active_owner: ../audit-repo
+  content_hash: sha256:4b24c22305423d05d2b584c9238c608bf054403e60e0d7896e9e70a374f41565
+- kind: project-relative
+  target: claude
+  value: .claude/skills/audit-repo/references/report-data.md
+  runtime: null
+  scope: project
+  owners:
+  - ../audit-repo
+  active_owner: ../audit-repo
+  content_hash: sha256:368e07772a9ba751fedabfac9e8cae4f14f2175f53c418c8d495af8ae7f14ee8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/audit-repo/references/report.canvas.tsx
+  runtime: null
+  scope: project
+  owners:
+  - ../audit-repo
+  active_owner: ../audit-repo
+  content_hash: sha256:13e642d5fef3ee680ab7e3f2a0edd40613d02e22cdb0b5eb46b3ce1592db8a74
+- kind: project-relative
+  target: claude
+  value: .claude/skills/audit-repo/references/report.html
+  runtime: null
+  scope: project
+  owners:
+  - ../audit-repo
+  active_owner: ../audit-repo
+  content_hash: sha256:c911db4533f72aba3767b7c8e2fa14007f9f933e25269ad4a4218afe02d18565
 - kind: project-relative
   target: claude
   value: .claude/skills/automate-me
@@ -4006,6 +4169,114 @@ deployments:
   - local:../p-stack
   active_owner: local:../p-stack
   content_hash: sha256:b1c862e7de6de4348e18977c3ef72fba071c3ba5a8e92c9282b6e6dd5360d8ae
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/audit-repo
+  runtime: null
+  scope: project
+  owners:
+  - ../audit-repo
+  active_owner: ../audit-repo
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/audit-repo/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ../audit-repo
+  active_owner: ../audit-repo
+  content_hash: sha256:b85fe99017cbd2bfed275f2e57541b72cfc7ea024df41034b464617e74b7937c
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/audit-repo/playbooks/compute-bottlenecks.md
+  runtime: null
+  scope: project
+  owners:
+  - ../audit-repo
+  active_owner: ../audit-repo
+  content_hash: sha256:bc2c73152f1e557d3d305d7b584b554d9e8179e6e1e10ed8a06b3d2e60c7c57d
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/audit-repo/playbooks/cost-and-wait-time.md
+  runtime: null
+  scope: project
+  owners:
+  - ../audit-repo
+  active_owner: ../audit-repo
+  content_hash: sha256:8538565664b1365c71a036f6aaf1f33818dfc2dc9fa88a2acc4d0ac2b7682fc6
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/audit-repo/playbooks/faster-ci.md
+  runtime: null
+  scope: project
+  owners:
+  - ../audit-repo
+  active_owner: ../audit-repo
+  content_hash: sha256:ba2b391ed61ada2ab09b7ed3347fb6003dd0300bdf2bece749984b11f50d5fa0
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/audit-repo/playbooks/slop-audit.md
+  runtime: null
+  scope: project
+  owners:
+  - ../audit-repo
+  active_owner: ../audit-repo
+  content_hash: sha256:15b4124cdcf2a47515f904406b958795d9f2874b670361cfe1de65e95ad774f0
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/audit-repo/playbooks/slow-tool-calls.md
+  runtime: null
+  scope: project
+  owners:
+  - ../audit-repo
+  active_owner: ../audit-repo
+  content_hash: sha256:655dfcdfc266eea24f8ca3df00508f9b4148909f2cc94eb6c485f2218d7901d4
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/audit-repo/playbooks/useless-test-purge.md
+  runtime: null
+  scope: project
+  owners:
+  - ../audit-repo
+  active_owner: ../audit-repo
+  content_hash: sha256:5319b1f2bd7989eec1a09591ecff075523b7b7d8c16918aec76237a893bbec0a
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/audit-repo/references/agent-history.md
+  runtime: null
+  scope: project
+  owners:
+  - ../audit-repo
+  active_owner: ../audit-repo
+  content_hash: sha256:4b24c22305423d05d2b584c9238c608bf054403e60e0d7896e9e70a374f41565
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/audit-repo/references/report-data.md
+  runtime: null
+  scope: project
+  owners:
+  - ../audit-repo
+  active_owner: ../audit-repo
+  content_hash: sha256:368e07772a9ba751fedabfac9e8cae4f14f2175f53c418c8d495af8ae7f14ee8
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/audit-repo/references/report.canvas.tsx
+  runtime: null
+  scope: project
+  owners:
+  - ../audit-repo
+  active_owner: ../audit-repo
+  content_hash: sha256:13e642d5fef3ee680ab7e3f2a0edd40613d02e22cdb0b5eb46b3ce1592db8a74
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/audit-repo/references/report.html
+  runtime: null
+  scope: project
+  owners:
+  - ../audit-repo
+  active_owner: ../audit-repo
+  content_hash: sha256:c911db4533f72aba3767b7c8e2fa14007f9f933e25269ad4a4218afe02d18565
 - kind: project-relative
   target: copilot
   value: .agents/skills/automate-me

@@ -1,7 +1,7 @@
 # Working in this repository
 
-Operational notes for agents editing Foundry. This repository publishes twenty-one
-[APM](https://microsoft.github.io/apm/) packages — twenty content packages plus
+Operational notes for agents editing Foundry. This repository publishes twenty-two
+[APM](https://microsoft.github.io/apm/) packages — twenty-one content packages plus
 a meta-package. Almost everything surprising about it comes from the pinned CLI,
 so this file records **empirically verified APM 0.32.0 behaviour**, not a
 restatement of the design. For what each package contains, see `README.md`; for
@@ -181,7 +181,7 @@ working on Foundry with Foundry; consumers keep installing individual packages.
   [Validate, audit and pack](#validate-audit-and-pack)). Listing every package
   directly reproduced exactly that failure for `deep-interview`.
 - `default-stack` is not listed. It ships no primitives of its own, and its
-  ten dependencies would duplicate siblings the root already reaches.
+  eleven dependencies would duplicate siblings the root already reaches.
 - `tests/structural/check_root_manifest.py` enforces both rules: every package
   that ships anything under `.apm/` must be reachable, and no listed package may
   be reachable through another. It runs in the pre-commit hook and Tier 1. Add
@@ -405,7 +405,7 @@ with `GITHUB_TOKEN` start no further workflow runs.
   `.gitignore` already ignores `apm_modules/`. `apm install` appends
   `# APM dependencies` and `apm_modules/` to the `.gitignore` in its working
   directory whenever that exact line is absent there, so a package without one
-  grows an untracked file on the next install and dirties the tree. Twenty-one
+  grows an untracked file on the next install and dirties the tree. Twenty-two
   byte-identical 33-byte files are the expected end state.
 - Never commit deploy output. `.gitignore` excludes `apm_modules/`, `dist/`,
   `build/`, `.claude/`, `.agents/`, `.cursor/rules/`, `.cursor/agents/`,

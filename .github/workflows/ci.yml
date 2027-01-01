@@ -7,6 +7,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 env:
   APM_VERSION: "0.32.0"
 
@@ -15,6 +19,7 @@ jobs:
   changes:
     name: Detect changed paths
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       pull-requests: read
@@ -55,6 +60,7 @@ jobs:
   pre-commit:
     name: Pre-commit checks
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -87,6 +93,7 @@ jobs:
     needs: changes
     if: github.event_name != 'pull_request' || needs.changes.outputs.versions == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -123,6 +130,7 @@ jobs:
     if: always()
     needs: [changes, pre-commit, versions, statechart-tests, poteto-mode-tests, data-visualisation-tools-tests, foundry-maintenance-tests, s-stack-launcher-tests, claude-code-usage-tests]
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Fail unless every job succeeded or was filtered out
         if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
@@ -133,6 +141,7 @@ jobs:
     needs: changes
     if: github.event_name != 'pull_request' || needs.changes.outputs.statechart == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: packages/p-stack/tests/statechart
@@ -171,6 +180,7 @@ jobs:
     needs: changes
     if: github.event_name != 'pull_request' || needs.changes.outputs.poteto-mode == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: packages/p-stack
@@ -194,6 +204,7 @@ jobs:
   data-visualisation-tools-tests:
     name: data-visualisation tools tests
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -210,6 +221,7 @@ jobs:
   foundry-maintenance-tests:
     name: foundry-maintenance script tests
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -219,6 +231,7 @@ jobs:
   s-stack-launcher-tests:
     name: s-stack launcher tests
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -232,6 +245,7 @@ jobs:
   claude-code-usage-tests:
     name: claude-code-usage script tests
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 

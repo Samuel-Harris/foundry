@@ -377,7 +377,9 @@ install packages itself, or it would rewrite lockfiles before the hook could
 see them. The action's `apm-version` input defaults to `0.14.0`, so always pass
 `apm-version: "0.32.0"`.
 
-CI runs on pull requests and manual dispatch, not on pushes to `main`. On a
+CI runs on pull requests and manual dispatch, not on pushes to `main`. A newer push
+to a pull request cancels the older run, whose `CI passed` check then fails on
+the old commit, and every job stops after 15 minutes. On a
 pull request the hook's range is `origin/<base>...HEAD`. A manual run sets
 `FOUNDRY_CHECK_ALL=1` and checks every package. The Tier 1 suite is local:
 `bash tests/structural/run-tier1.sh`.

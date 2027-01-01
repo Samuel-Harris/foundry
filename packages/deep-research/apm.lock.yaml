@@ -1,0 +1,47 @@
+lockfile_version: '1'
+dependencies: []
+deployments:
+- kind: project-relative
+  target: claude
+  value: .claude/skills/deep-research
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/deep-research/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:79988a8092252183864628c5784467d7e80d507b3063a9e72f58e10843b184ee
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/deep-research
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/deep-research/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:79988a8092252183864628c5784467d7e80d507b3063a9e72f58e10843b184ee
+local_deployed_files:
+- .agents/skills/deep-research
+- .agents/skills/deep-research/SKILL.md
+- .claude/skills/deep-research
+- .claude/skills/deep-research/SKILL.md
+local_deployed_file_hashes:
+  .agents/skills/deep-research/SKILL.md: sha256:79988a8092252183864628c5784467d7e80d507b3063a9e72f58e10843b184ee
+  .claude/skills/deep-research/SKILL.md: sha256:79988a8092252183864628c5784467d7e80d507b3063a9e72f58e10843b184ee

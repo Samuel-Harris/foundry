@@ -15,6 +15,7 @@ dependencies:
     - path: ./packages/claude-code-usage
     - path: ./packages/cursor-usage
     - path: ./packages/data-visualisation
+    - path: ./packages/deep-research
     - path: ./packages/execution
     - path: ./packages/foundry-maintenance
     - path: ./packages/git-diff

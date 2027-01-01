@@ -4,11 +4,11 @@
 
 ![Foundry](assets/foundry-logo.png)
 
-Foundry is a collection of 86 agent skills, 4 subagents and 8 instructions distributed as [APM](https://microsoft.github.io/apm/) packages for Cursor, Claude Code and GitHub Copilot. Install the whole stack in one command, or pick the individual packages you need.
+Foundry is a collection of 88 agent skills, 4 subagents and 8 instructions distributed as [APM](https://microsoft.github.io/apm/) packages for Cursor, Claude Code and GitHub Copilot. Install the whole stack in one command, or pick the individual packages you need.
 
 ## What this is
 
-This repository was previously a Cursor plugin marketplace. It is now an APM monorepo of 20 independently installable packages. Every primitive has a single target-neutral source, and APM handles the per-target directory and frontmatter translation at install time — there are no per-target variants to keep in sync.
+This repository was previously a Cursor plugin marketplace. It is now an APM monorepo of 22 independently installable packages. Every primitive has a single target-neutral source, and APM handles the per-target directory and frontmatter translation at install time — there are no per-target variants to keep in sync.
 
 ## Prerequisites
 
@@ -62,6 +62,7 @@ Each package has its own version and its own tags, named `<package>--v<version>`
 | `cursor-usage`     | skills: `cursor-cost-review`                                                                                                                                              | Analyse Cursor spend from a usage export and local transcripts, and rank ways to reduce it. |
 | `data-visualisation` | skills: `data-visualisation` | Munzner's *Visualization Analysis and Design* as a page-cited reference for choosing, coding, critiquing and designing visualisations. |
 | `deep-interview`   | skills: `deep-interview`                                                                                                                                                  | Socratic requirement gathering with ambiguity gating before planning.                       |
+| `deep-research`    | skills: `deep-research`                                                                                                                                                   | Investigate questions that need external evidence.                                          |
 | `default-stack`    | *no primitives*                                                                                                                                                           | Meta-package that installs the default Foundry stack.                                       |
 | `execution`        | skills: `implement-linear-ticket`                                                                                                                                         | Take a Linear ticket to a merge-ready draft pull request.                                   |
 | `foundry-maintenance` | skills: `guidance-retro` | Keep Foundry's own guidance current from PR reviews and agent transcripts, fit it to new models, and trial significant changes. |
@@ -96,6 +97,7 @@ Each package declares its sibling dependencies in `apm.yml`, so installing one p
 | `handoff`                            | `handoff`          | Create a comprehensive AI context handoff document for long-running sessions. Use when the user asks for a handoff, a context handoff, or a session summary t…    |
 | `aws-architecture-diagram`           | `infrastructure`   | Generate AWS architecture diagrams as Mermaid flowcharts with nested account/VPC subgraphs, numbered data-flow steps, and same-account placement. Use only wh…    |
 | `deep-interview`                     | `deep-interview`   | Socratic deep interview with mathematical ambiguity gating before autonomous execution. Use when the user has a vague idea and wants thorough requirements ga…    |
+| `deep-research`                      | `deep-research`    | Investigate questions that need external evidence, including current facts, technical decisions, competing claims and research for reports. Use proactively for …    |
 | `masterplan`                         | `planning`         | Generate a holistic product vision from Linear tickets. Pulls backlog, to-do, and in-progress tickets and synthesises them into a status-agnostic overview. U…    |
 | `architect`                          | `p-stack`          | Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills in. Use for /architect, 'architect this', 'desig…      |
 | `arena`                              | `p-stack`          | Spawn N parallel candidates at the same task, pick a base, graft the strongest parts of the losers into it. Use for /arena, 'arena this', 'throw it in the ar…      |

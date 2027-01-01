@@ -11,8 +11,8 @@ repos: Samuel-Harris/foundry
 # Claude Code runs agents' commands in bash
 
 On macOS, Claude Code runs its Bash tool in zsh, and agents write commands for bash.
-In 30 days of this repository's sessions, 41 tool results failed on behaviour that
-only zsh has. In 19 an unquoted `--include=*.x` stopped `grep` before it ran, in
+In this repository's session files changed in the last 30 days, 41 tool results
+failed on behaviour that only zsh has, 25 of them dated inside the baseline. In 19 an unquoted `--include=*.x` stopped `grep` before it ran, in
 about 19 a glob matched nothing, and 2 were parse errors. Prose rules already told
 agents how to cope. This trial changes the shell with a setting and shortens that prose.
 
@@ -30,7 +30,7 @@ targets. All three change files in `packages/s-stack/`.
   block of `~/.claude/settings.json`. The setting covers every Claude Code session on
   the machine, subagents included. The developer's terminal stays on zsh.
 - **Expected gain:** no tool result fails with `no matches found` or another
-  zsh-only error, against 41 in the baseline.
+  zsh-only error, against 25 in the baseline.
 - **Signs of harm:** a command fails because bash 3.2 lacks something zsh has, or
   because an alias or function from the zsh profile is missing, more than twice. A
   program that agents found under zsh is not on `PATH`, once.

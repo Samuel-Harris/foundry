@@ -5,7 +5,7 @@ description: Set Claude Code up for s-stack runs, to cut their spend and their f
 
 # Setup sstack
 
-Set the prompt cache and the Bash tool's shell for s-stack in Claude Code, which s-stack requires, and the models its subagents and main sessions start on. Each step shows the user what it will write and waits for their answer. Ask with the host's structured-question tool, and in plain text when none is available.
+Set the prompt cache for s-stack in Claude Code, which s-stack requires, the Bash tool's shell, and the models its subagents and main sessions start on. Each step shows the user what it will write and waits for their answer. Ask with the host's structured-question tool, and in plain text when none is available.
 
 ## Steps
 

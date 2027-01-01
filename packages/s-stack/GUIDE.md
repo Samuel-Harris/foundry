@@ -482,7 +482,7 @@ apm install Samuel-Harris/foundry/packages/s-stack#^0.1.0 --target cursor,claude
 
 The install brings in s-stack's dependencies: `p-stack`, `deep-interview`, `review`, `pr`, `planning` and `coding-style`. Only Claude Code can run the workflow, because it needs cross-session messaging.
 
-Then run `/setup-sstack` once in Claude Code. It sets a one-hour prompt cache for the main sessions and lets you name the model for the phase agent, PR creator and exploration subagents and the model each main session (spec writer, orchestrator, planner) starts on, asking you before each change.
+Then run `/setup-sstack` once in Claude Code. It sets a one-hour prompt cache for the main sessions, makes Claude Code run agents' commands in bash instead of zsh, and lets you name the model for the phase agent, PR creator and exploration subagents and the model each main session (spec writer, orchestrator, planner) starts on, asking you before each change.
 
 ### Start a feature
 

@@ -3,7 +3,7 @@ apm_version: 0.32.0
 dependencies:
 - repo_url: _local/coding-style
   name: coding-style
-  version: 0.1.7
+  version: 0.1.8
   package_type: apm_package
   deployed_files:
   - .claude/rules/agent-context.md
@@ -25,17 +25,17 @@ dependencies:
     .claude/rules/agent-context.md: sha256:69adeaca1bb3e828e1f32c05400c52210be8e66f12a681cb5c5a4317326a056b
     .claude/rules/compatibility-surface-gate.md: sha256:789a8586b43089c832d659a77d55388fac5b4a799f164c563e85f8c9f97c49ab
     .claude/rules/python-rules.md: sha256:5d9f0d2dba32408931d35e469dfc4f5a76b11d800c254d14b3469eb47232d4df
-    .claude/rules/shell-commands.md: sha256:225670c658dbcda2c8eb9587ee2819ebd083bdb623e7000f37c0c370bdb80f25
+    .claude/rules/shell-commands.md: sha256:d5bbdab3590a0b4d792cae28fe2eef328d945bd52c78cf29460c7911de2100ec
     .claude/rules/software-engineering-rules.md: sha256:2ec3304973ac05b82454d6568e1657bc9541b0f920e0a1d13bece0c3ac6d00e0
     .cursor/rules/agent-context.mdc: sha256:adc103dd5842ddaa73c58405ebe8b6e58d9fd473b6e6f93075cc6e88b1390918
     .cursor/rules/compatibility-surface-gate.mdc: sha256:c76d53bdf1e02461ec856f7d5adfb3fd8dedba24ac98e4078a909e9b7a3279a9
     .cursor/rules/python-rules.mdc: sha256:219c08b731811cb8fc996f779a7f2a526347b72f40a54972c77f006010fa0e3a
-    .cursor/rules/shell-commands.mdc: sha256:0f55d436a460046836a00e36420dc63a7f053e1279f0cebb17e5f80f780c544e
+    .cursor/rules/shell-commands.mdc: sha256:de700a6b4e56c0811ab7c8fb4cace055660dad941b3a4b04ae8c8d17cdab359f
     .cursor/rules/software-engineering-rules.mdc: sha256:e310139a6bf830a5d196dab1a415f3003e025d83da9abe6dd03427f76778b2be
     .github/instructions/agent-context.instructions.md: sha256:2909b10288ee1cb49cb299cf186233adf25621aec0ac22770b036d86320ade56
     .github/instructions/compatibility-surface-gate.instructions.md: sha256:91604a15d1ce68bba66fce8d193f95f25e8e8f799c98a5f839e4198b75f95b13
     .github/instructions/python-rules.instructions.md: sha256:d6f939ebf6efd28f3ab443fceaf802160107174a681c6e5e4e9ee5e398efac6d
-    .github/instructions/shell-commands.instructions.md: sha256:68b5eabfa2294e01c1309d5c681fa589f5c7f3263ef512dfaa78ca5243ec4f32
+    .github/instructions/shell-commands.instructions.md: sha256:12278ddb59a562a885a7319e8e936745dcf5d89a10e9875d623325c7c1c3046a
     .github/instructions/software-engineering-rules.instructions.md: sha256:bed9718f8a0ceec1dcbdee27c55d3296d861a0728256ae0a385808589052d252
   source: local
   local_path: ../coding-style
@@ -1082,7 +1082,7 @@ deployments:
   owners:
   - ../coding-style
   active_owner: ../coding-style
-  content_hash: sha256:225670c658dbcda2c8eb9587ee2819ebd083bdb623e7000f37c0c370bdb80f25
+  content_hash: sha256:d5bbdab3590a0b4d792cae28fe2eef328d945bd52c78cf29460c7911de2100ec
 - kind: project-relative
   target: claude
   value: .claude/rules/software-engineering-rules.md
@@ -2594,7 +2594,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:ba1047b3a567ef7e2b3f2c0d8e7cab081361461ac3328cf7f9a6f29f6edaa707
+  content_hash: sha256:a0447ee6e37162fbbe0b1b988d509d82625c94777db2f585c56486270245585a
 - kind: project-relative
   target: claude
   value: .claude/skills/sam-mode/assets/status-board.html
@@ -2801,7 +2801,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:f7be113713ab019cbd1eb11509ff85ceb4dcff711210c959fc1041b54c4e977e
+  content_hash: sha256:626f8d45bc28c2ef2b7f70c82457c21e1b519116023c4f158ed44297ca761eee
 - kind: project-relative
   target: claude
   value: .claude/skills/sharpen
@@ -5879,7 +5879,7 @@ deployments:
   owners:
   - ../coding-style
   active_owner: ../coding-style
-  content_hash: sha256:68b5eabfa2294e01c1309d5c681fa589f5c7f3263ef512dfaa78ca5243ec4f32
+  content_hash: sha256:12278ddb59a562a885a7319e8e936745dcf5d89a10e9875d623325c7c1c3046a
 - kind: project-relative
   target: copilot
   value: .github/instructions/software-engineering-rules.instructions.md
@@ -5969,7 +5969,7 @@ deployments:
   owners:
   - ../coding-style
   active_owner: ../coding-style
-  content_hash: sha256:0f55d436a460046836a00e36420dc63a7f053e1279f0cebb17e5f80f780c544e
+  content_hash: sha256:de700a6b4e56c0811ab7c8fb4cace055660dad941b3a4b04ae8c8d17cdab359f
 - kind: project-relative
   target: cursor
   value: .cursor/rules/software-engineering-rules.mdc
@@ -5996,7 +5996,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:ba1047b3a567ef7e2b3f2c0d8e7cab081361461ac3328cf7f9a6f29f6edaa707
+  content_hash: sha256:a0447ee6e37162fbbe0b1b988d509d82625c94777db2f585c56486270245585a
 - kind: project-relative
   target: legacy
   value: .agents/skills/sam-mode/assets/status-board.html
@@ -6185,7 +6185,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:f7be113713ab019cbd1eb11509ff85ceb4dcff711210c959fc1041b54c4e977e
+  content_hash: sha256:626f8d45bc28c2ef2b7f70c82457c21e1b519116023c4f158ed44297ca761eee
 local_deployed_files:
 - .agents/skills/sam-mode
 - .agents/skills/sam-mode/SKILL.md
@@ -6234,7 +6234,7 @@ local_deployed_files:
 - .claude/skills/setup-sstack
 - .claude/skills/setup-sstack/SKILL.md
 local_deployed_file_hashes:
-  .agents/skills/sam-mode/SKILL.md: sha256:ba1047b3a567ef7e2b3f2c0d8e7cab081361461ac3328cf7f9a6f29f6edaa707
+  .agents/skills/sam-mode/SKILL.md: sha256:a0447ee6e37162fbbe0b1b988d509d82625c94777db2f585c56486270245585a
   .agents/skills/sam-mode/assets/status-board.html: sha256:134b4215cf54dad5aa6bc9130b7d301704f2e7192961e9e1a3ad381230a3fc3a
   .agents/skills/sam-mode/assets/usage-mod/.claude-plugin/plugin.json: sha256:72c497ec5d96d1cdfde0608b67b0bb7760d3bd2ccb0186b675cd8f4c516bb2cc
   .agents/skills/sam-mode/assets/usage-mod/hooks/hooks.json: sha256:c835c92d8e1159d20a40ca78ad654da7433942c3694ffeda0b376b0c4dfd52cf
@@ -6254,8 +6254,8 @@ local_deployed_file_hashes:
   .agents/skills/sam-mode/scripts/clean-worktree.sh: sha256:cf3213cb07dde74702690360830cc6b4334a652e3e40fb30a2a7cea5ae832a4a
   .agents/skills/sam-mode/scripts/context-size.py: sha256:bb7af6279e3b6aabfb8496fb802f21bcb64cf3e5b8d139b0d40c11e467ff97d4
   .agents/skills/sam-mode/scripts/launch.sh: sha256:4a8360b570f720ff2cc426ccd080d45a4f8fb8f2df46eee566ab2c6cd62f67f3
-  .agents/skills/setup-sstack/SKILL.md: sha256:f7be113713ab019cbd1eb11509ff85ceb4dcff711210c959fc1041b54c4e977e
-  .claude/skills/sam-mode/SKILL.md: sha256:ba1047b3a567ef7e2b3f2c0d8e7cab081361461ac3328cf7f9a6f29f6edaa707
+  .agents/skills/setup-sstack/SKILL.md: sha256:626f8d45bc28c2ef2b7f70c82457c21e1b519116023c4f158ed44297ca761eee
+  .claude/skills/sam-mode/SKILL.md: sha256:a0447ee6e37162fbbe0b1b988d509d82625c94777db2f585c56486270245585a
   .claude/skills/sam-mode/assets/status-board.html: sha256:134b4215cf54dad5aa6bc9130b7d301704f2e7192961e9e1a3ad381230a3fc3a
   .claude/skills/sam-mode/assets/usage-mod/.claude-plugin/plugin.json: sha256:72c497ec5d96d1cdfde0608b67b0bb7760d3bd2ccb0186b675cd8f4c516bb2cc
   .claude/skills/sam-mode/assets/usage-mod/hooks/hooks.json: sha256:c835c92d8e1159d20a40ca78ad654da7433942c3694ffeda0b376b0c4dfd52cf
@@ -6275,4 +6275,4 @@ local_deployed_file_hashes:
   .claude/skills/sam-mode/scripts/clean-worktree.sh: sha256:cf3213cb07dde74702690360830cc6b4334a652e3e40fb30a2a7cea5ae832a4a
   .claude/skills/sam-mode/scripts/context-size.py: sha256:bb7af6279e3b6aabfb8496fb802f21bcb64cf3e5b8d139b0d40c11e467ff97d4
   .claude/skills/sam-mode/scripts/launch.sh: sha256:4a8360b570f720ff2cc426ccd080d45a4f8fb8f2df46eee566ab2c6cd62f67f3
-  .claude/skills/setup-sstack/SKILL.md: sha256:f7be113713ab019cbd1eb11509ff85ceb4dcff711210c959fc1041b54c4e977e
+  .claude/skills/setup-sstack/SKILL.md: sha256:626f8d45bc28c2ef2b7f70c82457c21e1b519116023c4f158ed44297ca761eee

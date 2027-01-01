@@ -10,6 +10,7 @@ Usage:
   launch.sh --feature <f> --role phase --phase <p> [--repo <path>]
   launch.sh --feature <f> --role <r> [--phase <p>] [--update <n>] [--repo <path>] --remove
   launch.sh --print-window
+  launch.sh --doctor
 
 Roles: spec, orchestrator, planner, phase. The first three are sessions. A
 phase has only a worktree and a branch, <f>-phase-<p>, cut from <f>: --role
@@ -35,11 +36,17 @@ adds, finds and removes the phase's worktree in that repository, first adding
 the repository's own <f> worktree from its origin default branch when it has
 none.
 
+--doctor, run at a repository's root, checks the machine and that repository for
+what sam-mode needs and for the disk past runs hold, and changes nothing. It
+takes at most 15 seconds, or $S_STACK_DOCTOR_SECONDS when set, and reports
+"size unknown" for a folder it could not measure by then.
+
 Features and phases are kebab-case. A feature name may not contain -phase- or
 end with -phase, -planner, -orchestrator, -spec or -spec-<n>, because another
 feature's session or phase could have that name.
 
-Standard output is one line, except one closed line per pane for --close:
+Standard output is one line, except one closed line per pane for --close and one
+line per check for --doctor:
   started <name> pane=<pane id> worktree=<path>   started the session
   alive <name> pane=<pane id>                     the session already runs; nothing changed
   closed <name> pane=<pane id>                    --close closed a pane running the session,
@@ -50,12 +57,14 @@ Standard output is one line, except one closed line per pane for --close:
                                                   clean-worktree.sh does, whose lines go to
                                                   standard error
   window=<window id>                              --print-window
+  <ok|WARN|FAIL> <check> <detail>                 --doctor
 
 Exit codes:
-  1  any other failure, named on standard error
+  1  any other failure, named on standard error, or a FAIL line from --doctor
   2  bad arguments
   3  a command the call needs is not on PATH: tmux, workmux or claude, only
-     workmux for --role phase, and also git and lsof for --remove
+     workmux for --role phase, also git and lsof for --remove, and only perl for
+     --doctor
   4  tmux could not split a pane; tmux's error is on standard error
   5  --remove refused: no such worktree, a claude running in or under it or
      under the session's or phase's name, or any refusal of clean-worktree.sh
@@ -120,11 +129,12 @@ while [ $# -gt 0 ]; do
     --close) set_mode close; shift ;;
     --remove) set_mode remove; shift ;;
     --print-window) set_mode print-window; shift ;;
+    --doctor) set_mode doctor; shift ;;
     *) usage ;;
   esac
 done
 
-if [ "$mode" = print-window ]; then
+if [ "$mode" = print-window ] || [ "$mode" = doctor ]; then
   [ -z "$feature$role$phase$update$window$repo$model$fresh" ] || usage
 else
   [[ $feature =~ $kebab ]] || usage
@@ -164,6 +174,7 @@ resolve() {
   (cd "$1" 2>/dev/null && pwd -P) || true
 }
 script_dir=$(resolve "$(dirname "${BASH_SOURCE[0]}")")
+[ "$mode" != doctor ] || exec "$script_dir/doctor.sh"
 
 common_dir_of() {
   local common

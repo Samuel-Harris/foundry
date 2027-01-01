@@ -524,6 +524,8 @@ class ArgumentTests(LauncherTestCase):
             ["--feature", "f", "--role", "phase", "--phase", "p", "--repo"],
             ["--print-window", "--repo", "/r"],
             ["--print-window", "--feature", "f"],
+            ["--doctor", "--feature", "f"],
+            ["--doctor", "--print-window"],
             ["--feature", "f", "--role", "planner"],
             ["--feature", "f", "--role", "orchestrator"],
             ["--feature", "a-phase-b", "--role", "spec"],

@@ -11,6 +11,7 @@ This guide explains how the parts fit together, then how to run a feature. The r
 | [`references/afk-mode.md`](.apm/skills/sam-mode/references/afk-mode.md) | AFK mode: decisions, parks and usage while you are away |
 | [`handbooks/`](.apm/skills/sam-mode/handbooks/) | One handbook for each role |
 | [`scripts/launch.sh`](.apm/skills/sam-mode/scripts/launch.sh) | Starting, closing and removing sessions, placing their panes, and adding and removing phase worktrees |
+| [`scripts/doctor.sh`](.apm/skills/sam-mode/scripts/doctor.sh) | The checks behind `launch.sh --doctor`, of the requirements and of the disk past runs hold |
 | [`assets/status-board.html`](.apm/skills/sam-mode/assets/status-board.html) | The status board page and its data schema |
 | [`scripts/context-size.py`](.apm/skills/sam-mode/scripts/context-size.py) | Reading the orchestrator's context size from its transcript, so it knows when to start itself afresh |
 | [`scripts/afk-watchdog.sh`](.apm/skills/sam-mode/scripts/afk-watchdog.sh) | Keeping the Mac awake and the watchdog that restarts the orchestrator, in AFK mode |
@@ -474,6 +475,20 @@ These parts need macOS. On other systems AFK mode runs without them.
 - For AFK mode's usage figures, a Claude Code build with mod support, proven on 2.1.330. The launcher loads the usage mod into the orchestrator's session.
 - For AFK mode's keep-awake and watchdog, macOS. On other systems AFK mode runs without both.
 
+The spec writer checks these for the home repository before its interview, except cross-session messaging, subagents that start subagents and macOS. To check another repository, or to check before you start, run the launcher at its root:
+
+```bash
+.claude/skills/sam-mode/scripts/launch.sh --doctor
+```
+
+It prints one line per check, `ok`, `WARN` or `FAIL`, and exits 1 when any line is `FAIL`. It also reports:
+
+- How full the disk is: `WARN` at 80%, `FAIL` at 90%.
+- The repository's worktrees whose `HEAD` has not moved for 14 days.
+- The size of `~/.cache/s-stack/`, with a `WARN` above 5 GB.
+
+It changes nothing, so removing what it finds is up to you. It takes at most 15 seconds, and prints `size unknown` for a folder it could not measure by then. Set `S_STACK_DOCTOR_SECONDS` to a longer limit to measure them all.
+
 ### Install
 
 ```bash
@@ -489,7 +504,7 @@ Then run `/setup-sstack` once in Claude Code. It sets a one-hour prompt cache fo
 1. Start Claude Code inside tmux, at the root of the repository that will be home. Other repositories need only a checkout.
 2. Run `/sam-mode start <feature>`, where `<feature>` is a kebab-case name. The name must not contain `-phase-` or end with `-phase`, `-planner`, `-orchestrator`, `-spec` or `-spec-<n>`, and the launcher refuses one that does.
 3. The launcher creates the feature worktree and its workmux window from the default branch, and starts the spec writer there.
-4. Answer the spec writer's interview. It asks about every one-way door and every ambiguity, then writes the roadmap and tells you where its `README.md` is.
+4. The spec writer first tells you each `WARN` and `FAIL` of the [requirements check](#requirements), and waits for your word on a `FAIL`. Then answer its interview. It asks about every one-way door and every ambiguity, then writes the roadmap and tells you where its `README.md` is.
 5. Read the roadmap and ask for changes. When you approve it explicitly, the spec writer starts the orchestrator and stops. You can close the spec writer's pane.
 
 From there the orchestrator starts the planner. Once the plan is ready, the orchestrator rebuilds the architecture page from it, adds a review item under **Decisions** on the board and sends you a push notification. Review the page and ask the planner, in its pane, for the changes you want. Each revision rebuilds the page. When you are happy, tell the planner you approve. Only then does the orchestrator close the planner's pane and start each phase as its dependencies are met. A roadmap update brings another review before the phases it touches go back to Plan. You never start the other roles yourself. The launcher types each session's first prompt, in the form `/sam-mode <role> feature=<feature> ...`.

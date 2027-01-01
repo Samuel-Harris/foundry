@@ -1,11 +1,11 @@
 ---
 name: setup-sstack
-description: Cut Claude Code spend for s-stack runs without lowering quality. Sets the main conversation's prompt cache to one hour, with the user's approval, and writes the sstack-models rule that names the model for s-stack's phase agent, PR creator and exploration subagents and the model each main session starts on. Use for /setup-sstack, "configure s-stack models", or reducing s-stack's cost.
+description: Set Claude Code up for s-stack runs, to cut their spend and their failed shell commands without lowering quality. With the user's approval, sets the main conversation's prompt cache to one hour and the Bash tool's shell to bash, and writes the sstack-models rule that names the model for s-stack's phase agent, PR creator and exploration subagents and the model each main session starts on. Use for /setup-sstack, "configure s-stack models", running agents' commands in bash instead of zsh, or reducing s-stack's cost.
 ---
 
 # Setup sstack
 
-Set the prompt cache for s-stack in Claude Code, which s-stack requires, and the models its subagents and main sessions start on. Each step shows the user what it will write and waits for their answer. Ask with the host's structured-question tool, and in plain text when none is available.
+Set the prompt cache and the Bash tool's shell for s-stack in Claude Code, which s-stack requires, and the models its subagents and main sessions start on. Each step shows the user what it will write and waits for their answer. Ask with the host's structured-question tool, and in plain text when none is available.
 
 ## Steps
 
@@ -17,7 +17,13 @@ Otherwise tell the user why, in these words or close to them: "An s-stack sessio
 
 Tell the user to leave `subagentPromptCacheTtl` unset, because subagents rarely sit idle for five minutes, so a one-hour cache only makes each of their writes cost more. When it is set to `"1h"`, ask whether to remove it, and remove it only on a yes.
 
-### 2. Models
+### 2. Shell
+
+In the same file, when `env.CLAUDE_CODE_SHELL` is already `"/bin/bash"`, say so and go on to step 3.
+
+Otherwise tell the user why, in these words or close to them: "Agents write their commands for bash, but on macOS Claude Code runs them in zsh. There, an unquoted `--include=*.py` or a glob that matches nothing stops the command before it starts. This setting makes the Bash tool use bash in every Claude Code session, subagents included. Your terminal stays on zsh. Agents can no longer use the aliases and functions from your zsh profile." Name the current value if there is one. Then ask whether to set `CLAUDE_CODE_SHELL` to `"/bin/bash"` in the `env` block. On yes, write that key, creating `env` if it is missing, and keep every other key as it was. On no, leave the file alone.
+
+### 3. Models
 
 The rule is `~/.claude/rules/sstack-models.md`. Claude Code loads every file in `~/.claude/rules/` into each new session. Keep these lines out of `pstack-models.md`, because `/setup-pstack` drops role lines it does not know.
 
@@ -45,6 +51,6 @@ These lines override poteto-mode's defaults for the s-stack subagents they name,
 
 The launcher takes the fourth space-separated word of a session line as its value, so keep `- <role> session: <value>` with the value straight after the colon.
 
-### 3. Confirm
+### 4. Confirm
 
 Tell the user what changed, and that the settings apply to sessions started from now on. A resumed session keeps the model of its last reply.

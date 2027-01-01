@@ -9,7 +9,7 @@ Run one large feature as cooperating Claude Code agents: sessions in tmux panes 
 | Primitive | Name | Purpose |
 | --- | --- | --- |
 | Skill | `sam-mode` | Run one large feature as cooperating Claude Code agents, with each phase in its own worktree. |
-| Skill | `setup-sstack` | Set the prompt cache that cuts s-stack's Claude Code spend, the subagent models, and the model each main session starts on. Run it once after installing. |
+| Skill | `setup-sstack` | Set the prompt cache that cuts s-stack's Claude Code spend, bash as the shell for agents' commands, the subagent models, and the model each main session starts on. Run it once after installing. |
 
 ## Depends on
 

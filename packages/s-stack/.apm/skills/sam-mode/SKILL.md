@@ -64,7 +64,7 @@ Main sessions take the role from their first prompt. The brief points each subag
 
 ### Shell
 
-The developer's shell is zsh, which does not split an unquoted `$var` or `$(...)` into words, and macOS ships bash 3.2 and BSD `sed`. Run every loop, list expansion and command from a handbook, plan or check file through `bash`.
+Commands in the handbooks, plans and check files are written for bash, which `/setup-sstack` makes the Bash tool's shell. When `echo "$BASH_VERSION"` prints nothing, run them through `bash`. macOS ships bash 3.2, which has no `mapfile` or associative arrays, and BSD `sed`, `date` and `xargs`. BSD `sed -i` needs `''`.
 
 ### Long commands
 

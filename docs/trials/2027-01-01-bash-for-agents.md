@@ -1,7 +1,7 @@
 ---
 status: open
 kind: workflow
-pull_request: TBD
+pull_request: https://github.com/Samuel-Harris/foundry/pull/142
 live_from: null
 review_after_days: 7
 baseline: 2026-12-02 to 2026-12-31
